@@ -1,0 +1,16 @@
+.godot/
+.tools/
+.tmp-imports/
+*.tmp
+*.log
+*.import.tmp
+__pycache__/
+*.py[cod]
+
+# Generated evidence and distributable builds do not belong beside source.
+artifacts/
+build/
+dist/
+
+# Historical prototypes are retained locally but excluded from the active game.
+legacy/

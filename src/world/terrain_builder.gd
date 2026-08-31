@@ -1,0 +1,204 @@
+class_name ShoreTerrain
+extends Node3D
+
+const ROAD_HALF_WIDTH := 4.25
+const SEGMENT_COUNT := 128
+const Z_MIN := -76.0
+const Z_MAX := 260.0
+const ROAD_END_Z := 142.0
+const SHORE_SHADER_PATH := "res://shaders/environment/shore_ground.gdshader"
+
+var _road_curve: Callable
+
+
+func build(road_curve: Callable) -> void:
+	_road_curve = road_curve
+	name = "Terrain"
+	_build_landforms()
+	_build_road()
+	_build_guardrail()
+	_build_boundaries()
+
+
+func _road_center(z: float) -> float:
+	return float(_road_curve.call(z))
+
+
+func _build_landforms() -> void:
+	# More lateral bands and independent macro/micro variation prevent the coast
+	# from reading as two simple extruded ribbons while keeping generation cheap.
+	var shore_offsets := PackedFloat32Array([-62.0, -50.0, -41.0, -34.0, -28.0, -23.0, -18.5, -14.5, -11.0, -8.2, -6.0, -ROAD_HALF_WIDTH])
+	var shore_heights := PackedFloat32Array([-7.2, -6.1, -4.9, -4.1, -3.55, -3.0, -2.35, -1.62, -0.92, -0.44, -0.18, -0.06])
+	var cliff_offsets := PackedFloat32Array([ROAD_HALF_WIDTH, 5.1, 6.4, 8.0, 10.0, 12.4, 15.2, 18.8, 23.5, 29.0, 36.0, 44.0, 54.0, 66.0])
+	var cliff_heights := PackedFloat32Array([-0.04, 0.24, 0.76, 1.62, 3.0, 5.25, 7.9, 10.9, 13.8, 16.4, 19.0, 21.2, 23.0, 24.0])
+
+	var shore_mesh := _make_land_mesh(shore_offsets, shore_heights, 0.22, false)
+	var cliff_mesh := _make_land_mesh(cliff_offsets, cliff_heights, 0.72, true)
+	ShoreGeometry.add_static_mesh(self, "ShingleShore", shore_mesh, _make_shore_material(), true)
+	var cliff_material := ShoreGeometry.make_ps1_material(Color("303a38"), Color("111d20"), 0.34, 0.18, 0.18)
+	cliff_material.set_shader_parameter("rift_transition_strength", 1.0)
+	ShoreGeometry.add_static_mesh(self, "CliffMass", cliff_mesh, cliff_material, true)
+
+	# A second stepped ridge silhouette gives the inland side a large-scale form
+	# that remains readable through fog without adding dense geometry.
+	var ridge_offsets := PackedFloat32Array([28.0, 38.0, 50.0, 64.0, 82.0])
+	var ridge_heights := PackedFloat32Array([17.0, 23.0, 28.0, 34.0, 38.0])
+	var ridge_mesh := _make_land_mesh(ridge_offsets, ridge_heights, 1.15, true)
+	var ridge_material := ShoreGeometry.make_ps1_material(Color("222e2d"), Color("0d171a"), 0.24, 0.12, 0.08)
+	ridge_material.set_shader_parameter("rift_transition_strength", 1.0)
+	ShoreGeometry.add_static_mesh(self, "CliffBackRidge", ridge_mesh, ridge_material, false)
+
+
+func _make_shore_material() -> ShaderMaterial:
+	var material := ShaderMaterial.new()
+	material.shader = ShoreResourceCatalog.get_resource(SHORE_SHADER_PATH) as Shader
+	material.set_shader_parameter("dry_stone", Vector3(0.22, 0.275, 0.285))
+	material.set_shader_parameter("damp_stone", Vector3(0.045, 0.09, 0.115))
+	material.set_shader_parameter("pale_pebble", Vector3(0.40, 0.44, 0.42))
+	material.set_shader_parameter("rust_pebble", Vector3(0.24, 0.145, 0.105))
+	return material
+
+
+func _make_land_mesh(offsets: PackedFloat32Array, heights: PackedFloat32Array, noise_amount: float, cliff_side: bool) -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for zi in SEGMENT_COUNT:
+		var z0 := lerpf(Z_MIN, Z_MAX, float(zi) / SEGMENT_COUNT)
+		var z1 := lerpf(Z_MIN, Z_MAX, float(zi + 1) / SEGMENT_COUNT)
+		for xi in offsets.size() - 1:
+			var p00 := _land_point(z0, offsets[xi], heights[xi], noise_amount, xi, cliff_side)
+			var p10 := _land_point(z0, offsets[xi + 1], heights[xi + 1], noise_amount, xi + 1, cliff_side)
+			var p01 := _land_point(z1, offsets[xi], heights[xi], noise_amount, xi, cliff_side)
+			var p11 := _land_point(z1, offsets[xi + 1], heights[xi + 1], noise_amount, xi + 1, cliff_side)
+			ShoreGeometry.add_triangle(st, p00, p01, p10)
+			ShoreGeometry.add_triangle(st, p10, p01, p11)
+	st.generate_normals()
+	return st.commit()
+
+
+func _land_point(z: float, offset: float, base_height: float, amount: float, column: int, cliff_side: bool) -> Vector3:
+	var lateral := clampf((absf(offset) - ROAD_HALF_WIDTH) / 58.0, 0.0, 1.0)
+	var micro := sin(z * 0.19 + column * 1.37) * amount
+	micro += sin(z * 0.057 - column * 0.81) * amount * 0.55
+	micro += cos(z * 0.37 + offset * 0.19) * amount * 0.24
+	var macro := sin(z * 0.026 + offset * 0.018) * amount * 3.8 * lateral
+	macro += sin(z * 0.011 - 1.3) * amount * 2.1 * lateral
+	if cliff_side:
+		var gully := pow(absf(sin(z * 0.043 + offset * 0.025)), 7.0)
+		macro -= gully * amount * 3.2 * lateral
+	var y := base_height + micro + macro
+	var shaped_offset := offset
+	if z > ROAD_END_Z:
+		var plunge := clampf((z - ROAD_END_Z) / (Z_MAX - ROAD_END_Z), 0.0, 1.0)
+		y -= pow(plunge, 2.25) * 126.0
+		shaped_offset += signf(offset) * pow(plunge, 1.35) * 68.0
+	return Vector3(_road_center(z) + shaped_offset, y, z)
+
+
+func _build_road() -> void:
+	var road_mesh := _make_ribbon(0.0, ROAD_HALF_WIDTH, 0.025, Z_MIN, ROAD_END_Z)
+	# Physics uses the overlapping box chain below instead of a duplicate
+	# triangle soup; this removes the concave seam contacts that caused floor
+	# clipping and capsule snagging on the old generated ribbon.
+	ShoreGeometry.add_static_mesh(self, "AsphaltBed", road_mesh, ShoreGeometry.make_ps1_material(Color("303b40"), Color("10191e"), 0.42, 0.20, 0.52), false)
+	_build_road_collision_bed()
+	for side in [-1.0, 1.0]:
+		var shoulder_mesh := _make_ribbon(side * (ROAD_HALF_WIDTH + 0.50), 0.46, 0.052, Z_MIN, ROAD_END_Z)
+		ShoreGeometry.add_static_mesh(self, "ShoulderGravel", shoulder_mesh, ShoreGeometry.make_ps1_material(Color("4a5050"), Color("242c2e"), 0.46, 0.15, 0.34), false)
+	for z in range(-70, int(ROAD_END_Z), 8):
+		var mark_mesh := _make_road_patch(float(z), 3.65, 0.095, 0.14)
+		ShoreGeometry.add_static_mesh(self, "CentreMark", mark_mesh, ShoreGeometry.make_ps1_material(Color("929e98"), Color("68746f"), 0.60, 0.08), false)
+
+
+func _build_road_collision_bed() -> void:
+	# The rendered ribbon is triangulated in short spans. A slightly overlapping
+	# box chain gives the player one continuous, flat physics surface at every
+	# span and avoids capsule tunnelling through a generated triangle seam.
+	var body := StaticBody3D.new()
+	body.name = "RoadCollisionBed"
+	add_child(body)
+	var segments := 64
+	for index in segments:
+		var z0 := lerpf(Z_MIN, ROAD_END_Z, float(index) / segments)
+		var z1 := lerpf(Z_MIN, ROAD_END_Z, float(index + 1) / segments)
+		var center_z := (z0 + z1) * 0.5
+		var tangent := Vector3(_road_center(z1) - _road_center(z0), 0.0, z1 - z0)
+		var collider := CollisionShape3D.new()
+		var shape := BoxShape3D.new()
+		shape.size = Vector3(ROAD_HALF_WIDTH * 2.0 + 0.18, 0.24, tangent.length() + 0.45)
+		collider.shape = shape
+		collider.position = Vector3(_road_center(center_z), -0.095, center_z)
+		collider.rotation.y = atan2(tangent.x, tangent.z)
+		body.add_child(collider)
+
+
+func _make_ribbon(offset: float, half_width: float, y: float, z_start: float, z_end: float) -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var segments := maxi(8, int(SEGMENT_COUNT * (z_end - z_start) / (Z_MAX - Z_MIN)))
+	for i in segments:
+		var z0 := lerpf(z_start, z_end, float(i) / segments)
+		var z1 := lerpf(z_start, z_end, float(i + 1) / segments)
+		var p00 := Vector3(_road_center(z0) + offset - half_width, y, z0)
+		var p10 := Vector3(_road_center(z0) + offset + half_width, y, z0)
+		var p01 := Vector3(_road_center(z1) + offset - half_width, y, z1)
+		var p11 := Vector3(_road_center(z1) + offset + half_width, y, z1)
+		ShoreGeometry.add_triangle(st, p00, p01, p10)
+		ShoreGeometry.add_triangle(st, p10, p01, p11)
+	st.generate_normals()
+	return st.commit()
+
+
+func _make_road_patch(z: float, length: float, y: float, half_width: float) -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var z0 := z - length * 0.5
+	var z1 := z + length * 0.5
+	var x0 := _road_center(z0)
+	var x1 := _road_center(z1)
+	ShoreGeometry.add_triangle(st, Vector3(x0 - half_width, y, z0), Vector3(x1 - half_width, y, z1), Vector3(x0 + half_width, y, z0))
+	ShoreGeometry.add_triangle(st, Vector3(x0 + half_width, y, z0), Vector3(x1 - half_width, y, z1), Vector3(x1 + half_width, y, z1))
+	st.generate_normals()
+	return st.commit()
+
+
+func _build_guardrail() -> void:
+	var rail_offset := -ROAD_HALF_WIDTH - 0.72
+	for height in [0.78, 1.06]:
+		var rail_mesh := _make_vertical_ribbon(rail_offset, height, 0.13, Z_MIN + 5.0, ROAD_END_Z - 3.0)
+		ShoreGeometry.add_static_mesh(self, "WeatheredRail", rail_mesh, ShoreGeometry.make_ps1_material(Color("627078"), Color("313b40"), 2.5, 0.08, 0.35), false)
+	for z in range(-68, int(ROAD_END_Z - 3.0), 4):
+		var post := MeshInstance3D.new()
+		var mesh := CylinderMesh.new()
+		mesh.top_radius = 0.075
+		mesh.bottom_radius = 0.09
+		mesh.height = 1.18
+		mesh.radial_segments = 6
+		post.mesh = mesh
+		post.position = Vector3(_road_center(float(z)) + rail_offset, 0.56, float(z))
+		post.material_override = ShoreGeometry.make_ps1_material(Color("56636a"), Color("2c353a"), 2.2, 0.10)
+		add_child(post)
+	for z in range(-70, int(ROAD_END_Z - 3.0), 6):
+		ShoreGeometry.add_box_collider(self, "GuardrailCollider", Vector3(_road_center(float(z)) + rail_offset, 0.7, float(z)), Vector3(0.35, 1.4, 6.2))
+
+
+func _make_vertical_ribbon(offset: float, y_center: float, half_height: float, z_start: float, z_end: float) -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var segments := 96
+	for i in segments:
+		var z0 := lerpf(z_start, z_end, float(i) / segments)
+		var z1 := lerpf(z_start, z_end, float(i + 1) / segments)
+		var a := Vector3(_road_center(z0) + offset, y_center - half_height, z0)
+		var b := Vector3(_road_center(z0) + offset, y_center + half_height, z0)
+		var c := Vector3(_road_center(z1) + offset, y_center - half_height, z1)
+		var d := Vector3(_road_center(z1) + offset, y_center + half_height, z1)
+		ShoreGeometry.add_triangle(st, a, c, b)
+		ShoreGeometry.add_triangle(st, b, c, d)
+	st.generate_normals()
+	return st.commit()
+
+
+func _build_boundaries() -> void:
+	ShoreGeometry.add_box_collider(self, "SouthBoundaryBlocker", Vector3(_road_center(-74.0), 2.5, -74.0), Vector3(24.0, 8.0, 1.5))
+	ShoreGeometry.add_box_collider(self, "AbyssBackstopBlocker", Vector3(_road_center(Z_MAX + 4.0), -38.0, Z_MAX + 4.0), Vector3(220.0, 160.0, 2.0))

@@ -1,0 +1,387 @@
+extends Node3D
+
+const WorldScript := preload("res://src/world/shore_world.gd")
+const PlayerScript := preload("res://src/player/player_controller.gd")
+const AmbienceScript := preload("res://src/audio/ambience_director.gd")
+const WeatherScript := preload("res://src/systems/weather_director.gd")
+const ProgressionScript := preload("res://src/systems/chasm_progression.gd")
+
+const PERFORMANCE_WARMUP_FRAMES := 60
+const PERFORMANCE_SAMPLE_FRAMES := 180
+
+var _player: Node3D
+var _ambience: Node3D
+var _world: Node3D
+var _weather: ShoreWeatherDirector
+var _progression: ShoreChasmProgression
+var _environment: Environment
+var _moonlight: DirectionalLight3D
+var _panorama: PanoramaSkyMaterial
+var _post_material: ShaderMaterial
+var _fade_rect: ColorRect
+var _is_respawning := false
+var _cycle_time := 42.0
+var _cycle_duration := 48.0
+var _performance_enabled := false
+var _performance_warmup := 0
+var _performance_samples: Array[float] = []
+var _arguments: Array[String] = []
+var _test_quitting := false
+
+
+func _ready() -> void:
+	_arguments = _collect_arguments()
+	_setup_lighting_and_environment()
+	_world = WorldScript.new()
+	_world.name = "ShoreWorld"
+	_world.abyss_fall.connect(_on_abyss_fall)
+	add_child(_world)
+	_player = PlayerScript.new()
+	_player.name = "Player"
+	_player.position = Vector3(_world.road_center(-31.0) - 0.8, 1.08, -31.0)
+	_player.rotation.y = PI
+	add_child(_player)
+	_ambience = AmbienceScript.new()
+	_ambience.name = "Ambience"
+	add_child(_ambience)
+	_setup_postprocessing()
+	_weather = WeatherScript.new()
+	add_child(_weather)
+	_weather.configure(_player, _world, _ambience, _environment)
+	_progression = ProgressionScript.new()
+	add_child(_progression)
+	_progression.configure(_player, _world, _ambience, _weather, _post_material)
+	_setup_control_hints()
+	_configure_qa_modes()
+	_handle_smoke_test()
+	_handle_qa_capture()
+
+
+func _process(delta: float) -> void:
+	_cycle_time += delta * (8.0 if Input.is_physical_key_pressed(KEY_T) else 1.0)
+	var phase := fmod(_cycle_time, _cycle_duration) / _cycle_duration
+	var daylight := daylight_for_phase(phase)
+	var darkness := 1.0 - daylight
+	var twilight := pow(maxf(0.0, 1.0 - absf(daylight - 0.38) / 0.31), 2.0)
+	if _panorama != null:
+		_panorama.energy_multiplier = lerpf(0.13, 0.78, daylight)
+	if _environment != null:
+		_environment.ambient_light_color = Color("1a2933").lerp(Color("8497a0"), daylight).lerp(Color("9a6551"), twilight * 0.28)
+		_environment.ambient_light_energy = lerpf(0.23, 0.96, daylight)
+		_environment.fog_light_energy = lerpf(0.14, 0.90, daylight)
+		_environment.fog_light_color = Color("091219").lerp(Color("82959d"), daylight).lerp(Color("a66d58"), twilight * 0.36)
+	if _moonlight != null:
+		_moonlight.light_color = Color("8ca7b8").lerp(Color("f3e6cf"), daylight).lerp(Color("d98c67"), twilight * 0.48)
+		_moonlight.light_energy = lerpf(0.23, 1.12, daylight)
+		_moonlight.rotation_degrees.x = lerpf(-10.0, -72.0, sin(phase * PI))
+		_moonlight.rotation_degrees.y = phase * 360.0 - 110.0
+	if _weather != null:
+		_weather.set_daylight(daylight)
+	if _ambience != null and _ambience.has_method("update_time_factor"):
+		_ambience.update_time_factor(darkness)
+	_update_performance_test(delta)
+
+
+static func daylight_for_phase(phase: float) -> float:
+	var solar_height := sin((wrapf(phase, 0.0, 1.0) - 0.25) * TAU) * 0.5 + 0.5
+	return smoothstep(0.08, 0.88, solar_height)
+
+
+func get_daylight_for_qa() -> float:
+	return daylight_for_phase(fmod(_cycle_time, _cycle_duration) / _cycle_duration)
+
+
+func _setup_lighting_and_environment() -> void:
+	_environment = Environment.new()
+	_environment.background_mode = Environment.BG_SKY
+	var sky := Sky.new()
+	_panorama = PanoramaSkyMaterial.new()
+	_panorama.panorama = ShoreResourceCatalog.get_resource("res://assets/sky/cannon_1k.hdr") as Texture2D
+	_panorama.energy_multiplier = 0.56
+	sky.sky_material = _panorama
+	sky.process_mode = Sky.PROCESS_MODE_INCREMENTAL
+	sky.radiance_size = Sky.RADIANCE_SIZE_64
+	_environment.sky = sky
+	_environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	_environment.ambient_light_color = Color("687c88")
+	_environment.ambient_light_energy = 0.88
+	_environment.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
+	_environment.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	_environment.tonemap_exposure = 1.02
+	_environment.tonemap_white = 1.38
+	_environment.fog_enabled = true
+	_environment.fog_light_color = Color("607887")
+	_environment.fog_light_energy = 0.72
+	_environment.fog_density = 0.006
+	_environment.fog_height = 8.0
+	_environment.fog_height_density = 0.026
+	_environment.fog_sky_affect = 0.34
+	var world_environment := WorldEnvironment.new()
+	world_environment.name = "WorldEnvironment"
+	world_environment.environment = _environment
+	add_child(world_environment)
+	_moonlight = DirectionalLight3D.new()
+	_moonlight.name = "PredawnMoonlight"
+	_moonlight.light_color = Color("9db5c4")
+	_moonlight.light_energy = 0.92
+	_moonlight.rotation_degrees = Vector3(-48.0, -37.0, 0.0)
+	_moonlight.shadow_enabled = true
+	_moonlight.directional_shadow_max_distance = 72.0
+	_moonlight.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
+	add_child(_moonlight)
+
+
+func _setup_postprocessing() -> void:
+	var layer := CanvasLayer.new()
+	layer.name = "PostProcessLayer"
+	layer.layer = 20
+	var back_buffer := BackBufferCopy.new()
+	back_buffer.name = "BackBuffer"
+	back_buffer.copy_mode = BackBufferCopy.COPY_MODE_VIEWPORT
+	layer.add_child(back_buffer)
+	var treatment := ColorRect.new()
+	treatment.name = "PS1ScreenTreatment"
+	treatment.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	treatment.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_post_material = ShaderMaterial.new()
+	_post_material.shader = ShoreResourceCatalog.get_resource("res://shaders/post/postprocess.gdshader") as Shader
+	treatment.material = _post_material
+	layer.add_child(treatment)
+	add_child(layer)
+
+
+func _setup_control_hints() -> void:
+	var layer := CanvasLayer.new()
+	layer.name = "HUDLayer"
+	layer.layer = 21
+	var label := Label.new()
+	label.name = "ControlHint"
+	label.text = "wasd  wander    shift  hasten    mouse  look    esc  release"
+	var font := ShoreResourceCatalog.get_resource("res://assets/fonts/SpaceGrotesk.ttf") as Font
+	if font != null:
+		label.add_theme_font_override("font", font)
+	label.add_theme_font_size_override("font_size", 12)
+	label.add_theme_color_override("font_color", Color(0.68, 0.77, 0.82, 0.62))
+	label.add_theme_color_override("font_shadow_color", Color(0.01, 0.02, 0.03, 0.75))
+	label.add_theme_constant_override("shadow_offset_x", 1)
+	label.add_theme_constant_override("shadow_offset_y", 1)
+	label.position = Vector2(24.0, 510.0)
+	layer.add_child(label)
+	_fade_rect = ColorRect.new()
+	_fade_rect.name = "RespawnFade"
+	_fade_rect.color = Color(0, 0, 0, 0)
+	_fade_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_fade_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(_fade_rect)
+	add_child(layer)
+	var tween := create_tween()
+	tween.tween_interval(5.0)
+	tween.tween_property(label, "modulate:a", 0.0, 3.0)
+	tween.finished.connect(func():
+		if is_instance_valid(label): label.queue_free()
+	)
+
+
+func _on_abyss_fall(body: Node3D) -> void:
+	if body != _player or _is_respawning:
+		return
+	_is_respawning = true
+	if _ambience != null and _ambience.has_method("play_abyss_fall_cue"):
+		_ambience.play_abyss_fall_cue()
+	var tween := create_tween()
+	tween.tween_property(_fade_rect, "color:a", 1.0, 0.82)
+	tween.tween_callback(func():
+		_player.position = Vector3(_world.road_center(-31.0) - 0.8, 1.08, -31.0)
+		_player.rotation = Vector3(0.0, PI, 0.0)
+		_player.velocity = Vector3.ZERO
+	)
+	tween.tween_property(_fade_rect, "color:a", 0.0, 1.45)
+	tween.tween_callback(func(): _is_respawning = false)
+
+
+func _configure_qa_modes() -> void:
+	var forced_influence := -1.0
+	var reframe_watching_lighthouse := false
+	if "--performance-test" in _arguments:
+		_performance_enabled = true
+		_performance_warmup = PERFORMANCE_WARMUP_FRAMES
+	if "--performance-no-shadows" in _arguments:
+		_moonlight.shadow_enabled = false
+	if "--performance-baseline" in _arguments:
+		_world.visible = false
+		_weather.visible = false
+		get_node("PostProcessLayer").visible = false
+	if "--capture-rain-low" in _arguments:
+		_weather.set_qa_rain_override(0.14)
+	elif "--capture-rain-gust" in _arguments:
+		_weather.set_qa_rain_override(0.92)
+	if "--capture-weather-calm" in _arguments:
+		_weather.set_qa_weather_clock(1.0)
+	elif "--capture-weather-squall" in _arguments:
+		_weather.set_qa_weather_clock(10.0)
+	if "--capture-day" in _arguments:
+		_cycle_time = _cycle_duration * 0.50
+	elif "--capture-night" in _arguments:
+		_cycle_time = 0.0
+	if "--capture-abyss" in _arguments or "--capture-abyss-lip" in _arguments:
+		# Lift the review camera above the road lip so the capture grades the chasm
+		# itself, rather than the near road surface.
+		_frame_target(Vector3(_world.road_center(140.0) - 0.8, 12.0, 140.0), Vector3(_world.road_center(211.0), -58.0, 211.0))
+		forced_influence = 1.0
+	elif "--capture-abyss-far" in _arguments:
+		_frame_target(Vector3(_world.road_center(76.0), 1.08, 76.0), Vector3(_world.road_center(150.0), -5.0, 150.0))
+		forced_influence = ProgressionScript.influence_for_z(76.0)
+	elif "--capture-abyss-mid" in _arguments:
+		_frame_target(Vector3(_world.road_center(111.0), 1.08, 111.0), Vector3(_world.road_center(165.0), -18.0, 165.0))
+		forced_influence = ProgressionScript.influence_for_z(111.0)
+	elif "--capture-lighthouse-watch" in _arguments:
+		_frame_target(Vector3(_world.road_center(136.0) - 8.2, 4.2, 136.0), _world.get_lighthouse_target())
+		forced_influence = 1.0
+		reframe_watching_lighthouse = true
+	elif "--capture-trees-watch" in _arguments:
+		_frame_target(Vector3(_world.road_center(120.0), 18.0, 120.0), Vector3(_world.road_center(136.0) + 25.0, 39.0, 136.0))
+		forced_influence = 1.0
+	elif "--capture-lighthouse" in _arguments:
+		_frame_target(Vector3(_world.road_center(-10.0) - 1.2, 1.08, -10.0), _world.get_lighthouse_target())
+	elif "--capture-beach" in _arguments:
+		_frame_target(Vector3(_world.road_center(18.0) - 0.8, 2.7, 18.0), Vector3(_world.road_center(28.0) - 25.0, -3.2, 28.0))
+	elif "--capture-car-sedan" in _arguments:
+		_frame_target(Vector3(_world.road_center(-23.0) - 1.2, 1.08, -23.0), Vector3(_world.road_center(-14.0) - 2.75, 0.9, -14.0))
+	elif "--capture-car-wagon" in _arguments:
+		_frame_target(Vector3(_world.road_center(47.0) + 0.8, 1.08, 47.0), Vector3(_world.road_center(58.0) + 2.15, 0.9, 58.0))
+	elif "--capture-car-burned" in _arguments:
+		_frame_target(Vector3(_world.road_center(13.0) - 0.8, 1.08, 13.0), Vector3(_world.road_center(24.0) - 2.9, 0.9, 24.0))
+	if forced_influence >= 0.0:
+		_progression.force_influence_for_qa(forced_influence)
+	if reframe_watching_lighthouse:
+		_frame_target(Vector3(_world.road_center(136.0) - 8.2, 4.2, 136.0), _world.get_lighthouse_target())
+func _frame_target(position: Vector3, target: Vector3) -> void:
+	_player.set_physics_process(false)
+	_player.position = position
+	_player.rotation = Vector3.ZERO
+	var offset := target - position
+	_player.rotation.y = atan2(-offset.x, -offset.z)
+	var camera := _player.find_child("FirstPersonCamera", true, false) as Camera3D
+	if camera != null:
+		camera.rotation.x = clampf(atan2(offset.y, Vector2(offset.x, offset.z).length()), -1.25, 1.25)
+
+
+func _handle_smoke_test() -> void:
+	if "--smoke-test" not in _arguments and "--test" not in _arguments:
+		return
+	for _frame in 45:
+		await get_tree().process_frame
+	var player_body := _player as CharacterBody3D
+	var required := ["Terrain", "Ocean", "Props", "Abyss", "LighthouseLandmark", "ColdSea", "AbyssChasmBed", "AbyssColdFissures", "ColossalLighthouseTower", "GustDrivenRain"]
+	for node_name in required:
+		if find_child(node_name, true, false) == null:
+			_smoke_fail("required node missing: " + node_name)
+			return
+	if player_body == null or not player_body.is_on_floor():
+		_smoke_fail("player not grounded")
+		return
+	var stats: Dictionary = _world.get_resource_cache_stats()
+	for path in (stats.get("load_counts", {}) as Dictionary):
+		if int((stats.get("load_counts", {}) as Dictionary)[path]) != 1:
+			_smoke_fail("resource loaded more than once: " + String(path))
+			return
+	print("SMOKE_PASS player=grounded systems=5 resource_cache=" + str(stats.get("resource_count", 0)))
+	await _quit_cleanly(0)
+
+
+func _smoke_fail(message: String) -> void:
+	push_error("SMOKE_FAIL " + message)
+	_quit_cleanly(2)
+
+
+func _handle_qa_capture() -> void:
+	var capture_path := ""
+	for argument in _arguments:
+		if argument.begins_with("--capture="):
+			capture_path = argument.trim_prefix("--capture=")
+	if capture_path.is_empty():
+		return
+	for _frame in 90:
+		await get_tree().process_frame
+	if OS.has_feature("headless") or DisplayServer.get_name().to_lower() == "headless":
+		push_error("CAPTURE_FAIL path=" + capture_path + " error=headless renderer has no readable viewport")
+		await _quit_cleanly(2)
+		return
+	var viewport_texture: Texture2D = get_viewport().get_texture()
+	if viewport_texture == null:
+		push_error("CAPTURE_FAIL path=" + capture_path + " error=viewport texture unavailable")
+		await _quit_cleanly(2)
+		return
+	var image := viewport_texture.get_image()
+	if image == null or image.is_empty():
+		push_error("CAPTURE_FAIL path=" + capture_path + " error=viewport image unavailable")
+		await _quit_cleanly(2)
+		return
+	var error := image.save_png(ProjectSettings.globalize_path(capture_path))
+	if error != OK:
+		push_error("CAPTURE_FAIL path=" + capture_path + " error=" + str(error))
+		await _quit_cleanly(2)
+		return
+	print("CAPTURE_PASS path=" + capture_path)
+	await _quit_cleanly(0)
+
+
+func _quit_cleanly(exit_code: int) -> void:
+	if _test_quitting:
+		return
+	_test_quitting = true
+	# QA runs should not leave the audio graph and dynamically-built world alive
+	# long enough to report false-positive leaks at process shutdown.
+	for node in find_children("*", "AudioStreamPlayer", true, false):
+		var audio := node as AudioStreamPlayer
+		audio.stop()
+		audio.stream = null
+	for node in find_children("*", "AudioStreamPlayer3D", true, false):
+		var spatial_audio := node as AudioStreamPlayer3D
+		spatial_audio.stop()
+		spatial_audio.stream = null
+	for child in get_children():
+		child.process_mode = Node.PROCESS_MODE_DISABLED
+		child.queue_free()
+	_world = null
+	_player = null
+	_ambience = null
+	_weather = null
+	_progression = null
+	_post_material = null
+	_environment = null
+	_moonlight = null
+	_panorama = null
+	_fade_rect = null
+	for _frame in 30:
+		await get_tree().process_frame
+	ShoreResourceCatalog.clear_for_tests()
+	get_tree().quit(exit_code)
+
+
+func _update_performance_test(delta: float) -> void:
+	if not _performance_enabled:
+		return
+	if _performance_warmup > 0:
+		_performance_warmup -= 1
+		return
+	_performance_samples.append(delta * 1000.0)
+	if _performance_samples.size() < PERFORMANCE_SAMPLE_FRAMES:
+		return
+	var sorted := _performance_samples.duplicate()
+	sorted.sort()
+	var total := 0.0
+	for sample in sorted: total += sample
+	var p95_index := clampi(int(ceil(float(sorted.size()) * 0.95)) - 1, 0, sorted.size() - 1)
+	var stats: Dictionary = _world.get_resource_cache_stats()
+	print("PERF_PASS frames=%d avg_ms=%.2f p95_ms=%.2f max_ms=%.2f draw_calls=%d rendered_objects=%d cached_resources=%d" % [sorted.size(), total / sorted.size(), sorted[p95_index], sorted[-1], int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)), int(Performance.get_monitor(Performance.RENDER_TOTAL_OBJECTS_IN_FRAME)), int(stats.get("resource_count", 0))])
+	get_tree().quit(0)
+
+
+func _collect_arguments() -> Array[String]:
+	var result: Array[String] = []
+	for argument in OS.get_cmdline_user_args(): result.append(String(argument))
+	for argument in OS.get_cmdline_args():
+		var value := String(argument)
+		if value not in result: result.append(value)
+	return result

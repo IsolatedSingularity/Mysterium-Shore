@@ -1,0 +1,38 @@
+shader_type spatial;
+render_mode unshaded, blend_add, depth_draw_never, cull_disabled, fog_disabled;
+
+uniform vec3 beam_color : source_color = vec3(1.0, 0.87, 0.57);
+uniform float beam_opacity : hint_range(0.0, 1.0) = 0.14;
+uniform float beam_softness : hint_range(0.1, 1.0) = 0.78;
+uniform float beam_length = 720.0;
+uniform float beam_radius = 26.0;
+uniform float beam_source_radius = 0.9;
+
+varying vec3 local_position;
+
+float hash21(vec2 p) {
+	p = fract(p * vec2(123.34, 456.21));
+	p += dot(p, p + 34.345);
+	return fract(p.x * p.y);
+}
+
+void vertex() {
+	local_position = VERTEX;
+}
+
+void fragment() {
+	float half_length = beam_length * 0.5;
+	float along = clamp((local_position.y + half_length) / max(beam_length, 0.001), 0.0, 1.0);
+	float end_fade = smoothstep(0.0, 0.025, along) * (1.0 - smoothstep(0.88, 1.0, along));
+	float radius = max(length(local_position.xz), 0.001);
+	float radius_limit = mix(beam_source_radius, beam_radius, along);
+	float edge = 1.0 - smoothstep(radius_limit * beam_softness, radius_limit, radius);
+	float mist_a = sin(along * 47.0 - TIME * 0.72) * 0.5 + 0.5;
+	float mist_b = sin(along * 113.0 + TIME * 0.39 + hash21(vec2(floor(along * 17.0), 4.2)) * 5.0) * 0.5 + 0.5;
+	float mist = 0.68 + mist_a * 0.18 + mist_b * 0.14;
+	float slow_breath = 0.93 + sin(TIME * 0.22 + along * 7.0) * 0.07;
+	float density = end_fade * pow(max(edge, 0.0), 1.35) * mist * slow_breath;
+	ALBEDO = beam_color;
+	EMISSION = beam_color * density;
+	ALPHA = density * beam_opacity;
+}
