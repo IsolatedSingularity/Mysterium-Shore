@@ -1,7 +1,6 @@
 class_name ShoreWeatherDirector
 extends Node3D
 
-const RAIN_SHADER_PATH := "res://shaders/effects/rain_overlay.gdshader"
 const RAIN_DROP_SHADER_PATH := "res://shaders/effects/rain_drop.gdshader"
 const WEATHER_CYCLE_SECONDS := 18.0
 
@@ -12,16 +11,23 @@ var _environment: Environment
 var _rain_particles: GPUParticles3D
 var _rain_process_material: ParticleProcessMaterial
 var _rain_material: ShaderMaterial
-var _overlay_material: ShaderMaterial
-var _clock := 10.0
+var _clock := 0.0
 var _chasm_influence := 0.0
 var _qa_override := -1.0
-var _current_wind := 0.18
-var _current_rain := 0.04
+var _current_wind := 0.65
+var _current_rain := 0.78
 var _current_direction := Vector2(-0.82, 0.24).normalized()
 var _daylight := 0.18
 var _gust := 0.0
 var _weather_state := "CALM"
+var _impacts: MultiMeshInstance3D
+var _impact_clock := 0.0
+var _impact_spawn_clock := 0.0
+var _strikes: MultiMeshInstance3D
+var _fog_material: ShaderMaterial
+var _motes: GPUParticles3D
+var _impact_cursor := 0
+var _impact_rng := RandomNumberGenerator.new()
 
 
 func configure(player: Node3D, world: Node3D, ambience: Node3D, environment: Environment) -> void:
@@ -31,7 +37,10 @@ func configure(player: Node3D, world: Node3D, ambience: Node3D, environment: Env
 	_environment = environment
 	name = "WeatherDirector"
 	_build_spatial_rain()
-	_build_screen_accent()
+	_build_surface_impacts()
+	_build_fog()
+	_build_chasm_motes()
+	_apply_weather()
 
 
 func _process(delta: float) -> void:
@@ -45,7 +54,7 @@ func _process(delta: float) -> void:
 	rain_target += _chasm_influence * 0.38
 	if _qa_override >= 0.0:
 		rain_target = _qa_override
-	rain_target = clampf(rain_target, 0.03, 0.98)
+	rain_target = clampf(rain_target, 0.68, 0.98)
 	var wind_target := float(profile["wind"]) + _gust * float(profile["gust_wind"])
 	wind_target += _chasm_influence * 0.32
 	wind_target = clampf(wind_target, 0.12, 1.0)
@@ -59,6 +68,137 @@ func _process(delta: float) -> void:
 	_current_wind = lerpf(_current_wind, wind_target, weather_lerp)
 	_current_direction = _current_direction.lerp(direction_target, direction_lerp).normalized()
 	_apply_weather()
+
+
+func _physics_process(delta: float) -> void:
+	if _player != null:
+		_update_surface_impacts(delta)
+
+
+func _build_surface_impacts() -> void:
+	_impact_rng.seed = 73419
+	_impacts = MultiMeshInstance3D.new()
+	_impacts.name = "RainSurfaceImpacts"
+	var batch := MultiMesh.new()
+	batch.transform_format = MultiMesh.TRANSFORM_3D
+	batch.use_custom_data = true
+	var mesh := PlaneMesh.new()
+	mesh.size = Vector2(0.38, 0.38)
+	var material := ShaderMaterial.new()
+	material.shader = ShoreResourceCatalog.get_resource("res://shaders/effects/rain_impact.gdshader") as Shader
+	mesh.material = material
+	batch.mesh = mesh
+	batch.instance_count = 96
+	batch.visible_instance_count = 96
+	_impacts.multimesh = batch
+	_impacts.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(_impacts)
+	for i in batch.instance_count:
+		batch.set_instance_transform(i, Transform3D(Basis.IDENTITY.scaled(Vector3.ZERO), Vector3.ZERO))
+		batch.set_instance_custom_data(i, Color(0, 0, 0, 0))
+
+	_strikes = MultiMeshInstance3D.new()
+	_strikes.name = "NearRainStrikes"
+	var drops := MultiMesh.new()
+	drops.transform_format = MultiMesh.TRANSFORM_3D
+	drops.use_custom_data = true
+	drops.instance_count = 96
+	for i in 96:
+		drops.set_instance_transform(i,Transform3D(Basis.IDENTITY.scaled(Vector3.ZERO),Vector3.ZERO))
+	var quad := QuadMesh.new()
+	quad.size = Vector2(0.045,0.65)
+	var drop_material := ShaderMaterial.new()
+	drop_material.shader = ShoreResourceCatalog.get_resource("res://shaders/effects/rain_strike.gdshader") as Shader
+	quad.material = drop_material
+	drops.mesh = quad
+	_strikes.multimesh = drops
+	_strikes.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(_strikes)
+
+
+func _build_fog() -> void:
+	var fog := MeshInstance3D.new()
+	fog.name = "CoastalFogVolume"
+	var quad := QuadMesh.new()
+	quad.size = Vector2(2,2)
+	fog.mesh = quad
+	_fog_material = ShaderMaterial.new()
+	_fog_material.shader = ShoreResourceCatalog.get_resource("res://shaders/effects/coastal_fog.gdshader") as Shader
+	_fog_material.render_priority = -100
+	fog.material_override = _fog_material
+	fog.extra_cull_margin = 16384.0
+	fog.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_player.get_node("FirstPersonCamera").add_child(fog)
+
+func _build_chasm_motes() -> void:
+	_motes=GPUParticles3D.new()
+	_motes.name="ChasmMineralDust"
+	_motes.amount=72
+	_motes.lifetime=9.0
+	_motes.preprocess=9.0
+	_motes.local_coords=false
+	_motes.visibility_aabb=AABB(Vector3(-18,-12,-18),Vector3(36,24,36))
+	var quad := QuadMesh.new()
+	quad.size=Vector2(0.055,0.055)
+	var mat := StandardMaterial3D.new()
+	mat.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.billboard_mode=BaseMaterial3D.BILLBOARD_ENABLED
+	mat.albedo_color=Color(0.55,0.48,0.34,0.24)
+	quad.material=mat
+	_motes.draw_pass_1=quad
+	var process := ParticleProcessMaterial.new()
+	process.emission_shape=ParticleProcessMaterial.EMISSION_SHAPE_BOX
+	process.emission_box_extents=Vector3(10,6,10)
+	process.direction=Vector3(-0.8,0.12,0.5)
+	process.spread=38.0
+	process.initial_velocity_min=0.3
+	process.initial_velocity_max=1.7
+	process.gravity=Vector3(0,0.08,0)
+	process.scale_min=0.35
+	process.scale_max=1.0
+	_motes.process_material=process
+	add_child(_motes)
+
+
+func _update_surface_impacts(delta: float) -> void:
+	_impact_clock += delta
+	_impact_spawn_clock += delta
+	(_impacts.multimesh.mesh.material as ShaderMaterial).set_shader_parameter("impact_clock",_impact_clock)
+	var drops := _strikes.multimesh.mesh.material as ShaderMaterial
+	drops.set_shader_parameter("impact_clock",_impact_clock)
+	drops.set_shader_parameter("fall_direction",_rain_process_material.direction)
+	if _player.position.y < -24.0: return
+	if _impact_spawn_clock < 0.05: return
+	_impact_spawn_clock = 0.0
+	# One bounded query chooses BOTH the drop endpoint and the splash normal.
+	var space := get_world_3d().direct_space_state
+	for _i in int(4.0+_current_rain*3.0):
+		var p := _player.global_position + Vector3(_impact_rng.randf_range(-7,7),12,_impact_rng.randf_range(-7,7))
+		var query := PhysicsRayQueryParameters3D.create(p,p-Vector3.UP*40.0)
+		query.exclude = [_player.get_rid()]
+		var hit := space.intersect_ray(query)
+		var at := Vector3.ZERO
+		var normal := Vector3.UP
+		var valid := not hit.is_empty()
+		if valid:
+			at = hit.position
+			normal = hit.normal
+		var ocean := _world.get_node("Ocean")
+		if ocean.has_method("contains_water") and ocean.contains_water(p):
+			var sea_y: float = ocean.surface_height(p)
+			if (not valid or sea_y>at.y) and sea_y<p.y:
+				at = Vector3(p.x,sea_y,p.z)
+				normal = Vector3.UP
+				valid = true
+		var transform := Transform3D(Basis.IDENTITY.scaled(Vector3.ZERO),Vector3.ZERO)
+		if valid: transform = Transform3D(Basis(Quaternion(Vector3.UP,normal)),at+normal*0.018)
+		var data := Color(_impact_clock,0.22 if valid else 0.0,0,0)
+		_impacts.multimesh.set_instance_transform(_impact_cursor,transform)
+		_impacts.multimesh.set_instance_custom_data(_impact_cursor,data)
+		_strikes.multimesh.set_instance_transform(_impact_cursor,transform)
+		_strikes.multimesh.set_instance_custom_data(_impact_cursor,data)
+		_impact_cursor = (_impact_cursor+1)%96
 
 
 func set_chasm_influence(influence: float) -> void:
@@ -107,73 +247,62 @@ func get_state() -> Dictionary:
 func _build_spatial_rain() -> void:
 	_rain_particles = GPUParticles3D.new()
 	_rain_particles.name = "GustDrivenRain"
-	_rain_particles.amount = 1200
+	_rain_particles.amount = 1400
 	_rain_particles.amount_ratio = 0.32
-	_rain_particles.lifetime = 1.18
+	_rain_particles.lifetime = 0.85
 	_rain_particles.randomness = 0.78
 	_rain_particles.preprocess = 1.45
 	_rain_particles.emitting = true
 	_rain_particles.local_coords = false
 	_rain_particles.visibility_aabb = AABB(Vector3(-25.0, -16.0, -25.0), Vector3(50.0, 38.0, 50.0))
 	var rain_quad := QuadMesh.new()
-	rain_quad.size = Vector2(0.22, 0.92)
+	rain_quad.size = Vector2(0.038, 0.78)
 	_rain_material = ShaderMaterial.new()
 	_rain_material.shader = ShoreResourceCatalog.get_resource(RAIN_DROP_SHADER_PATH) as Shader
 	rain_quad.material = _rain_material
 	_rain_particles.draw_pass_1 = rain_quad
 	_rain_process_material = ParticleProcessMaterial.new()
 	_rain_process_material.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
-	_rain_process_material.emission_box_extents = Vector3(22.0, 11.0, 22.0)
+	_rain_process_material.emission_box_extents = Vector3(11.0, 6.0, 11.0)
 	_rain_process_material.direction = Vector3(-0.45, -1.0, 0.15)
 	_rain_process_material.spread = 17.0
 	_rain_process_material.particle_flag_align_y = true
 	_rain_process_material.initial_velocity_min = 10.0
 	_rain_process_material.initial_velocity_max = 16.0
 	_rain_process_material.gravity = Vector3(0.0, -1.8, 0.0)
-	_rain_process_material.scale_min = 0.48
-	_rain_process_material.scale_max = 1.26
+	_rain_process_material.scale_min = 0.65
+	_rain_process_material.scale_max = 1.15
 	_rain_particles.process_material = _rain_process_material
 	add_child(_rain_particles)
 
 
-func _build_screen_accent() -> void:
-	var layer := CanvasLayer.new()
-	layer.name = "WeatherOverlayLayer"
-	layer.layer = 19
-	var overlay := ColorRect.new()
-	overlay.name = "RainStreakOverlay"
-	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_overlay_material = ShaderMaterial.new()
-	_overlay_material.shader = ShoreResourceCatalog.get_resource(RAIN_SHADER_PATH) as Shader
-	overlay.material = _overlay_material
-	layer.add_child(overlay)
-	add_child(layer)
-
-
 func _apply_weather() -> void:
+	if _motes != null:
+		_motes.global_position=_player.global_position
+		_motes.amount_ratio=smoothstep(5.0,25.0,-_player.position.y)
+		(_motes.process_material as ParticleProcessMaterial).direction=Vector3(_current_direction.x,0.12,_current_direction.y)
 	if _rain_particles != null:
-		_rain_particles.global_position = _player.global_position + Vector3(0.0, 8.5, 0.0)
-		_rain_particles.amount_ratio = lerpf(0.08, 0.88, _current_rain)
+		_rain_particles.global_position = _player.global_position + Vector3(-_current_direction.x * 6.0, 9.0, -_current_direction.y * 6.0)
+		_rain_particles.amount_ratio = lerpf(0.08, 0.88, _current_rain)*(1.0-smoothstep(4.0,24.0,-_player.position.y))
 	if _rain_process_material != null:
-		var fall_direction := Vector3(_current_direction.x * (0.62 + _current_wind * 1.12), -0.82, _current_direction.y * (0.62 + _current_wind * 1.12)).normalized()
+		var fall_direction := Vector3(_current_direction.x * _current_wind * 0.48, -1.0, _current_direction.y * _current_wind * 0.48).normalized()
 		_rain_process_material.direction = fall_direction
-		_rain_process_material.initial_velocity_min = lerpf(8.0, 13.0, _current_wind)
-		_rain_process_material.initial_velocity_max = lerpf(12.0, 19.0, _current_wind)
+		_rain_process_material.initial_velocity_min = 24.0
+		_rain_process_material.initial_velocity_max = 30.0
 		_rain_process_material.angle_min = -18.0 - _gust * 14.0
 		_rain_process_material.angle_max = 18.0 + _gust * 14.0
 	if _rain_material != null:
-		_rain_material.set_shader_parameter("opacity", lerpf(0.12, 0.42, _current_rain))
-		_rain_material.set_shader_parameter("gust", _gust)
-	if _overlay_material != null:
-		var accent := smoothstep(0.46, 0.92, _current_rain) * 0.42
-		_overlay_material.set_shader_parameter("intensity", accent)
-		_overlay_material.set_shader_parameter("wind_direction", _current_direction)
-		_overlay_material.set_shader_parameter("turbulence", clampf(_chasm_influence * 0.62 + _gust * 0.74, 0.0, 1.0))
+		_rain_material.set_shader_parameter("opacity", lerpf(0.24, 0.55, _current_rain))
+		_rain_material.set_shader_parameter("fall_direction", _rain_process_material.direction)
 	if _environment != null:
-		_environment.fog_density = 0.0020 + _current_rain * 0.0032 + (1.0 - _daylight) * 0.0010
-		_environment.fog_height = lerpf(7.0, -86.0, _chasm_influence)
-		_environment.fog_height_density = 0.008 + _current_rain * 0.010
+		_environment.fog_enabled = false # One world-space atmosphere owns extinction.
+		_environment.fog_height = -180.0
+		_environment.fog_height_density = 0.008
+	if _fog_material != null:
+		_fog_material.set_shader_parameter("fog_clock",_clock)
+		_fog_material.set_shader_parameter("density",0.038+_current_rain*0.010)
+		var color := Color("75868d").lerp(Color("b2bdba"),_daylight)
+		_fog_material.set_shader_parameter("fog_color",Vector3(color.r,color.g,color.b))
 	if _world != null and _world.has_method("update_weather"):
 		_world.update_weather(_current_wind, _current_direction, _current_rain)
 	if _ambience != null and _ambience.has_method("update_weather"):

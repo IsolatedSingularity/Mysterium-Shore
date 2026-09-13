@@ -1,43 +1,106 @@
 class_name ShoreLighthouse
 extends Node3D
 
-## The landmark is deliberately beyond the normal coastal scale. It stays a
-## readable silhouette from the road, but its apparent size comes from the
-## 470-kilometre shaft rather than a near-camera prop.
-const ISLAND_POSITION := Vector3(-520000.0, -180.0, 45000.0)
-const ISLAND_HEIGHT := 520.0
-const TOWER_HEIGHT := 470880.0
-const PROFILE_TOP := 331.0
-const HEIGHT_SCALE := TOWER_HEIGHT / PROFILE_TOP
-const RADIUS_SCALE := 1200.0
-const MAX_BEND_RADIANS := 1.5707963268
-const WATCH_START_INFLUENCE := 0.72
-const BEAM_SHADER_PATH := "res://shaders/effects/lighthouse_beam.gdshader"
+## Bounded render scale. A continuous curve carries the crown and cross-sections.
+const ISLAND_POSITION := Vector3(-44000.0, -90.0, 36000.0)
+const ISLAND_HEIGHT := 0.0
+const TOWER_HEIGHT := 84000.0
+const RADIUS_SCALE := 5.1
+const MAX_BEND_RADIANS := 102.0 * PI / 180.0
+const BEND_START := 0.38
+const CROWN_ROOT := 0.87
+const WATCH_START_INFLUENCE := 0.62
+const CROWN_T := 0.90
 const MONOLITH_SHADER_PATH := "res://shaders/environment/lighthouse_monolith.gdshader"
+const BEAM_SHADER_PATH := "res://shaders/effects/lighthouse_beam.gdshader"
 
-var _beacon_pivot: Node3D
-var _timer := 0.0
-var _lantern_glow: OmniLight3D
-var _influence := 0.0
 var _watch_influence := 0.0
 var _watcher_position := Vector3.ZERO
+var _influence := 0.0
+var _timer := 0.0
 var _monolith_materials: Array[ShaderMaterial] = []
+var _beacon_pivot: Node3D
 
 
 func build() -> void:
 	name = "LighthouseLandmark"
-	_build_sea_stack()
-	_build_colossal_tower()
+	var tower := Node3D.new()
+	tower.name = "ColossalLighthouseTower"
+	add_child(tower)
+	var stone := _material(Color("535755"), 0.0)
+	stone.set_shader_parameter("paint_bands", true)
+	var iron := _material(Color("0c1518"), 0.0)
+	var lamp := _material(Color("d8cda6"), 0.65)
+	_segment(tower, "LowerMasonry", 0.0, 0.87, 1600.0, 600.0, stone, 128)
+	_segment(tower, "GalleryCorbel", 0.85, 0.87, 600.0, 930.0, stone, 4)
+	_segment(tower, "GalleryDeck", 0.87, 0.877, 950.0, 950.0, iron, 1)
+	_segment(tower, "LanternRoom", 0.877, 0.922, 730.0, 730.0, lamp, 1)
+	_segment(tower, "LanternRoof", 0.922, 0.940, 820.0, 75.0, iron, 1)
+	_segment(tower, "RoofSpire", 0.940, 0.950, 50.0, 3.0, iron, 1)
+	_segment(tower, "GalleryHandrail", 0.890, 0.892, 936.0, 936.0, iron, 1,Vector2.ZERO,false)
+	for i in 32:
+		var angle := TAU * float(i) / 32.0
+		_segment(tower,"GalleryBaluster_%d"%i,0.877,0.891,9.0,9.0,iron,1,Vector2(cos(angle),sin(angle))*930.0)
+	for i in 12:
+		var angle := TAU * float(i) / 12.0
+		_segment(tower, "LanternMullion_%d" % i, 0.877, 0.922, 22.0, 22.0, iron, 1, Vector2(cos(angle), sin(angle)) * 736.0)
+	_batch_tower(tower)
 	_build_beacon()
 
+func _batch_tower(tower: Node3D) -> void:
+	for material in _monolith_materials:
+		var st := SurfaceTool.new()
+		st.begin(Mesh.PRIMITIVE_TRIANGLES)
+		var first: MeshInstance3D
+		for node in tower.get_children():
+			if node is MeshInstance3D and node.material_override == material:
+				st.append_from(node.mesh,0,node.transform)
+				if first == null: first = node
+				else: node.queue_free()
+		if first != null:
+			first.mesh = st.commit()
 
-func _process(delta: float) -> void:
-	_timer += delta
-	if _beacon_pivot != null:
-		_beacon_pivot.rotation.y = _timer * (TAU / 18.5)
-		_beacon_pivot.rotation.x = sin(_timer * 0.11) * 0.006 - 0.018
-	if _lantern_glow != null:
-		_lantern_glow.light_energy = 28.0 + sin(_timer * 0.74) * 2.0 + _influence * 4.0
+
+func _material(color: Color, emission: float) -> ShaderMaterial:
+	var material := ShaderMaterial.new()
+	material.shader = ShoreResourceCatalog.get_resource(MONOLITH_SHADER_PATH) as Shader
+	material.set_shader_parameter("base_color", Vector3(color.r, color.g, color.b))
+	material.set_shader_parameter("emission_strength", emission)
+	material.set_shader_parameter("tower_base", ISLAND_POSITION)
+	material.set_shader_parameter("tower_height", TOWER_HEIGHT)
+	material.set_shader_parameter("max_bend", MAX_BEND_RADIANS)
+	_monolith_materials.append(material)
+	return material
+
+
+func _segment(parent: Node3D, label: String, start: float, finish: float, r0: float, r1: float, material: Material, rings: int, radial_offset := Vector2.ZERO, capped := true) -> void:
+	r0 *= RADIUS_SCALE
+	r1 *= RADIUS_SCALE
+	radial_offset *= RADIUS_SCALE
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var sides := 32 if radial_offset == Vector2.ZERO else 6
+	for ring in rings:
+		var t0 := float(ring) / rings
+		var t1 := float(ring + 1) / rings
+		for side in sides:
+			var a0 := TAU * float(side) / sides
+			var a1 := TAU * float(side + 1) / sides
+			var a := Vector3(cos(a0) * lerpf(r0, r1, t0) + radial_offset.x, lerpf(start, finish, t0) * TOWER_HEIGHT, sin(a0) * lerpf(r0, r1, t0) + radial_offset.y)
+			var b := Vector3(cos(a1) * lerpf(r0, r1, t0) + radial_offset.x, a.y, sin(a1) * lerpf(r0, r1, t0) + radial_offset.y)
+			var c := Vector3(cos(a0) * lerpf(r0, r1, t1) + radial_offset.x, lerpf(start, finish, t1) * TOWER_HEIGHT, sin(a0) * lerpf(r0, r1, t1) + radial_offset.y)
+			var d := Vector3(cos(a1) * lerpf(r0, r1, t1) + radial_offset.x, c.y, sin(a1) * lerpf(r0, r1, t1) + radial_offset.y)
+			ShoreGeometry.add_triangle(st, a, c, b)
+			ShoreGeometry.add_triangle(st, b, c, d)
+			if ring == 0 and capped:
+				ShoreGeometry.add_triangle(st, Vector3(radial_offset.x, a.y, radial_offset.y), a, b)
+			if ring == rings - 1 and capped:
+				ShoreGeometry.add_triangle(st, Vector3(radial_offset.x, c.y, radial_offset.y), d, c)
+	st.generate_normals()
+	var instance := ShoreGeometry.add_static_mesh(parent, label, st.commit(), material, false)
+	# Include all displaced positions in CPU culling, including the overhead crown.
+	instance.custom_aabb = AABB(Vector3(-42000, -7000, -8000), Vector3(65000, 68000, 50000))
+	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 
 func update_chasm_influence(influence: float) -> void:
@@ -45,215 +108,74 @@ func update_chasm_influence(influence: float) -> void:
 
 
 func update_abyss_watch(influence: float, watcher_position: Vector3) -> void:
-	_watch_influence = smoothstep(WATCH_START_INFLUENCE, 1.0, clampf(influence, 0.0, 1.0))
+	_watch_influence = smoothstep(WATCH_START_INFLUENCE, 1.0, influence)
 	_watcher_position = watcher_position
 	for material in _monolith_materials:
-		material.set_shader_parameter("watch_influence", _watch_influence)
-		material.set_shader_parameter("watcher_position", _watcher_position)
-	if _beacon_pivot != null:
-		_beacon_pivot.position = _curve_point(_straight_lantern_position())
+		material.set_shader_parameter("watch", _watch_influence)
+		material.set_shader_parameter("watcher", watcher_position)
+
+
+func _curve_point(t: float) -> Vector3:
+	# Straight lower tower, then a constant-length arc through the upper half.
+	# The broad radius carries a downward-facing rigid crown without folding.
+	var bend := _watch_influence * MAX_BEND_RADIANS
+	var s := clampf(t - BEND_START, 0.0, CROWN_ROOT - BEND_START)
+	var toward := Vector3(_watcher_position.x-ISLAND_POSITION.x, 0, _watcher_position.z-ISLAND_POSITION.z).normalized()
+	toward=toward.rotated(Vector3.UP,0.42)
+	var angle := bend * s / (CROWN_ROOT - BEND_START)
+	var center := ISLAND_POSITION + Vector3.UP * minf(t, CROWN_ROOT) * TOWER_HEIGHT
+	if bend > 0.0001:
+		var radius := TOWER_HEIGHT * (CROWN_ROOT - BEND_START) / bend
+		center = ISLAND_POSITION + Vector3.UP * minf(t, BEND_START) * TOWER_HEIGHT
+		center += Vector3.UP * radius * sin(angle) + toward * radius * (1.0-cos(angle))
+	var tangent := Vector3.UP * cos(angle) + toward * sin(angle)
+	return center + tangent * maxf(0.0, t-CROWN_ROOT) * TOWER_HEIGHT
 
 
 func get_landmark_target() -> Vector3:
-	var straight_target := _tower_base_position() + Vector3(0.0, TOWER_HEIGHT * 0.53, 0.0)
-	return _curve_point(straight_target)
+	return _curve_point(lerpf(0.43, CROWN_T, _watch_influence))
 
 
 func get_watch_angle_degrees() -> float:
-	return rad_to_deg(MAX_BEND_RADIANS * _watch_influence)
-
-
-func _tower_base_position() -> Vector3:
-	return ISLAND_POSITION + Vector3(0.0, ISLAND_HEIGHT, 0.0)
-
-
-func _straight_lantern_position() -> Vector3:
-	return _tower_base_position() + Vector3(0.0, 293.0 * HEIGHT_SCALE, 0.0)
-
-
-func _curve_point(straight_position: Vector3) -> Vector3:
-	if _watch_influence <= 0.0001:
-		return straight_position
-	var tower_base := _tower_base_position()
-	var flat_direction := Vector2(_watcher_position.x - tower_base.x, _watcher_position.z - tower_base.z)
-	if flat_direction.length_squared() < 0.0001:
-		flat_direction = Vector2.RIGHT
-	flat_direction = flat_direction.normalized()
-	var normalized_height := clampf((straight_position.y - tower_base.y) / TOWER_HEIGHT, 0.0, 1.0)
-	var total_angle := MAX_BEND_RADIANS * _watch_influence
-	var arc_radius := TOWER_HEIGHT / maxf(total_angle, 0.0001)
-	var local_angle := total_angle * normalized_height
-	var offset := arc_radius * (1.0 - cos(local_angle))
-	var curved_height := arc_radius * sin(local_angle)
-	var side_direction := Vector2(-flat_direction.y, flat_direction.x)
-	var head_tilt := TOWER_HEIGHT * 0.14 * _watch_influence * pow(normalized_height, 3.0)
-	return Vector3(tower_base.x + flat_direction.x * offset + side_direction.x * head_tilt, tower_base.y + curved_height, tower_base.z + flat_direction.y * offset + side_direction.y * head_tilt)
-
-
-func _build_sea_stack() -> void:
-	var st := SurfaceTool.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var segments := 28
-	for index in segments:
-		var angle0 := float(index) * TAU / segments
-		var angle1 := float(index + 1) * TAU / segments
-		var noise0 := sin(angle0 * 3.0) * 7.0 + cos(angle0 * 7.0) * 3.2
-		var noise1 := sin(angle1 * 3.0) * 7.0 + cos(angle1 * 7.0) * 3.2
-		var bottom0 := Vector3(cos(angle0) * (1720.0 + noise0 * 14.0), 0.0, sin(angle0) * (1720.0 + noise0 * 14.0))
-		var bottom1 := Vector3(cos(angle1) * (1720.0 + noise1 * 14.0), 0.0, sin(angle1) * (1720.0 + noise1 * 14.0))
-		var top0 := Vector3(cos(angle0) * (1080.0 + noise0 * 5.5), ISLAND_HEIGHT + sin(angle0 * 5.0) * 30.0, sin(angle0) * (1080.0 + noise0 * 5.5))
-		var top1 := Vector3(cos(angle1) * (1080.0 + noise1 * 5.5), ISLAND_HEIGHT + sin(angle1 * 5.0) * 30.0, sin(angle1) * (1080.0 + noise1 * 5.5))
-		ShoreGeometry.add_triangle(st, bottom0, top0, bottom1)
-		ShoreGeometry.add_triangle(st, bottom1, top0, top1)
-		ShoreGeometry.add_triangle(st, Vector3(0.0, ISLAND_HEIGHT + 1.0, 0.0), top0, top1)
-	st.generate_normals()
-	var island := ShoreGeometry.add_static_mesh(self, "LighthouseSeaStack", st.commit(), ShoreGeometry.make_ps1_material(Color("202a2e"), Color("0a1217"), 0.26, 0.10, 0.35), false)
-	island.position = ISLAND_POSITION
-	# Narrow satellite stacks make the island silhouette feel geological rather
-	# than like a single oversized cylinder.
-	for index in 9:
-		var stack := MeshInstance3D.new()
-		stack.name = "SeaStackSpire_%02d" % index
-		var mesh := CylinderMesh.new()
-		mesh.top_radius = 9.0 + float(index % 2) * 4.0
-		mesh.bottom_radius = 38.0 + float(index % 3) * 11.5
-		mesh.height = 180.0 + float(index % 4) * 60.0
-		mesh.radial_segments = 9
-		stack.mesh = mesh
-		stack.material_override = ShoreGeometry.make_ps1_material(Color("182328"), Color("080e13"), 0.22, 0.12)
-		var angle := float(index) * TAU / 9.0 + 0.3
-		var radius := 1320.0 + float(index % 2) * 280.0
-		stack.position = ISLAND_POSITION + Vector3(cos(angle) * radius, 30.0 + mesh.height * 0.5, sin(angle) * radius)
-		stack.rotation.z = sin(angle * 2.0) * 0.055
-		add_child(stack)
-
-
-func _build_colossal_tower() -> void:
-	var tower := Node3D.new()
-	tower.name = "ColossalLighthouseTower"
-	tower.position = _tower_base_position()
-	add_child(tower)
-	var stone := _make_monolith_material(Color("111719"), Color("020506"), 0.20)
-	var pale := _make_monolith_material(Color("172124"), Color("050a0c"), 0.16)
-	var iron := _make_monolith_material(Color("182326"), Color("060d10"), 0.24)
-	_add_tower_segment(tower, "GraniteFoundation", 11.0, 22.0, 32.0, 29.0, stone, 20)
-	_add_tower_segment(tower, "LowerMasonry", 92.0, 140.0, 29.0, 20.5, pale, 20)
-	_add_tower_segment(tower, "SeamlessUpperShaft", 172.0, 20.0, 20.5, 19.2, pale, 20)
-	_add_tower_segment(tower, "UpperMasonry", 228.0, 92.0, 19.2, 13.8, pale, 20)
-	_add_tower_segment(tower, "GalleryDeck", 278.0, 6.0, 18.5, 18.5, iron, 20)
-	_add_tower_segment(tower, "LanternRoom", 293.0, 24.0, 13.8, 13.8, _make_monolith_material(Color("9aa395"), Color("233337"), 0.18, Color("b8ddd5"), 2.4), 16)
-	_add_tower_segment(tower, "LanternRoof", 309.0, 8.0, 16.0, 3.0, iron, 16)
-	_add_tower_segment(tower, "RoofSpire", 321.0, 20.0, 1.2, 0.18, iron, 8)
-	# Repeated windows provide a human-scale reference, which is essential for
-	# the tower to register as impossibly large instead of merely close.
-	var window_material := _make_monolith_material(Color("0b1418"), Color("04090c"), 0.38, Color("203c40"), 0.52)
-	var window_spacing := 960.0
-	var window_levels := int(floor((TOWER_HEIGHT - 800.0) / window_spacing))
-	for level in window_levels:
-		var y := 480.0 + float(level) * window_spacing
-		var radius := lerpf(27.3 * RADIUS_SCALE, 15.4 * RADIUS_SCALE, y / TOWER_HEIGHT)
-		for side in 2:
-			var window := MeshInstance3D.new()
-			window.name = "ScaleWindow_%02d_%d" % [level, side]
-			var box := BoxMesh.new()
-			box.size = Vector3(32.0, 58.0, 5.0)
-			window.mesh = box
-			window.material_override = window_material
-			var angle := -0.62 + float(side) * 1.24
-			window.position = Vector3(sin(angle) * radius, y, -cos(angle) * radius)
-			window.rotation.y = angle
-			tower.add_child(window)
-
-
-func _add_tower_segment(parent: Node3D, node_name: String, center_y: float, height: float, bottom_radius: float, top_radius: float, material: Material, sides: int) -> void:
-	var instance := MeshInstance3D.new()
-	instance.name = node_name
-	var mesh := CylinderMesh.new()
-	mesh.bottom_radius = bottom_radius * RADIUS_SCALE
-	mesh.top_radius = top_radius * RADIUS_SCALE
-	mesh.height = height * HEIGHT_SCALE
-	mesh.radial_segments = sides
-	mesh.rings = maxi(4, int(ceil(mesh.height / 52.0)))
-	instance.mesh = mesh
-	instance.material_override = material
-	instance.position.y = center_y * HEIGHT_SCALE
-	parent.add_child(instance)
-
-
-func _make_monolith_material(base: Color, accent: Color, texture_scale: float, emission: Color = Color.BLACK, emission_strength: float = 0.0) -> ShaderMaterial:
-	var material := ShaderMaterial.new()
-	material.shader = ShoreResourceCatalog.get_resource(MONOLITH_SHADER_PATH) as Shader
-	material.set_shader_parameter("base_color", Vector3(base.r, base.g, base.b))
-	material.set_shader_parameter("accent_color", Vector3(accent.r, accent.g, accent.b))
-	material.set_shader_parameter("emission_color", Vector3(emission.r, emission.g, emission.b))
-	material.set_shader_parameter("emission_strength", emission_strength)
-	material.set_shader_parameter("texture_scale", texture_scale)
-	material.set_shader_parameter("tower_base_world", _tower_base_position())
-	material.set_shader_parameter("tower_height", TOWER_HEIGHT)
-	material.set_shader_parameter("watcher_position", _watcher_position)
-	material.set_shader_parameter("watch_influence", _watch_influence)
-	material.set_shader_parameter("max_bend_radians", MAX_BEND_RADIANS)
-	_monolith_materials.append(material)
-	return material
+	var tangent := (_curve_point(0.901) - _curve_point(0.899)).normalized()
+	return rad_to_deg(acos(clampf(tangent.dot(Vector3.UP), -1.0, 1.0)))
 
 
 func _build_beacon() -> void:
 	_beacon_pivot = Node3D.new()
 	_beacon_pivot.name = "LighthouseBeaconPivot"
-	_beacon_pivot.position = _straight_lantern_position()
 	add_child(_beacon_pivot)
-	_lantern_glow = OmniLight3D.new()
-	_lantern_glow.name = "LanternRoomGlow"
-	_lantern_glow.light_color = Color("fff0c6")
-	_lantern_glow.light_energy = 24.0
-	_lantern_glow.omni_range = 33600.0
-	_lantern_glow.omni_attenuation = 1.4
-	_beacon_pivot.add_child(_lantern_glow)
-	var spotlight := SpotLight3D.new()
-	spotlight.name = "LighthouseBeam"
-	spotlight.light_color = Color("fff4d8")
-	spotlight.light_energy = 165.0
-	spotlight.spot_range = 1300000.0
-	spotlight.spot_angle = 4.5
-	spotlight.spot_attenuation = 0.92
-	spotlight.shadow_enabled = false
-	_beacon_pivot.add_child(spotlight)
-	_add_beam_mesh(spotlight, "VolumetricCoreBeam", 1000000.0, 72.0, 11400.0, 0.043, 0.60, 3)
-	_add_beam_mesh(spotlight, "VolumetricBloomCone", 1080000.0, 120.0, 24600.0, 0.010, 0.76, 4)
-
-
-func _add_beam_mesh(parent: Node3D, node_name: String, length: float, source_radius: float, radius: float, opacity: float, softness: float, planes: int) -> void:
 	var beam := MeshInstance3D.new()
-	beam.name = node_name
-	beam.mesh = _make_beam_fan_mesh(length, source_radius, radius, planes)
-	beam.position = Vector3(0.0, 0.0, -length * 0.5)
+	beam.name = "LighthouseBeam"
+	var mesh := CylinderMesh.new()
+	mesh.top_radius = 8500.0
+	mesh.bottom_radius = 1100.0
+	mesh.height = 100000.0
+	mesh.radial_segments = 24
+	beam.mesh = mesh
+	beam.position.z = -50000.0
 	beam.rotation.x = -PI * 0.5
-	var material := ShaderMaterial.new()
-	material.shader = ShoreResourceCatalog.get_resource(BEAM_SHADER_PATH) as Shader
-	material.set_shader_parameter("beam_color", Vector3(1.0, 0.87, 0.57))
-	material.set_shader_parameter("beam_opacity", opacity)
-	material.set_shader_parameter("beam_softness", softness)
-	material.set_shader_parameter("beam_length", length)
-	material.set_shader_parameter("beam_radius", radius)
-	material.set_shader_parameter("beam_source_radius", source_radius)
-	beam.material_override = material
-	parent.add_child(beam)
+	var mat := ShaderMaterial.new()
+	mat.shader = ShoreResourceCatalog.get_resource(BEAM_SHADER_PATH) as Shader
+	mat.set_shader_parameter("beam_length", 100000.0)
+	mat.set_shader_parameter("beam_radius", 8500.0)
+	mat.set_shader_parameter("beam_source_radius", 1100.0)
+	mat.set_shader_parameter("beam_opacity", 0.30)
+	beam.material_override = mat
+	beam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_beacon_pivot.add_child(beam)
 
 
-func _make_beam_fan_mesh(length: float, source_radius: float, end_radius: float, planes: int) -> ArrayMesh:
-	var st := SurfaceTool.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var half_length := length * 0.5
-	for index in planes:
-		var angle := float(index) * PI / float(planes)
-		var radial := Vector3(cos(angle), 0.0, sin(angle))
-		var source_center := Vector3(0.0, -half_length, 0.0)
-		var end_center := Vector3(0.0, half_length, 0.0)
-		var a := source_center - radial * source_radius
-		var b := source_center + radial * source_radius
-		var c := end_center - radial * end_radius
-		var d := end_center + radial * end_radius
-		ShoreGeometry.add_triangle(st, a, c, b)
-		ShoreGeometry.add_triangle(st, b, c, d)
-	st.generate_normals()
-	return st.commit()
+func _process(delta: float) -> void:
+	_timer += delta
+	if _beacon_pivot == null:
+		return
+	_beacon_pivot.position = _curve_point(CROWN_T)
+	var color := Color("eee1b6").lerp(Color("b92318"), smoothstep(0.25, 0.9, _watch_influence))
+	var beam := _beacon_pivot.get_node("LighthouseBeam") as MeshInstance3D
+	(beam.material_override as ShaderMaterial).set_shader_parameter("beam_color", Vector3(color.r, color.g, color.b))
+	var sweep := Vector3(cos(_timer * TAU / 28.0), -0.10, sin(_timer * TAU / 28.0)).normalized()
+	var observing := (_watcher_position - _beacon_pivot.position).normalized()
+	observing = observing.rotated(Vector3.UP,sin(_timer*TAU/21.0)*0.65)
+	var direction := sweep.lerp(observing, smoothstep(0.3, 0.95, _watch_influence)).normalized()
+	_beacon_pivot.look_at(_beacon_pivot.position + direction, Vector3.FORWARD if absf(direction.y) > 0.98 else Vector3.UP)

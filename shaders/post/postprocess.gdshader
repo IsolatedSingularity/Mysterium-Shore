@@ -1,31 +1,35 @@
 shader_type canvas_item;
 render_mode unshaded;
-
-uniform sampler2D screen_texture : hint_screen_texture, filter_nearest;
-uniform float grain_strength : hint_range(0.0, 0.15) = 0.014;
-uniform float color_steps = 31.0;
-uniform vec3 predawn_tint : source_color = vec3(0.94, 0.99, 1.05);
-uniform float abyss_influence : hint_range(0.0, 1.0) = 0.0;
-
-float hash21(vec2 p) {
-	p = fract(p * vec2(123.34, 456.21));
-	p += dot(p, p + 45.32);
-	return fract(p.x * p.y);
-}
-
+uniform sampler2D screen_texture : hint_screen_texture,filter_nearest;
+uniform float abyss_influence = 0.0;
+uniform vec4 drops[16];
 void fragment() {
-	vec2 uv = SCREEN_UV;
-	vec2 centered = uv * 2.0 - 1.0;
-	float edge_pressure = smoothstep(0.18, 1.38, dot(centered, centered));
-	uv.x += sin(uv.y * 16.0 + TIME * 0.31) * 0.00075 * abyss_influence * edge_pressure;
-	vec3 color = texture(screen_texture, uv).rgb;
-	float noise = hash21(FRAGCOORD.xy + vec2(TIME * 37.0, TIME * 19.0)) - 0.5;
-	float scanline = sin(FRAGCOORD.y * 3.14159) * 0.006;
-	color = floor(color * color_steps + 0.5) / color_steps;
-	color = color * predawn_tint + noise * grain_strength - scanline;
-	float vignette = smoothstep(1.35, 0.28, dot(centered, centered));
-	float pressure_pulse = 0.5 + 0.5 * sin(TIME * 0.43);
-	color *= mix(0.76 - abyss_influence * (0.08 + pressure_pulse * 0.025), 1.0, vignette);
-	color *= mix(vec3(1.0), vec3(0.82, 0.96, 1.04), abyss_influence * 0.34);
-	COLOR = vec4(color, 1.0);
+	vec2 uv=SCREEN_UV;
+	vec2 displacement=vec2(0.0);
+	float glint=0.0;
+	// Independently spawned lens droplets, each with its own position and life.
+	for(int i=0;i<16;i++){
+		vec4 drop=drops[i];
+		vec2 q=(uv-drop.xy)*vec2(1.77778,1.0);
+		float radius=max(drop.z,0.0001);
+		vec2 bead=q/vec2(radius,radius*1.3);
+		float d=length(bead);
+		float body=(1.0-smoothstep(0.65,1.0,d))*drop.w;
+		float tail=(1.0-smoothstep(radius*0.12,radius*0.40,abs(q.x)))
+			*smoothstep(-radius*7.0,-radius*1.0,q.y)*(1.0-smoothstep(-radius,0.0,q.y))*drop.w;
+		displacement+=bead*body*0.004+vec2(sin(q.y*190.0)*0.001,0.0)*tail;
+		glint+=(1.0-smoothstep(0.035,0.15,abs(d-0.82)))*max(0.0,-bead.y)*drop.w*0.055;
+	}
+	vec3 color=texture(screen_texture,clamp(uv+displacement,vec2(0.001),vec2(0.999))).rgb;
+	color+=vec3(0.65,0.8,1.0)*glint;
+	// Stable tonal steps. Spatial pixels come from the real 480x270 viewport.
+	// 20% wider tonal steps; unchanged pixel size, stationary ordered dither.
+	ivec2 cell=ivec2(mod(FRAGCOORD.xy,4.0));
+	float bayer[16]=float[16](0.0,8.0,2.0,10.0,12.0,4.0,14.0,6.0,3.0,11.0,1.0,9.0,15.0,7.0,13.0,5.0);
+	float threshold=(bayer[cell.y*4+cell.x]+0.5)/16.0-0.5;
+	float steps=47.0/1.2;
+	color=floor(color*steps+0.5+threshold*0.42)/steps;
+	vec2 p=uv*2.0-1.0;
+	float vignette=1.0-smoothstep(0.35,1.6,dot(p,p))*0.18;
+	COLOR=vec4(color*vignette,1.0);
 }

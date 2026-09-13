@@ -6,8 +6,9 @@ const AmbienceScript := preload("res://src/audio/ambience_director.gd")
 const WeatherScript := preload("res://src/systems/weather_director.gd")
 const ProgressionScript := preload("res://src/systems/chasm_progression.gd")
 
-const PERFORMANCE_WARMUP_FRAMES := 60
-const PERFORMANCE_SAMPLE_FRAMES := 180
+const PERFORMANCE_WARMUP_FRAMES := 240
+const PERFORMANCE_SAMPLE_FRAMES := 1440
+var _last_frame_usec := 0
 
 var _player: Node3D
 var _ambience: Node3D
@@ -16,17 +17,18 @@ var _weather: ShoreWeatherDirector
 var _progression: ShoreChasmProgression
 var _environment: Environment
 var _moonlight: DirectionalLight3D
-var _panorama: PanoramaSkyMaterial
+var _panorama: ShaderMaterial
 var _post_material: ShaderMaterial
 var _fade_rect: ColorRect
 var _is_respawning := false
-var _cycle_time := 42.0
+var _cycle_time := 0.0
 var _cycle_duration := 48.0
 var _performance_enabled := false
 var _performance_warmup := 0
 var _performance_samples: Array[float] = []
 var _arguments: Array[String] = []
 var _test_quitting := false
+var _qa_daylight := -1.0
 
 
 func _ready() -> void:
@@ -52,6 +54,9 @@ func _ready() -> void:
 	add_child(_progression)
 	_progression.configure(_player, _world, _ambience, _weather, _post_material)
 	_setup_control_hints()
+	var exploration := preload("res://src/systems/shore_exploration.gd").new()
+	add_child(exploration)
+	exploration.configure(_player,_world.get_node("Ocean"))
 	_configure_qa_modes()
 	_handle_smoke_test()
 	_handle_qa_capture()
@@ -60,26 +65,35 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	_cycle_time += delta * (8.0 if Input.is_physical_key_pressed(KEY_T) else 1.0)
 	var phase := fmod(_cycle_time, _cycle_duration) / _cycle_duration
-	var daylight := daylight_for_phase(phase)
+	var daylight := _qa_daylight if _qa_daylight >= 0.0 else opening_daylight(_cycle_time)
+	var attention := smoothstep(0.62,1.0,_progression.get_influence()) if _progression != null else 0.0
+	daylight *= lerpf(1.0,0.5,attention)
 	var darkness := 1.0 - daylight
 	var twilight := pow(maxf(0.0, 1.0 - absf(daylight - 0.38) / 0.31), 2.0)
 	if _panorama != null:
-		_panorama.energy_multiplier = lerpf(0.13, 0.78, daylight)
+		_panorama.set_shader_parameter("energy",lerpf(0.075,0.65,daylight))
+		_panorama.set_shader_parameter("attention",attention)
 	if _environment != null:
-		_environment.ambient_light_color = Color("1a2933").lerp(Color("8497a0"), daylight).lerp(Color("9a6551"), twilight * 0.28)
-		_environment.ambient_light_energy = lerpf(0.23, 0.96, daylight)
-		_environment.fog_light_energy = lerpf(0.14, 0.90, daylight)
-		_environment.fog_light_color = Color("091219").lerp(Color("82959d"), daylight).lerp(Color("a66d58"), twilight * 0.36)
+		_environment.ambient_light_color = Color("546584").lerp(Color("8497a0"), daylight)
+		_environment.ambient_light_energy = lerpf(0.28, 0.85, daylight)
+		_environment.fog_light_energy = lerpf(0.50, 0.85, daylight)
+		_environment.fog_light_color = Color("34435d").lerp(Color("82959d"), daylight)
 	if _moonlight != null:
 		_moonlight.light_color = Color("8ca7b8").lerp(Color("f3e6cf"), daylight).lerp(Color("d98c67"), twilight * 0.48)
-		_moonlight.light_energy = lerpf(0.23, 1.12, daylight)
-		_moonlight.rotation_degrees.x = lerpf(-10.0, -72.0, sin(phase * PI))
-		_moonlight.rotation_degrees.y = phase * 360.0 - 110.0
+		_moonlight.light_energy = lerpf(0.42, 1.12, daylight)
+		_moonlight.look_at(Vector3(9000,-4000,3500))
 	if _weather != null:
 		_weather.set_daylight(daylight)
+	if _world != null:
+		_world.update_daylight(daylight)
 	if _ambience != null and _ambience.has_method("update_time_factor"):
 		_ambience.update_time_factor(darkness)
 	_update_performance_test(delta)
+
+
+static func opening_daylight(seconds: float) -> float:
+	var pulse := 0.10 + pow(0.5 + sin(seconds * 0.43) * 0.5, 2.0) * 0.12
+	return lerpf(0.85, pulse, smoothstep(1.5, 9.0, seconds))
 
 
 static func daylight_for_phase(phase: float) -> float:
@@ -88,16 +102,17 @@ static func daylight_for_phase(phase: float) -> float:
 
 
 func get_daylight_for_qa() -> float:
-	return daylight_for_phase(fmod(_cycle_time, _cycle_duration) / _cycle_duration)
+	return opening_daylight(_cycle_time)
 
 
 func _setup_lighting_and_environment() -> void:
 	_environment = Environment.new()
 	_environment.background_mode = Environment.BG_SKY
 	var sky := Sky.new()
-	_panorama = PanoramaSkyMaterial.new()
-	_panorama.panorama = ShoreResourceCatalog.get_resource("res://assets/sky/cannon_1k.hdr") as Texture2D
-	_panorama.energy_multiplier = 0.56
+	_panorama = ShaderMaterial.new()
+	_panorama.shader=ShoreResourceCatalog.get_resource("res://shaders/environment/storm_sky.gdshader") as Shader
+	_panorama.set_shader_parameter("panorama",ShoreResourceCatalog.get_resource("res://assets/sky/cannon_1k.hdr"))
+	_panorama.set_shader_parameter("energy",0.56)
 	sky.sky_material = _panorama
 	sky.process_mode = Sky.PROCESS_MODE_INCREMENTAL
 	sky.radiance_size = Sky.RADIANCE_SIZE_64
@@ -115,7 +130,7 @@ func _setup_lighting_and_environment() -> void:
 	_environment.fog_density = 0.006
 	_environment.fog_height = 8.0
 	_environment.fog_height_density = 0.026
-	_environment.fog_sky_affect = 0.34
+	_environment.fog_sky_affect = 0.72
 	var world_environment := WorldEnvironment.new()
 	world_environment.name = "WorldEnvironment"
 	world_environment.environment = _environment
@@ -126,9 +141,21 @@ func _setup_lighting_and_environment() -> void:
 	_moonlight.light_energy = 0.92
 	_moonlight.rotation_degrees = Vector3(-48.0, -37.0, 0.0)
 	_moonlight.shadow_enabled = true
-	_moonlight.directional_shadow_max_distance = 72.0
+	_moonlight.directional_shadow_max_distance = 42.0
 	_moonlight.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
 	add_child(_moonlight)
+	var moon := MeshInstance3D.new()
+	moon.name = "Moon"
+	var disc := QuadMesh.new()
+	disc.size = Vector2(620, 620)
+	moon.mesh = disc
+	moon.position = Vector3(-9000, 4000, -3500)
+	var moon_material := ShaderMaterial.new()
+	moon_material.shader = load("res://shaders/effects/moon.gdshader")
+	moon.material_override = moon_material
+	moon.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(moon)
+	moon.look_at(Vector3.ZERO)
 
 
 func _setup_postprocessing() -> void:
@@ -148,6 +175,10 @@ func _setup_postprocessing() -> void:
 	treatment.material = _post_material
 	layer.add_child(treatment)
 	add_child(layer)
+	var lens_rain := preload("res://src/systems/lens_rain.gd").new()
+	lens_rain.name = "LensRain"
+	lens_rain.configure(_post_material)
+	add_child(lens_rain)
 
 
 func _setup_control_hints() -> void:
@@ -156,16 +187,16 @@ func _setup_control_hints() -> void:
 	layer.layer = 21
 	var label := Label.new()
 	label.name = "ControlHint"
-	label.text = "wasd  wander    shift  hasten    mouse  look    esc  release"
+	label.text = "WASD move   SHIFT run   SPACE swim   E take   ESC cursor"
 	var font := ShoreResourceCatalog.get_resource("res://assets/fonts/SpaceGrotesk.ttf") as Font
 	if font != null:
 		label.add_theme_font_override("font", font)
-	label.add_theme_font_size_override("font_size", 12)
+	label.add_theme_font_size_override("font_size", 10)
 	label.add_theme_color_override("font_color", Color(0.68, 0.77, 0.82, 0.62))
 	label.add_theme_color_override("font_shadow_color", Color(0.01, 0.02, 0.03, 0.75))
 	label.add_theme_constant_override("shadow_offset_x", 1)
 	label.add_theme_constant_override("shadow_offset_y", 1)
-	label.position = Vector2(24.0, 510.0)
+	label.position = Vector2(24.0, get_viewport().get_visible_rect().size.y - 30.0)
 	layer.add_child(label)
 	_fade_rect = ColorRect.new()
 	_fade_rect.name = "RespawnFade"
@@ -220,13 +251,15 @@ func _configure_qa_modes() -> void:
 	elif "--capture-weather-squall" in _arguments:
 		_weather.set_qa_weather_clock(10.0)
 	if "--capture-day" in _arguments:
-		_cycle_time = _cycle_duration * 0.50
+		_qa_daylight = 0.85
 	elif "--capture-night" in _arguments:
-		_cycle_time = 0.0
+		_qa_daylight = 0.12
 	if "--capture-abyss" in _arguments or "--capture-abyss-lip" in _arguments:
-		# Lift the review camera above the road lip so the capture grades the chasm
-		# itself, rather than the near road surface.
-		_frame_target(Vector3(_world.road_center(140.0) - 0.8, 12.0, 140.0), Vector3(_world.road_center(211.0), -58.0, 211.0))
+		_frame_target(Vector3(_world.road_center(141.0), 0.82, 141.0), Vector3(_world.road_center(211.0), -58.0, 250.0))
+		forced_influence = 1.0
+	elif "--capture-descent" in _arguments:
+		var abyss := _world.get_node("Abyss") as ShoreAbyss
+		_frame_target(abyss.route_point(0.65)+Vector3.UP*0.85,abyss.route_point(0.70)+Vector3.UP)
 		forced_influence = 1.0
 	elif "--capture-abyss-far" in _arguments:
 		_frame_target(Vector3(_world.road_center(76.0), 1.08, 76.0), Vector3(_world.road_center(150.0), -5.0, 150.0))
@@ -235,7 +268,7 @@ func _configure_qa_modes() -> void:
 		_frame_target(Vector3(_world.road_center(111.0), 1.08, 111.0), Vector3(_world.road_center(165.0), -18.0, 165.0))
 		forced_influence = ProgressionScript.influence_for_z(111.0)
 	elif "--capture-lighthouse-watch" in _arguments:
-		_frame_target(Vector3(_world.road_center(136.0) - 8.2, 4.2, 136.0), _world.get_lighthouse_target())
+		_frame_target(Vector3(_world.road_center(139.0), 0.82, 139.0), _world.get_lighthouse_target())
 		forced_influence = 1.0
 		reframe_watching_lighthouse = true
 	elif "--capture-trees-watch" in _arguments:
@@ -245,6 +278,12 @@ func _configure_qa_modes() -> void:
 		_frame_target(Vector3(_world.road_center(-10.0) - 1.2, 1.08, -10.0), _world.get_lighthouse_target())
 	elif "--capture-beach" in _arguments:
 		_frame_target(Vector3(_world.road_center(18.0) - 0.8, 2.7, 18.0), Vector3(_world.road_center(28.0) - 25.0, -3.2, 28.0))
+	elif "--capture-boat" in _arguments:
+		_frame_target(Vector3(-43,-2.7,34),Vector3(-48,-3.3,40))
+	elif "--capture-sump" in _arguments:
+		_frame_target(Vector3(0,-270,191),Vector3(0,-310,196))
+	elif "--capture-moon" in _arguments:
+		_frame_target(Vector3(-18.0,-1.7,28.0),Vector3(-9000,1400,-3500))
 	elif "--capture-car-sedan" in _arguments:
 		_frame_target(Vector3(_world.road_center(-23.0) - 1.2, 1.08, -23.0), Vector3(_world.road_center(-14.0) - 2.75, 0.9, -14.0))
 	elif "--capture-car-wagon" in _arguments:
@@ -254,7 +293,7 @@ func _configure_qa_modes() -> void:
 	if forced_influence >= 0.0:
 		_progression.force_influence_for_qa(forced_influence)
 	if reframe_watching_lighthouse:
-		_frame_target(Vector3(_world.road_center(136.0) - 8.2, 4.2, 136.0), _world.get_lighthouse_target())
+		_frame_target(Vector3(_world.road_center(139.0), 0.82, 139.0), _world.get_lighthouse_target())
 func _frame_target(position: Vector3, target: Vector3) -> void:
 	_player.set_physics_process(false)
 	_player.position = position
@@ -263,7 +302,7 @@ func _frame_target(position: Vector3, target: Vector3) -> void:
 	_player.rotation.y = atan2(-offset.x, -offset.z)
 	var camera := _player.find_child("FirstPersonCamera", true, false) as Camera3D
 	if camera != null:
-		camera.rotation.x = clampf(atan2(offset.y, Vector2(offset.x, offset.z).length()), -1.25, 1.25)
+		camera.rotation.x = clampf(atan2(offset.y, Vector2(offset.x, offset.z).length()), -1.52, 1.52)
 
 
 func _handle_smoke_test() -> void:
@@ -272,7 +311,7 @@ func _handle_smoke_test() -> void:
 	for _frame in 45:
 		await get_tree().process_frame
 	var player_body := _player as CharacterBody3D
-	var required := ["Terrain", "Ocean", "Props", "Abyss", "LighthouseLandmark", "ColdSea", "AbyssChasmBed", "AbyssColdFissures", "ColossalLighthouseTower", "GustDrivenRain"]
+	var required := ["Terrain", "Ocean", "Props", "Abyss", "LighthouseLandmark", "ColdSea", "ExcavatedThroat", "ContinuousGallery", "ColossalLighthouseTower", "GustDrivenRain"]
 	for node_name in required:
 		if find_child(node_name, true, false) == null:
 			_smoke_fail("required node missing: " + node_name)
@@ -317,7 +356,9 @@ func _handle_qa_capture() -> void:
 		push_error("CAPTURE_FAIL path=" + capture_path + " error=viewport image unavailable")
 		await _quit_cleanly(2)
 		return
-	var error := image.save_png(ProjectSettings.globalize_path(capture_path))
+	var absolute_path := ProjectSettings.globalize_path(capture_path)
+	DirAccess.make_dir_recursive_absolute(absolute_path.get_base_dir())
+	var error := image.save_png(absolute_path)
 	if error != OK:
 		push_error("CAPTURE_FAIL path=" + capture_path + " error=" + str(error))
 		await _quit_cleanly(2)
@@ -330,6 +371,10 @@ func _quit_cleanly(exit_code: int) -> void:
 	if _test_quitting:
 		return
 	_test_quitting = true
+	for tween in get_tree().get_processed_tweens():
+		tween.kill()
+	for child in get_children():
+		child.process_mode = Node.PROCESS_MODE_DISABLED
 	# QA runs should not leave the audio graph and dynamically-built world alive
 	# long enough to report false-positive leaks at process shutdown.
 	for node in find_children("*", "AudioStreamPlayer", true, false):
@@ -340,6 +385,12 @@ func _quit_cleanly(exit_code: int) -> void:
 		var spatial_audio := node as AudioStreamPlayer3D
 		spatial_audio.stop()
 		spatial_audio.stream = null
+	# Playback releases cross the audio-thread boundary; render frames alone may
+	# finish too quickly to drain them on high-refresh machines.
+	var drain_until := Time.get_ticks_msec() + 300
+	while Time.get_ticks_msec() < drain_until:
+		await get_tree().process_frame
+		OS.delay_msec(5)
 	for child in get_children():
 		child.process_mode = Node.PROCESS_MODE_DISABLED
 		child.queue_free()
@@ -359,13 +410,16 @@ func _quit_cleanly(exit_code: int) -> void:
 	get_tree().quit(exit_code)
 
 
-func _update_performance_test(delta: float) -> void:
+func _update_performance_test(_delta: float) -> void:
 	if not _performance_enabled:
 		return
+	var now := Time.get_ticks_usec()
+	var elapsed_ms := float(now - _last_frame_usec) / 1000.0
+	_last_frame_usec = now
 	if _performance_warmup > 0:
 		_performance_warmup -= 1
 		return
-	_performance_samples.append(delta * 1000.0)
+	_performance_samples.append(elapsed_ms)
 	if _performance_samples.size() < PERFORMANCE_SAMPLE_FRAMES:
 		return
 	var sorted := _performance_samples.duplicate()
@@ -374,8 +428,10 @@ func _update_performance_test(delta: float) -> void:
 	for sample in sorted: total += sample
 	var p95_index := clampi(int(ceil(float(sorted.size()) * 0.95)) - 1, 0, sorted.size() - 1)
 	var stats: Dictionary = _world.get_resource_cache_stats()
-	print("PERF_PASS frames=%d avg_ms=%.2f p95_ms=%.2f max_ms=%.2f draw_calls=%d rendered_objects=%d cached_resources=%d" % [sorted.size(), total / sorted.size(), sorted[p95_index], sorted[-1], int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)), int(Performance.get_monitor(Performance.RENDER_TOTAL_OBJECTS_IN_FRAME)), int(stats.get("resource_count", 0))])
-	get_tree().quit(0)
+	_performance_enabled = false
+	var meets_minimum: bool = sorted[p95_index] <= 1000.0 / 60.0
+	print("PERF_%s frames=%d avg_ms=%.2f p95_ms=%.2f max_ms=%.2f target_144=%s draw_calls=%d rendered_objects=%d cached_resources=%d internal=%s window=%s" % ["PASS" if meets_minimum else "FAIL", sorted.size(), total / sorted.size(), sorted[p95_index], sorted[-1], str(sorted[p95_index] <= 1000.0 / 144.0), int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)), int(Performance.get_monitor(Performance.RENDER_TOTAL_OBJECTS_IN_FRAME)), int(stats.get("resource_count", 0)), str(get_viewport().get_visible_rect().size), str(DisplayServer.window_get_size())])
+	_quit_cleanly(0 if meets_minimum else 2)
 
 
 func _collect_arguments() -> Array[String]:

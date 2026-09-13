@@ -1,0 +1,12 @@
+[IN PROGRESS]
+
+- light beam
+- fog (silent hill)
+- distant siren
+
+
+[NEXT]
+
+- rain effects
+- car alarm
+- street lamps

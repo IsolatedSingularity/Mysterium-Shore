@@ -2,30 +2,34 @@ class_name ShoreOcean
 extends Node3D
 
 const WATER_SHADER_PATH := "res://shaders/environment/water.gdshader"
-const FOAM_SHADER_PATH := "res://shaders/environment/shore_foam.gdshader"
 const FOAM_TEXTURE_PATH := "res://assets/textures/environment/water/water_foam.png"
-const SHORE_FOAM_TEXTURE_PATH := "res://assets/textures/environment/water/shore_foam.png"
 
 var _road_curve: Callable
 var _water_material: ShaderMaterial
-var _foam_materials: Array[ShaderMaterial] = []
+var _clock := 0.0
+var _wind := 0.65
+var _boat: Node3D
+var signals: Dictionary = {}
 
 
 func build(road_curve: Callable) -> void:
 	_road_curve = road_curve
 	name = "Ocean"
 	_build_ocean()
-	_build_shore_breakers()
+	_build_lure()
+	_boat = preload("res://src/world/motor_launch.gd").new()
+	add_child(_boat)
+	_boat.build(self)
+	_build_signal("amber", "Fresnel lens fragment", _boat, Vector3(0.68,0.63,-0.7), Color("ffb44f"))
+	# Foam is evaluated on the swell surface, so it cannot float above the water.
 
 
 func update_weather(wind_strength: float, wind_direction: Vector2, rain_intensity: float) -> void:
+	_wind = wind_strength
 	if _water_material != null:
 		_water_material.set_shader_parameter("wind_strength", wind_strength)
 		_water_material.set_shader_parameter("wind_direction", wind_direction)
 		_water_material.set_shader_parameter("storm_factor", rain_intensity)
-	for material in _foam_materials:
-		material.set_shader_parameter("wind_strength", wind_strength)
-		material.set_shader_parameter("wind_direction", wind_direction)
 
 
 func _build_ocean() -> void:
@@ -39,78 +43,99 @@ func _build_ocean() -> void:
 	_water_material.set_shader_parameter("mid_color", Vector3(0.028, 0.102, 0.142))
 	_water_material.set_shader_parameter("foam_tint", Vector3(0.72, 0.84, 0.87))
 	_water_material.set_shader_parameter("foam_texture", ShoreResourceCatalog.get_resource(FOAM_TEXTURE_PATH))
+	_water_material.set_shader_parameter("waves",PackedVector4Array(ShoreSeaState.WAVES))
 	water.material_override = _water_material
 	add_child(water)
 
 
 func _make_ocean_mesh() -> ArrayMesh:
-	# A triangulated sea grid reaches beyond the route. Skipped cells leave the
-	# terminal rift physically open while retaining distant ocean beyond it.
+	# Finite water ends inside opaque fog. The distant landmark is independent.
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var columns := 72
-	var rows := 72
+	var columns := 112
+	var rows := 112
 	for row in rows:
-		var z0 := lerpf(-255.0, 465.0, float(row) / rows)
-		var z1 := lerpf(-255.0, 465.0, float(row + 1) / rows)
-		var center := float(_road_curve.call((z0 + z1) * 0.5))
+		var v0 := float(row) / rows
+		var v1 := float(row + 1) / rows
 		for column in columns:
-			var x0 := lerpf(-635.0, 85.0, float(column) / columns)
-			var x1 := lerpf(-635.0, 85.0, float(column + 1) / columns)
-			if z0 >= 135.0 and x1 > center - 98.0:
-				continue
-			var a := Vector3(x0, -3.72, z0)
-			var b := Vector3(x1, -3.72, z0)
-			var c := Vector3(x0, -3.72, z1)
-			var d := Vector3(x1, -3.72, z1)
+			# Concentrate vertices across the playable shore and boat approach.
+			var x0 := -10.0 - pow(float(column) / columns, 3.0) * 610.0
+			var x1 := -10.0 - pow(float(column + 1) / columns, 3.0) * 610.0
+			var a := Vector3(x0, -3.72, _ocean_z(v0))
+			var b := Vector3(x1, -3.72, _ocean_z(v0))
+			var c := Vector3(x0, -3.72, _ocean_z(v1))
+			var d := Vector3(x1, -3.72, _ocean_z(v1))
 			ShoreGeometry.add_triangle(st, a, c, b)
 			ShoreGeometry.add_triangle(st, b, c, d)
 	st.generate_normals()
 	return st.commit()
 
-
-func _build_shore_breakers() -> void:
-	var foam_texture := ShoreResourceCatalog.get_resource(SHORE_FOAM_TEXTURE_PATH) as Texture2D
-	var specs := [
-		[-18.8, 0.72, -3.18, 0.80],
-		[-21.0, 0.88, -3.34, 0.62],
-		[-23.6, 1.04, -3.48, 0.46],
-	]
-	for index in specs.size():
-		var spec: Array = specs[index]
-		var mesh_instance := MeshInstance3D.new()
-		mesh_instance.name = "ShoreBreaker_%02d" % index
-		mesh_instance.mesh = _make_foam_ribbon(float(spec[0]), float(spec[1]), float(spec[2]))
-		var material := ShaderMaterial.new()
-		material.shader = ShoreResourceCatalog.get_resource(FOAM_SHADER_PATH) as Shader
-		material.set_shader_parameter("foam_texture", foam_texture)
-		material.set_shader_parameter("opacity", float(spec[3]))
-		material.set_shader_parameter("phase_offset", float(index) * 0.31)
-		mesh_instance.material_override = material
-		_foam_materials.append(material)
-		add_child(mesh_instance)
+func _ocean_z(v: float) -> float:
+	var signed_v := v*2.0-1.0
+	return 60.0+signf(signed_v)*pow(absf(signed_v),3.0)*620.0
 
 
-func _make_foam_ribbon(offset: float, half_width: float, y: float) -> ArrayMesh:
-	var st := SurfaceTool.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var segments := 112
-	for i in segments:
-		var t0 := float(i) / segments
-		var t1 := float(i + 1) / segments
-		var z0 := lerpf(-78.0, 136.0, t0)
-		var z1 := lerpf(-78.0, 136.0, t1)
-		var x0 := float(_road_curve.call(z0)) + offset
-		var x1 := float(_road_curve.call(z1)) + offset
-		var a := Vector3(x0 - half_width, y, z0)
-		var b := Vector3(x0 + half_width, y, z0)
-		var c := Vector3(x1 - half_width, y, z1)
-		var d := Vector3(x1 + half_width, y, z1)
-		st.set_uv(Vector2(t0 * 34.0, 0.0)); st.add_vertex(a)
-		st.set_uv(Vector2(t1 * 34.0, 0.0)); st.add_vertex(c)
-		st.set_uv(Vector2(t0 * 34.0, 1.0)); st.add_vertex(b)
-		st.set_uv(Vector2(t0 * 34.0, 1.0)); st.add_vertex(b)
-		st.set_uv(Vector2(t1 * 34.0, 0.0)); st.add_vertex(c)
-		st.set_uv(Vector2(t1 * 34.0, 1.0)); st.add_vertex(d)
-	st.generate_normals()
-	return st.commit()
+func _build_lure() -> void:
+	# A half-drowned iron cage gives the phosphorescent patch a focal object.
+	var cage := MeshInstance3D.new()
+	cage.name = "DrownedSignal"
+	var ring := TorusMesh.new()
+	ring.inner_radius = 0.52
+	ring.outer_radius = 0.63
+	ring.rings = 16
+	ring.ring_segments = 6
+	cage.mesh = ring
+	cage.position = Vector3(-26,-3.54,28)
+	cage.rotation_degrees = Vector3(62,12,18)
+	cage.material_override = ShoreGeometry.make_ps1_material(Color("18332f"),Color("091e1c"),1.0,0.0,0.65)
+	add_child(cage)
+
+	_build_signal("green", "Corroded anchor", self, Vector3(-26,-3.40,28), Color("54f4ac"))
+
+
+func _physics_process(delta: float) -> void:
+	_clock += delta
+	if _water_material != null:
+		_water_material.set_shader_parameter("sea_clock",_clock)
+	if signals.has("green") and not signals.green.collected:
+		var signal_node := signals.green.node as Node3D
+		signal_node.position.y=surface_height(signal_node.position)+0.18
+		var cage := get_node("DrownedSignal") as Node3D
+		cage.position.y=signal_node.position.y-0.12
+
+
+func surface_height(at: Vector3) -> float:
+	return ShoreSeaState.height(at,_clock,_wind)
+
+
+func contains_water(at: Vector3) -> bool:
+	return ShoreSeaState.contains(at)
+
+
+func _build_signal(id: String,label: String,parent: Node3D,at: Vector3,color: Color) -> void:
+	var item := Node3D.new()
+	item.name=id.capitalize()+"Signal"
+	parent.add_child(item)
+	item.position=at
+	preload("res://src/world/maritime_relics.gd").build(item,id)
+	var halo := QuadMesh.new()
+	halo.size=Vector2(2.4,2.4)
+	var glow := ShaderMaterial.new()
+	glow.shader=ShoreResourceCatalog.get_resource("res://shaders/effects/signal_glow.gdshader") as Shader
+	glow.set_shader_parameter("glow_color",Vector3(color.r,color.g,color.b))
+	ShoreGeometry.add_static_mesh(item,"SignalHalo",halo,glow,false)
+	var light := OmniLight3D.new()
+	light.light_color=color
+	light.light_energy=1.8
+	light.omni_range=3.8
+	item.add_child(light)
+	signals[id]={"node":item,"label":label,"collected":false,"color":color}
+
+
+func collect_signal(id: String) -> bool:
+	if not signals.has(id) or signals[id].collected: return false
+	signals[id].collected=true
+	(signals[id].node as Node3D).visible=false
+	if id=="green": get_node("DrownedSignal").visible=false
+	if id=="green": _water_material.set_shader_parameter("lure_active",0.0)
+	return true

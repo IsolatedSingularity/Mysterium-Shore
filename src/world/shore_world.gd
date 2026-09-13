@@ -63,6 +63,11 @@ func update_chasm_influence(influence: float) -> void:
 		_lighthouse.update_chasm_influence(influence)
 
 
+func update_daylight(daylight: float) -> void:
+	if _abyss != null:
+		_abyss.update_daylight(daylight)
+
+
 func update_abyss_watch(influence: float, watcher_position: Vector3) -> void:
 	if _props != null:
 		_props.update_abyss_watch(influence, watcher_position)

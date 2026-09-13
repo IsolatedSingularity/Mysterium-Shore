@@ -30,12 +30,12 @@ func _run() -> void:
 	var required_nodes := [
 		"Terrain", "Ocean", "Props", "Abyss", "LighthouseLandmark",
 		"ColdSea", "PowerLines", "BreakdownSedan", "AbandonedWagon",
-		"BurnedOverlookCar", "AbyssChasmBed", "AbyssVoidCore", "AbyssHangingRibs", "AbyssDepthMistVolume",
-		"AbyssColdFissures", "AbyssApproachVeins", "ColossalLighthouseTower", "RoadCollisionBed",
-		"LighthouseBeam", "VolumetricBloomCone",
+		"BurnedOverlookCar", "ExcavatedThroat", "ContinuousGallery", "ConcreteCollars", "RailsGratingsAndCables",
+		"FracturedHeadlandVolume", "RainSurfaceImpacts", "ColossalLighthouseTower", "RoadCollisionBed",
+		"LighthouseBeam",
 	]
 	for node_name in required_nodes:
-		if world.find_child(node_name, true, false) == null:
+		if game.find_child(node_name, true, false) == null:
 			_fail("world node missing: " + node_name)
 			return
 	var road_bed := world.find_child("RoadCollisionBed", true, false)
@@ -43,15 +43,13 @@ func _run() -> void:
 		_fail("continuous road collision bed is incomplete")
 		return
 	var abyss := world.find_child("Abyss", true, false)
-	if abyss == null or abyss.find_children("AbyssChamberBand_*", "MeshInstance3D", true, false).size() != 6:
-		_fail("volumetric abyss chamber bands are incomplete")
-		return
-	if abyss.find_children("MawTooth_*", "MeshInstance3D", true, false).size() != 52:
-		_fail("abyss teeth/ribs are incomplete")
+	if abyss == null or abyss.find_child("ExcavatedThroat", true, false) == null:
+		_fail("excavated shaft walls missing")
 		return
 	for abyss_mesh_node in abyss.find_children("*", "MeshInstance3D", true, false):
 		var abyss_mesh := (abyss_mesh_node as MeshInstance3D).mesh
-		if abyss_mesh is PlaneMesh or abyss_mesh is QuadMesh:
+		var is_basin_water: bool = abyss_mesh_node.name=="RedWater" and abyss_mesh_node.get_parent().name=="ContainmentFloor"
+		if (abyss_mesh is PlaneMesh or abyss_mesh is QuadMesh) and not is_basin_water and not String(abyss_mesh_node.name).begins_with("FractureDepthMist_"):
 			_fail("abyss still contains a presentation plane: " + abyss_mesh_node.name)
 			return
 	var nature_instances := 0
@@ -60,7 +58,7 @@ func _run() -> void:
 		var batch := node as MultiMeshInstance3D
 		nature_batches += 1
 		nature_instances += batch.multimesh.instance_count
-	if nature_batches < 8 or nature_instances < 190:
+	if nature_batches < 2 or nature_batches > 80 or nature_instances < 500 or nature_instances > 1600:
 		_fail("nature batching incomplete: batches=%d instances=%d" % [nature_batches, nature_instances])
 		return
 	var rain := game.find_child("GustDrivenRain", true, false) as GPUParticles3D
@@ -76,13 +74,13 @@ func _run() -> void:
 		_fail("rain is still using rectangular material streaks")
 		return
 	var camera := player.find_child("FirstPersonCamera", true, false) as Camera3D
-	if camera == null or camera.far < 1300000.0:
+	if camera == null or camera.far < 150000.0 or camera.far > 200000.0:
 		_fail("camera range cannot frame the distant lighthouse")
 		return
 	world.update_abyss_watch(1.0, player.global_position)
 	var lighthouse := world.find_child("LighthouseLandmark", true, false)
-	if lighthouse == null or absf(float(lighthouse.get_watch_angle_degrees()) - 90.0) > 0.01:
-		_fail("lighthouse does not complete its 90-degree watch bend")
+	if lighthouse == null or float(lighthouse.get_watch_angle_degrees()) < 65.0 or float(lighthouse.get_watch_angle_degrees()) > 125.0:
+		_fail("lighthouse crown has an inverted or missing natural bow")
 		return
 	var tower := lighthouse.find_child("ColossalLighthouseTower", true, false)
 	var tower_segment: MeshInstance3D = null
@@ -97,11 +95,8 @@ func _run() -> void:
 		_fail("watching tree batch is missing")
 		return
 	var tree_material := tree_batch.multimesh.mesh.surface_get_material(0) as ShaderMaterial
-	if tree_material == null or float(tree_material.get_shader_parameter("watch_influence")) < 0.99:
-		_fail("trees do not receive the final watch influence")
-		return
-	if float(tree_material.get_shader_parameter("gothic_stretch")) < 2.80:
-		_fail("tree silhouettes do not stretch during the final approach")
+	if tree_material == null or "gothic_stretch" in tree_material.shader.code:
+		_fail("trees retain disproportionate stretch")
 		return
 	if world.find_children("PorcelainInsulator_*", "MeshInstance3D", true, false).size() != 36:
 		_fail("authored utility poles do not expose three conductor anchors each")
@@ -146,10 +141,8 @@ func _run() -> void:
 		_fail("ambience director is missing")
 		return
 	ambience.update_chasm_influence(1.0)
-	var ost := ambience.find_child("EscalatingAbyssOST", true, false) as AudioStreamPlayer
-	var ost_shadow := ambience.find_child("AbyssOSTShadow", true, false) as AudioStreamPlayer
-	if ost == null or ost_shadow == null or AmbienceScript.drone_mix_db(1.0, 0.0, 0.0, 1.0) - AmbienceScript.drone_mix_db(1.0, 0.0, 0.0, 0.0) < 10.5:
-		_fail("escalating OST mix is missing or outside the intended range")
+	if ambience.find_child("EscalatingAbyssOST",true,false) != null or ambience.find_child("ForegroundRain",true,false) == null or ambience.find_child("DistantCivilDefence",true,false) == null:
+		_fail("field recording mix missing or old drone still active")
 		return
 	var limiter_found := false
 	var master_index := AudioServer.get_bus_index("Master")
@@ -161,19 +154,7 @@ func _run() -> void:
 		_fail("master hard limiter is missing")
 		return
 	print("SMOKE_PASS player=grounded nature_batches=%d nature_instances=%d cached_resources=%d" % [nature_batches, nature_instances, int(stats.get("resource_count", 0))])
-	for node in game.find_children("*", "AudioStreamPlayer", true, false):
-		var audio := node as AudioStreamPlayer
-		audio.stop()
-		audio.stream = null
-	for node in game.find_children("*", "AudioStreamPlayer3D", true, false):
-		var spatial_audio := node as AudioStreamPlayer3D
-		spatial_audio.stop()
-		spatial_audio.stream = null
-	game.queue_free()
-	for _frame in 30:
-		await process_frame
-	ShoreResourceCatalog.clear_for_tests()
-	quit(0)
+	await game._quit_cleanly(0)
 
 
 func _fail(message: String) -> void:

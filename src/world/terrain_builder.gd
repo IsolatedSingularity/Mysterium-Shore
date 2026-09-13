@@ -3,7 +3,7 @@ extends Node3D
 
 const ROAD_HALF_WIDTH := 4.25
 const SEGMENT_COUNT := 128
-const Z_MIN := -76.0
+const Z_MIN := -220.0
 const Z_MAX := 260.0
 const ROAD_END_Z := 142.0
 const SHORE_SHADER_PATH := "res://shaders/environment/shore_ground.gdshader"
@@ -15,6 +15,8 @@ func build(road_curve: Callable) -> void:
 	_road_curve = road_curve
 	name = "Terrain"
 	_build_landforms()
+	_build_sealed_sides()
+	_build_bedding()
 	_build_road()
 	_build_guardrail()
 	_build_boundaries()
@@ -41,12 +43,12 @@ func _build_landforms() -> void:
 
 	# A second stepped ridge silhouette gives the inland side a large-scale form
 	# that remains readable through fog without adding dense geometry.
-	var ridge_offsets := PackedFloat32Array([28.0, 38.0, 50.0, 64.0, 82.0])
-	var ridge_heights := PackedFloat32Array([17.0, 23.0, 28.0, 34.0, 38.0])
+	var ridge_offsets := PackedFloat32Array([66.0, 82.0, 120.0, 240.0, 600.0, 1800.0, 3600.0])
+	var ridge_heights := PackedFloat32Array([17.0, 23.0, 28.0, 34.0, 38.0, 40.0, 40.0])
 	var ridge_mesh := _make_land_mesh(ridge_offsets, ridge_heights, 1.15, true)
 	var ridge_material := ShoreGeometry.make_ps1_material(Color("222e2d"), Color("0d171a"), 0.24, 0.12, 0.08)
 	ridge_material.set_shader_parameter("rift_transition_strength", 1.0)
-	ShoreGeometry.add_static_mesh(self, "CliffBackRidge", ridge_mesh, ridge_material, false)
+	ShoreGeometry.add_static_mesh(self, "CliffBackRidge", ridge_mesh, ridge_material, true)
 
 
 func _make_shore_material() -> ShaderMaterial:
@@ -66,33 +68,25 @@ func _make_land_mesh(offsets: PackedFloat32Array, heights: PackedFloat32Array, n
 		var z0 := lerpf(Z_MIN, Z_MAX, float(zi) / SEGMENT_COUNT)
 		var z1 := lerpf(Z_MIN, Z_MAX, float(zi + 1) / SEGMENT_COUNT)
 		for xi in offsets.size() - 1:
+			var end0 := ShoreGeometry.fracture_z(_road_center(142.0) + offsets[xi])
+			var end1 := ShoreGeometry.fracture_z(_road_center(142.0) + offsets[xi + 1])
+			for _iteration in 6:
+				end0 = ShoreGeometry.fracture_z(_road_center(end0) + offsets[xi])
+				end1 = ShoreGeometry.fracture_z(_road_center(end1) + offsets[xi + 1])
+			z0 = lerpf(Z_MIN, end0, float(zi) / SEGMENT_COUNT)
+			z1 = lerpf(Z_MIN, end0, float(zi + 1) / SEGMENT_COUNT)
 			var p00 := _land_point(z0, offsets[xi], heights[xi], noise_amount, xi, cliff_side)
-			var p10 := _land_point(z0, offsets[xi + 1], heights[xi + 1], noise_amount, xi + 1, cliff_side)
+			var p10 := _land_point(lerpf(Z_MIN, end1, float(zi) / SEGMENT_COUNT), offsets[xi + 1], heights[xi + 1], noise_amount, xi + 1, cliff_side)
 			var p01 := _land_point(z1, offsets[xi], heights[xi], noise_amount, xi, cliff_side)
-			var p11 := _land_point(z1, offsets[xi + 1], heights[xi + 1], noise_amount, xi + 1, cliff_side)
+			var p11 := _land_point(lerpf(Z_MIN, end1, float(zi + 1) / SEGMENT_COUNT), offsets[xi + 1], heights[xi + 1], noise_amount, xi + 1, cliff_side)
 			ShoreGeometry.add_triangle(st, p00, p01, p10)
 			ShoreGeometry.add_triangle(st, p10, p01, p11)
 	st.generate_normals()
 	return st.commit()
 
 
-func _land_point(z: float, offset: float, base_height: float, amount: float, column: int, cliff_side: bool) -> Vector3:
-	var lateral := clampf((absf(offset) - ROAD_HALF_WIDTH) / 58.0, 0.0, 1.0)
-	var micro := sin(z * 0.19 + column * 1.37) * amount
-	micro += sin(z * 0.057 - column * 0.81) * amount * 0.55
-	micro += cos(z * 0.37 + offset * 0.19) * amount * 0.24
-	var macro := sin(z * 0.026 + offset * 0.018) * amount * 3.8 * lateral
-	macro += sin(z * 0.011 - 1.3) * amount * 2.1 * lateral
-	if cliff_side:
-		var gully := pow(absf(sin(z * 0.043 + offset * 0.025)), 7.0)
-		macro -= gully * amount * 3.2 * lateral
-	var y := base_height + micro + macro
-	var shaped_offset := offset
-	if z > ROAD_END_Z:
-		var plunge := clampf((z - ROAD_END_Z) / (Z_MAX - ROAD_END_Z), 0.0, 1.0)
-		y -= pow(plunge, 2.25) * 126.0
-		shaped_offset += signf(offset) * pow(plunge, 1.35) * 68.0
-	return Vector3(_road_center(z) + shaped_offset, y, z)
+func _land_point(z: float, offset: float, _base_height: float, _amount: float, _column: int, _cliff_side: bool) -> Vector3:
+	return Vector3(_road_center(z) + offset, ShoreGeometry.coast_height(offset, z), z)
 
 
 func _build_road() -> void:
@@ -103,8 +97,10 @@ func _build_road() -> void:
 	ShoreGeometry.add_static_mesh(self, "AsphaltBed", road_mesh, ShoreGeometry.make_ps1_material(Color("303b40"), Color("10191e"), 0.42, 0.20, 0.52), false)
 	_build_road_collision_bed()
 	for side in [-1.0, 1.0]:
-		var shoulder_mesh := _make_ribbon(side * (ROAD_HALF_WIDTH + 0.50), 0.46, 0.052, Z_MIN, ROAD_END_Z)
-		ShoreGeometry.add_static_mesh(self, "ShoulderGravel", shoulder_mesh, ShoreGeometry.make_ps1_material(Color("4a5050"), Color("242c2e"), 0.46, 0.15, 0.34), false)
+		var spans := [Vector2(Z_MIN,17.0),Vector2(37.0,ROAD_END_Z)] if side < 0.0 else [Vector2(Z_MIN,ROAD_END_Z)]
+		for span in spans:
+			var shoulder_mesh := _make_ribbon(side * (ROAD_HALF_WIDTH + 0.50), 0.46, 0.052, span.x, span.y)
+			ShoreGeometry.add_static_mesh(self, "ShoulderGravel", shoulder_mesh, ShoreGeometry.make_ps1_material(Color("4a5050"), Color("242c2e"), 0.46, 0.15, 0.34), true)
 	for z in range(-70, int(ROAD_END_Z), 8):
 		var mark_mesh := _make_road_patch(float(z), 3.65, 0.095, 0.14)
 		ShoreGeometry.add_static_mesh(self, "CentreMark", mark_mesh, ShoreGeometry.make_ps1_material(Color("929e98"), Color("68746f"), 0.60, 0.08), false)
@@ -125,7 +121,7 @@ func _build_road_collision_bed() -> void:
 		var tangent := Vector3(_road_center(z1) - _road_center(z0), 0.0, z1 - z0)
 		var collider := CollisionShape3D.new()
 		var shape := BoxShape3D.new()
-		shape.size = Vector3(ROAD_HALF_WIDTH * 2.0 + 0.18, 0.24, tangent.length() + 0.45)
+		shape.size = Vector3(ROAD_HALF_WIDTH * 2.0 + 0.18, 0.24, tangent.length() + (0.0 if index == segments - 1 else 0.45))
 		collider.shape = shape
 		collider.position = Vector3(_road_center(center_z), -0.095, center_z)
 		collider.rotation.y = atan2(tangent.x, tangent.z)
@@ -165,9 +161,12 @@ func _make_road_patch(z: float, length: float, y: float, half_width: float) -> A
 func _build_guardrail() -> void:
 	var rail_offset := -ROAD_HALF_WIDTH - 0.72
 	for height in [0.78, 1.06]:
-		var rail_mesh := _make_vertical_ribbon(rail_offset, height, 0.13, Z_MIN + 5.0, ROAD_END_Z - 3.0)
-		ShoreGeometry.add_static_mesh(self, "WeatheredRail", rail_mesh, ShoreGeometry.make_ps1_material(Color("627078"), Color("313b40"), 2.5, 0.08, 0.35), false)
+		for span in [Vector2(Z_MIN + 5.0, 17.0), Vector2(37.0, ROAD_END_Z - 3.0)]:
+			var rail_mesh := _make_vertical_ribbon(rail_offset, height, 0.13, span.x, span.y)
+			ShoreGeometry.add_static_mesh(self, "WeatheredRail", rail_mesh, ShoreGeometry.make_ps1_material(Color("627078"), Color("313b40"), 2.5, 0.08, 0.35), false)
 	for z in range(-68, int(ROAD_END_Z - 3.0), 4):
+		if z > 17 and z < 37:
+			continue
 		var post := MeshInstance3D.new()
 		var mesh := CylinderMesh.new()
 		mesh.top_radius = 0.075
@@ -179,6 +178,8 @@ func _build_guardrail() -> void:
 		post.material_override = ShoreGeometry.make_ps1_material(Color("56636a"), Color("2c353a"), 2.2, 0.10)
 		add_child(post)
 	for z in range(-70, int(ROAD_END_Z - 3.0), 6):
+		if z > 14 and z < 40:
+			continue
 		ShoreGeometry.add_box_collider(self, "GuardrailCollider", Vector3(_road_center(float(z)) + rail_offset, 0.7, float(z)), Vector3(0.35, 1.4, 6.2))
 
 
@@ -200,5 +201,62 @@ func _make_vertical_ribbon(offset: float, y_center: float, half_height: float, z
 
 
 func _build_boundaries() -> void:
-	ShoreGeometry.add_box_collider(self, "SouthBoundaryBlocker", Vector3(_road_center(-74.0), 2.5, -74.0), Vector3(24.0, 8.0, 1.5))
-	ShoreGeometry.add_box_collider(self, "AbyssBackstopBlocker", Vector3(_road_center(Z_MAX + 4.0), -38.0, Z_MAX + 4.0), Vector3(220.0, 160.0, 2.0))
+	ShoreGeometry.add_box_collider(self, "SouthBoundaryBlocker", Vector3(_road_center(-74.0), 25.0, -74.0), Vector3(8000.0, 180.0, 1.5))
+
+
+func _build_sealed_sides() -> void:
+	# Close the submerged coast and the land's back/side faces. These are real
+	# surfaces, so retreating cannot expose the ocean through a paper-thin island.
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for offset in [-62.0, 3600.0]:
+		var end := ShoreGeometry.fracture_z(_road_center(142.0) + offset)
+		for _iteration in 6:
+			end = ShoreGeometry.fracture_z(_road_center(end) + offset)
+		for i in SEGMENT_COUNT:
+			var z0 := lerpf(Z_MIN, end, float(i) / SEGMENT_COUNT)
+			var z1 := lerpf(Z_MIN, end, float(i+1) / SEGMENT_COUNT)
+			var a := _land_point(z0,offset,0,0,0,false)
+			var b := _land_point(z1,offset,0,0,0,false)
+			var c := Vector3(a.x,-2700,a.z)
+			var d := Vector3(b.x,-2700,b.z)
+			ShoreGeometry.add_triangle(st,a,c,b)
+			ShoreGeometry.add_triangle(st,b,c,d)
+	for i in 128:
+		var x0 := lerpf(-62.0,3600.0,float(i)/128.0)
+		var x1 := lerpf(-62.0,3600.0,float(i+1)/128.0)
+		var a := _land_point(Z_MIN,x0,0,0,0,false)
+		var b := _land_point(Z_MIN,x1,0,0,0,false)
+		ShoreGeometry.add_triangle(st,a,b,Vector3(a.x,-2700,a.z))
+		ShoreGeometry.add_triangle(st,b,Vector3(b.x,-2700,b.z),Vector3(a.x,-2700,a.z))
+	st.generate_normals()
+	ShoreGeometry.add_static_mesh(self,"SealedCoastalMass",st.commit(),ShoreGeometry.make_ps1_material(Color("303a38"),Color("111d20"),0.34,0.0),true)
+
+
+func _build_bedding() -> void:
+	# Long, embedded outcrops all follow the same tilted geological bedding.
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for offset in [-13.0,-25.0,14.0,27.0]:
+		for i in 90:
+			var z0 := -65.0 + float(i)*2.1
+			var z1 := z0 + 2.1
+			for side in 2:
+				var a := _bedding_point(offset,z0,float(side))
+				var b := _bedding_point(offset,z0,float(side+1))
+				var c := _bedding_point(offset,z1,float(side))
+				var d := _bedding_point(offset,z1,float(side+1))
+				ShoreGeometry.add_triangle(st,a,c,b)
+				ShoreGeometry.add_triangle(st,b,c,d)
+	st.generate_normals()
+	ShoreGeometry.add_static_mesh(self,"ContinuousSlateOutcrops",st.commit(),ShoreGeometry.make_ps1_material(Color("35474b"),Color("162629"),0.5,0.0,0.4),true)
+
+func _bedding_point(offset: float,z: float,column: float) -> Vector3:
+	var x := offset + sin(z*0.018)*3.0 + (column-1.0)*2.0
+	var height := ShoreGeometry.coast_height(x,z)
+	var crest := pow(maxf(0.0,sin(z*0.12+offset)*sin(z*0.047-offset)),2.0)*0.42
+	crest *= smoothstep(-65.0,-53.0,z) * (1.0-smoothstep(112.0,124.0,z))
+	if offset < 0.0:
+		crest *= smoothstep(6.0,12.0,absf(z-28.0))
+	height += crest if column == 1.0 else -0.35
+	return Vector3(_road_center(z)+x,height,z)

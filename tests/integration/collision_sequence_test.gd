@@ -65,19 +65,7 @@ func _run() -> void:
 		return
 
 	print("COLLISION_SEQUENCE_PASS samples=%d traversal_end=%.1f road_bed=continuous blocker=removed" % [samples.size(), previous_z])
-	for node in game.find_children("*", "AudioStreamPlayer", true, false):
-		var audio := node as AudioStreamPlayer
-		audio.stop()
-		audio.stream = null
-	for node in game.find_children("*", "AudioStreamPlayer3D", true, false):
-		var spatial_audio := node as AudioStreamPlayer3D
-		spatial_audio.stop()
-		spatial_audio.stream = null
-	game.queue_free()
-	for _frame in 30:
-		await process_frame
-	ShoreResourceCatalog.clear_for_tests()
-	quit(0)
+	await game._quit_cleanly(0)
 
 
 func _fail(message: String) -> void:

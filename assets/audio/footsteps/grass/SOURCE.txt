@@ -1,0 +1,5 @@
+Derived from footstep-grass.wav by swuing
+https://freesound.org/people/swuing/sounds/38874/
+
+http://creativecommons.org/licenses/by/3.0/
+Mastered by congusbongus (OpenGameArt footsteps pack). Trim/fade and level normalization for Mysterium Shore.
