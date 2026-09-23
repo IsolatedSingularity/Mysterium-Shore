@@ -1,3 +1,11 @@
+[QA GATE - 2026-09-23]
+
+Before feature work, read docs/PRE_IMPLEMENTATION_QA.md.
+Resolve/triage its P0/P1 findings before blindly continuing implementation.
+The checklist below predates the current fc0031fc baseline and is historical; several items are already implemented.
+
+[HISTORICAL SNAPSHOT]
+
 [IN PROGRESS]
 
 - light beam
