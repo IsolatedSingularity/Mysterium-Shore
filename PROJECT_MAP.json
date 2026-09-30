@@ -2,7 +2,8 @@
   "schema_version": 1,
   "engine": {
     "version": "4.7.1",
-    "renderer": "gl_compatibility"
+    "renderer": "gl_compatibility",
+    "physics_backend": "Jolt Physics"
   },
   "start_here": [
     "AGENTS.md",
@@ -35,6 +36,7 @@
         "src/core/resource_catalog.gd"
       ],
       "checks": [
+        "tests/unit/test_runtime_baseline.gd",
         "tests/integration/smoke_test.gd",
         "tests/integration/motion_capture_test.gd",
         "tests/unit/test_resource_catalog.gd",

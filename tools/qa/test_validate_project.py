@@ -19,7 +19,7 @@ SPEC.loader.exec_module(qa)
 def project_map() -> dict:
     return {
         "schema_version": 1,
-        "engine": {"version": "4.7.1", "renderer": "gl_compatibility"},
+        "engine": {"version": "4.7.1", "renderer": "gl_compatibility", "physics_backend": "Jolt Physics"},
         "start_here": ["AGENTS.md"], "tuning": "src/tuning.gd",
         "roadmap": "docs/ROADMAP.md", "roadmap_status": "docs/roadmap_status.json",
         "world_design": "docs/WORLD_DESIGN.md", "player_contracts": "docs/CONTRACTS.md",
@@ -91,7 +91,7 @@ class MetadataTests(unittest.TestCase):
                     check(data)
 
     def test_engine_target_drift(self):
-        for key, value in (("version", "4.6"), ("renderer", "forward_plus")):
+        for key, value in (("version", "4.6"), ("renderer", "forward_plus"), ("physics_backend", "DEFAULT")):
             data = project_map()
             data["engine"][key] = value
             with self.subTest(key=key), self.assertRaises(AssertionError):
@@ -182,6 +182,20 @@ class MetadataTests(unittest.TestCase):
         data.update(current_phase="R10", next_phase=None, state="PASS", completed_phases=list(qa.PHASES[:10]))
         qa.roadmap_status_references(data)
 
+    def test_pass_can_record_current_phase_without_opening_successor(self):
+        data = status()
+        data.update(state="PASS", completed_phases=["R0"], next_phase_authorized=True)
+        qa.roadmap_status_references(data)
+        data["completed_phases"].append("R1")
+        with self.assertRaises(AssertionError):
+            qa.roadmap_status_references(data)
+
+    def test_unpassed_current_phase_cannot_be_completed(self):
+        data = status()
+        data["completed_phases"] = ["R0"]
+        with self.assertRaises(AssertionError):
+            qa.roadmap_status_references(data)
+
     def test_blockers_are_strings_in_an_array(self):
         for blockers in ("runtime", [None], [""], ["runtime", "runtime"]):
             data = status()
@@ -270,6 +284,47 @@ class FilesystemTests(unittest.TestCase):
         self.root_patch = patch.object(qa, "ROOT", self.root)
         self.root_patch.start()
         self.addCleanup(self.root_patch.stop)
+
+    def _configuration(self):
+        project = ('[application]\nrun/main_scene="res://scenes/main.tscn"\n'
+                   'config/features=PackedStringArray("4.7", "GL Compatibility")\n'
+                   '[rendering]\nrenderer/rendering_method="gl_compatibility"\n'
+                   '[physics]\n3d/physics_engine="Jolt Physics"\n')
+        (self.root / "scenes").mkdir()
+        (self.root / "scenes/main.tscn").write_text('res://src/core/main.gd')
+        (self.root / "project.godot").write_text(project)
+        return project
+
+    def test_explicit_runtime_configuration(self):
+        self._configuration()
+        qa.validate_project_configuration()
+
+    def test_commented_wrong_section_and_duplicate_pins_fail(self):
+        project = self._configuration()
+        for invalid in (project.replace('3d/physics_engine=', ';3d/physics_engine='),
+                        project.replace('[physics]', '[other]'),
+                        project + '3d/physics_engine="Jolt Physics"\n',
+                        project.replace('"Jolt Physics"', '"DEFAULT"'),
+                        project.replace('"4.7"', '"4.6"')):
+            (self.root / "project.godot").write_text(invalid)
+            with self.subTest(invalid=invalid), self.assertRaises(AssertionError):
+                qa.validate_project_configuration()
+
+    def test_runtime_feature_override_cannot_change_baseline(self):
+        project = self._configuration()
+        for override in ('[physics]\n3d/physics_engine.windows="GodotPhysics3D"\n',
+                         '[rendering]\nrenderer/rendering_method.mobile="mobile"\n',
+                         '[application]\nconfig/project_settings_override="custom.cfg"\n',
+                         '[application]\nconfig/project_settings_override.windows="custom.cfg"\n'):
+            (self.root / "project.godot").write_text(project + override)
+            with self.subTest(override=override), self.assertRaises(AssertionError):
+                qa.validate_project_configuration()
+
+    def test_external_override_is_not_silently_accepted(self):
+        self._configuration()
+        (self.root / "override.cfg").write_text('[physics]\n3d/physics_engine="DEFAULT"\n')
+        with self.assertRaisesRegex(AssertionError, "override.cfg"):
+            qa.validate_project_configuration()
 
     def test_strict_json_rejects_duplicates_nonfinite_and_malformed(self):
         for text in ('{"a":1,"a":2}', '{"a":NaN}', '{"a":Infinity}', '{"a":-Infinity}', '{'):

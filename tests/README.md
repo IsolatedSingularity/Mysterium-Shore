@@ -3,6 +3,12 @@
 Use `docs/CONTRACTS.md` for player-facing acceptance and `docs/ROADMAP.md` for the current phase gate. Prefer traversal, coherence and fresh renderer/audio evidence over incidental node counts or private implementation shape.
 
 Use the bundled Godot 4.7.1 executable in `.tools/godot/`, or an equivalent installed build.
+Verify `--version` before use. The R0 baseline explicitly selects `Jolt Physics`
+with Compatibility, 60 physics ticks/second, interpolation off and physics on the
+main thread. `unit/test_runtime_baseline.gd` checks the version, configured backend
+and actual direct-space implementation. Run it before the ordinary unit/smoke tests.
+The controlled migration and clean-checkout evidence are in
+`docs/R0_EXECUTION_2026_09_30.md`; they do not establish visual or audio acceptance.
 
 | Test | Coverage |
 | :--- | :--- |

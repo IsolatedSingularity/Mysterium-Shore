@@ -129,8 +129,32 @@ def validate_models() -> None:
 
 def validate_project_configuration() -> None:
     project = (ROOT / "project.godot").read_text(encoding="utf-8")
-    require('run/main_scene="res://scenes/main.tscn"' in project, "Main scene is not configured")
-    require('renderer/rendering_method="gl_compatibility"' in project, "Compatibility renderer is required")
+    # Inspect only baseline assignments, not Godot's complete Variant grammar.
+    # Comments, wrong sections and feature overrides must not fake a valid pin.
+    expected = {
+        "application/run/main_scene": '"res://scenes/main.tscn"',
+        "application/config/features": 'PackedStringArray("4.7", "GL Compatibility")',
+        "rendering/renderer/rendering_method": '"gl_compatibility"',
+        "physics/3d/physics_engine": '"Jolt Physics"',
+    }
+    found = {}
+    section = ""
+    for line in project.splitlines():
+        line = line.strip()
+        if line.startswith("[") and line.endswith("]"):
+            section = line[1:-1]
+        elif line and not line.startswith(";") and "=" in line:
+            key, value = line.split("=", 1)
+            key = section + "/" + key.strip()
+            baseline_key = key.split(".", 1)[0]
+            if baseline_key in expected:
+                require(key not in found, f"Duplicate baseline setting: {key}")
+                require(value.strip() == expected[baseline_key], f"Baseline setting drift: {key}")
+                found[key] = value.strip()
+            if baseline_key == "application/config/project_settings_override":
+                require(value.strip() == '""', "External project settings override is not a verified baseline")
+    require(expected.keys() <= found.keys(), f"Missing baseline settings: {sorted(expected.keys() - found.keys())}")
+    require(not (ROOT / "override.cfg").exists(), "override.cfg is not part of the verified baseline")
     scene = (ROOT / "scenes/main.tscn").read_text(encoding="utf-8")
     require('res://src/core/main.gd' in scene, "Scene still references the obsolete script layout")
 
@@ -206,6 +230,7 @@ def project_map_references(value: object) -> list[str]:
     engine = _object(data.get("engine"), "Project map engine")
     require(engine.get("version") == "4.7.1", "Project map must retain approved Godot 4.7.1")
     require(engine.get("renderer") == "gl_compatibility", "Project map must retain Compatibility baseline")
+    require(engine.get("physics_backend") == "Jolt Physics", "Project map must retain verified Jolt baseline")
     paths = _strings(data.get("start_here"), "Project map start_here", nonempty=True)
     for key in ("tuning", "roadmap", "roadmap_status", "world_design", "player_contracts", "design_topology"):
         paths.append(_text(data.get(key), f"Project map {key}"))
@@ -246,7 +271,10 @@ def roadmap_status_references(value: object) -> list[str]:
     next_phase = PHASES[index + 1] if index + 1 < len(PHASES) else None
     require(data.get("next_phase") == next_phase, "Roadmap next_phase must be the immediate successor (or null after R10)")
     completed = _strings(data.get("completed_phases", []), "Completed phases")
-    require(completed == list(PHASES[:index]), "Earlier phases must have recorded PASS before opening a later phase")
+    allowed_completed = [list(PHASES[:index])]
+    if state == "PASS":
+        allowed_completed.append(list(PHASES[:index + 1]))
+    require(completed in allowed_completed, "Earlier phases must have recorded PASS; only PASS may also complete the current phase")
     blockers = _strings(data.get("blocking_issues"), "Blocking issues")
     require(state not in {"PASS", "DEFERRED"} or not blockers, f"{state} cannot retain blocking issues")
     require(state != "REVISE" or bool(blockers), "REVISE must name a blocking prerequisite")

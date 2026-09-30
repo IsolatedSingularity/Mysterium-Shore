@@ -8,7 +8,9 @@ code owner/test index is `PROJECT_MAP.json`; `docs/ARCHITECTURE.md` explains run
 boundaries. `src/core/experience.gd` centralizes selected timing/scale settings only;
 other tuning remains in its owning runtime module. Read `docs/roadmap_status.json`
 for current disposition and `docs/R0_BASELINE_REVIEW_2026_09_30.md` for the independent
-review and outstanding exact-runtime verification. A version in this guide is an
+review and `docs/R0_EXECUTION_2026_09_30.md` for the fresh clean-checkout verification
+and controlled Godot Physics to Jolt comparison. Jolt is now explicitly pinned;
+Compatibility remains the renderer. A version in this guide is an
 approved target, not evidence of the binary/backend used in a particular run.
 
 ## Current direction

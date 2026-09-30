@@ -5,7 +5,9 @@ Start with `ROADMAP.md` for sequence/gates, `WORLD_DESIGN.md` for design intent,
 and `../PROJECT_MAP.json` for code/test ownership. `../MASTER_CONTEXT.md` is the
 short human reading guide. This document explains runtime boundaries; it is not
 another list of tuning values. The independent [R0 review](R0_BASELINE_REVIEW_2026_09_30.md)
-records research, verified checks and the unresolved runtime-baseline gate.
+records historical research and its then-unresolved runtime-baseline gate.
+[R0 execution](R0_EXECUTION_2026_09_30.md) records the fresh backend comparison and
+clean-checkout verification. `project.godot` now explicitly selects Jolt Physics.
 
 ## Composition and data
 

@@ -35,6 +35,10 @@ occlusion_culling/use_occlusion_culling=true
 lights_and_shadows/directional_shadow/size=1024
 environment/defaults/default_clear_color=Color(0.04, 0.065, 0.09, 1)
 
+[physics]
+
+3d/physics_engine="Jolt Physics"
+
 [audio]
 
 driver/mix_rate=44100

@@ -1,6 +1,9 @@
 # R0 independent baseline review — 2026-09-30
 
-**Disposition: REVISE R0. R1 is not authorized.** This report records the review
+**Historical review disposition: REVISE R0; R1 was not authorized.**
+The later [R0 execution report](R0_EXECUTION_2026_09_30.md) closes these blockers
+with fresh local evidence. The original review findings below remain historical.
+This report records the review
 and research, not a new feature plan. `roadmap_status.json` is the phase gate;
 `ROADMAP.md` continues to own the sequence.
 
