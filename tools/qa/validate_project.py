@@ -7,6 +7,7 @@ the responsibility of the Godot smoke/capture suites.
 
 from __future__ import annotations
 
+import json
 import re
 import struct
 from pathlib import Path
@@ -34,8 +35,9 @@ REQUIRED_FILES = (
     "assets/models/vehicles/psx/sedan/Car2.obj",
     "assets/models/vehicles/psx/wagon/Car.obj",
     "assets/models/vehicles/psx/burned/Car6.obj",
-    "artifacts/.gdignore",
-    "legacy/.gdignore",
+    "docs/WORLD_DESIGN.md",
+    "docs/world_layout.json",
+    "docs/CONTRACTS.md",
     "tools/.gdignore",
 )
 
@@ -120,6 +122,41 @@ def validate_models() -> None:
         require(mtl_name and (path.parent / mtl_name).exists(), f"OBJ material library missing: {path.relative_to(ROOT)}")
 
 
+
+def validate_world_design() -> None:
+    path = ROOT / "docs/world_layout.json"
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    require(payload.get("schema_version") == 1, "Unsupported world-layout schema")
+    require(payload.get("authority") == "design_topology", "World layout must declare design_topology authority")
+
+    zones = payload.get("zones", [])
+    require(isinstance(zones, list) and zones, "World layout has no zones")
+    zone_ids = [zone.get("id") for zone in zones]
+    require(all(isinstance(zone_id, str) and zone_id for zone_id in zone_ids), "Every world zone needs an id")
+    require(len(zone_ids) == len(set(zone_ids)), "World zone ids must be unique")
+    known = set(zone_ids)
+
+    for zone in zones:
+        owner = zone.get("runtime_owner")
+        require(isinstance(owner, str) and owner, f"Zone {zone.get('id')} has no runtime_owner")
+        require((ROOT / owner).exists(), f"Zone {zone.get('id')} owner does not exist: {owner}")
+        for connection in zone.get("connects", []):
+            require(connection in known, f"Zone {zone.get('id')} references unknown connection: {connection}")
+
+    routes = payload.get("routes", [])
+    route_ids = [route.get("id") for route in routes]
+    require(len(route_ids) == len(set(route_ids)), "World route ids must be unique")
+    for route in routes:
+        route_zones = route.get("zones", [])
+        require(isinstance(route_zones, list) and len(route_zones) >= 2, f"Route {route.get('id')} is incomplete")
+        for zone_id in route_zones:
+            require(zone_id in known, f"Route {route.get('id')} references unknown zone: {zone_id}")
+
+    scope = payload.get("scope", {})
+    require(scope.get("world") == "single_island", "World scope must remain single_island")
+    require(scope.get("puzzle_gated_progression") is False, "Puzzle-gated progression is not a default world contract")
+    require(scope.get("new_islands") is False, "New islands are outside the current world contract")
+
 def validate_project_configuration() -> None:
     project = (ROOT / "project.godot").read_text(encoding="utf-8")
     require('run/main_scene="res://scenes/main.tscn"' in project, "Main scene is not configured")
@@ -134,6 +171,7 @@ def main() -> None:
         ("source architecture", validate_source_architecture),
         ("resource references", validate_resource_references),
         ("model integrity", validate_models),
+        ("world design", validate_world_design),
         ("project configuration", validate_project_configuration),
     )
     for label, check in checks:

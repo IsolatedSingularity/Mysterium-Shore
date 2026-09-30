@@ -4,7 +4,7 @@
 
 A short coastal walk opens in pale rain and darkens into a moonlit storm over nine seconds. A submerged signal draws the player onto the shore; the road leads to an excavated shaft with a 112-metre maintenance-gallery descent and a continuous route back up. Rain, surf and intermittent distorted civil-defence warnings carry the soundscape. Dense conifer stands remain still apart from wind, while an impossible lighthouse bows its beacon chamber toward the observer.
 
-Start with [Master Context](MASTER_CONTEXT.md) for targeted file-reading leads and [AGENTS.md](AGENTS.md) for the working agreement.
+Start with [Master Context](MASTER_CONTEXT.md) for targeted file-reading leads and [AGENTS.md](AGENTS.md) for the working agreement. World topology and placement intent live in [World Design](docs/WORLD_DESIGN.md) and `docs/world_layout.json`; regression philosophy lives in [Contracts](docs/CONTRACTS.md).
 
 ## Controls
 
@@ -54,8 +54,8 @@ tests/
   integration/          Full scene/physics/runtime smoke test
 tools/
   assets/               Offline asset generators
-  qa/                   Static project validator
-  release/              Official Godot export path and quarantined legacy packager
+  qa/                   Static project and world-contract validation
+  release/              Official Godot export path
 artifacts/               Ignored QA frames and release outputs
 legacy/                  Ignored historical prototype and replaced generated assets
 ```
@@ -112,6 +112,6 @@ Install the matching Godot 4.7.1 export templates, then run:
 .\tools\release\build_release.ps1 -GodotExecutable "C:\path\to\Godot_v4.7.1-stable_win64_console.exe"
 ```
 
-The official exporter writes one embedded-PCK executable to `artifacts/releases/windows/MysteriumShore.exe`. The former executable-grafting script is retained only as `tools/release/package_executable_legacy.py` for provenance and must not be used for releases.
+The official exporter writes one embedded-PCK executable to `artifacts/releases/windows/MysteriumShore.exe`. Obsolete executable-grafting tooling is retained in Git history rather than the active release tree.
 
 Third-party asset provenance is recorded in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

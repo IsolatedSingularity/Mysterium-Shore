@@ -1,10 +1,19 @@
 # Master Context
 
 Mysterium Shore is a small Godot 4.7.1 coastal horror walk using GL Compatibility.
-Read `AGENTS.md`, then this guide. `README.md` has the full directory map and run
-commands; this file tells you where to look for a particular change.
+Read `AGENTS.md`, then this guide. For world design, placement or expansion also
+read `docs/WORLD_DESIGN.md` and `docs/world_layout.json`. `README.md` has the full
+directory map and run commands; this file tells you where to look for a particular change.
 
 ## Current direction
+
+- Treat the existing road/shore, chasm/descent and impossible lighthouse as the
+  durable identity of one finite island. Exact coordinates may evolve as the level
+  matures. Add density through branches, loops, tunnels/mines, vertical spaces and
+  limited nearshore/underwater exploration rather than new islands or disconnected
+  worlds.
+- Exploration, navigation, architecture, atmosphere and sound are primary. Do not
+  add puzzle chains merely to manufacture progression.
 
 - 480x270 nearest/integer presentation, cold moonlit rain and dense low sea fog.
   Keep nearby footing, the fence and shore access readable.
@@ -39,6 +48,7 @@ commands; this file tells you where to look for a particular change.
 
 | Change | Read first | Then, only if needed |
 | --- | --- | --- |
+| World design / placement / new branch | `docs/WORLD_DESIGN.md`, `docs/world_layout.json` | `docs/CONTRACTS.md`, owning runtime files |
 | Startup, sky, QA camera | `src/core/main.gd` | `project.godot`, `scenes/main.tscn` |
 | Pixelation/lens rain | `project.godot`, `shaders/post/postprocess.gdshader` | `src/systems/lens_rain.gd` |
 | Lighthouse shape/light | `src/world/lighthouse_system.gd` | `shaders/environment/lighthouse_monolith.gdshader`, `shaders/effects/lighthouse_beam.gdshader` |
@@ -68,6 +78,11 @@ commands; this file tells you where to look for a particular change.
 - Vehicle lights are children in model coordinates; rotation/scale must be inherited.
 
 ## Verification and artifacts
+
+`docs/CONTRACTS.md` defines the player-facing regression contract. Preserve useful
+existing traversal/coherence tests, but do not add brittle exact-count assertions
+unless the exact count is itself a design requirement.
+
 
 Start with `python tools/qa/validate_project.py`; `tests/README.md` routes the tests.
 Use `.tools/godot/Godot_v4.7.1-stable_win64_console.exe` with an **absolute**

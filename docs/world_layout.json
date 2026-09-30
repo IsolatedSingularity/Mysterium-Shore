@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "authority": "design_topology",
+  "note": "Approximate anchors describe player-facing topology. Runtime geometry and collision remain authoritative in their owning source files.",
+  "scope": {
+    "world": "single_island",
+    "topology": "spine_with_branches_loops_and_secrets",
+    "puzzle_gated_progression": false,
+    "new_islands": false
+  },
+  "zones": [
+    {
+      "id": "south_approach",
+      "label": "Southern road approach",
+      "role": "spine",
+      "runtime_owner": "src/world/terrain_builder.gd",
+      "approximate": {
+        "z_min": -76,
+        "z_max": 17
+      },
+      "connects": [
+        "shore_access"
+      ]
+    },
+    {
+      "id": "shore_access",
+      "label": "Guardrail opening and shore threshold",
+      "role": "threshold",
+      "runtime_owner": "src/world/terrain_builder.gd",
+      "approximate": {
+        "z_min": 17,
+        "z_max": 40,
+        "anchor": [
+          null,
+          null,
+          28
+        ]
+      },
+      "connects": [
+        "south_approach",
+        "nearshore_exploration",
+        "coastal_spine"
+      ]
+    },
+    {
+      "id": "nearshore_exploration",
+      "label": "Green signal, swim space and motor launch",
+      "role": "branch",
+      "runtime_owner": "src/world/ocean_system.gd",
+      "approximate": {
+        "green_signal": [
+          -26,
+          -3.4,
+          28
+        ],
+        "motor_launch": [
+          -48,
+          null,
+          40
+        ]
+      },
+      "connects": [
+        "shore_access"
+      ]
+    },
+    {
+      "id": "coastal_spine",
+      "label": "Road toward the excavation",
+      "role": "spine",
+      "runtime_owner": "src/world/terrain_builder.gd",
+      "approximate": {
+        "z_min": 37,
+        "z_max": 142
+      },
+      "connects": [
+        "shore_access",
+        "chasm_rim"
+      ]
+    },
+    {
+      "id": "chasm_rim",
+      "label": "Excavated chasm mouth",
+      "role": "anchor_threshold",
+      "runtime_owner": "src/world/abyss_system.gd",
+      "approximate": {
+        "road_entry_z": 142,
+        "center": [
+          0,
+          0,
+          196
+        ],
+        "radius": 54
+      },
+      "connects": [
+        "coastal_spine",
+        "descent_gallery"
+      ]
+    },
+    {
+      "id": "descent_gallery",
+      "label": "Sixteen-flight maintenance descent",
+      "role": "branch",
+      "runtime_owner": "src/world/descent_route.gd",
+      "approximate": {
+        "vertical_drop_m": 112,
+        "flights": 16
+      },
+      "connects": [
+        "chasm_rim",
+        "deep_basin"
+      ]
+    },
+    {
+      "id": "deep_basin",
+      "label": "Contained red tidal basin and observation endpoint",
+      "role": "anchor_secret",
+      "runtime_owner": "src/world/chasm_basin.gd",
+      "approximate": {
+        "depth_m": 112
+      },
+      "connects": [
+        "descent_gallery"
+      ]
+    },
+    {
+      "id": "lighthouse_landmark",
+      "label": "Impossible offshore lighthouse",
+      "role": "distant_anchor",
+      "runtime_owner": "src/world/lighthouse_system.gd",
+      "approximate": {
+        "base": [
+          -44000,
+          -90,
+          36000
+        ],
+        "height": 84000
+      },
+      "traversable": false,
+      "connects": []
+    }
+  ],
+  "routes": [
+    {
+      "id": "main_spine",
+      "zones": [
+        "south_approach",
+        "shore_access",
+        "coastal_spine",
+        "chasm_rim"
+      ]
+    },
+    {
+      "id": "shore_excursion",
+      "zones": [
+        "shore_access",
+        "nearshore_exploration",
+        "shore_access"
+      ]
+    },
+    {
+      "id": "descent_out_and_back",
+      "zones": [
+        "chasm_rim",
+        "descent_gallery",
+        "deep_basin",
+        "descent_gallery",
+        "chasm_rim"
+      ]
+    }
+  ],
+  "future_capacity": [
+    {
+      "id": "subsurface_network",
+      "allowed": true,
+      "examples": [
+        "mines",
+        "service_tunnels",
+        "buried_chambers"
+      ]
+    },
+    {
+      "id": "vertical_spaces",
+      "allowed": true,
+      "examples": [
+        "elevated_structures",
+        "stacked_interiors"
+      ]
+    },
+    {
+      "id": "underwater_extension",
+      "allowed": true,
+      "constraint": "remain part of the same island and nearshore world"
+    },
+    {
+      "id": "new_islands",
+      "allowed": false
+    },
+    {
+      "id": "planet_or_level_hopping",
+      "allowed": false
+    },
+    {
+      "id": "puzzle_chains",
+      "allowed": false,
+      "note": "Do not add puzzles merely to manufacture progression."
+    }
+  ]
+}

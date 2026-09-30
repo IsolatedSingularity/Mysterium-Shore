@@ -1,5 +1,10 @@
 # Tests
 
+The suite protects player-facing behavior according to `docs/CONTRACTS.md`. Prefer
+traversal, interaction and world-coherence assertions over incidental node counts or
+private implementation shape. Existing brittle assertions may be migrated gradually;
+do not rewrite the whole suite at once.
+
 Use the bundled Godot 4.7.1 executable in `.tools/godot/`, or an equivalent installed build.
 
 | Test | Coverage |
@@ -21,7 +26,8 @@ Use the bundled Godot 4.7.1 executable in `.tools/godot/`, or an equivalent inst
 | `integration/horror_visual_test.gd` | Fog banks, rear road coverage, relic silhouettes, both vehicle ends, synchronized storm/bow, stairs, rust, basin and shaft scale. |
 | `integration/horror_audio_test.gd` | Six surface banks/no immediate repeats, real 60-second swimming across the 49-second audio loop, gain cap, exit, chasm, footsteps and both pickups; records an 84-second mix. |
 
-Run the static validator first:
+Run the static validator first. It also validates the machine-readable world-design
+topology and clean-clone repository structure:
 
 ```powershell
 python tools/qa/validate_project.py

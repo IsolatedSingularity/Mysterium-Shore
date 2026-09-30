@@ -23,4 +23,4 @@ Materials favour large readable forms, restrained surface detail and the existin
 | `effects/moon.gdshader` | Visible lunar disc and restrained halo. |
 | `post/postprocess.gdshader` | Sixteen independently animated lens droplets, stable tonal steps and vignette; pixelation comes from the 480×270 viewport. |
 
-The old `abyss_water`, `shore_foam`, `rain_overlay`, `fracture_mist` and `fog_card` shaders remain as historical assets and are not assigned by the current runtime.
+Obsolete shader implementations are kept in Git history rather than the active shader tree.
