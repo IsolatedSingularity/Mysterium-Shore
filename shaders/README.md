@@ -34,13 +34,16 @@ materials rather than reusing the shaft lining shader.
 The lighthouse and beam share camera-relative 0.015 distance compression; this
 preserves perspective while keeping their depth values within a useful range.
 The CPU and GPU crown shift must stay identical. The final optical shutter lives
-in a separate roof material. Fog remains volumetric but thins for the upward view
-from the deep shaft. Foliage uses filtered mipmaps and MSAA alpha coverage.
+in a separate roof material. Fog is a custom 16-sample bank integral, not Godot
+Forward+ Environment volumetric fog. It thins for the upward view from the deep
+shaft; its Compatibility-specific depth reconstruction must be addressed in R4.
+Foliage uses filtered mipmaps and MSAA alpha coverage.
 
 Current refinement: six shared geometric waves plus independent fine normal detail.
 Red-water fragment normals are explicitly transformed from world to view space;
 its local light function limits moon contribution through the shaft aperture.
-Flood bounds include the full 24 m rise and crest amplitude. Chasm depth shading
+Flood culling bounds include the full 24 m rise and crest amplitude; this does not
+establish wall-to-wall geometry or sealed containment (R2). Chasm depth shading
 uses fragment world height, so the outdoor rim retains its light while descending.
 `horizon_lighthouse.gdshader` draws twelve cheap opaque silhouettes with staged
 reveal and red beacons. Crown axial stretch is a fixed 1.5, shared with the CPU.

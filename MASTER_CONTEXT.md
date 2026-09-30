@@ -5,12 +5,16 @@ Read `AGENTS.md`, then `docs/ROADMAP.md` and this guide. `docs/WORLD_DESIGN.md`
 owns spatial/design intent, `docs/CONTRACTS.md` owns player-facing regression
 contracts, and `docs/world_layout.json` maps the island topology. The machine-readable
 code owner/test index is `PROJECT_MAP.json`; `docs/ARCHITECTURE.md` explains runtime
-boundaries and `src/core/experience.gd` owns current authored timing/scale settings.
+boundaries. `src/core/experience.gd` centralizes selected timing/scale settings only;
+other tuning remains in its owning runtime module. Read `docs/roadmap_status.json`
+for current disposition and `docs/R0_BASELINE_REVIEW_2026_09_30.md` for the independent
+review and outstanding exact-runtime verification. A version in this guide is an
+approved target, not evidence of the binary/backend used in a particular run.
 
 ## Current direction
 
 - Follow `docs/ROADMAP.md`: one primary implementation phase per substantial agent
-  chat. Current next phase is R0 baseline consolidation before the lighthouse rewrite.
+  chat. R0 must receive PASS before R1 lighthouse work is authorized.
 - The world remains one finite island. Future density may come from mines/tunnels,
   vertical/interior spaces, underwater routes and eventually the same lighthouse's
   interior; no new islands or disconnected worlds.
@@ -21,6 +25,10 @@ boundaries and `src/core/experience.gd` owns current authored timing/scale setti
 - The long descent favors smooth reliable traversal while its visible stairs remain
   credible architecture. The witness first gains subtle procedural contortion and
   unseen repositioning; full procedural locomotion/chase is a later gated phase.
+
+## Existing runtime behavior to preserve until its owning phase
+
+These implementation details are not acceptance of future R1/R2/R6 targets.
 
 - 480x270 nearest/integer presentation, cold moonlit rain and dense low sea fog.
   Keep nearby footing, the fence and shore access readable.
@@ -39,7 +47,8 @@ boundaries and `src/core/experience.gd` owns current authored timing/scale setti
   in the continuous chamber floor beyond a raised causeway. Its low binding accepts E.
   Release starts a hush, rising water, approaching crown,
   alarms and shake, then spawn recovery after 42 seconds with a persistent red beacon and twelve distant towers.
-  `systems/shore_ritual.gd` owns this sequence and reset; it never forces camera aim.
+  `src/systems/shore_ritual.gd` owns the sequence; `main.gd` coordinates recovery/debug
+  return through idempotent subsystem resets. The ritual never forces camera aim.
   The hill witness and trembling boat passenger are separate non-attacking encounters.
   There is no drowning timer or boat driving.
 - Four selected Horror Audio stereo pieces replace the previous water/watch/chasm
@@ -49,13 +58,14 @@ boundaries and `src/core/experience.gd` owns current authored timing/scale setti
   Mapping/provenance is in `assets/audio/score/`; rain/surf/siren/foley remain.
 - R is a development return-to-spawn shortcut; it resets motion, water state,
   attention, score and any recovery fade while retaining session pickups.
-- Fog integrates moving three-dimensional banks through empty air and surfaces.
+- Custom `coastal_fog.gdshader` integrates moving three-dimensional banks through
+  empty air and surfaces; this is not Forward+ Environment volumetric fog.
   Standard environment fog and the old chasm material haze are disabled. Footing
   stays readable; density is 25% below the prior bank shader settings. Deep-shaft
   dust uses sparse particles and much lower extinction.
 - The chamber widens below the unchanged mouth. Sixteen stair flights and level
   landings share welded collision support; guards protect both gallery edges.
-  Rusted steel treads, continuous rails and wall brackets follow the route. A red sea at -114.5 m spans the chamber above a shallow bedrock floor and stone causeway, with swimming and a ramp back to the 112-metre endpoint.
+  Rusted steel treads, continuous rails and wall brackets follow the route. The current red-water surface is a 216x216 plane at -114.5 m above the bedrock floor/causeway, with swimming and a ramp back to the 112-metre endpoint. This is not wall-to-wall flood-volume acceptance; that remains R2.
 - Footsteps use four field-recorded variations per surface, with contact-based
   selection and chasm reverb. Retain CC-BY credits in THIRD_PARTY_NOTICES.md.
 - A sewer/flowing drainage was an example of environmental coherence, not an
@@ -97,9 +107,13 @@ boundaries and `src/core/experience.gd` owns current authored timing/scale setti
   inside it; the launch lies well inside the unaffected exploration area.
 - Vehicle lights are children in model coordinates; rotation/scale must be inherited.
 
-## Verification and artifacts
+## Verification entry points and historical evidence
 
-Start with `python tools/qa/validate_project.py`; `tests/README.md` routes the tests.
+Run `python -m unittest discover -s tools/qa -p test_validate_project.py`, then
+`python tools/qa/validate_project.py` in a real checkout. The Python unit tests
+exercise metadata schemas and synthetic filesystem failures, not Godot behavior.
+`tests/README.md` routes the Godot tests. Dated reports below remain historical;
+none is implicitly renewed by an R0 documentation/static-validation pass.
 Use `.tools/godot/Godot_v4.7.1-stable_win64_console.exe` with an **absolute**
 `--log-file` under `artifacts/qa/` in restricted environments. `--fixed-fps 60`
 accelerates deterministic controller tests; omit it for audio and performance.
@@ -123,7 +137,7 @@ Generated QA and session snapshots live in ignored `artifacts/qa/`. Never confus
 old captures with current validation. Windows certificate-store and restricted
 shader-cache write warnings can occur; script/shader errors must be resolved.
 
-Technique references: [Godot depth reconstruction](https://docs.godotengine.org/en/latest/tutorials/shaders/advanced_postprocessing.html)
+Technique references: [Godot depth reconstruction](https://docs.godotengine.org/en/4.7/tutorials/shaders/advanced_postprocessing.html)
 and [GPU Gems wave superposition](https://developer.nvidia.com/gpugems/gpugems/part-i-natural-effects/chapter-1-effective-water-simulation-physical-models).
 
 September refinement acceptance also includes `red_sea_test.gd` (real ramp
@@ -141,7 +155,7 @@ have an offline generator and provenance under `assets/audio/maritime/polish/`.
 `polish_contracts_test.gd` checks six real surface contacts, exposure rain and F8;
 `polish_audio_test.gd` records the finale and passenger panning in real time.
 
-Current coherence refinement: `docs/COHERENCE_QA_2026_09_29.md`.
+Historical coherence refinement: `docs/COHERENCE_QA_2026_09_29.md`.
 `hill_route_test.gd` walks from actual spawn to the witness and back.
 `ritual_journey_test.gd` walks from actual spawn down the complete gallery and
 causeway, releases the relic, verifies 24 m flood transport and recovery; use

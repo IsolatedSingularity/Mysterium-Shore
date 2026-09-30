@@ -10,7 +10,7 @@ from __future__ import annotations
 import json
 import re
 import struct
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -62,7 +62,8 @@ def require(condition: bool, message: str) -> None:
 
 
 def validate_structure() -> None:
-    require((ROOT / ".git").is_dir(), "Git metadata is not rooted at the project")
+    # Git worktrees use a .git file; ordinary checkouts use a directory.
+    require((ROOT / ".git").is_dir() or (ROOT / ".git").is_file(), "Git metadata is not rooted at the project")
     for relative in REQUIRED_FILES:
         require((ROOT / relative).exists(), f"Missing required path: {relative}")
     root_generated = [
@@ -111,7 +112,8 @@ def validate_resource_references() -> None:
 
 def validate_models() -> None:
     for path in (ROOT / "assets/models").rglob("*.glb"):
-        data = path.read_bytes()[:12]
+        with path.open("rb") as stream:
+            data = stream.read(12)
         require(len(data) == 12 and data[:4] == b"glTF", f"Invalid GLB header: {path.relative_to(ROOT)}")
         version, declared_length = struct.unpack("<II", data[4:12])
         require(version == 2, f"Unsupported GLB version: {path.relative_to(ROOT)}")
@@ -133,58 +135,197 @@ def validate_project_configuration() -> None:
     require('res://src/core/main.gd' in scene, "Scene still references the obsolete script layout")
 
 
-def validate_project_map() -> None:
-    data = json.loads((ROOT / 'PROJECT_MAP.json').read_text(encoding='utf-8'))
-    require(data['schema_version'] == 1, 'Unknown project map schema')
-    paths = data['start_here'] + [data['tuning'], data['roadmap'], data['roadmap_status'], data['world_design'], data['player_contracts'], data['design_topology']]
-    for system in data['systems'].values():
-        paths += [system['owner']] + system['related'] + system['checks']
+PHASES = tuple(f"R{i}" for i in range(11))
+ROADMAP_STATES = {"READY_FOR_REVIEW", "IN_PROGRESS", "PASS", "REVISE", "DEFERRED"}
+
+
+def _object(value: object, label: str) -> dict:
+    require(isinstance(value, dict), f"{label} must be an object")
+    return value
+
+
+def _text(value: object, label: str) -> str:
+    require(isinstance(value, str) and bool(value.strip()), f"{label} must be a non-empty string")
+    return value
+
+
+def _strings(value: object, label: str, *, nonempty: bool = False, unique: bool = True) -> list[str]:
+    require(isinstance(value, list), f"{label} must be an array")
+    require(not nonempty or bool(value), f"{label} must not be empty")
+    result = [_text(item, label) for item in value]
+    require(not unique or len(result) == len(set(result)), f"{label} must be unique")
+    return result
+
+
+def _schema(value: object, label: str) -> dict:
+    data = _object(value, label)
+    require(type(data.get("schema_version")) is int and data["schema_version"] == 1, f"Unknown {label} schema")
+    return data
+
+
+def _relative_file(value: object) -> str:
+    name = _text(value, "File reference")
+    path = PurePosixPath(name)
+    require(not path.is_absolute() and ".." not in path.parts and name == str(path)
+            and "\\" not in name and ":" not in name and "\x00" not in name,
+            f"File reference must be a canonical repository-relative path: {name!r}")
+    require(name != ".", "File reference must name a file")
+    return name
+
+
+def _unique_object(pairs: list[tuple[str, object]]) -> dict:
+    result = {}
+    for key, value in pairs:
+        require(key not in result, f"Duplicate JSON key: {key}")
+        result[key] = value
+    return result
+
+
+def _reject_constant(value: str) -> None:
+    raise AssertionError(f"Non-JSON numeric constant: {value}")
+
+
+def read_json(relative: str) -> object:
+    try:
+        return json.loads((ROOT / relative).read_text(encoding="utf-8"),
+                          object_pairs_hook=_unique_object, parse_constant=_reject_constant)
+    except (OSError, UnicodeError, json.JSONDecodeError) as error:
+        raise AssertionError(f"Cannot read JSON {relative}: {error}") from error
+
+
+def _validate_files(paths: list[str], label: str) -> None:
     for name in paths:
-        require((ROOT / name).is_file(), f'Project map points to missing file: {name}')
+        path = ROOT / _relative_file(name)
+        require(path.resolve().is_relative_to(ROOT.resolve()), f"{label} reference escapes repository: {name}")
+        require(path.is_file(), f"{label} points to missing file: {name}")
 
 
+def project_map_references(value: object) -> list[str]:
+    """Validate schema-1 metadata and return references; no runtime/visual claim."""
+    data = _schema(value, "project map")
+    engine = _object(data.get("engine"), "Project map engine")
+    require(engine.get("version") == "4.7.1", "Project map must retain approved Godot 4.7.1")
+    require(engine.get("renderer") == "gl_compatibility", "Project map must retain Compatibility baseline")
+    paths = _strings(data.get("start_here"), "Project map start_here", nonempty=True)
+    for key in ("tuning", "roadmap", "roadmap_status", "world_design", "player_contracts", "design_topology"):
+        paths.append(_text(data.get(key), f"Project map {key}"))
+    if "baseline_review" in data:
+        paths.append(data["baseline_review"])
+    categories = _object(data.get("categories"), "Project map categories")
+    require(bool(categories), "Project map needs categories")
+    for name, description in categories.items():
+        _relative_file(name)  # Category directories may be ignored/generated.
+        _text(description, f"Category {name}")
+    systems = _object(data.get("systems"), "Project map systems")
+    require(bool(systems), "Project map needs systems")
+    for name, value in systems.items():
+        _text(name, "System name")
+        system = _object(value, f"System {name}")
+        paths.append(_text(system.get("owner"), f"System {name} owner"))
+        paths += _strings(system.get("related"), f"System {name} related")
+        paths += _strings(system.get("checks"), f"System {name} checks", nonempty=True)
+    _strings(data.get("contracts"), "Project map contracts", nonempty=True)
+    return [_relative_file(path) for path in paths]
 
 
-def validate_roadmap_status() -> None:
-    data = json.loads((ROOT / "docs/roadmap_status.json").read_text(encoding="utf-8"))
-    require(data.get("schema_version") == 1, "Unknown roadmap status schema")
-    require(data.get("current_phase") in {f"R{i}" for i in range(11)}, "Invalid roadmap phase")
-    require(data.get("state") in {"READY_FOR_REVIEW", "IN_PROGRESS", "PASS", "REVISE", "DEFERRED"}, "Invalid roadmap state")
-    baseline = data.get("source_runtime_baseline", "")
-    require(isinstance(baseline, str) and len(baseline) == 40, "Roadmap source baseline must be a full commit SHA")
-    require(data.get("next_phase_allowed_when"), "Roadmap status must state its phase gate")
+def roadmap_status_references(value: object) -> list[str]:
+    """Check disposition consistency, not the truth of reported test evidence."""
+    data = _schema(value, "roadmap status")
+    phase = _text(data.get("current_phase"), "Roadmap phase")
+    state = _text(data.get("state"), "Roadmap state")
+    require(phase in PHASES, "Invalid roadmap phase")
+    require(state in ROADMAP_STATES, "Invalid roadmap state")
+    for key in ("source_runtime_baseline", "roadmap_contract_commit", "reviewed_branch_head"):
+        if key == "source_runtime_baseline" or key in data:
+            sha = data.get(key)
+            require(isinstance(sha, str) and re.fullmatch(r"[0-9a-f]{40}", sha) is not None,
+                    f"Roadmap {key} must be a full lowercase hexadecimal commit SHA")
+    gate = _text(data.get("next_phase_allowed_when"), "Roadmap phase gate")
+    require("PASS" in gate, "Roadmap phase gate must require PASS")
+    index = PHASES.index(phase)
+    next_phase = PHASES[index + 1] if index + 1 < len(PHASES) else None
+    require(data.get("next_phase") == next_phase, "Roadmap next_phase must be the immediate successor (or null after R10)")
+    completed = _strings(data.get("completed_phases", []), "Completed phases")
+    require(completed == list(PHASES[:index]), "Earlier phases must have recorded PASS before opening a later phase")
+    blockers = _strings(data.get("blocking_issues"), "Blocking issues")
+    require(state not in {"PASS", "DEFERRED"} or not blockers, f"{state} cannot retain blocking issues")
+    require(state != "REVISE" or bool(blockers), "REVISE must name a blocking prerequisite")
+    authorized = state == "PASS" and next_phase is not None
+    if "next_phase_authorized" in data:
+        require(type(data["next_phase_authorized"]) is bool and data["next_phase_authorized"] == authorized,
+                "Next-phase authorization must agree with the PASS disposition")
+    _strings(data.get("nonblocking_debt", []), "Nonblocking debt")
+    return [_relative_file(data["review_report"])] if "review_report" in data else []
 
 
-def validate_world_layout() -> None:
-    data = json.loads((ROOT / "docs/world_layout.json").read_text(encoding="utf-8"))
-    require(data.get("schema_version") == 1, "Unknown world layout schema")
+def world_layout_references(value: object) -> list[str]:
+    """Check declared topology; route adjacency is not a collision/traversal test."""
+    data = _schema(value, "world layout")
     require(data.get("authority") == "design_topology", "World layout authority must be design_topology")
-    scope = data.get("scope", {})
+    scope = _object(data.get("scope"), "World scope")
     require(scope.get("world") == "single_island", "World scope changed from single_island")
     require(scope.get("new_islands") is False, "New islands are outside the current design contract")
     require(scope.get("puzzle_gated_progression") is False, "Puzzle-gated progression is outside the current design contract")
-
-    zones = data.get("zones", [])
-    require(isinstance(zones, list) and zones, "World layout has no zones")
-    ids = [zone.get("id") for zone in zones]
-    require(all(isinstance(zone_id, str) and zone_id for zone_id in ids), "World zones need non-empty ids")
-    require(len(ids) == len(set(ids)), "World zone ids must be unique")
-    known = set(ids)
-    for zone in zones:
-        status = zone.get("status", "current")
+    _text(scope.get("topology"), "World topology")
+    zones = data.get("zones")
+    require(isinstance(zones, list) and bool(zones), "World layout needs a non-empty zones array")
+    by_id = {}
+    paths = []
+    for value in zones:
+        zone = _object(value, "World zone")
+        zone_id = _text(zone.get("id"), "World zone id")
+        require(zone_id not in by_id, f"Duplicate world zone id: {zone_id}")
+        by_id[zone_id] = zone
+        _text(zone.get("label"), f"Zone {zone_id} label")
+        _strings(zone.get("role"), f"Zone {zone_id} roles", nonempty=True)
+        status = _text(zone.get("status"), f"Zone {zone_id} status")
+        require(status in {"current", "current_nontraversable", "future"}, f"Unknown zone status: {status}")
         owner = zone.get("runtime_owner")
-        if status == "future":
-            require(owner is None or (ROOT / owner).is_file(), f"Future zone owner missing: {zone.get('id')} -> {owner}")
-        else:
-            require(isinstance(owner, str) and (ROOT / owner).is_file(), f"Current zone owner missing: {zone.get('id')} -> {owner}")
-        for connected in zone.get("connects", []):
-            require(connected in known, f"Unknown zone connection: {zone.get('id')} -> {connected}")
-
-    for route in data.get("current_routes", []):
-        route_zones = route.get("zones", [])
-        require(len(route_zones) >= 2, f"Incomplete route: {route.get('id')}")
+        if status != "future" or owner is not None:
+            paths.append(_relative_file(owner))
+        _strings(zone.get("connects"), f"Zone {zone_id} connections")
+    for zone_id, zone in by_id.items():
+        for connected in zone["connects"]:
+            require(connected in by_id and connected != zone_id, f"Invalid zone connection: {zone_id} -> {connected}")
+    routes = data.get("current_routes")
+    require(isinstance(routes, list) and bool(routes), "World layout needs a non-empty current_routes array")
+    route_ids = set()
+    for value in routes:
+        route = _object(value, "Current route")
+        route_id = _text(route.get("id"), "Current route id")
+        require(route_id not in route_ids, f"Duplicate current route id: {route_id}")
+        route_ids.add(route_id)
+        route_zones = _strings(route.get("zones"), f"Route {route_id} zones", unique=False)
+        require(len(route_zones) >= 2, f"Incomplete route: {route_id}")
         for zone_id in route_zones:
-            require(zone_id in known, f"Unknown route zone: {route.get('id')} -> {zone_id}")
+            require(zone_id in by_id, f"Unknown route zone: {route_id} -> {zone_id}")
+            require(by_id[zone_id]["status"] == "current", f"Current route {route_id} enters nontraversable/future zone: {zone_id}")
+        for left, right in zip(route_zones, route_zones[1:]):
+            require(right in by_id[left]["connects"], f"Disconnected route step: {route_id}: {left} -> {right}")
+    capacities = data.get("future_capacity")
+    require(isinstance(capacities, list), "Future capacity must be an array")
+    capacity_ids = set()
+    for value in capacities:
+        capacity = _object(value, "Future capacity")
+        capacity_id = _text(capacity.get("id"), "Future capacity id")
+        require(capacity_id not in capacity_ids, f"Duplicate future capacity id: {capacity_id}")
+        capacity_ids.add(capacity_id)
+        require(type(capacity.get("allowed")) is bool, f"Future capacity {capacity_id} needs a boolean allowed flag")
+        if capacity_id in {"new_islands", "planet_or_level_hopping", "puzzle_chains"}:
+            require(capacity["allowed"] is False, f"Future capacity contradicts world scope: {capacity_id}")
+    return paths
+
+
+def validate_project_map() -> None:
+    _validate_files(project_map_references(read_json("PROJECT_MAP.json")), "Project map")
+
+
+def validate_roadmap_status() -> None:
+    _validate_files(roadmap_status_references(read_json("docs/roadmap_status.json")), "Roadmap status")
+
+
+def validate_world_layout() -> None:
+    _validate_files(world_layout_references(read_json("docs/world_layout.json")), "World layout")
 
 
 def main() -> None:
@@ -195,13 +336,13 @@ def main() -> None:
         ("world layout", validate_world_layout),
         ("source architecture", validate_source_architecture),
         ("resource references", validate_resource_references),
-        ("model integrity", validate_models),
+        ("model headers and OBJ structure", validate_models),
         ("project configuration", validate_project_configuration),
     )
     for label, check in checks:
         check()
         print(f"[PASS] {label}")
-    print(f"VALIDATION_PASS checks={len(checks)}")
+    print(f"VALIDATION_PASS checks={len(checks)} scope=static_only")
 
 
 if __name__ == "__main__":

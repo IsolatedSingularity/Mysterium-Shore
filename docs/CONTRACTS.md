@@ -2,13 +2,19 @@
 
 These contracts prevent regression without freezing incidental implementation details. Prefer observable player behavior and approved rendered/audio evidence over private-field or exact-node-count assertions.
 
+These are regression requirements and phase-specific acceptance targets, not a claim
+that every target is already implemented. R0 establishes the baseline; C4 articulation
+and optical origin belong to R1, C5 wall-to-wall geometry to R2, C7 phase 1/2 to R6/R7,
+and production binaural integration to R8. Preserve existing behavior while those
+gates remain pending. `roadmap_status.json` alone records phase disposition.
+
 ## C0 — Baseline and ownership
 
 - Approved Godot version/runtime is explicit and reproducible.
 - Static validation succeeds from a clean checkout without hand-created ignored folders.
 - `PROJECT_MAP.json` points to real owners/checks.
 - `docs/world_layout.json` describes design topology, not duplicate physics geometry.
-- One system owns each consequential state transition: ritual progression/reset, ambience mix arbitration, water physical height, etc.
+- Ritual owns phase progression, main coordinates recovery/debug return, ambience owns bus-gain arbitration and red-sea state owns shared flood-height data. Reset helpers may be idempotently invoked by the coordinator; do not create competing transition owners.
 
 ## C1 — Traversal
 
@@ -23,7 +29,7 @@ These contracts prevent regression without freezing incidental implementation de
 - Interaction range/facing rules are explicit and tested through actual input.
 - Session-local discoveries remain session-local across the intended resets.
 - Fall recovery, debug return and ritual recovery cannot race.
-- Ritual cancellation clears every temporary force, flood state, shake, audio state and presentation effect exactly once.
+- Ritual cancellation clears every temporary force, flood state, shake, audio state and presentation effect. Cleanup is idempotent; recovery/completion transitions are exactly once, not every helper call.
 
 ## C3 — Shared world state
 
@@ -91,6 +97,9 @@ Phase 2 is separately gated:
 Performance claims are hardware- and viewpoint-specific. Measure representative road, shore, lighthouse-watch, chasm, flood and aftermath views separately.
 
 The existing 144 fps stretch target corresponds to p95 frame time <= 6.94 ms on the target machine. A renderer migration or major visual system should not silently relax that target; any exception must be explicit.
+
+The existing benchmark emits `PERF_PASS` at p95 <=16.67 ms (60-fps minimum).
+That result alone does not establish the 144-fps target above. Record both explicitly.
 
 ## Change protocol
 

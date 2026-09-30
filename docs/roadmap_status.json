@@ -3,9 +3,24 @@
   "source_runtime_baseline": "4f90f243607d10ecb6ddc440db85a9edf0fcb78d",
   "roadmap_contract_commit": "09612ad30cae7e1b989ffefad6fad7f9e2a09abd",
   "current_phase": "R0",
-  "state": "READY_FOR_REVIEW",
+  "state": "REVISE",
   "next_phase": "R1",
-  "next_phase_allowed_when": "R0 disposition is PASS to next phase",
-  "blocking_issues": [],
-  "note": "Update this file only when a roadmap phase is explicitly opened, passed, revised or deferred. Do not advance phases implicitly."
+  "next_phase_allowed_when": "R0 receives PASS after the runtime/backend and clean-checkout verification blockers are closed; no implicit phase advance.",
+  "blocking_issues": [
+    "R0-B1: project.godot does not explicitly select the 3D physics backend. Verify the exact 4.7.1 binary and effective configuration, then establish the intended Jolt baseline with pre/post-change collision evidence before pinning it. No backend change was made in this review.",
+    "R0-B2: fresh full-checkout static validation, exact Godot 4.7.1 import/parser/Compatibility shader sanity, four existing unit tests and smoke remain unrun in this environment. Historical reports and the passing Python metadata tests do not close this prerequisite."
+  ],
+  "note": "Update this file only when a roadmap phase is explicitly opened, passed, revised or deferred. Do not advance phases implicitly.",
+  "reviewed_branch_head": "d86d82520fe754f97fb72897b20abbf6614aba96",
+  "completed_phases": [],
+  "next_phase_authorized": false,
+  "nonblocking_debt": [
+    "R1: replace the single-arc lighthouse and brittle arc/scale assertions; explicitly reconcile the tower shader that bypasses MODEL_MATRIX with rigid articulation, optical attachment, culling and render compression.",
+    "R2: derive the flood perimeter/containment from actual excavated wall triangles and collars, not a circular radius or the present square surface.",
+    "R3/R4: retain smooth gallery collision until measured; handle Compatibility-specific depth reconstruction in the later renderer experiment and distinguish 60-fps minimum from 144-fps target.",
+    "R6-R8: humanoid admission, constrained motion and spatial-audio listening acceptance remain future gates; no new assets, rig or DSP backend admitted.",
+    "Historical generators/shaders and uncertain source media are retained. Re-audit export attribution/contents before distribution; the legacy grafting entry point is now fail-closed.",
+    "Before R9 expansion, review the current z-based approach signal plus local shaft-depth boost; it is not general distance-to-chasm progression."
+  ],
+  "review_report": "docs/R0_BASELINE_REVIEW_2026_09_30.md"
 }

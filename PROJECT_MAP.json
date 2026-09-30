@@ -11,6 +11,7 @@
     "MASTER_CONTEXT.md",
     "docs/WORLD_DESIGN.md",
     "docs/CONTRACTS.md",
+    "docs/world_layout.json",
     "PROJECT_MAP.json",
     "docs/ARCHITECTURE.md"
   ],
@@ -19,23 +20,25 @@
     "src": "runtime owners",
     "shaders": "GPU representations of runtime state",
     "assets": "licensed source and generated media",
-    "tools/assets": "offline reproducible asset generation",
+    "tools/assets": "offline authorship and provenance tools; not a rebuild-all pipeline",
     "tools/qa": "validation and recording analysis",
     "tests": "unit and real scene acceptance",
-    "docs": "architecture and verified changes",
-    "artifacts/qa": "ignored generated evidence, not source",
-    "legacy": "historical reference, not runtime"
+    "docs": "design, ownership, gates and dated evidence with explicit verification limits",
+    "artifacts/qa": "ignored generated evidence, not source"
   },
   "systems": {
     "composition": {
       "owner": "src/core/main.gd",
       "related": [
         "src/world/shore_world.gd",
-        "src/core/experience.gd"
+        "src/core/experience.gd",
+        "src/core/resource_catalog.gd"
       ],
       "checks": [
         "tests/integration/smoke_test.gd",
-        "tests/integration/motion_capture_test.gd"
+        "tests/integration/motion_capture_test.gd",
+        "tests/unit/test_resource_catalog.gd",
+        "tests/unit/test_atmosphere.gd"
       ]
     },
     "ground_and_routes": {
@@ -62,7 +65,8 @@
       ],
       "checks": [
         "tests/unit/test_horror_direction.gd",
-        "tests/integration/attention_tracking_test.gd"
+        "tests/integration/attention_tracking_test.gd",
+        "tests/integration/smoke_test.gd"
       ]
     },
     "water": {
@@ -71,7 +75,9 @@
         "src/world/red_sea_state.gd",
         "src/world/ocean_system.gd",
         "shaders/environment/water.gdshader",
-        "shaders/environment/red_tide.gdshader"
+        "shaders/environment/red_tide.gdshader",
+        "src/world/chasm_basin.gd",
+        "src/player/player_controller.gd"
       ],
       "checks": [
         "tests/integration/swim_exploration_test.gd",
@@ -94,7 +100,8 @@
       "owner": "src/systems/shore_ritual.gd",
       "related": [
         "src/systems/shore_exploration.gd",
-        "src/player/player_controller.gd"
+        "src/player/player_controller.gd",
+        "src/core/main.gd"
       ],
       "checks": [
         "tests/integration/polish_sequence_test.gd",
@@ -113,7 +120,8 @@
       "checks": [
         "tests/integration/audio_mix_test.gd",
         "tests/integration/polish_audio_test.gd",
-        "tools/qa/verify_refinement_audio.py"
+        "tools/qa/verify_refinement_audio.py",
+        "tests/integration/score_transitions_test.gd"
       ]
     },
     "weather": {
@@ -134,17 +142,53 @@
         "src/world/motor_launch.gd"
       ],
       "checks": [
-        "tests/integration/hill_route_test.gd"
+        "tests/integration/hill_route_test.gd",
+        "tests/integration/forest_witness_test.gd"
+      ]
+    },
+    "player": {
+      "owner": "src/player/player_controller.gd",
+      "related": [
+        "src/audio/surface_footsteps.gd",
+        "src/world/red_sea_state.gd",
+        "src/core/main.gd"
+      ],
+      "checks": [
+        "tests/integration/coastal_walk_test.gd",
+        "tests/integration/descent_walk_test.gd",
+        "tests/integration/dive_relic_test.gd"
+      ]
+    },
+    "approach_progression": {
+      "owner": "src/systems/chasm_progression.gd",
+      "related": [
+        "src/world/shore_world.gd",
+        "src/systems/weather_director.gd"
+      ],
+      "checks": [
+        "tests/unit/test_progression.gd",
+        "tests/integration/attention_tracking_test.gd"
+      ]
+    },
+    "static_validation": {
+      "owner": "tools/qa/validate_project.py",
+      "related": [
+        "PROJECT_MAP.json",
+        "docs/roadmap_status.json",
+        "docs/world_layout.json"
+      ],
+      "checks": [
+        "tools/qa/test_validate_project.py"
       ]
     }
   },
   "contracts": [
     "Terrain mesh and root placements sample the same triangles.",
     "Water clocks and wave coefficients are shared with GPU displacement.",
-    "Ritual owns phase progression and reset; ambience owns mix arbitration.",
-    "The principal lighthouse lantern remains rigid under articulation; apparent megalophobia is accepted in rendered reference frames.",
-    "The red ritual flood must fill the authored chasm volume wall-to-wall, not only change a scalar height.",
-    "The long descent prioritizes smooth reliable traversal while visible stairs remain coherent architecture.",
+    "Ritual owns phase progression; main coordinates recovery/debug return through idempotent subsystem resets; ambience owns bus-gain arbitration.",
+    "R1 target, not current acceptance: articulated lighthouse with rigid lantern/head, optical WatchOrigin and human-approved megalophobic reference frames.",
+    "R2 target, not current acceptance: flood surface and containment follow the actual chasm wall-to-wall; the current 216x216 plane is not sufficient.",
+    "Preserve smooth descent support and the return route; R3 separately improves industrial stair readability and safety.",
     "Far lighthouse representations do not add per-tower physics or shadow lights.",
     "Rendering and recorded audio are separate acceptance layers from headless checks."
   ],
@@ -152,5 +196,7 @@
   "world_design": "docs/WORLD_DESIGN.md",
   "player_contracts": "docs/CONTRACTS.md",
   "design_topology": "docs/world_layout.json",
-  "roadmap_status": "docs/roadmap_status.json"
+  "roadmap_status": "docs/roadmap_status.json",
+  "tuning_scope": "Shared ritual/aftermath timing, crown stretch, relic scale and hill waypoints only; remaining tuning stays in its runtime owner.",
+  "baseline_review": "docs/R0_BASELINE_REVIEW_2026_09_30.md"
 }
