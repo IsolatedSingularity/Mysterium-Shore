@@ -17,9 +17,9 @@ Use the bundled Godot 4.7.1 executable in `.tools/godot/`, or an equivalent inst
 | `integration/refinement_visual_test.gd` | Indicator on/off states, car alarm entry/stop/rearming and optional forest, shore and gallery captures. |
 | `integration/swim_exploration_test.gd` | Actual input from road to green signal, boat/amber signal and back; duplicate prevention, water clearance, current and howl reset. |
 | `integration/scene_coherence_test.gd` | Paired rain timing/positions, boat flotation, attached car lights, sheltered galleries, beam attachment and thirteen graphical captures. |
-| `integration/audio_mix_test.gd` | Records the actual rain/surf/siren/water/pickup mix; verifies peak, water gain cap and exit stop. |
+| `integration/audio_mix_test.gd` | Records the actual rain/surf/siren/water/pickup mix; verifies peak, all four resumed source tails, natural completion and separate score/environment stems. |
 | `integration/horror_visual_test.gd` | Fog banks, rear road coverage, relic silhouettes, both vehicle ends, synchronized storm/bow, stairs, rust, basin and shaft scale. |
-| `integration/horror_audio_test.gd` | Six surface banks/no immediate repeats, real 60-second swimming across the 49-second audio loop, gain cap, exit, chasm, footsteps and both pickups; records an 84-second mix. |
+| `integration/horror_audio_test.gd` | Six surface banks/no immediate repeats, real 60-second swimming through a full piece and repeat gap, bounded gain, exit context, chasm, footsteps and both pickups; records an 84-second mix. |
 
 Run the static validator first:
 
@@ -53,3 +53,87 @@ Run `descent_walk_test.gd -- --lane=1.1` and `-- --lane=-1.1` as well as its def
 A Windows certificate-store error can occur in the restricted test environment. Final capture shutdown should not report resource leaks or freed-lambda errors.
 
 For deterministic controller checks, add `--fixed-fps 60`. Omit that switch for sound recordings and performance measurements. Use an absolute `--log-file` inside `artifacts/qa/` when the user data directory is restricted. MultiMesh instance-buffer readback is checked in graphical coherence runs because the headless Dummy renderer does not retain those buffers.
+
+The September refinement adds `integration/red_sea_test.gd` for real input down
+the swim ramp and back, wave clearance, absence of ocean current, chasm-fall
+interception and physical R reset during recovery. `attention_tracking_test.gd`
+uses real sprint/strafe input and measures moving-camera beam alignment; graphical
+runs also save five bow states. `audio_mix_test.gd` takes about 200 seconds of real
+time and saves both `coastal-mix.wav` and `score-isolated.wav`, plus score events.
+Natural completion and sampled playback position establish full-tail delivery;
+render frame time is not the audio clock. Do not accelerate audio QA with fixed FPS.
+
+`score_transitions_test.gd` separately exercises boundary chatter, latest-context
+selection, the repeat cooldown and explicit reset. Its simulated finished
+callbacks test scheduling only; the real-time mix test establishes full playback.
+
+After recording, run `python tools/qa/verify_score_recording.py` with a Python
+that has NumPy (the desktop bundled runtime does). This checks the isolated
+recording against all four original WAVs, including later passages, measures
+resampler drift and gain, and verifies master headroom. The latest completed
+refinement evidence is summarized in `docs/REFINEMENT_QA_2026_09_29.md`.
+
+The second refinement changes the swimming contract: surface tests hold Space;
+`dive_relic_test.gd` separately requires sinking on release, resurfacing in both
+waters, a landed jump, real E collection of the third item and a single response.
+`second_visual_test.gd` requires a graphical renderer and captures fourteen views.
+`score_transitions_test.gd` now checks real crossfade/resume playheads and the
+six-second Counterweight entry. Run audio tests without fixed FPS.
+`verify_score_recording.py` matches eight recorded source segments and their late
+passages, and measures the score against the environment during active passages.
+
+`forest_witness_test.gd` checks ordinary road gaze, deliberate nearby observation,
+out-of-view withdrawal and no repeat. `fullscreen_launch_test.gd` is run through
+the BAT to assert actual fullscreen mode, live camera and all three items.
+
+The current polish adds:
+
+- `polish_sequence_test.gd`: 301 dry-route water exclusions, real E release,
+  preserved monument, water lift, shake, exactly-once recovery and red aftermath.
+  `-- --cancel` injects R during the rise; `-- --look-up` turns the test player's
+  view toward the opening for graphical climax captures. Use fixed FPS here.
+- `polish_contracts_test.gd`: paired coastal/hill rain at the same weather time,
+  ray-tested asphalt, gravel, grass, metal and boat wood, water foley and F8.
+- `polish_visual_test.gd`: graphical comparison at 270p/360p, grounded hill
+  motion, boat, foam, moon, wreck, crown, embedded fork and final shaft opening.
+- `polish_audio_test.gd`: real-time 62-second post-limiter sequence and a separate
+  passenger stereo recording with opposite listener headings. No fixed FPS.
+
+Use `--capture-finale` for the full-pressure lighting benchmark. F8 changes detail
+live; `--raster=360` selects the higher detail for reproducible capture/benchmark
+runs. Results and source references: `docs/POLISH_QA_2026_09_29.md`.
+
+The earlier `verify_polish_audio.py` covers archived 27-second recordings only.
+For the current ritual use `tools/qa/verify_refinement_audio.py` as below.
+
+## Coherence acceptance
+
+- `hill_route_test.gd`: actual spawn-to-lookout-and-return input, no jump required,
+  witness discovery/withdrawal and graphical route captures.
+- `ritual_journey_test.gd`: actual spawn-to-gallery-to-causeway movement, reachable
+  binding, repeated E, 24 m flood, at least 18 m player lift, recovery and aftermath.
+  `-- --cancel-at=1`, `10`, `24`, `37` exercise phase cancellation.
+- `refinement_geometry_test.gd`: jump-spam against visible rear rockfall, inland
+  face collision, offshore return current and exact grounding of 819 pine roots.
+  Root instance readback requires a graphical renderer.
+- `polish_audio_test.gd` now records the full 42-second ritual. Run without fixed
+  FPS, with `--audio-driver WASAPI` on this Windows machine. The Dummy audio
+  driver sleeps after each mix and drifts under DSP load. Both recording tests
+  silence physical output with an effect after the Master recorder; the recorded
+  production signal is unchanged. They cap rendering at 60 fps.
+  `tools/qa/verify_refinement_audio.py` checks the recorded low-frequency bands,
+  hush contrast, headroom and listener-relative passenger panning.
+- `--capture-aftermath` benchmarks the twelve revealed horizon towers. Run
+  benchmarks separately from other renderer or audio tests.
+
+Approved contract changes are explicit: the shaft now has a visible chamber
+floor, the relic has an accessible binding, rain is louder, and the tower is
+farther away at fixed body dimensions. Tests retain their physical checks while
+using those new destinations and dimensions. Score matching/full-tail checks
+remain unchanged; outdoor weather audibility replaces the old requirement for
+music to exceed the environment by at least 6 dB.
+
+`motion_capture_test.gd` captures 120 frames per view at 30 fps from the actual
+renderer (run with `--fixed-fps 60`): passenger tremor, ocean highlights, maximum
+red flood and crown while moving. Output is `artifacts/qa/refinement/motion/`.
+It isolates visual motion; it does not replace ordinary-input journey tests.

@@ -34,7 +34,13 @@ void fragment() {
 		float mass=smoothstep(0.20,0.77,bank*0.82+detail*0.18);
 		float coast=smoothstep(-18.0,-3.0,p.y)*exp(-max(p.y-8.0,0.0)*0.075);
 		float shaft=(1.0-smoothstep(-30.0,-5.0,p.y))*0.035;
-		float extinction=(coast*(0.20+mass*2.4)+shaft)*density*step_length;
+		// Looking up through the excavation should reveal the approaching crown.
+		// A full coastal bank was reading as an opaque white ceiling from below.
+		float from_shaft=(1.0-smoothstep(-80.0,-20.0,CAMERA_POSITION_WORLD.y))
+			*(1.0-smoothstep(108.0,120.0,length(CAMERA_POSITION_WORLD.xz-vec2(0.0,196.0))));
+		float upward_clearance=mix(1.0,0.55,smoothstep(0.20,0.80,ray.y));
+		upward_clearance*=mix(1.0,0.28,smoothstep(400.0,900.0,length(view.xyz))*smoothstep(0.025,0.30,ray.y));
+		float extinction=upward_clearance*(coast*(0.20+mass*2.4)+shaft)*density*step_length*mix(1.0,0.22,from_shaft);
 		scatter+=fog_color*mix(0.80,1.12,bank)*exp(-optical_depth)*(1.0-exp(-extinction));
 		optical_depth += extinction;
 	}

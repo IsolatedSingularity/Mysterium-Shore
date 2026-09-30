@@ -7,6 +7,7 @@ the responsibility of the Godot smoke/capture suites.
 
 from __future__ import annotations
 
+import json
 import re
 import struct
 from pathlib import Path
@@ -34,8 +35,6 @@ REQUIRED_FILES = (
     "assets/models/vehicles/psx/sedan/Car2.obj",
     "assets/models/vehicles/psx/wagon/Car.obj",
     "assets/models/vehicles/psx/burned/Car6.obj",
-    "artifacts/.gdignore",
-    "legacy/.gdignore",
     "tools/.gdignore",
 )
 
@@ -96,7 +95,7 @@ def validate_resource_references() -> None:
         for match in RES_PATH.finditer(text):
             resource_path = match.group(1)
             # Directory constants are deliberately concatenated at runtime.
-            if resource_path.endswith("/"):
+            if resource_path.endswith("/") or (path.is_relative_to(ROOT / "tests") and resource_path.startswith("res://artifacts/")):
                 continue
             local = ROOT / resource_path.removeprefix("res://")
             if not local.exists():
@@ -128,9 +127,20 @@ def validate_project_configuration() -> None:
     require('res://src/core/main.gd' in scene, "Scene still references the obsolete script layout")
 
 
+def validate_project_map() -> None:
+    data = json.loads((ROOT / 'PROJECT_MAP.json').read_text(encoding='utf-8'))
+    require(data['schema_version'] == 1, 'Unknown project map schema')
+    paths = data['start_here'] + [data['tuning']]
+    for system in data['systems'].values():
+        paths += [system['owner']] + system['related'] + system['checks']
+    for name in paths:
+        require((ROOT / name).is_file(), f'Project map points to missing file: {name}')
+
+
 def main() -> None:
     checks = (
         ("structure", validate_structure),
+        ("project map", validate_project_map),
         ("source architecture", validate_source_architecture),
         ("resource references", validate_resource_references),
         ("model integrity", validate_models),

@@ -37,15 +37,15 @@ func _run() -> void:
 	check(float(ocean._water_material.get_shader_parameter("lure_active"))==0.0,"collected green glow remains on sea")
 	var before := ocean._boat.transform
 	Input.action_press("swim")
-	await walk_to(Vector2(-45.6,39.0))
+	await walk_to(Vector2(ocean._boat.position.x+2.4,ocean._boat.position.z-1.0))
 	Input.action_release("swim")
 	check(player.is_swimming,"boat cannot be reached by swimming")
 	check(before.origin.distance_to(ocean._boat.position)>0.01,"boat did not follow waves")
 	check(absf(ocean._boat.rotation.x)<0.35 and absf(ocean._boat.rotation.z)<0.35,"boat tilt is excessive")
 	await take("amber")
 	check(exploration._collected.size()==2,"two distinct signals were not acquired")
-	check(exploration._howl.playing and exploration._water_seconds>=7.5,"water tension failed to build")
-	check(exploration._howl.volume_db<=-9.99,"water howl exceeds its gain cap")
+	check(game.get_node("Ambience/ContextScore").desired=="ocean","ocean score context was not selected")
+	check(game.get_node("Ambience/ContextScore").voice.volume_db<=-2.99,"ocean score exceeds its gain cap")
 	check(not ocean.collect_signal("amber"),"duplicate collection accepted")
 	# Swim back to the same access, then climb onto the road without teleporting.
 	Input.action_press("swim")
@@ -54,7 +54,8 @@ func _run() -> void:
 	await walk_to(Vector2(world.road_center(28.0),28))
 	for i in 30: await physics_frame
 	check(player.is_on_floor() and not player.is_in_water,"return to dry land failed")
-	check(not exploration._howl.playing and exploration._water_seconds==0.0,"water howl did not stop/reset on exit")
+	for i in 90: await physics_frame
+	check(game.get_node("Ambience/ContextScore").desired=="","ocean context did not clear on exit")
 	check(swim_frames>120 and min_camera_water_gap>0.20 and max_camera_water_gap<1.1,"swimming camera clips water or floats too high")
 	# A gradual current prevents reaching the finite sea's hidden outer edge.
 	player.position=Vector3(-140,-3.7,40)
@@ -76,6 +77,7 @@ func walk_to(target: Vector2) -> void:
 	if failed: return
 	player.set_physics_process(true)
 	Input.action_press("move_forward")
+	Input.action_press("swim")
 	var reached := false
 	for i in 1400:
 		var offset := target-Vector2(player.position.x,player.position.z)

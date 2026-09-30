@@ -9,5 +9,5 @@ void fragment() {
 	float glow=exp(-r*r*7.0)*(1.0-smoothstep(0.6,1.0,r));
 	float distance_fade=exp(-length(VERTEX)*0.055);
 	ALBEDO=glow_color;
-	ALPHA=glow*distance_fade*0.55;
+	ALPHA=glow*distance_fade*0.36;
 }

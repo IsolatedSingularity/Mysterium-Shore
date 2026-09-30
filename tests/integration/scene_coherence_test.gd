@@ -54,8 +54,8 @@ func _run() -> void:
 	await shot("coherence-road",Vector3(world.road_center(8.0),0.84,8),Vector3(world.road_center(20.0),0.6,20))
 	await shot("coherence-fence",Vector3(world.road_center(18.0)-1,0.84,18),Vector3(-12,-0.7,28))
 	await shot("coherence-shore",Vector3(-18,-1.2,28),Vector3(-28,-3.6,28))
-	await shot("coherence-boat-near",Vector3(-44.8,-3.50,38),Vector3(-48,-3.25,40))
-	await shot("coherence-boat-deck",Vector3(-46,-1.8,36),Vector3(-48,-3.5,40))
+	await shot("coherence-boat-near",Vector3(-70.8,-3.50,52),Vector3(-74,-3.25,54))
+	await shot("coherence-boat-deck",Vector3(-72,-1.8,50),Vector3(-74,-3.5,54))
 	await shot("coherence-moon-water",Vector3(-21,-2.5,28),Vector3(-150,-3.3,-22))
 	game._qa_daylight=0.85
 	await shot("coherence-day-shore",Vector3(-18,-1.2,28),Vector3(-28,-3.6,28))
@@ -73,7 +73,7 @@ func _run() -> void:
 		check(normals[i].distance_to(normals[i+1])<0.001 and normals[i].distance_to(normals[i+2])<0.001,"slab end normals bleed into the planar gallery faces")
 	await shot("coherence-gallery",abyss.route_point(0.5)+Vector3.UP*0.84,abyss.route_point(0.53)+Vector3.UP)
 	check(weather._rain_particles.amount_ratio<0.01,"rain follows player below the gallery shelter")
-	await shot("coherence-sump",Vector3(0,-282,191),Vector3(0,-310,196))
+	await shot("coherence-sump",Vector3(8,-111,188),Vector3(6,-114,199))
 	print("COHERENCE_%s paired_impacts=%d boat_bob=%.2fm car_lights=attached views=13"%["FAIL" if failed else "PASS",active,bob_range.y-bob_range.x])
 	await game._quit_cleanly(2 if failed else 0)
 

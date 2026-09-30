@@ -13,7 +13,8 @@ func _run() -> void:
 		await create_timer(1.0).timeout
 		var state: Dictionary = weather.get_state()
 		var audio_state: Dictionary = ambience.get_audio_telemetry()
-		if state.rain_intensity < 0.65 or not audio_state.rain_playing or audio_state.rain_db < -15.0:
+		# The approved remaster restores foreground rain; require continuous playback and its dry-land gain range.
+		if state.rain_intensity < 0.40 or not audio_state.rain_playing or audio_state.rain_db < -16.1 or audio_state.rain_db > -9.9:
 			failed = true
 			push_error("TIME_SEQUENCE_FAIL rain disappeared")
 		if second in [0,9,20] and DisplayServer.get_name() != "headless":

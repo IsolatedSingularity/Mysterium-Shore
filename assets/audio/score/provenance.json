@@ -1,0 +1,130 @@
+{
+  "source_project": "Horror Audio",
+  "entries": [
+    {
+      "id": "counterweight-vault",
+      "title": "Counterweight Vault",
+      "engine": "Rack",
+      "category": "mechanical",
+      "tags": [
+        "mechanical",
+        "native-study"
+      ],
+      "selected_run": "counterweight_r03",
+      "asset_path": "workspace/rack-ambience/refined/counterweight.wav",
+      "asset_role": "selected-audition",
+      "gain_policy": {
+        "description": "Full-piece stereo RMS matched with one scalar; peak cap 0.7. Diagnostic stems retain parent gain and mix weights.",
+        "baked_gain_db": 21.732448827822456,
+        "additional_playback_gain_db": 0
+      },
+      "properties": {
+        "duration": 36.0000625,
+        "sample_rate": 48000,
+        "channels": 2,
+        "subtype": "PCM_24"
+      },
+      "evidence_reference": "docs/rack/AMBIENCE_02.md",
+      "result_reference": "workspace/rack-ambience/refined/analysis.json",
+      "source_references": [
+        "workspace/rack-ambience/runs/counterweight_r03/sources/sources.json"
+      ],
+      "runtime_file": "assets/audio/score/counterweight-vault.wav",
+      "sha256": "6204137d3f563ad2191f03efc0b9ea613cc3bfccbe784962c34f2a32f61147b7"
+    },
+    {
+      "id": "listening-membrane",
+      "title": "Listening Membrane",
+      "engine": "Rack",
+      "category": "organic",
+      "tags": [
+        "organic",
+        "native-study"
+      ],
+      "selected_run": "membrane_r03",
+      "asset_path": "workspace/rack-ambience/refined/membrane.wav",
+      "asset_role": "selected-audition",
+      "gain_policy": {
+        "description": "Full-piece stereo RMS matched with one scalar; peak cap 0.7. Diagnostic stems retain parent gain and mix weights.",
+        "baked_gain_db": 22.603571651434056,
+        "additional_playback_gain_db": 0
+      },
+      "properties": {
+        "duration": 36.0000625,
+        "sample_rate": 48000,
+        "channels": 2,
+        "subtype": "PCM_24"
+      },
+      "evidence_reference": "docs/rack/AMBIENCE_02.md",
+      "result_reference": "workspace/rack-ambience/refined/analysis.json",
+      "source_references": [
+        "workspace/rack-ambience/runs/membrane_r03/sources/sources.json"
+      ],
+      "runtime_file": "assets/audio/score/listening-membrane.wav",
+      "sha256": "9f742de740556bc7f9c23dc40a71173bae4b337d93161143ac16e974f43c6dc1"
+    },
+    {
+      "id": "lacuna-relay",
+      "title": "Lacuna Relay",
+      "engine": "SuperCollider",
+      "category": "memory",
+      "tags": [
+        "memory",
+        "native-study"
+      ],
+      "selected_run": "relay_polish05",
+      "asset_path": "workspace/sc-campaign/audition-polish/lacuna-relay.wav",
+      "asset_role": "selected-audition",
+      "gain_policy": {
+        "description": "Candidates share whole-piece RMS target, constrained by peak 0.7. One scalar per file. Ablations use their parent gain; stereo decoder alone RMS matched for headphone comparison. No limiting or dynamic normalization.",
+        "baked_gain_db": -0.8603236520734341,
+        "additional_playback_gain_db": 0
+      },
+      "properties": {
+        "duration": 38.001333333333335,
+        "sample_rate": 48000,
+        "channels": 2,
+        "subtype": "PCM_24"
+      },
+      "evidence_reference": "docs/sc/STUDIES.md",
+      "result_reference": "workspace/sc-campaign/audition-polish/analysis.json",
+      "source_references": [
+        "metadata/sc_study_sources.json"
+      ],
+      "runtime_file": "assets/audio/score/lacuna-relay.wav",
+      "sha256": "8e7894c235c74fdbeeb18604edb1df7b0955dfa90bfd4f7cb26fe64675c12c37"
+    },
+    {
+      "id": "dead-letter-circuit",
+      "title": "Dead Letter Circuit",
+      "engine": "Bespoke",
+      "category": "memory",
+      "tags": [
+        "memory",
+        "native-study"
+      ],
+      "selected_run": "dead-letter01",
+      "asset_path": "workspace/bespoke-polish/audition/dead-letter-circuit-polish.wav",
+      "asset_role": "selected-audition",
+      "gain_policy": {
+        "description": "Byte-identical copy of selected native capture; no normalization.",
+        "baked_gain_db": 0.0,
+        "additional_playback_gain_db": 0
+      },
+      "properties": {
+        "duration": 48.026666666666664,
+        "sample_rate": 48000,
+        "channels": 2,
+        "subtype": "PCM_16"
+      },
+      "evidence_reference": "docs/bespoke/POLISH.md",
+      "result_reference": "docs/bespoke/POLISH_VERIFICATION.json",
+      "source_references": [
+        "workspace/bespoke-polish/audition/dead-letter-circuit-source.json",
+        "metadata/corpus.jsonl"
+      ],
+      "runtime_file": "assets/audio/score/dead-letter-circuit.wav",
+      "sha256": "2b1c281f4861cd86e54a3477b13387827e9fa6327cea2fe97eb2e8e433f6ce9f"
+    }
+  ]
+}

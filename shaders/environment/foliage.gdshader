@@ -1,6 +1,6 @@
 shader_type spatial;
-render_mode cull_disabled;
-uniform sampler2D albedo_texture : source_color,filter_nearest_mipmap,repeat_enable;
+render_mode cull_disabled, alpha_to_coverage;
+uniform sampler2D albedo_texture : source_color,filter_linear_mipmap,repeat_enable;
 uniform vec4 tint : source_color = vec4(0.44,0.55,0.60,1.0);
 uniform float wind_strength = 0.42;
 uniform vec2 wind_direction = vec2(-0.7,0.2);
@@ -21,5 +21,6 @@ void fragment() {
 	ROUGHNESS=0.85;
 	SPECULAR=0.14;
 	ALPHA_SCISSOR_THRESHOLD=0.4;
+	ALPHA_ANTIALIASING_EDGE=0.3;
 	ALPHA=tex.a;
 }

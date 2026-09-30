@@ -1,0 +1,487 @@
+[
+  {
+    "lane": "swarm",
+    "catalog": {
+      "id": "crowd_637466",
+      "filename": "workspace/corpus/crowd/crowd_637466.wav",
+      "category": "crowd",
+      "tags": [
+        "smooth",
+        "nice",
+        "walla",
+        "crowd",
+        "show",
+        "active",
+        "detailed",
+        "no",
+        "int",
+        "movement",
+        "murmur"
+      ],
+      "duration": 58.64,
+      "sample_rate": 48000,
+      "channels": 1,
+      "source_url": "https://freesound.org/people/kyles/sounds/637466/",
+      "creator": "kyles",
+      "license": "CC0-1.0",
+      "source_pack": "freesound_crowd",
+      "acquired": "2026-09-17T17:42:21.851092+00:00",
+      "notes": "Freesound #637466: crowd int show movement walla murmur active whispers no steps nice smooth detail. HQ MP3 preview, converted to WAV.",
+      "model_input": false
+    },
+    "events": [
+      [
+        0,
+        12.2,
+        1.4,
+        0.6,
+        true
+      ],
+      [
+        2.8,
+        28.8,
+        0.65,
+        0.7,
+        true
+      ],
+      [
+        4.2,
+        42.1,
+        1.2,
+        0.7,
+        false
+      ],
+      [
+        7.3,
+        8.3,
+        0.4,
+        0.6,
+        true
+      ],
+      [
+        8.2,
+        31.4,
+        0.8,
+        1,
+        true
+      ],
+      [
+        9.7,
+        18.7,
+        1.55,
+        0.8,
+        false
+      ],
+      [
+        12.8,
+        49.5,
+        0.9,
+        0.6,
+        true
+      ],
+      [
+        15.2,
+        22.1,
+        0.5,
+        0.4,
+        true
+      ],
+      [
+        19.8,
+        36.2,
+        1.8,
+        0.7,
+        true
+      ],
+      [
+        23.3,
+        44.5,
+        0.5,
+        0.8,
+        false
+      ],
+      [
+        24.5,
+        15.3,
+        1.1,
+        0.9,
+        true
+      ],
+      [
+        27.6,
+        26.4,
+        1.4,
+        0.7,
+        false
+      ],
+      [
+        30.7,
+        39.1,
+        1.65,
+        0.65,
+        true
+      ],
+      [
+        33.6,
+        7.4,
+        0.6,
+        0.4,
+        true
+      ]
+    ],
+    "preparation_gain": 10.486691922817359,
+    "pitch_octaves_in_rack": -0.65,
+    "source_kind": "Existing preview derivative; original untouched"
+  },
+  {
+    "lane": "carrier",
+    "catalog": {
+      "id": "electrical_724697",
+      "filename": "workspace/corpus/electrical/electrical_724697.wav",
+      "category": "electrical",
+      "tags": [
+        "electronic",
+        "am",
+        "static",
+        "interference",
+        "lo_fi",
+        "grimy",
+        "industrial",
+        "harsh",
+        "digital",
+        "grunge",
+        "amradio"
+      ],
+      "duration": 14.97,
+      "sample_rate": 48000,
+      "channels": 1,
+      "source_url": "https://freesound.org/people/9voltplasma/sounds/724697/",
+      "creator": "9voltplasma",
+      "license": "CC0-1.0",
+      "source_pack": "freesound_electrical",
+      "acquired": "2026-09-17T18:13:13.383215+00:00",
+      "notes": "Freesound #724697: Phasing Radio Static - Industrial SFX. HQ MP3 preview, converted to WAV.",
+      "model_input": false
+    },
+    "events": [
+      [
+        0,
+        0.5,
+        10.5,
+        0.8,
+        true
+      ],
+      [
+        11,
+        2.5,
+        10,
+        1,
+        false
+      ],
+      [
+        23,
+        0.2,
+        10.4,
+        0.7,
+        true
+      ]
+    ],
+    "preparation_gain": 0.7317832440562498,
+    "pitch_octaves_in_rack": -0.4,
+    "source_kind": "Existing preview derivative; original untouched"
+  },
+  {
+    "lane": "undercurrent",
+    "catalog": {
+      "id": "crowd_427832",
+      "filename": "workspace/corpus/crowd/crowd_427832.wav",
+      "category": "crowd",
+      "tags": [
+        "railway_station",
+        "railway",
+        "distant",
+        "crowd",
+        "station",
+        "field_recording",
+        "subway",
+        "departure",
+        "platform",
+        "rail"
+      ],
+      "duration": 92.64,
+      "sample_rate": 48000,
+      "channels": 1,
+      "source_url": "https://freesound.org/people/leonelmail/sounds/427832/",
+      "creator": "leonelmail",
+      "license": "CC0-1.0",
+      "source_pack": "freesound_crowd",
+      "acquired": "2026-09-17T17:44:56.591396+00:00",
+      "notes": "Freesound #427832: Distant Train Station Crowd Light Activity. HQ MP3 preview, converted to WAV.",
+      "model_input": false
+    },
+    "events": [
+      [
+        0,
+        25.2,
+        3,
+        0.6,
+        true
+      ],
+      [
+        9,
+        17.4,
+        2.5,
+        0.5,
+        true
+      ],
+      [
+        18.5,
+        30.6,
+        3.2,
+        0.6,
+        true
+      ],
+      [
+        29,
+        22.2,
+        2,
+        0.5,
+        true
+      ]
+    ],
+    "preparation_gain": 7.801904761904762,
+    "pitch_octaves_in_rack": -1.85,
+    "source_kind": "Existing preview derivative; original untouched"
+  },
+  {
+    "lane": "dust",
+    "catalog": {
+      "id": "metal_friction_816679",
+      "filename": "workspace/corpus/metal_friction/metal_friction_816679.wav",
+      "category": "metal_friction",
+      "tags": [
+        "hypercardioid",
+        "dare",
+        "scrape",
+        "dare2025_09",
+        "knife",
+        "indoor",
+        "mke_600",
+        "friction",
+        "chefs_knife",
+        "metal",
+        "fr_av2",
+        "dare2025_friction"
+      ],
+      "duration": 69.73,
+      "sample_rate": 48000,
+      "channels": 1,
+      "source_url": "https://freesound.org/people/Sadiquecat/sounds/816679/",
+      "creator": "Sadiquecat",
+      "license": "CC0-1.0",
+      "source_pack": "freesound_metal_friction",
+      "acquired": "2026-09-17T17:47:14.908345+00:00",
+      "notes": "Freesound #816679: Chef Knife sharpening 02. HQ MP3 preview, converted to WAV.",
+      "model_input": false
+    },
+    "events": [
+      [
+        1.2,
+        8.2,
+        0.19,
+        0.55,
+        false
+      ],
+      [
+        2.15,
+        9.1,
+        0.38,
+        0.7,
+        false
+      ],
+      [
+        4.6,
+        21.2,
+        0.72,
+        0.85,
+        true
+      ],
+      [
+        6.05,
+        24.1,
+        0.26,
+        0.5,
+        false
+      ],
+      [
+        8.8,
+        30.6,
+        0.48,
+        0.8,
+        false
+      ],
+      [
+        9.45,
+        32.3,
+        0.22,
+        0.6,
+        true
+      ],
+      [
+        10.2,
+        34.2,
+        0.83,
+        1,
+        false
+      ],
+      [
+        12.1,
+        36.5,
+        0.37,
+        0.6,
+        false
+      ],
+      [
+        13.4,
+        40.2,
+        1.14,
+        0.7,
+        true
+      ],
+      [
+        16.7,
+        47.1,
+        0.3,
+        0.4,
+        false
+      ],
+      [
+        20.4,
+        51.4,
+        1.55,
+        0.65,
+        true
+      ],
+      [
+        23.7,
+        54.3,
+        0.62,
+        0.85,
+        false
+      ],
+      [
+        24.9,
+        58.1,
+        0.27,
+        0.55,
+        false
+      ],
+      [
+        26.3,
+        60.2,
+        0.93,
+        0.75,
+        true
+      ],
+      [
+        29.1,
+        16.8,
+        1.7,
+        0.65,
+        false
+      ],
+      [
+        32.2,
+        28.2,
+        0.45,
+        0.4,
+        true
+      ]
+    ],
+    "preparation_gain": 1.1227335731751003,
+    "pitch_octaves_in_rack": -0.25,
+    "source_kind": "Existing preview derivative; original untouched"
+  },
+  {
+    "lane": "rain",
+    "catalog": {
+      "id": "wet_613472",
+      "filename": "workspace/corpus/wet/wet_613472.wav",
+      "category": "wet",
+      "tags": [
+        "pnw",
+        "ambient",
+        "wet",
+        "dripping",
+        "drips",
+        "ambience",
+        "field_recording",
+        "oregon",
+        "nature",
+        "drops",
+        "drip",
+        "rain"
+      ],
+      "duration": 113.1,
+      "sample_rate": 48000,
+      "channels": 1,
+      "source_url": "https://freesound.org/people/rifualk/sounds/613472/",
+      "creator": "rifualk",
+      "license": "CC0-1.0",
+      "source_pack": "freesound_wet",
+      "acquired": "2026-09-17T18:20:41.844995+00:00",
+      "notes": "Freesound #613472: rain on umbrella. HQ MP3 preview, converted to WAV.",
+      "model_input": false
+    },
+    "events": [
+      [
+        0,
+        2,
+        36,
+        1,
+        false
+      ]
+    ],
+    "preparation_gain": 0.6158626738503946,
+    "pitch_octaves_in_rack": 0,
+    "source_kind": "Existing preview derivative; original untouched"
+  },
+  {
+    "lane": "weather",
+    "catalog": {
+      "id": "drain_453275",
+      "filename": "workspace/corpus/drain/drain_453275.wav",
+      "category": "drain",
+      "tags": [
+        "water",
+        "mono",
+        "drain",
+        "pipe",
+        "storm",
+        "thunder"
+      ],
+      "duration": 105.6,
+      "sample_rate": 48000,
+      "channels": 1,
+      "source_url": "https://freesound.org/people/toddcircle/sounds/453275/",
+      "creator": "toddcircle",
+      "license": "CC0-1.0",
+      "source_pack": "freesound_drain",
+      "acquired": "2026-09-17T18:17:34.661535+00:00",
+      "notes": "Freesound #453275: Water in drain pipe with thunder Mono. HQ MP3 preview, converted to WAV.",
+      "model_input": false
+    },
+    "events": [
+      [
+        0,
+        58,
+        30,
+        1,
+        false
+      ]
+    ],
+    "preparation_gain": 0.694654276931774,
+    "pitch_octaves_in_rack": -0.3,
+    "source_kind": "Existing preview derivative; original untouched"
+  }
+]

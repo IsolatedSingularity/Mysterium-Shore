@@ -4,6 +4,7 @@ extends Node3D
 var route_points: PackedVector3Array = []
 var _stone: ShaderMaterial
 var _iron: StandardMaterial3D
+var _treads: StandardMaterial3D
 
 func build(abyss: ShoreAbyss) -> void:
 	name = "DescentRoute"
@@ -11,9 +12,19 @@ func build(abyss: ShoreAbyss) -> void:
 	_stone.shader = load("res://shaders/environment/abyss_ground.gdshader")
 	_stone.set_shader_parameter("industrial",1.0)
 	_iron = StandardMaterial3D.new()
-	_iron.albedo_color = Color("25272d")
+	_iron.albedo_color = Color("594336")
 	_iron.roughness = 0.58
-	_iron.metallic = 0.65
+	_iron.metallic = 0.35
+	_treads = StandardMaterial3D.new()
+	_treads.albedo_texture = load("res://assets/textures/environment/stairs/metal_grate_rusty_diff_1k.jpg")
+	_treads.normal_enabled = true
+	_treads.normal_texture = load("res://assets/textures/environment/stairs/metal_grate_rusty_nor_gl_1k.jpg")
+	_treads.normal_scale = 0.55
+	_treads.uv1_triplanar = true
+	_treads.uv1_scale = Vector3.ONE*1.4
+	_treads.cull_mode = BaseMaterial3D.CULL_DISABLED
+	_treads.roughness = 0.82
+	_treads.metallic = 0.35
 	var deck := SurfaceTool.new()
 	deck.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var support := SurfaceTool.new()
@@ -27,6 +38,9 @@ func build(abyss: ShoreAbyss) -> void:
 	route_points.append(Vector3(float(abyss._road_curve.call(140.0)),0.025,140.0))
 	for i in 641:
 		route_points.append(abyss.route_point(float(i)/640.0))
+	var post_distance := 2.0
+	var brace_distance := 6.0
+	var lamp_distance := 18.0
 	for i in route_points.size()-1:
 		var a := route_points[i]
 		var b := route_points[i+1]
@@ -40,23 +54,51 @@ func build(abyss: ShoreAbyss) -> void:
 		# Horizontal treads and vertical risers, backed by a continuous collision
 		# ramp so the capsule cannot snag on a riser or drop through step seams.
 		var tread_end := Vector3(b.x,a.y,b.z)
-		_solid_deck(deck,a,tread_end,side,2.2)
+		# Miter both ends at the shared turn bisectors; treads now meet at corners.
+		var tread_p := a-side_a*2.2
+		var tread_q := a+side_a*2.2
+		var tread_r := tread_end-side_b*2.2
+		var tread_s := tread_end+side_b*2.2
+		var down := Vector3.DOWN*(maxf(0.0,a.y-b.y)+0.18)
+		_quad(deck,tread_p,tread_q,tread_r,tread_s)
+		_quad(deck,tread_r,tread_s,tread_r+down,tread_s+down)
+		_quad(deck,tread_p+down,tread_q+down,tread_p,tread_q)
+		_quad(deck,tread_p,tread_r,tread_p+down,tread_r+down)
+		_quad(deck,tread_q+down,tread_s+down,tread_q,tread_s)
 		# Continuous guard support along the exposed inner edge.
 		var guard := ShoreGeometry.add_box_collider(self,"GalleryGuard",(a+b)*0.5-side*2.17+Vector3.UP*0.43,Vector3(0.16,0.86,a.distance_to(b)+0.12))
 		guard.rotation.y=atan2((b-a).x,(b-a).z)
 		var inner_guard := ShoreGeometry.add_box_collider(self,"InnerGalleryGuard",(a+b)*0.5+side*2.17+Vector3.UP*0.43,Vector3(0.16,0.86,a.distance_to(b)+0.12))
 		inner_guard.rotation.y=guard.rotation.y
-		_tube(metal,a+side*2.1+Vector3.UP*1.02,b+side*2.1+Vector3.UP*1.02,0.045)
-		if i%4==0: _tube(metal,a+side*2.1,a+side*2.1+Vector3.UP*1.02,0.042)
-		# A low curb remains continuous. Handrails have authored breaks.
-		_tube(metal,a-side*2.12+Vector3.UP*0.13,b-side*2.12+Vector3.UP*0.13,0.10)
-		if i%36 < 29:
-			_tube(metal,a-side*2.1+Vector3.UP*1.02,b-side*2.1+Vector3.UP*1.02,0.045)
-			if i%4 == 0:
-				_tube(metal,a-side*2.1,a-side*2.1+Vector3.UP*1.02,0.042)
-		if i%3 == 0:
-			_tube(metal,a-side*2.05+Vector3.UP*0.015,a+side*2.05+Vector3.UP*0.015,0.023)
-		if i%22 == 0:
+		var length := a.distance_to(b)
+		post_distance += length
+		brace_distance += length
+		lamp_distance += length
+		for edge in [-1.0,1.0]:
+			var p: Vector3 = a+side_a*2.1*float(edge)
+			var q: Vector3 = b+side_b*2.1*float(edge)
+			# Two continuous rails meet the same posts and supporting stringers.
+			for height in [0.52,1.04]:
+				_tube(metal,p+Vector3.UP*height,q+Vector3.UP*height,0.045)
+			_tube(metal,p+Vector3.DOWN*0.23,q+Vector3.DOWN*0.23,0.14)
+			_tube(metal,p+Vector3.UP*0.10,q+Vector3.UP*0.10,0.06)
+			if post_distance >= 1.8:
+				_tube(metal,p+Vector3.DOWN*0.22,p+Vector3.UP*1.04,0.055)
+		if post_distance >= 1.8: post_distance = 0.0
+		if brace_distance >= 6.0:
+			brace_distance = 0.0
+			# Brackets enter the rock on the outer side of the gallery.
+			var angle := atan2(a.x,196.0-a.z)
+			var wall := abyss.excavated_point(angle,-a.y)+side*0.35
+			var plate := BoxMesh.new()
+			plate.size=Vector3(0.18,3.2,0.72)
+			var anchor := ShoreGeometry.add_static_mesh(self,"WallAnchorPlate",plate,_iron,false)
+			anchor.position=wall+Vector3.DOWN*1.45
+			anchor.rotation.y=PI*0.5-angle
+			_tube(metal,a+side*2.1+Vector3.DOWN*0.24,wall+Vector3.DOWN*0.24,0.16)
+			_tube(metal,a+side*1.6+Vector3.DOWN*0.24,wall+Vector3.DOWN*2.8,0.13)
+		if lamp_distance >= 18.0:
+			lamp_distance = 0.0
 			_lamp(a+side*1.9+Vector3.UP*1.25,i)
 	var end := route_points[-1]
 	var tangent := (route_points[-1]-route_points[-2]).normalized()
@@ -68,7 +110,7 @@ func build(abyss: ShoreAbyss) -> void:
 	end_guard.rotation.y=atan2(tangent.x,tangent.z)
 	_cables(metal,abyss)
 	deck.generate_normals()
-	ShoreGeometry.add_static_mesh(self,"ContinuousGallery",deck.commit(),_stone,false)
+	ShoreGeometry.add_static_mesh(self,"ContinuousGallery",deck.commit(),_treads,false)
 	support.generate_normals()
 	var collision_deck := ShoreGeometry.add_static_mesh(self,"GallerySupport",support.commit(),_stone,true)
 	collision_deck.visible=false
@@ -84,7 +126,7 @@ func _solid_deck(st: SurfaceTool,a: Vector3,b: Vector3,side: Vector3,width: floa
 	var q := a+side*width
 	var r := b-side*width
 	var s := b+side*width
-	var down := Vector3.DOWN*0.85
+	var down := Vector3.DOWN*0.18
 	_quad(st,p,q,r,s)
 	_quad(st,p+down,r+down,p,r)
 	_quad(st,q,s,q+down,s+down)
@@ -95,29 +137,32 @@ func _solid_deck(st: SurfaceTool,a: Vector3,b: Vector3,side: Vector3,width: floa
 func _build_lining(abyss: ShoreAbyss) -> void:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	# Incomplete cast concrete collars embedded into excavated rock.
-	for level in 7:
+	# Three substantial continuous collars follow the excavated wall.
+	for depth_value in [4.0,46.0,94.0]:
 		for i in 96:
-			if (i*7+level*13)%29 < 5: continue
 			var a := TAU*float(i)/96.0
 			var b := TAU*float(i+1)/96.0
-			var depth := 4.0+float(level)*23.0
-			var p := abyss.wall_point(a,depth)
-			var q := abyss.wall_point(b,depth)
-			var r := abyss.wall_point(a,depth+3.6)
-			var s := abyss.wall_point(b,depth+3.6)
+			var depth := float(depth_value)
+			var p := abyss.excavated_point(a,depth)
+			var q := abyss.excavated_point(b,depth)
+			var r := abyss.excavated_point(a,depth+5.5)
+			var s := abyss.excavated_point(b,depth+5.5)
 			var n0 := Vector3(-sin(a),0,cos(a))*0.6
 			var n1 := Vector3(-sin(b),0,cos(b))*0.6
-			_quad(st,p+n0,q+n1,r+n0,s+n1)
-			_quad(st,p,q,p+n0,q+n1)
-			_quad(st,r+n0,s+n1,r,s)
+			var front_p := abyss.wall_point(a,depth)+n0
+			var front_q := abyss.wall_point(b,depth)+n1
+			var front_r := abyss.wall_point(a,depth+5.5)+n0
+			var front_s := abyss.wall_point(b,depth+5.5)+n1
+			_quad(st,front_p,front_q,front_r,front_s)
+			_quad(st,p,q,front_p,front_q)
+			_quad(st,front_r,front_s,r,s)
 	st.generate_normals()
 	ShoreGeometry.add_static_mesh(self,"ConcreteCollars",st.commit(),_stone,true)
 
 func _cables(st: SurfaceTool,abyss: ShoreAbyss) -> void:
 	for cable in 24:
 		var angle := 0.3+float(cable)*2.39996
-		var anchor := abyss.wall_point(angle,3.0+float(cable%4)*17.0)
+		var anchor := abyss.excavated_point(angle,3.0+float(cable%4)*17.0)
 		var length := 28.0+float((cable*13)%79)
 		var previous := anchor
 		for j in 24:

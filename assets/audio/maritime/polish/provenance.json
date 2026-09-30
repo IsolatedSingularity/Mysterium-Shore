@@ -1,0 +1,38 @@
+{
+  "seed": 72926,
+  "sample_rate": 44100,
+  "sources": {
+    "earth_groan.wav": "457d44e2dd5864be4c19ad3d8af55e7727fc955c864ecc499672d8eaa5344e61",
+    "water_belches.wav": "53c8f53bd40d95376951cd7a1fb81f91c27be69394da77b2fd735b506b690aa2"
+  },
+  "outputs": {
+    "watch_horn.wav": {
+      "sha256": "0224ac1f6784bcd2d093530c7bfcffa21b85fe98b4ad364428156d768171c92f",
+      "seconds": 9.0,
+      "peak_dbfs": -3.0,
+      "rms_dbfs": -12.86837066252514,
+      "energy_30_250_hz": 0.992018098441778
+    },
+    "ritual_climax.wav": {
+      "sha256": "0aee5a6b52eab1458d7103928f84a5807de1f0a7551af3c57b47b0645eac08ec",
+      "seconds": 27.0,
+      "peak_dbfs": -3.0,
+      "rms_dbfs": -17.580502065707822,
+      "energy_30_250_hz": 0.9568324093301122
+    },
+    "witness.wav": {
+      "sha256": "cadeb7b9a39eaf09b2d717309bf586696283e455ed2a3d87ff2cc25e5cdd4a86",
+      "seconds": 8.0,
+      "peak_dbfs": -3.0,
+      "rms_dbfs": -25.405048369400426,
+      "energy_30_250_hz": 0.6802372313135506
+    },
+    "passenger.wav": {
+      "sha256": "b51fcae963544df58f22b1df3ccda62760e657f93f1c1973be32802e97d77b2b",
+      "seconds": 12.0,
+      "peak_dbfs": -3.0,
+      "rms_dbfs": -24.876763838564663,
+      "energy_30_250_hz": 0.8154359491287002
+    }
+  }
+}

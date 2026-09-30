@@ -1,0 +1,345 @@
+{
+  "sources": [
+    {
+      "id": "whisper_503270",
+      "filename": "workspace/corpus/whisper/whisper_503270.wav",
+      "category": "whisper",
+      "tags": [
+        "quiet",
+        "whisper",
+        "female",
+        "vocal",
+        "come",
+        "back",
+        "alive",
+        "love",
+        "sad",
+        "human",
+        "voice"
+      ],
+      "duration": 26.47,
+      "sample_rate": 48000,
+      "channels": 1,
+      "source_url": "https://freesound.org/people/LadyImperatrix/sounds/503270/",
+      "creator": "LadyImperatrix",
+      "license": "CC0-1.0",
+      "source_pack": "freesound_whisper",
+      "acquired": "2026-09-17T17:39:27.234612+00:00",
+      "notes": "Freesound #503270: come back alive whisper.mp3. HQ MP3 preview, converted to WAV.",
+      "model_input": false,
+      "preparation_gain": 2.5,
+      "derivative": "workspace/sc-campaign/sources/whisper_503270.wav",
+      "license_verified": "2026-09-21 Freesound source page"
+    },
+    {
+      "id": "mechanical_790018",
+      "filename": "workspace/corpus/mechanical/mechanical_790018.wav",
+      "category": "mechanical",
+      "tags": [
+        "bell",
+        "clock",
+        "gear",
+        "antique",
+        "ring",
+        "clockwork",
+        "foley",
+        "object",
+        "old",
+        "mechanism",
+        "grandfather_clock"
+      ],
+      "duration": 12.78,
+      "sample_rate": 48000,
+      "channels": 1,
+      "source_url": "https://freesound.org/people/Nox_Sound/sounds/790018/",
+      "creator": "Nox_Sound",
+      "license": "CC0-1.0",
+      "source_pack": "freesound_mechanical",
+      "acquired": "2026-09-17T18:09:48.447055+00:00",
+      "notes": "Freesound #790018: Foley_Object_Clock_Old_Ring_Stereo. HQ MP3 preview, converted to WAV.",
+      "model_input": false,
+      "preparation_gain": 0.8,
+      "derivative": "workspace/sc-campaign/sources/mechanical_790018.wav",
+      "license_verified": "Admitted corpus record plus current creator profile declaring all recordings CC0; specific page unavailable in web tool"
+    }
+  ],
+  "hrtf": {
+    "id": "hutubs_pp1_measured",
+    "license": "CC-BY-4.0",
+    "model_input": false,
+    "creator": "Fabian Brinkmann, Manoj Dinakaran, Robert Pelzer, Jan Joschka Wohlgemuth, Fabian Seipel, Daniel Voss, Peter Grosche, Stefan Weinzierl",
+    "source_url": "https://doi.org/10.14279/depositonce-8487",
+    "download": "https://sofacoustics.org/data/database/hutubs/pp1_HRIRs_measured.sofa",
+    "original_rate": 44100,
+    "rate": 48000,
+    "transform": "resample_poly 160/147; no individual kernel normalization",
+    "coordinate_system": "azimuth positive left, elevation positive up; receiver order L,R",
+    "mapping": [
+      {
+        "requested": [
+          45,
+          30
+        ],
+        "measured": [
+          50.0,
+          30.0,
+          1.47
+        ],
+        "index": 99,
+        "frames": 279
+      },
+      {
+        "requested": [
+          135,
+          30
+        ],
+        "measured": [
+          130.0,
+          30.0,
+          1.47
+        ],
+        "index": 107,
+        "frames": 279
+      },
+      {
+        "requested": [
+          225,
+          30
+        ],
+        "measured": [
+          220.0,
+          30.0,
+          1.47
+        ],
+        "index": 116,
+        "frames": 279
+      },
+      {
+        "requested": [
+          315,
+          30
+        ],
+        "measured": [
+          310.0,
+          30.0,
+          1.47
+        ],
+        "index": 125,
+        "frames": 279
+      },
+      {
+        "requested": [
+          45,
+          -30
+        ],
+        "measured": [
+          50.0,
+          -30.0,
+          1.47
+        ],
+        "index": 315,
+        "frames": 279
+      },
+      {
+        "requested": [
+          135,
+          -30
+        ],
+        "measured": [
+          130.0,
+          -30.0,
+          1.47
+        ],
+        "index": 323,
+        "frames": 279
+      },
+      {
+        "requested": [
+          225,
+          -30
+        ],
+        "measured": [
+          220.0,
+          -30.0,
+          1.47
+        ],
+        "index": 332,
+        "frames": 279
+      },
+      {
+        "requested": [
+          315,
+          -30
+        ],
+        "measured": [
+          310.0,
+          -30.0,
+          1.47
+        ],
+        "index": 341,
+        "frames": 279
+      }
+    ]
+  },
+  "development_sources": [
+    {
+      "id": "crowd_260124",
+      "filename": "workspace/corpus/crowd/crowd_260124.wav",
+      "category": "crowd",
+      "tags": [
+        "couple",
+        "murmur",
+        "walla",
+        "crowd",
+        "small",
+        "conversation",
+        "indoor",
+        "adult",
+        "chatter",
+        "group",
+        "hushed"
+      ],
+      "duration": 19.71,
+      "sample_rate": 48000,
+      "channels": 1,
+      "source_url": "https://freesound.org/people/SpliceSound/sounds/260124/",
+      "creator": "SpliceSound",
+      "license": "CC0-1.0",
+      "source_pack": "freesound_crowd",
+      "acquired": "2026-09-17T17:43:19.093240+00:00",
+      "notes": "Freesound #260124: Indoor adult murmur, couple.wav. HQ MP3 preview, converted to WAV.",
+      "model_input": false,
+      "preparation_gain": 10.0,
+      "derivative": "workspace/sc-campaign/sources/crowd_260124.wav"
+    },
+    {
+      "id": "electrical_724703",
+      "filename": "workspace/corpus/electrical/electrical_724703.wav",
+      "category": "electrical",
+      "tags": [
+        "electronic",
+        "am",
+        "static",
+        "interference",
+        "lo_fi",
+        "grimy",
+        "industrial",
+        "harsh",
+        "digital",
+        "grunge",
+        "amradio"
+      ],
+      "duration": 13.36,
+      "sample_rate": 48000,
+      "channels": 1,
+      "source_url": "https://freesound.org/people/9voltplasma/sounds/724703/",
+      "creator": "9voltplasma",
+      "license": "CC0-1.0",
+      "source_pack": "freesound_electrical",
+      "acquired": "2026-09-17T18:12:59.332773+00:00",
+      "notes": "Freesound #724703: Just Regular Radio Static - Industrial SFX. HQ MP3 preview, converted to WAV.",
+      "model_input": false,
+      "preparation_gain": 0.5,
+      "derivative": "workspace/sc-campaign/sources/electrical_724703.wav"
+    }
+  ],
+  "polish_sources": [
+    {
+      "id": "chain_571421",
+      "filename": "workspace/corpus/chain/chain_571421.wav",
+      "category": "chain",
+      "tags": [
+        "motion",
+        "rattle",
+        "shake",
+        "chainlink",
+        "rattling",
+        "chain",
+        "metallic",
+        "metal",
+        "chain_link",
+        "clinking"
+      ],
+      "duration": 6.28,
+      "sample_rate": 48000,
+      "channels": 1,
+      "source_url": "https://freesound.org/people/FartMuffin/sounds/571421/",
+      "creator": "FartMuffin",
+      "license": "CC0-1.0",
+      "source_pack": "freesound_chain",
+      "acquired": "2026-09-17T17:50:17.686545+00:00",
+      "notes": "Freesound #571421: shaking chain link fence vibration.mp3. HQ MP3 preview, converted to WAV.",
+      "model_input": false,
+      "preparation_gain": 1.0,
+      "derivative": "workspace/sc-campaign/sources-polish/chain_571421.wav",
+      "note": "Existing admitted HQ-preview mono corpus; fixed gain only, no synthesis."
+    },
+    {
+      "id": "drain_452311",
+      "filename": "workspace/corpus/drain/drain_452311.wav",
+      "category": "drain",
+      "tags": [
+        "water",
+        "drain",
+        "pipe",
+        "from",
+        "sink",
+        "metal",
+        "large",
+        "underneath",
+        "gurgle"
+      ],
+      "duration": 57.39,
+      "sample_rate": 48000,
+      "channels": 1,
+      "source_url": "https://freesound.org/people/kyles/sounds/452311/",
+      "creator": "kyles",
+      "license": "CC0-1.0",
+      "source_pack": "freesound_drain",
+      "acquired": "2026-09-17T18:17:02.650741+00:00",
+      "notes": "Freesound #452311: water drain from large metal sink gurgle pipe from underneath.flac. HQ MP3 preview, converted to WAV.",
+      "model_input": false,
+      "preparation_gain": 1.5,
+      "derivative": "workspace/sc-campaign/sources-polish/drain_452311.wav",
+      "note": "Existing admitted HQ-preview mono corpus; fixed gain only, no synthesis."
+    },
+    {
+      "id": "mechanical_698991",
+      "filename": "workspace/corpus/mechanical/mechanical_698991.wav",
+      "category": "mechanical",
+      "tags": [
+        "mechanical",
+        "clock",
+        "gear",
+        "gears",
+        "clockwork",
+        "cogs",
+        "mechanism",
+        "whirr",
+        "motor"
+      ],
+      "duration": 47.06,
+      "sample_rate": 48000,
+      "channels": 1,
+      "source_url": "https://freesound.org/people/robindouglasjohnson/sounds/698991/",
+      "creator": "robindouglasjohnson",
+      "license": "CC0-1.0",
+      "source_pack": "freesound_mechanical",
+      "acquired": "2026-09-17T18:10:03.515846+00:00",
+      "notes": "Freesound #698991: Clockwork motor. HQ MP3 preview, converted to WAV.",
+      "model_input": false,
+      "preparation_gain": 0.8,
+      "derivative": "workspace/sc-campaign/sources-polish/mechanical_698991.wav",
+      "note": "Existing admitted HQ-preview mono corpus; fixed gain only, no synthesis."
+    }
+  ],
+  "historical_self_sources": [
+    {
+      "id": "relay-capacitor",
+      "license": "SELF",
+      "model_input": false,
+      "description": "Seeded finite native PinkNoise contacts and short plucked discharges; no sampled voice or Rack stems"
+    }
+  ],
+  "polish_note": "Final polish has no PinkNoise/Pluck contacts. Existing whisper and clock sources plus three admitted recorded materials; HRTF mapping unchanged."
+}

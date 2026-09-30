@@ -1,0 +1,27 @@
+{
+  "id": "mechanical_315753",
+  "filename": "workspace/corpus/mechanical/mechanical_315753.wav",
+  "category": "mechanical",
+  "tags": [
+    "mechanical",
+    "clock",
+    "gear",
+    "gears",
+    "machine",
+    "metal",
+    "industrial",
+    "grinding",
+    "mechanism",
+    "motor"
+  ],
+  "duration": 9.56,
+  "sample_rate": 48000,
+  "channels": 1,
+  "source_url": "https://freesound.org/people/Vurca/sounds/315753/",
+  "creator": "Vurca",
+  "license": "CC0-1.0",
+  "source_pack": "freesound_mechanical",
+  "acquired": "2026-09-17T18:09:43.563258+00:00",
+  "notes": "Freesound #315753: Running Gear. HQ MP3 preview, converted to WAV.",
+  "model_input": false
+}

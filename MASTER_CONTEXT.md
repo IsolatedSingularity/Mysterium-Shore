@@ -4,32 +4,46 @@ Mysterium Shore is a small Godot 4.7.1 coastal horror walk using GL Compatibilit
 Read `AGENTS.md`, then this guide. `README.md` has the full directory map and run
 commands; this file tells you where to look for a particular change.
 
+The machine-readable category/owner/test index is `PROJECT_MAP.json`.
+Read `docs/ARCHITECTURE.md` for cross-system contracts and `src/core/experience.gd`
+for authored timing, scale and route settings.
+
 ## Current direction
 
 - 480x270 nearest/integer presentation, cold moonlit rain and dense low sea fog.
   Keep nearby footing, the fence and shore access readable.
 - Preserve the conifer clusters and the excavated chasm, including the continuous
-  112-metre gallery and return route. Its deepest sump uses planar rock mapping.
-- The lighthouse is deliberately impossible: 84 km tall, about 57 km offshore,
-  with weathered off-white/red bands and a proportioned rigid lantern.
-  The lower 38% stays straight; the upper body bows smoothly to 102 degrees.
-  A 24-degree offset in the bend plane keeps the curve readable in projection.
+  112-metre gallery and return route. Its rock uses continuous triplanar scanned texture mapping.
+- The lighthouse is deliberately impossible: 286 km nominal model, about 263 km offshore,
+  with weathered off-white/red bands and a 50% taller rigid lantern above a broken reef.
+  The lower 16% stays straight; the upper body bows smoothly to 150 degrees.
+  The bend plane follows the player; the wider lantern looms nearly overhead.
   These are artistic world units. Ocean geometry does not extend to the tower.
-- Warm-white normal beam; red during the watching approach. Long gradual fade.
+- Warm-white normal beam; red during the watching approach and camera-locked at full attention. Long gradual fade.
 - Walk through the guardrail opening near road z=28. Green signal at (-26,28);
-  amber signal in the weathered Morrow motor launch at (-48,40). E takes a nearby
-  signal while looking toward it. Space supplies faster surface swim strokes.
-- Signals are session-local. Two are implemented; a future third and its payoff
-  are intentionally undecided. There is no underwater exploration or boat driving.
-- Water tension rises to a fixed gain cap over eight seconds and fades out quickly
-  on exit. A 49-second SuperCollider performance combines pressure and belches.
-  The established distant civil-defence siren remains. No Vital or Surge is used.
+  amber signal in the lit Morrow motor launch at (-74,54). E takes a nearby
+  signal while looking toward it. Space jumps on land; hold to rise in water, release to sink.
+- Three signals are session-local. The 25.6 m ritual fork is embedded in bedrock
+  in the continuous chamber floor beyond a raised causeway. Its low binding accepts E.
+  Release starts a hush, rising water, approaching crown,
+  alarms and shake, then spawn recovery after 42 seconds with a persistent red beacon and twelve distant towers.
+  `systems/shore_ritual.gd` owns this sequence and reset; it never forces camera aim.
+  The hill witness and trembling boat passenger are separate non-attacking encounters.
+  There is no drowning timer or boat driving.
+- Four selected Horror Audio stereo pieces replace the previous water/watch/chasm
+  layers. `src/audio/context_score.gd` uses 1.6-second crossfades, resumable playheads
+  and an 18-second repeat gap. Counterweight starts at 6 seconds. Environment
+  levels remain audible under the score. The ambience director owns mix arbitration.
+  Mapping/provenance is in `assets/audio/score/`; rain/surf/siren/foley remain.
+- R is a development return-to-spawn shortcut; it resets motion, water state,
+  attention, score and any recovery fade while retaining session pickups.
 - Fog integrates moving three-dimensional banks through empty air and surfaces.
   Standard environment fog and the old chasm material haze are disabled. Footing
-  stays readable; deep-shaft dust uses sparse particles and much lower extinction.
+  stays readable; density is 25% below the prior bank shader settings. Deep-shaft
+  dust uses sparse particles and much lower extinction.
 - The chamber widens below the unchanged mouth. Sixteen stair flights and level
   landings share welded collision support; guards protect both gallery edges.
-  Rusted containment and a red tidal basin sit beside the 112-metre endpoint.
+  Rusted steel treads, continuous rails and wall brackets follow the route. A red sea at -114.5 m spans the chamber above a shallow bedrock floor and stone causeway, with swimming and a ramp back to the 112-metre endpoint.
 - Footsteps use four field-recorded variations per surface, with contact-based
   selection and chasm reverb. Retain CC-BY credits in THIRD_PARTY_NOTICES.md.
 - A sewer/flowing drainage was an example of environmental coherence, not an
@@ -45,13 +59,14 @@ commands; this file tells you where to look for a particular change.
 | Fog and rain impacts | `src/systems/weather_director.gd` | `shaders/effects/coastal_fog.gdshader`, `rain_strike.gdshader`, `rain_impact.gdshader` |
 | Sea, moon reflection | `src/world/sea_state.gd`, `src/world/ocean_system.gd` | `shaders/environment/water.gdshader` |
 | Motor launch | `src/world/motor_launch.gd` | `shaders/environment/boat.gdshader`, `tools/assets/generate_boat_texture.py` |
+| Encounters and finale | `src/systems/shore_ritual.gd` | `src/world/forest_witness.gd`, `src/world/boat_passenger.gd`, `tests/integration/polish_sequence_test.gd` |
 | Swimming and pickups | `src/player/player_controller.gd`, `src/systems/shore_exploration.gd` | `src/world/ocean_system.gd`, `src/world/maritime_relics.gd` |
 | Terrain and road | `src/world/world_geometry.gd`, `src/world/terrain_builder.gd` | `shaders/environment/ps1_surface.gdshader`, `shore_ground.gdshader` |
 | Forest, cars, lamps | `src/world/prop_field.gd` | `shaders/environment/foliage.gdshader`, `authored_prop.gdshader` |
 | Chasm geometry/materials | `src/world/abyss_system.gd` | `src/world/descent_route.gd`, `shaders/environment/abyss_ground.gdshader` |
 | Existing ambient audio | `src/audio/ambience_director.gd` | `assets/audio/README.md` |
 | Authored sound/footsteps | `tools/assets/horror_sound_design.scd`, `src/audio/surface_footsteps.gd` | `tools/assets/prepare_horror_audio.py`, `tests/integration/horror_audio_test.gd` |
-| Red basin and relics | `src/world/chasm_basin.gd`, `src/world/maritime_relics.gd` | `shaders/environment/red_tide.gdshader` |
+| Red basin and relics | `src/world/chasm_basin.gd`, `src/world/red_sea_state.gd` | `shaders/environment/red_tide.gdshader` |
 | Shared approach state | `src/systems/chasm_progression.gd` | `src/world/shore_world.gd` |
 
 ## Connections to preserve
@@ -59,7 +74,8 @@ commands; this file tells you where to look for a particular change.
 - Lighthouse CPU and shader curves must agree; CPU positions carry the beam.
 - `sea_state.gd` wave coefficients and ocean physics clock also drive shader
   displacement, swimming and four-point boat flotation. Do not add a separate bob.
-- Terrain height is shared by mesh construction, tree placement and chasm joins.
+- Terrain mesh triangles feed `ground_surface.gd`; roots and timber trail use exact
+  barycentric samples. The analytical profile defines vertices and chasm joins.
   Analytical background-rain clipping also contains its inland height expression.
 - Nearby rain and splashes share a hit point and timestamp; deep galleries suppress
   rain and lens droplets. Low fog fades out below the galleries and above the sea.
@@ -82,9 +98,10 @@ accelerates deterministic controller tests; omit it for audio and performance.
 - `horror_visual_test.gd` captures fog, rear road, relics, both vehicle ends,
   synchronized lighthouse/storm, stairs, basin and shaft scale. Descent tests
   accept `-- --lane=1.1` / `-- --lane=-1.1` for both sides of the walkway.
-- `horror_audio_test.gd` records 60 seconds of swimming across the sound loop,
+- `horror_audio_test.gd` records 60 seconds of swimming across a full score piece,
   exit, chasm ambience, metal footsteps and distinct pickup resonances.
-- `audio_mix_test.gd`: actual post-limiter siren/rain/water/pickup mix. Its WAV is
+- `audio_mix_test.gd`: all four resumed pieces through their original tails, isolated score,
+  environmental stem and post-limiter mix. Its WAV is
   for headphone review; sample peak alone does not establish subjective quality.
 - `--performance-test`: 240 warmup frames, 1440 samples, 60 fps minimum/144 target.
 
@@ -94,3 +111,28 @@ shader-cache write warnings can occur; script/shader errors must be resolved.
 
 Technique references: [Godot depth reconstruction](https://docs.godotengine.org/en/latest/tutorials/shaders/advanced_postprocessing.html)
 and [GPU Gems wave superposition](https://developer.nvidia.com/gpugems/gpugems/part-i-natural-effects/chapter-1-effective-water-simulation-physical-models).
+
+September refinement acceptance also includes `red_sea_test.gd` (real ramp
+entry/return, flotation, fall interception and physical R input) and
+`attention_tracking_test.gd` (real sprint approach/strafe, moving camera aim,
+and optional rendered bow sequence). Audio tests must run without fixed FPS.
+
+Second refinement: `dive_relic_test.gd` covers real jump/dive/rise/E pickup,
+response-once and reset. `second_visual_test.gd` renders 14 views; see
+`docs/SECOND_REFINEMENT_QA_2026_09_29.md` for this patch, references and evidence.
+
+Earlier polish: `docs/POLISH_QA_2026_09_29.md`. F8 toggles 270p/360p; 2× MSAA
+supports foliage coverage. The icon shortcut targets the BAT. New mono motifs
+have an offline generator and provenance under `assets/audio/maritime/polish/`.
+`polish_contracts_test.gd` checks six real surface contacts, exposure rain and F8;
+`polish_audio_test.gd` records the finale and passenger panning in real time.
+
+Current coherence refinement: `docs/COHERENCE_QA_2026_09_29.md`.
+`hill_route_test.gd` walks from actual spawn to the witness and back.
+`ritual_journey_test.gd` walks from actual spawn down the complete gallery and
+causeway, releases the relic, verifies 24 m flood transport and recovery; use
+`-- --cancel-at=1` / `10` / `24` / `37` to test cancellation phases.
+`refinement_geometry_test.gd` checks rear jump-spam, inland containment and roots.
+Use real time, with a 60 fps ceiling and `--audio-driver WASAPI`, for audio
+recordings; never fixed FPS. The tests silence output after the recorder.
+`motion_capture_test.gd` saves four 4-second temporal renderer probes.

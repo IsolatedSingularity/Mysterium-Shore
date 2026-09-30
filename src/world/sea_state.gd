@@ -1,10 +1,10 @@
 class_name ShoreSeaState
 extends RefCounted
 
-## The same four wave components are supplied to the water shader. Boat, swimmer
+## The same six wave components are supplied to the water shader. Boat, swimmer
 ## and rain sample this clock/height, rather than running separate bob animations.
 const LEVEL := -3.72
-const WAVES := [Vector4(0.145,0.047,0.32,0.0), Vector4(0.064,-0.113,0.18,1.7), Vector4(-0.211,0.079,0.08,3.1), Vector4(0.337,0.153,0.035,0.8)]
+const WAVES := [Vector4(0.105,0.036,0.62,0.0),Vector4(0.047,-0.092,0.32,1.7),Vector4(-0.211,0.079,0.16,3.1),Vector4(0.337,0.153,0.085,0.8),Vector4(-0.63,0.41,0.042,2.2),Vector4(0.91,0.57,0.024,4.3)]
 
 static func height(at: Vector3, clock: float, wind: float) -> float:
 	var road := sin(at.z*0.031)*4.3+sin(at.z*0.078+0.6)*1.15
@@ -13,9 +13,12 @@ static func height(at: Vector3, clock: float, wind: float) -> float:
 	var value := LEVEL
 	for wave in WAVES:
 		var speed := sqrt(9.81*Vector2(wave.x,wave.y).length())
-		value += sin(at.x*wave.x+at.z*wave.y-clock*speed+wave.w)*wave.z*gain
+		var phase: float = at.x*wave.x+at.z*wave.y-clock*speed+wave.w
+		value += (sin(phase)+0.16*sin(phase*2.0))*wave.z*gain
 	return value
 
 static func contains(at: Vector3) -> bool:
-	# Match the rendered sea and its dry shaft exclusion; altitude is irrelevant.
-	return at.x < -10.0 and at.x > -620.0 and absf(at.z-60.0)<620.0 and Vector2(at.x,at.z-196.0).length()>60.0
+	# The excavation widens UNDER the surrounding ocean. Water occupies the
+	# seaward volume, not every point below its surface in the ocean's XZ bounds.
+	var shaft_radius := lerpf(60.0,112.0,smoothstep(0.0,90.0,-at.y))
+	return at.x < -10.0 and at.x > -620.0 and absf(at.z-60.0)<620.0 and Vector2(at.x,at.z-196.0).length()>shaft_radius

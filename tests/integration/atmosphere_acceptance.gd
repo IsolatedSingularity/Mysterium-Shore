@@ -46,7 +46,7 @@ func _run() -> void:
 			var hit := space.intersect_ray(query)
 			_check(not hit.is_empty(), "missing shoulder/cliff collision %.1f/%.1f" % [z, offset])
 	var throat_hit := space.intersect_ray(PhysicsRayQueryParameters3D.create(Vector3(0,5,196),Vector3(0,-320,196)))
-	_check(not throat_hit.is_empty() and throat_hit.position.y < -300.0,"shaft contains a hidden floor above the sump")
+	_check(not throat_hit.is_empty() and throat_hit.position.y > -119.0 and throat_hit.position.y < -113.0 and "ChamberBedrockFloor" in str(throat_hit.collider.get_path()),"shaft must meet the visible chamber-wide bedrock floor")
 	var ocean := world.find_child("ColdSea", true, false) as MeshInstance3D
 	var vertices: PackedVector3Array = ocean.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
 	for v in vertices:
@@ -68,7 +68,10 @@ func _run() -> void:
 	_check(player.position.z > 142.0 and player.position.y < -1.0, "controller cannot step into open abyss")
 	for _frame in 420:
 		await physics_frame
-	_check(player.position.z < 0.0 and player.position.y > 0.6, "abyss fall did not reset onto road")
+	_check(player.is_in_red_water and player.position.y < -113.0, "abyss fall did not reach swimmable red sea")
+	game._debug_respawn()
+	for _frame in 30: await physics_frame
+	_check(player.position.z < 0.0 and player.position.y > 0.6, "debug reset did not reach road")
 	player.set_physics_process(false)
 	# Deterministic images at actual standing eye height; graphical execution only.
 	if DisplayServer.get_name() != "headless":
@@ -84,9 +87,8 @@ func _run() -> void:
 			var beacon := lighthouse.get_node("LighthouseBeaconPivot") as Node3D
 			_check(beacon.position.distance_to(lighthouse._curve_point(ShoreLighthouse.CROWN_T)) < 0.01, "beacon detached from crown")
 			if float(spec[1]) >= 1.0:
-				var before := -beacon.global_basis.z
 				for _frame in 180: await process_frame
-				_check(before.distance_to(-beacon.global_basis.z)>0.02, "beacon does not scan")
+				_check((-beacon.global_basis.z).dot((lighthouse._watcher_position-beacon.global_position).normalized())>0.9999, "watch beam misses player")
 				_check((-beacon.global_basis.z).y<0.0,"bowed beacon scans into sky")
 			await RenderingServer.frame_post_draw
 			var output := OUTPUT_DIR.path_join("acceptance-watch-%d.png" % int(spec[0]))

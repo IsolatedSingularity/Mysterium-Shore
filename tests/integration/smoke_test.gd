@@ -48,8 +48,9 @@ func _run() -> void:
 		return
 	for abyss_mesh_node in abyss.find_children("*", "MeshInstance3D", true, false):
 		var abyss_mesh := (abyss_mesh_node as MeshInstance3D).mesh
-		var is_basin_water: bool = abyss_mesh_node.name=="RedWater" and abyss_mesh_node.get_parent().name=="ContainmentFloor"
-		if (abyss_mesh is PlaneMesh or abyss_mesh is QuadMesh) and not is_basin_water and not String(abyss_mesh_node.name).begins_with("FractureDepthMist_"):
+		var is_basin_water: bool = abyss_mesh_node.name=="RedWater" and abyss_mesh_node.get_parent().name=="RedTidalBasin"
+		var is_relic_halo: bool = abyss_mesh_node.name=="SignalHalo" and abyss_mesh_node.get_parent().name=="RedSignal" and abyss_mesh is QuadMesh and abyss_mesh.size==Vector2(1.35,1.35)
+		if (abyss_mesh is PlaneMesh or abyss_mesh is QuadMesh) and not is_basin_water and not is_relic_halo and not String(abyss_mesh_node.name).begins_with("FractureDepthMist_"):
 			_fail("abyss still contains a presentation plane: " + abyss_mesh_node.name)
 			return
 	var nature_instances := 0
@@ -74,12 +75,12 @@ func _run() -> void:
 		_fail("rain is still using rectangular material streaks")
 		return
 	var camera := player.find_child("FirstPersonCamera", true, false) as Camera3D
-	if camera == null or camera.far < 150000.0 or camera.far > 200000.0:
+	if camera == null or camera.far < 220000.0 or camera.far > 260000.0:
 		_fail("camera range cannot frame the distant lighthouse")
 		return
 	world.update_abyss_watch(1.0, player.global_position)
 	var lighthouse := world.find_child("LighthouseLandmark", true, false)
-	if lighthouse == null or float(lighthouse.get_watch_angle_degrees()) < 65.0 or float(lighthouse.get_watch_angle_degrees()) > 125.0:
+	if lighthouse == null or absf(float(lighthouse.get_watch_angle_degrees())-150.0)>0.2:
 		_fail("lighthouse crown has an inverted or missing natural bow")
 		return
 	var tower := lighthouse.find_child("ColossalLighthouseTower", true, false)

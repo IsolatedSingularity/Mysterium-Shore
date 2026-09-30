@@ -25,6 +25,8 @@ func _process(delta: float) -> void:
 	if _player == null:
 		return
 	var target := smoothstep(APPROACH_START_Z, FULL_EFFECT_Z, _player.global_position.z)
+	if Vector2(_player.position.x,_player.position.z-196.0).length()<112.0:
+		target=maxf(target,smoothstep(6.0,25.0,-_player.position.y))
 	var response := 1.0 - exp(-delta * (0.72 if target > _influence else 0.46))
 	_influence = lerpf(_influence, target, response)
 	_distribute_influence()
@@ -41,7 +43,7 @@ func _distribute_influence() -> void:
 	if _world != null and _world.has_method("update_chasm_influence"):
 		_world.update_chasm_influence(_influence)
 	if _world != null and _world.has_method("update_abyss_watch"):
-		_world.update_abyss_watch(_influence, _player.global_position)
+		_world.update_abyss_watch(_influence, (_player.get_node("FirstPersonCamera") as Node3D).global_position)
 	if _ambience != null and _ambience.has_method("update_chasm_influence"):
 		_ambience.update_chasm_influence(_influence)
 	if _player.has_method("set_abyss_influence"):

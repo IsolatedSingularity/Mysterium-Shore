@@ -5,6 +5,8 @@ extends CharacterBody3D
 ## Features kinematic inertia, smoothed head bobbing, surface-specific recorded footsteps,
 ## and unified InputMap actions with physical keycode fallback.
 
+signal debug_respawn_requested
+
 const WALK_SPEED: float = 4.15
 const SPRINT_SPEED: float = 6.20
 const MOUSE_SENSITIVITY: float = 0.0022
@@ -21,8 +23,15 @@ var _step_cooldown: float = 0.0
 var _abyss_influence: float = 0.0
 var _environment_clock: float = 0.0
 var _ocean: ShoreOcean
+var underwater_depth := 0.0
+var attention_pulse := 0.0
+var _attention_armed := true
 var is_in_water := false
 var is_swimming := false
+var is_in_red_water := false
+var ritual_shake := 0.0
+var forced_upflow := 0.0
+var wet_seconds := 0.0
 
 var _camera: Camera3D
 var _footstep_player: AudioStreamPlayer
@@ -67,7 +76,7 @@ func _setup_camera() -> void:
 	_camera.position.y = CAMERA_EYE_HEIGHT
 	_camera.fov = 69.0
 	_camera.near = 0.16
-	_camera.far = 180000.0
+	_camera.far = 240000.0
 	_camera.current = true
 	add_child(_camera)
 
@@ -85,8 +94,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		rotation.y -= motion.relative.x * MOUSE_SENSITIVITY
 		_camera_pitch = clampf(_camera_pitch - motion.relative.y * MOUSE_SENSITIVITY, -PITCH_LIMIT, PITCH_LIMIT)
 		_camera.rotation.x = _camera_pitch
+	elif event is InputEventKey and event.is_pressed() and not event.is_echo() and event.physical_keycode == KEY_R:
+		debug_respawn_requested.emit()
 	elif event is InputEventKey and event.is_pressed() and not event.is_echo() and event.keycode == KEY_F11:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN else DisplayServer.WINDOW_MODE_FULLSCREEN)
+	elif event is InputEventKey and event.is_pressed() and not event.is_echo() and event.keycode == KEY_F8:
+		get_window().content_scale_size=Vector2i(640,360) if get_window().content_scale_size.x==480 else Vector2i(480,270)
 	elif event.is_action_pressed("toggle_cursor") or (event is InputEventKey and event.is_pressed() and event.keycode == KEY_ESCAPE):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	elif event is InputEventMouseButton and event.is_pressed():
@@ -97,40 +110,52 @@ func _physics_process(delta: float) -> void:
 	var input_vector := _get_movement_input()
 	var move_direction := (transform.basis * Vector3(input_vector.x, 0.0, input_vector.y)).normalized()
 	var is_sprinting := Input.is_action_pressed("sprint") or Input.is_physical_key_pressed(KEY_SHIFT)
-	var sea_y := _ocean.surface_height(global_position)
-	var offshore := _ocean.contains_water(global_position)
-	is_in_water = offshore and global_position.y-0.72<sea_y and global_position.y>sea_y-4.0
-	is_swimming = is_in_water and global_position.y<sea_y+0.18
+	var in_red_region := ShoreRedSeaState.contains(global_position)
+	var sea_y := ShoreRedSeaState.height(global_position,_ocean._clock) if in_red_region else _ocean.surface_height(global_position)
+	var offshore := in_red_region or _ocean.contains_water(global_position)
+	is_in_water = offshore and global_position.y-0.72<sea_y
+	is_swimming = is_in_water and global_position.y<sea_y+(0.24 if is_swimming else 0.12)
+	is_in_red_water = is_in_water and in_red_region
 	var stroke := Input.is_action_pressed("swim")
 	var target_speed := SPRINT_SPEED if is_sprinting else WALK_SPEED
 	if is_swimming: target_speed=3.6 if stroke else 2.45
 	elif is_in_water: target_speed*=0.72
 	
 	var current := Vector3.ZERO
-	if is_swimming:
+	if is_swimming and not in_red_region:
 		# Beyond the launch, a gradual shoreward current contains the swim area
 		# well inside the finite ocean mesh, without an invisible offshore wall.
 		current.x = smoothstep(95.0,145.0,-global_position.x)*4.8
 		current.z = -signf(global_position.z-60.0)*smoothstep(250.0,330.0,absf(global_position.z-60.0))*4.8
+		# The storm-broken rear headland also drives a visible coastal return flow.
+		current.z+=smoothstep(52.0,78.0,-global_position.z)*6.0
 	velocity.x = move_toward(velocity.x, move_direction.x * target_speed+current.x, delta * ACCELERATION)
 	velocity.z = move_toward(velocity.z, move_direction.z * target_speed+current.z, delta * ACCELERATION)
 	
 	if is_swimming:
-		# Passive flotation keeps the view above water; space supplies swim strokes.
-		velocity.y = clampf((sea_y-0.12-global_position.y)*7.0,-2.8,2.8)
+		# Hold to surface; releasing sinks slowly, even without horizontal input.
+		var rise := minf(2.6,(sea_y-0.12-global_position.y)*7.0) if stroke else -0.65
+		if in_red_region and forced_upflow>0.0:
+			rise=maxf(rise,minf(forced_upflow,(sea_y-0.1-global_position.y)*7.0))
+		# Water entry dissipates a long fall before applying swim acceleration.
+		velocity.y = move_toward(clampf(velocity.y,-3.0,3.0),rise,delta*5.5)
 	elif not is_on_floor():
 		velocity.y -= GRAVITY * delta
 	else:
 		# Floor snap supplies adhesion. A forced downward velocity can make
 		# move_and_slide cancel a slow horizontal start on a level stair landing.
-		velocity.y = 0.0
+		velocity.y = 5.8 if Input.is_action_just_pressed("swim") else 0.0
 		
 	move_and_slide()
-	_update_head_bob(delta, input_vector.length(), target_speed)
+	var target_depth := maxf(0.0,sea_y-_camera.global_position.y) if is_in_water else 0.0
+	underwater_depth=lerpf(underwater_depth,target_depth,1.0-exp(-delta*12.0))
+	if underwater_depth<0.005: underwater_depth=0.0
+	wet_seconds=12.0 if is_in_water else maxf(0.0,wet_seconds-delta)
+	attention_pulse = maxf(0.0,attention_pulse-delta/3.2)
+	_update_head_bob(delta, minf(input_vector.length(),get_real_velocity().length()), target_speed)
 	
 	if global_position.y < RESPAWN_FALL_Y:
-		global_position = _spawn_position
-		velocity = Vector3.ZERO
+		get_parent()._on_abyss_fall(self)
 
 func _get_movement_input() -> Vector2:
 	if InputMap.has_action("move_left") and InputMap.has_action("move_right") and InputMap.has_action("move_forward") and InputMap.has_action("move_back"):
@@ -147,7 +172,11 @@ func _update_head_bob(delta: float, input_magnitude: float, current_speed: float
 	_step_cooldown = maxf(0.0, _step_cooldown - delta)
 	var pressure_sway := sin(_environment_clock * 0.67) * 0.0035 * _abyss_influence
 	pressure_sway += sin(_environment_clock * 1.13 + 0.8) * 0.0015 * _abyss_influence
-	_camera.rotation.z = pressure_sway
+	_camera.rotation.z = pressure_sway + sin(_environment_clock*31.0)*0.009*attention_pulse
+	_camera.rotation.x = _camera_pitch + sin(_environment_clock*23.7)*0.006*attention_pulse
+	# Bounded non-periodic tremor. Mouse control remains live throughout the rise.
+	_camera.rotation.x+=(sin(_environment_clock*19.3)+sin(_environment_clock*31.7)*0.4)*0.018*ritual_shake
+	_camera.rotation.z+=(sin(_environment_clock*17.1)+sin(_environment_clock*27.3)*0.3)*0.022*ritual_shake
 	var pressure_lift := sin(_environment_clock * 0.41) * 0.006 * _abyss_influence
 	
 	if input_magnitude > 0.1 and is_on_floor() and not is_swimming:
@@ -157,7 +186,7 @@ func _update_head_bob(delta: float, input_magnitude: float, current_speed: float
 		
 		if _step_cooldown <= 0.0:
 			_last_surface=_surface_steps.choose(self)
-			_footstep_player.stream=_surface_steps.next(_last_surface)
+			_footstep_player.stream=_surface_steps.next("water" if wet_seconds>0.0 and fmod(_bob_phase,3.0)<1.0 else _last_surface)
 			_footstep_player.pitch_scale = randf_range(0.94, 1.05)
 			_footstep_player.volume_db = randf_range(-18.0, -15.5)
 			_footstep_player.bus="ChasmFoley" if global_position.y < -6.0 else "Hollow"
@@ -169,5 +198,27 @@ func _update_head_bob(delta: float, input_magnitude: float, current_speed: float
 
 func set_abyss_influence(influence: float) -> void:
 	_abyss_influence = clampf(influence, 0.0, 1.0)
+	if influence<0.55: _attention_armed=true
+	if influence>0.82 and _attention_armed:
+		attention_pulse=1.0
+		_attention_armed=false
 	if _camera != null:
 		_camera.fov = lerpf(69.0, 55.0, smoothstep(0.72, 1.0, _abyss_influence))
+
+func reset_to_spawn() -> void:
+	global_position = _spawn_position
+	rotation = Vector3(0,PI,0)
+	velocity = Vector3.ZERO
+	underwater_depth=0.0
+	attention_pulse=0.0
+	ritual_shake=0.0
+	forced_upflow=0.0
+	_attention_armed=true
+	is_in_water = false
+	is_swimming = false
+	is_in_red_water = false
+	_camera_pitch = -0.04
+	_camera.rotation = Vector3(_camera_pitch,0,0)
+	_camera.position = Vector3(0,CAMERA_EYE_HEIGHT,0)
+	_bob_phase = 0.0
+	_step_cooldown = 0.0

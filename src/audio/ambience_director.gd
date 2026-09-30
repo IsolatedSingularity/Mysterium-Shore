@@ -22,18 +22,31 @@ var _alarm_age := -1.0
 var _alarm_armed := true
 var _alarm_count := 0
 var _shelter := 0.0
-var _chasm_score: AudioStreamPlayer
-var _watch_bass: AudioStreamPlayer
+var _bed_gain: AudioEffectAmplify
+var _score: Node
+var _water_filter: AudioEffectLowPassFilter
+var _underwater: AudioStreamPlayer
+var _warning_until := 0.0
+var _ritual_age := -1.0
+var _hill_hush := -1.0
+var _hill_noticed := false
+var _aftermath_age := 0.0
+var _aftermath_answered := false
 
 func _ready() -> void:
 	_build_buses()
 	_rain = _global("ForegroundRain", RAIN_PATH, -10.0, "Rain")
+	_underwater = _global("SubmergedBubbles","res://assets/audio/maritime/ritual/underwater.wav",-70.0,"WaterBody")
 	_wind = _global("CoastalWind", "res://assets/audio/ambience/wind.ogg", -24.0, "Wind")
 	_surf = _spatial("ShoreWash", "res://assets/audio/ambience/shore.mp3", Vector3(-30,-3,25), -13.0, 70.0, "Shore", true)
+	# Preserve spatial falloff without amplifying a swimmer's nearby wash above
+	# the weather bed's headroom (unit_size otherwise boosts close listeners).
+	_surf.max_db=-6.0
 	_siren = _spatial("DistantCivilDefence", SIREN_PATH, Vector3(-250,40,650), -60.0, 600.0, "Maritime", false)
 	_metal = _spatial("LooseGuardrail", "res://assets/audio/vehicles/engine_tick.wav", Vector3(-6,1,28), -26.0, 24.0, "Hollow", false)
-	_chasm_score=_global("BowedChasmSteel","res://assets/audio/abyss/metallic_chasm.wav",-80,"Hollow")
-	_watch_bass=_global("LighthousePressure","res://assets/audio/abyss/lighthouse_pressure.wav",-80,"Hollow")
+	_score = preload("res://src/audio/context_score.gd").new()
+	add_child(_score)
+	_score.configure(get_parent().get_node("Player"),self)
 	_alarm = AudioStreamPlayer3D.new()
 	_alarm.name = "ApproachCarAlarm"
 	_alarm.stream = _stream("res://assets/audio/vehicles/recorded_car_alarm.wav",true)
@@ -46,15 +59,29 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_clock += delta
-	if _clock >= _next_siren:
+	var bed_target: float = -1.5
+	var environment_db := 0.0
+	var score_db := -3.0
+	if _ritual_age>=0.0:
+		environment_db=lerpf(-25.0,-4.0,smoothstep(3.5,7.0,_ritual_age))
+		score_db=-24.0
+	elif _hill_hush>=0.0:
+		_hill_hush+=delta
+		environment_db=-12.0*sin(clampf(_hill_hush/2.4,0.0,1.0)*PI)
+		if _hill_hush>2.4: _hill_hush=-1.0
+	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Environment"),environment_db)
+	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Score"),score_db)
+	_bed_gain.volume_db=move_toward(_bed_gain.volume_db,bed_target,delta*12.0)
+	if _clock >= _next_siren and _ritual_age<0.0 and _clock>=_warning_until:
 		_siren.play(4.0)
 		_siren_age = 0.0
 		_siren_count += 1
-		_next_siren = _clock + 44.0 + sin(_siren_count * 2.4) * 9.0
+		_next_siren = INF
+		_warning_until=_clock+38.0
 	if _siren_age >= 0.0:
 		_siren_age += delta
 		var envelope := smoothstep(0.0, 3.5, _siren_age) * (1.0 - smoothstep(12.0, 18.0, _siren_age))
-		_siren.volume_db = linear_to_db(maxf(0.0001, envelope)) - 12.5
+		_siren.volume_db = linear_to_db(maxf(0.0001, envelope)) - 17.0 - _score.presence*3.0 - _shelter*18.0
 		_siren.pitch_scale = 1.08 + sin(_clock*0.7)*0.024 + sin(_clock*4.7)*0.006
 		if _siren_age >= 18.0:
 			_siren.stop()
@@ -66,10 +93,13 @@ func _process(delta: float) -> void:
 	var player := get_parent().get_node_or_null("Player") as Node3D
 	if player != null:
 		_surf.position.z = minf(player.position.z, 125.0)
-		_surf.volume_db = -13.0 - _influence * 5.0
+		var lighthouse := get_parent().get_node("ShoreWorld/LighthouseLandmark") as ShoreLighthouse
+		var bearing := (lighthouse._curve_point(ShoreLighthouse.CROWN_T)-player.global_position).normalized()
+		_siren.global_position=player.global_position+bearing*260.0
+		_surf.volume_db = -17.0 - _influence * 5.0 - _score.presence*2.0
 		_metal.position.z = minf(player.position.z + 6.0, 137.0)
 		var alarm_distance := player.position.distance_to(_alarm.position)
-		if alarm_distance < 8.0 and _alarm_armed:
+		if alarm_distance < 8.0 and _alarm_armed and _ritual_age<0.0 and _clock>=_warning_until:
 			_alarm.play()
 			_alarm_age = 0.0
 			_alarm_armed = false
@@ -81,18 +111,25 @@ func _process(delta: float) -> void:
 				_alarm.stop()
 				_alarm_age = -1.0
 		if alarm_distance > 22.0 and _alarm_age < 0.0: _alarm_armed = true
+		var witness := get_parent().get_node("ShoreWorld/Props/ForestWitness")
+		if not _hill_noticed and witness.seen_seconds>0.25:
+			_hill_noticed=true; _hill_hush=0.0
+		if lighthouse.persistent_red:
+			_aftermath_age+=delta
+			if _aftermath_age>12.0 and not _aftermath_answered:
+				_aftermath_answered=true
+				_siren.play(4.0); _siren_age=0.0; _siren_count+=1
 		_shelter = smoothstep(0.0,35.0,-player.position.y)
-		_rain.volume_db = lerpf(-16.0,-8.0,_rain_intensity)-_shelter*9.0
-		_chasm_score.volume_db=-7.0+linear_to_db(maxf(0.0001,_shelter))
-		var attention := smoothstep(0.62,1.0,_influence)*(1.0-_shelter)
-		_watch_bass.volume_db=-14.0+linear_to_db(maxf(0.0001,attention))
+		_underwater.volume_db=lerpf(-70.0,-13.0,smoothstep(0.02,0.55,player.underwater_depth))
+		_water_filter.cutoff_hz=lerpf(14000.0,850.0,smoothstep(0.0,1.2,player.underwater_depth))
+		_rain.volume_db = lerpf(-16.0,-10.0,_rain_intensity)-_shelter*15.0-_score.presence*3.0
 
 func update_weather(wind_strength: float, rain_intensity: float) -> void:
 	_rain_intensity = clampf(rain_intensity, 0.0, 1.0)
 	if _rain != null:
-		_rain.volume_db = lerpf(-16.0, -8.0, _rain_intensity)-_shelter*9.0
+		_rain.volume_db = lerpf(-16.0, -10.0, _rain_intensity)-_shelter*15.0-_score.presence*3.0
 	if _wind != null:
-		_wind.volume_db = lerpf(-29.0, -21.0, wind_strength)+_shelter*5.0
+		_wind.volume_db = lerpf(-25.0, -18.0, wind_strength)-_shelter*5.0-_score.presence*2.0
 
 func update_time_factor(darkness: float) -> void:
 	_darkness = darkness
@@ -146,10 +183,23 @@ func _spatial(label: String, path: String, at: Vector3, db: float, radius: float
 	return player
 
 func _build_buses() -> void:
-	for label in ["Rain", "Wind", "Shore", "Hollow", "Maritime", "ChasmFoley"]:
+	for label in ["Environment", "Rain", "Wind", "Shore", "Hollow", "Maritime", "ChasmFoley", "Ritual", "WaterBody"]:
 		if AudioServer.get_bus_index(label) < 0:
 			AudioServer.add_bus()
 			AudioServer.set_bus_name(AudioServer.bus_count - 1, label)
+	for label in ["Rain","Wind","Shore","Hollow","Maritime","ChasmFoley"]:
+		AudioServer.set_bus_send(AudioServer.get_bus_index(label),"Environment")
+	var bed := AudioServer.get_bus_index("Environment")
+	if AudioServer.get_bus_effect_count(bed)==0:
+		_bed_gain=AudioEffectAmplify.new()
+		_bed_gain.volume_db=-3.0
+		AudioServer.add_bus_effect(bed,_bed_gain)
+	else: _bed_gain=AudioServer.get_bus_effect(bed,0) as AudioEffectAmplify
+	if AudioServer.get_bus_effect_count(bed)<2:
+		_water_filter=AudioEffectLowPassFilter.new()
+		_water_filter.cutoff_hz=14000.0
+		AudioServer.add_bus_effect(bed,_water_filter)
+	else: _water_filter=AudioServer.get_bus_effect(bed,1) as AudioEffectLowPassFilter
 	var cavern := AudioServer.get_bus_index("ChasmFoley")
 	if AudioServer.get_bus_effect_count(cavern)==0:
 		var room := AudioEffectReverb.new()
@@ -184,3 +234,16 @@ func _build_buses() -> void:
 		limiter.pre_gain_db = -2.5
 		limiter.release = 0.32
 		AudioServer.add_bus_effect(master, limiter)
+
+func request_warning(_kind: String) -> bool:
+	if _ritual_age>=0.0 or _clock<_warning_until: return false
+	_warning_until=_clock+38.0
+	_siren.stop(); _siren_age=-1.0
+	_alarm.stop(); _alarm_age=-1.0
+	return true
+
+func set_ritual_mix(age: float) -> void:
+	_ritual_age=age
+	if age>=0.0:
+		_siren.stop(); _siren_age=-1.0
+		_alarm.stop(); _alarm_age=-1.0

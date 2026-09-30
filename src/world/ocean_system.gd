@@ -17,6 +17,7 @@ func build(road_curve: Callable) -> void:
 	name = "Ocean"
 	_build_ocean()
 	_build_lure()
+	_build_wreck()
 	_boat = preload("res://src/world/motor_launch.gd").new()
 	add_child(_boat)
 	_boat.build(self)
@@ -35,6 +36,7 @@ func update_weather(wind_strength: float, wind_direction: Vector2, rain_intensit
 func _build_ocean() -> void:
 	var water := MeshInstance3D.new()
 	water.name = "ColdSea"
+	water.extra_cull_margin = 4.0
 	water.mesh = _make_ocean_mesh()
 
 	_water_material = ShaderMaterial.new()
@@ -119,15 +121,16 @@ func _build_signal(id: String,label: String,parent: Node3D,at: Vector3,color: Co
 	item.position=at
 	preload("res://src/world/maritime_relics.gd").build(item,id)
 	var halo := QuadMesh.new()
-	halo.size=Vector2(2.4,2.4)
+	halo.size=Vector2(1.35,1.35)
 	var glow := ShaderMaterial.new()
 	glow.shader=ShoreResourceCatalog.get_resource("res://shaders/effects/signal_glow.gdshader") as Shader
 	glow.set_shader_parameter("glow_color",Vector3(color.r,color.g,color.b))
 	ShoreGeometry.add_static_mesh(item,"SignalHalo",halo,glow,false)
 	var light := OmniLight3D.new()
 	light.light_color=color
-	light.light_energy=1.8
-	light.omni_range=3.8
+	light.light_energy=2.2
+	light.omni_range=2.8
+	light.position.y=0.22
 	item.add_child(light)
 	signals[id]={"node":item,"label":label,"collected":false,"color":color}
 
@@ -135,7 +138,42 @@ func _build_signal(id: String,label: String,parent: Node3D,at: Vector3,color: Co
 func collect_signal(id: String) -> bool:
 	if not signals.has(id) or signals[id].collected: return false
 	signals[id].collected=true
-	(signals[id].node as Node3D).visible=false
+	if id=="red":
+		# Release a monumental object from its socket; it stays in the world.
+		var item := signals[id].node as Node3D
+		item.get_node("SignalHalo").visible=false
+		var motion := item.create_tween()
+		motion.tween_property(item,"rotation:z",-0.12,2.5).set_trans(Tween.TRANS_SINE)
+		motion.parallel().tween_property(item,"position:y",item.position.y+2.0,3.0)
+	else: (signals[id].node as Node3D).visible=false
 	if id=="green": get_node("DrownedSignal").visible=false
 	if id=="green": _water_material.set_shader_parameter("lure_active",0.0)
 	return true
+
+func _build_wreck() -> void:
+	var wreck := Node3D.new()
+	wreck.name="DistantWreck"
+	wreck.position=Vector3(-310,-4.5,-125)
+	wreck.rotation=Vector3(0.055,-0.7,0.14)
+	add_child(wreck)
+	var iron := StandardMaterial3D.new()
+	iron.albedo_color=Color("182323")
+	iron.roughness=0.86
+	var hull := SurfaceTool.new()
+	hull.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var outline := [Vector3(-6,0,-24),Vector3(0,1,-34),Vector3(6,0,-24),Vector3(7,0,23),Vector3(-7,0,23)]
+	for i in outline.size():
+		var a: Vector3=outline[i]
+		var b: Vector3=outline[(i+1)%outline.size()]
+		ShoreGeometry.add_triangle(hull,a,b,a+Vector3.UP*4)
+		ShoreGeometry.add_triangle(hull,b,b+Vector3.UP*4,a+Vector3.UP*4)
+		ShoreGeometry.add_triangle(hull,Vector3(0,4,0),a+Vector3.UP*4,b+Vector3.UP*4)
+	hull.generate_normals()
+	ShoreGeometry.add_static_mesh(wreck,"BrokenHull",hull.commit(),iron,false)
+	for spec in [[Vector3(0,6.5,12),Vector3(9,5,12)],[Vector3(0,11,14),Vector3(6,4,6)],
+		[Vector3(0,9,0),Vector3(2,10,3)],[Vector3(0,13,-17),Vector3(0.32,18,0.32)],
+		[Vector3(0,19,-17),Vector3(11,0.22,0.22)]]:
+		var box := BoxMesh.new()
+		box.size=spec[1]
+		var piece := ShoreGeometry.add_static_mesh(wreck,"SilentSuperstructure",box,iron,false)
+		piece.position=spec[0]

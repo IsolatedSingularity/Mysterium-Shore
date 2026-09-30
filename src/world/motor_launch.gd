@@ -4,7 +4,7 @@ extends Node3D
 ## rub rail and faded registration. Local origin is the loaded waterline.
 const SECTIONS := [Vector2(-3.0,0.04),Vector2(-2.55,0.62),Vector2(-1.4,1.08),Vector2(0.6,1.13),Vector2(2.35,0.92)]
 var _ocean: ShoreOcean
-var _anchor := Vector3(-48,0,40)
+var _anchor := Vector3(-74,0,54)
 var _yaw := -0.48
 
 func build(ocean: ShoreOcean) -> void:
@@ -29,6 +29,7 @@ func build(ocean: ShoreOcean) -> void:
 	ShoreGeometry.add_static_mesh(self,"ShapedHull",hull_mesh,hull,false)
 	var body := AnimatableBody3D.new()
 	body.name = "BoatHullCollision"
+	body.set_meta("footstep_surface","wood")
 	body.sync_to_physics = false
 	var collider := CollisionShape3D.new()
 	collider.shape = hull_mesh.create_convex_shape()
@@ -75,6 +76,24 @@ func build(ocean: ShoreOcean) -> void:
 		var link := ShoreGeometry.add_static_mesh(self,"AnchorChain",ring,metal,false)
 		link.position=Vector3(0,0.37-float(i)*0.10,-3.02-float(i)*0.024)
 		link.rotation=Vector3(PI*0.5,0,PI*0.5 if i%2==0 else 0.0)
+	var passenger := preload("res://src/world/boat_passenger.gd").new()
+	add_child(passenger)
+	passenger.build()
+	var lamp := OmniLight3D.new()
+	lamp.name="CabinOilLamp"
+	lamp.position=Vector3(0.68,1.0,-0.35)
+	lamp.light_color=Color("caab80")
+	lamp.light_energy=0.8
+	lamp.omni_range=10.0
+	lamp.shadow_enabled=true
+	add_child(lamp)
+	var glow := StandardMaterial3D.new()
+	glow.albedo_color=Color("e5ab69")
+	glow.emission_enabled=true
+	glow.emission=Color("ffb955")
+	glow.emission_energy_multiplier=2.0
+	_box("OilLampGlass",lamp.position,Vector3(0.12,0.20,0.12),glow)
+	for y in [-0.14,0.14]: _box("OilLampCap",lamp.position+Vector3.UP*y,Vector3(0.18,0.055,0.18),metal)
 	_physics_process(0.0)
 
 func _physics_process(_delta: float) -> void:

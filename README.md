@@ -4,7 +4,7 @@
 
 A short coastal walk opens in pale rain and darkens into a moonlit storm over nine seconds. A submerged signal draws the player onto the shore; the road leads to an excavated shaft with a 112-metre maintenance-gallery descent and a continuous route back up. Rain, surf and intermittent distorted civil-defence warnings carry the soundscape. Dense conifer stands remain still apart from wind, while an impossible lighthouse bows its beacon chamber toward the observer.
 
-Start with [Master Context](MASTER_CONTEXT.md) for targeted file-reading leads and [AGENTS.md](AGENTS.md) for the working agreement.
+Start with [Master Context](MASTER_CONTEXT.md) for targeted reading, [PROJECT_MAP.json](PROJECT_MAP.json) for categories and system/test ownership, [Architecture](docs/ARCHITECTURE.md) for shared contracts, and [AGENTS.md](AGENTS.md) for the working agreement.
 
 ## Controls
 
@@ -13,30 +13,34 @@ Start with [Master Context](MASTER_CONTEXT.md) for targeted file-reading leads a
 | `W` / `A` / `S` / `D` | Move |
 | Mouse | Look |
 | `Shift` | Sprint |
-| `Space` (hold) | Swim faster at the surface |
+| `Space` | Jump on land; hold in water to rise, release to sink |
 | `E` | Take the nearby signal you are looking toward |
+| `R` | Development shortcut: return to spawn, retaining collected signals |
 | `T` | Advance the opening / sky pulse |
 | `F11` | Toggle fullscreen |
+| `F8` | Toggle 480×270 / 640×360 internal detail |
 | `Escape` | Release the cursor |
 | Mouse click | Recapture the cursor |
 
 ## Design and runtime
 
-- Godot 4.7.1, GL Compatibility renderer, 480×270 internal rendering with nearest integer scaling: 4× at 1080p. Displays that do not fit a whole scale, including 720p, may be letterboxed.
+- Godot 4.7.1, GL Compatibility renderer, 480×270 internal rendering with nearest integer scaling: 4× at 1080p. F8 selects 640×360, scaling 3× at 1080p. Both use 2× MSAA and foliage alpha coverage. Displays that do not fit a whole scale may be letterboxed.
 - Tonal quantization with 20% wider steps and restrained stationary ordered dithering, without larger pixels or vertex wobble, layered stone edges, wet beach gravel and a bounded sky pulse. Local lamps and warning lights provide navigation through the darker fog.
-- One short coastal route. Headlands, ravines, tree placement and collision share the same terrain height model.
-- A 310-metre excavated shaft widens below its unchanged mouth, with rusted reinforcement, hanging cables, sparse drifting mineral dust and sixteen stair flights/landings descending 112 metres. A red tidal basin and observation pier sit beside the endpoint. Welded collision support and guards protect the route. Terrain joins share the existing coastline vertices; the ocean continues offshore but is excluded from the shaft.
-- An 84 km lighthouse stands roughly 57 km offshore. Its lower body remains straight and its upper body curves continuously to a 102-degree bow, with a thicker tower, weathered off-white/red paint and proportioned rigid lantern. A long warm-white beam turns red during the approach and fades along its length. Rendered metres are an artistic scale, not a physical simulation; the sea mesh stays local.
-- Seeded conifer clusters use varied crown sizes and ground-slope exclusions. Spatial MultiMesh batches let the renderer cull trees outside each shadow/frustum region. The camera pressure narrows the field of view from 69 to 55 degrees.
-- Immediate rain with 18-second gust variation drives world-space drops and 96 shared nearby strike/splash slots. Each nearby streak lands at its paired collision-tested splash position and time. Moving three-dimensional fog banks integrate extinction through air and surfaces, retain nearby footing and thin above the coast; the old material haze and standard environment fog are disabled. Deep galleries suppress rain and lens droplets.
-- Four shared wave components drive the bounded sea, surface swimming and the Morrow motor launch's height/pitch/roll. Broken wash, crest flecks and a silver moon reflection replace large repeating foam patches. Collect the green corroded anchor near shore and the amber Fresnel-lens fragment in the weathered outboard launch with E. Signals last for the current session; a third signal and its eventual payoff are future work. Sixteen independently spawned lens droplets refract the screen.
-- Field recordings of rain, wind and surf form the coastal ambience. A public-domain civil-defence recording begins seven seconds in and recurs at intervals of roughly 35–53 seconds. Saturation, uneven pitch, a 1.85 kHz low-pass filter and reverb turn it into a harsher distant warning. One car sounds an eight-second alarm on approach and rearms only after leaving. A 49-second SuperCollider performance combines persistent water pressure and irregular deep belches; gain grows over eight seconds, stays capped and fades out on exit. Lighthouse attention introduces a related bass cue and moving storm clouds. Descending introduces bowed-metal ambience and stronger wind. Recorded footsteps vary by surface, and anchor/lens pickups have separate metallic/glassy resonances. QA records the post-limiter mix.
+- One coastal route with a switchback timber stair trail to the hill lookout. Solid treads, posts and landings have smooth continuous collision. Tree roots sample the actual triangulated ground. A visible rockfall closes the road behind spawn; a matching rock face contains the inland backdrop.
+- Scanned rock, continuous world-space mapping, substantial concrete collars and wall-anchored stair brackets replace the old patchwork lining. The excavated shaft widens below its unchanged mouth, with rusted reinforcement, hanging cables, sparse drifting mineral dust and sixteen stair flights/landings descending 112 metres. A red sea fills the chamber below the endpoint, above a continuous bedrock floor, with shallow channels, a raised stone causeway and a ramp back to the observation pier. Welded collision support and guards protect the route. Terrain joins share the existing coastline vertices; the ocean continues offshore but is excluded from the shaft.
+- The lighthouse stands roughly 263 km offshore, twice its preceding distance. Its nominal 286 km model and body width remain; the rigid crown is 50% taller. A broken submerged reef joins its foundation to the sea. Its lower 16% remains straight and its upper body curves to a 150-degree bow, carrying a taller rigid lantern. The light acquires the observer in red before the body turns; a shadowed local spotlight illuminates nearby surfaces. Camera-relative distance compression preserves its angular size while reducing depth artifacts. The finale lowers the crown over the shaft and opens a red optical aperture. These are artistic world units; the sea mesh stays local.
+- One elongated figure waits at the end of the signed lookout trail and disappears after being observed and then left outside the gaze. Seeded conifer clusters use varied crown sizes and ground-slope exclusions. Spatial MultiMesh batches let the renderer cull trees outside each shadow/frustum region. A brief tremor and dimming mark the lighthouse noticing you. The camera pressure narrows the field of view from 69 to 55 degrees.
+- Immediate rain with 18-second gust variation drives world-space drops and 96 shared nearby strike/splash slots. Each nearby streak lands at its paired collision-tested splash position and time. Moving three-dimensional fog banks, eased by 25% without changing their structure or the dithering, integrate extinction through air and surfaces, retain nearby footing and thin above the coast; the old material haze and standard environment fog are disabled. Deep galleries suppress rain and lens droplets.
+- Six shared wave components drive the sea, diving and the Morrow motor launch's height/pitch/roll. Narrow broken shore wash, sparse crest flecks, local light and a silver moon reflection replace broad foam patches. The launch is farther offshore at (-74,54), lit by a small lamp, with a trembling hooded passenger and directional breathing. A distant wreck marks the horizon. Collect the green anchor and amber lens with E; release the roughly 25.6 m ritual fork through its reachable binding on the basin causeway. It remains in the world. After a brief hush, a 42-second climax raises the sea 24 m, carries the player upward, escalates alarms and bounded camera shake, then returns to spawn with the lighthouse red and twelve distant lighthouses emerging through fog. R cancels the sequence. Signals last for the session; there is no drowning timer.
+- Field recordings of rain, wind and surf form the coastal ambience. A public-domain civil-defence recording begins seven seconds in and returns once after the ritual; acquisition and descent use separately authored event cues with shared cooldowns. Saturation, uneven pitch, a 1.85 kHz low-pass filter and reverb turn it into a harsher distant warning. One car sounds an eight-second alarm on approach and rearms only after leaving. Four unchanged Horror Audio selections supply the contextual score: Listening Membrane (36 seconds) in the ocean, Counterweight Vault (36 seconds) for lighthouse attention, Dead Letter Circuit (48 seconds) on the stairs and Lacuna Relay (38 seconds) near/in the red sea. Stable proximity triggers use 1.6-second crossfades and preserve playback positions on return. Counterweight enters at six seconds. Completed pieces leave an 18-second quiet gap; rain, wind and surf retain an audible presence beneath the performances. Lighthouse attention retains the moving storm clouds; the sky darkens on approach and deep galleries take their light from the red sea. Recorded footsteps vary by surface, and anchor/lens pickups have separate metallic/glassy resonances. A 42-second original SuperCollider performance adds sustained sub-bass and long decays to the ritual. Underwater bubbles and filtering follow camera depth. QA records the post-limiter mix.
 - Cached resources, spatial vegetation batches, shared infrastructure geometry and three low-poly CC0 vehicles remain. Indicators have visible blinking lenses at both ends. Tests and captures drain the audio thread before shutdown.
-- The performance hook measures wall-clock frame intervals after 240 warmup frames over 1,440 samples. It reports whether the 95th percentile meets 144 fps and fails above the 60 fps minimum. Measurements describe the tested hardware and view, not a guarantee on every machine.
+- The BAT launches fullscreen; F11 toggles windowed mode. The performance hook measures wall-clock frame intervals after 240 warmup frames over 1,440 samples. It reports whether the 95th percentile meets 144 fps and fails above the 60 fps minimum. Measurements describe the tested hardware and view, not a guarantee on every machine.
 
 ## Repository layout
 
 ```text
+PROJECT_MAP.json        Categories, system owners, related files and checks
+docs/                   Architecture and dated verification records
 assets/                 Runtime-only audio, fonts, models, sky, and textures
 scenes/                 Small authored entry scenes
 shaders/
@@ -64,7 +68,7 @@ Godot ignores offline tools, generated artifacts, and legacy material during run
 
 ## Run and test
 
-For the normal play path, double-click `Launch_Mysterium_Shore.bat`. It uses the bundled GUI Godot 4.7.1 build and does not use the console wrapper. You can also open `project.godot` in Godot 4.7.1 or use a matching command-line build:
+For the normal play path, double-click `Launch_Mysterium_Shore.bat`. It verifies Godot 4.7.1 stable, uses the bundled GUI build and does not use the console wrapper. You can also open `project.godot` in Godot 4.7.1 or use a matching command-line build:
 
 ```powershell
 godot.exe --path .
@@ -78,6 +82,12 @@ godot.exe --headless --log-file .godot\test_smoke.log --path . -s tests\integrat
 godot.exe --headless --audio-driver Dummy --log-file .godot\test_time_sequence.log --path . -s tests\integration\time_sequence_test.gd
 godot.exe --headless --audio-driver Dummy --log-file .godot\test_collision_sequence.log --path . -s tests\integration\collision_sequence_test.gd
 ```
+
+`Mysterium Shore.lnk` launches the BAT with the transparent lighthouse icon.
+After moving the checkout, regenerate it with `tools/release/create_launcher_shortcut.ps1`.
+The PNG and multi-size ICO are in `assets/icons/`; this pass does not build an EXE.
+The current encounter, sound and rendering evidence is in
+[Coherence QA](docs/COHERENCE_QA_2026_09_29.md).
 
 Graphical QA hooks are routed after `--`:
 

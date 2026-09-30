@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "engine": {
+    "version": "4.7.1",
+    "renderer": "gl_compatibility"
+  },
+  "start_here": [
+    "AGENTS.md",
+    "MASTER_CONTEXT.md",
+    "README.md",
+    "docs/ARCHITECTURE.md"
+  ],
+  "tuning": "src/core/experience.gd",
+  "categories": {
+    "src": "runtime owners",
+    "shaders": "GPU representations of runtime state",
+    "assets": "licensed source and generated media",
+    "tools/assets": "offline reproducible asset generation",
+    "tools/qa": "validation and recording analysis",
+    "tests": "unit and real scene acceptance",
+    "docs": "architecture and verified changes",
+    "artifacts/qa": "ignored generated evidence, not source",
+    "legacy": "historical reference, not runtime"
+  },
+  "systems": {
+    "composition": {
+      "owner": "src/core/main.gd",
+      "related": [
+        "src/world/shore_world.gd",
+        "src/core/experience.gd"
+      ],
+      "checks": [
+        "tests/integration/smoke_test.gd",
+        "tests/integration/motion_capture_test.gd"
+      ]
+    },
+    "ground_and_routes": {
+      "owner": "src/world/terrain_builder.gd",
+      "related": [
+        "src/world/ground_surface.gd",
+        "src/world/hill_route.gd",
+        "src/world/world_geometry.gd",
+        "src/world/prop_field.gd"
+      ],
+      "checks": [
+        "tests/integration/hill_route_test.gd",
+        "tests/integration/coastal_walk_test.gd",
+        "tests/integration/refinement_geometry_test.gd"
+      ]
+    },
+    "lighthouse": {
+      "owner": "src/world/lighthouse_system.gd",
+      "related": [
+        "shaders/environment/lighthouse_monolith.gdshader",
+        "shaders/effects/lighthouse_beam.gdshader",
+        "src/world/horizon_lighthouses.gd",
+        "shaders/environment/horizon_lighthouse.gdshader"
+      ],
+      "checks": [
+        "tests/unit/test_horror_direction.gd",
+        "tests/integration/attention_tracking_test.gd"
+      ]
+    },
+    "water": {
+      "owner": "src/world/sea_state.gd",
+      "related": [
+        "src/world/red_sea_state.gd",
+        "src/world/ocean_system.gd",
+        "shaders/environment/water.gdshader",
+        "shaders/environment/red_tide.gdshader"
+      ],
+      "checks": [
+        "tests/integration/swim_exploration_test.gd",
+        "tests/integration/red_sea_test.gd"
+      ]
+    },
+    "chasm": {
+      "owner": "src/world/abyss_system.gd",
+      "related": [
+        "src/world/descent_route.gd",
+        "src/world/chasm_basin.gd",
+        "shaders/environment/abyss_ground.gdshader",
+        "src/world/basin_floor.gd"
+      ],
+      "checks": [
+        "tests/integration/descent_walk_test.gd"
+      ]
+    },
+    "ritual": {
+      "owner": "src/systems/shore_ritual.gd",
+      "related": [
+        "src/systems/shore_exploration.gd",
+        "src/player/player_controller.gd"
+      ],
+      "checks": [
+        "tests/integration/polish_sequence_test.gd",
+        "tests/integration/ritual_journey_test.gd"
+      ]
+    },
+    "audio": {
+      "owner": "src/audio/ambience_director.gd",
+      "related": [
+        "src/audio/context_score.gd",
+        "src/audio/surface_footsteps.gd",
+        "tools/assets/horror_sound_design.scd",
+        "tools/assets/ritual_sound_design.scd",
+        "tools/assets/master_ritual_audio.py"
+      ],
+      "checks": [
+        "tests/integration/audio_mix_test.gd",
+        "tests/integration/polish_audio_test.gd",
+        "tools/qa/verify_refinement_audio.py"
+      ]
+    },
+    "weather": {
+      "owner": "src/systems/weather_director.gd",
+      "related": [
+        "src/systems/lens_rain.gd",
+        "shaders/effects/coastal_fog.gdshader",
+        "shaders/post/postprocess.gdshader"
+      ],
+      "checks": [
+        "tests/integration/scene_coherence_test.gd"
+      ]
+    },
+    "encounters": {
+      "owner": "src/world/forest_witness.gd",
+      "related": [
+        "src/world/boat_passenger.gd",
+        "src/world/motor_launch.gd"
+      ],
+      "checks": [
+        "tests/integration/hill_route_test.gd"
+      ]
+    }
+  },
+  "contracts": [
+    "Terrain mesh and root placements sample the same triangles.",
+    "Water clocks and wave coefficients are shared with GPU displacement.",
+    "Ritual owns phase progression and reset; ambience owns mix arbitration.",
+    "Far lighthouse representations do not add per-tower physics or shadow lights.",
+    "Rendering and recorded audio are separate acceptance layers from headless checks."
+  ]
+}

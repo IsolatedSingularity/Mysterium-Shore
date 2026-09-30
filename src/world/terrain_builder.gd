@@ -9,10 +9,12 @@ const ROAD_END_Z := 142.0
 const SHORE_SHADER_PATH := "res://shaders/environment/shore_ground.gdshader"
 
 var _road_curve: Callable
+var ground := ShoreGroundSurface.new()
 
 
 func build(road_curve: Callable) -> void:
 	_road_curve = road_curve
+	ground.road_curve=road_curve
 	name = "Terrain"
 	_build_landforms()
 	_build_sealed_sides()
@@ -20,6 +22,9 @@ func build(road_curve: Callable) -> void:
 	_build_road()
 	_build_guardrail()
 	_build_boundaries()
+	var trail := ShoreHillRoute.new()
+	add_child(trail)
+	trail.build(self,_road_curve)
 
 
 func _road_center(z: float) -> float:
@@ -79,6 +84,8 @@ func _make_land_mesh(offsets: PackedFloat32Array, heights: PackedFloat32Array, n
 			var p10 := _land_point(lerpf(Z_MIN, end1, float(zi) / SEGMENT_COUNT), offsets[xi + 1], heights[xi + 1], noise_amount, xi + 1, cliff_side)
 			var p01 := _land_point(z1, offsets[xi], heights[xi], noise_amount, xi, cliff_side)
 			var p11 := _land_point(lerpf(Z_MIN, end1, float(zi + 1) / SEGMENT_COUNT), offsets[xi + 1], heights[xi + 1], noise_amount, xi + 1, cliff_side)
+			ground.add_triangle(p00,p01,p10)
+			ground.add_triangle(p10,p01,p11)
 			ShoreGeometry.add_triangle(st, p00, p01, p10)
 			ShoreGeometry.add_triangle(st, p10, p01, p11)
 	st.generate_normals()
@@ -112,6 +119,7 @@ func _build_road_collision_bed() -> void:
 	# span and avoids capsule tunnelling through a generated triangle seam.
 	var body := StaticBody3D.new()
 	body.name = "RoadCollisionBed"
+	body.set_meta("footstep_surface","asphalt")
 	add_child(body)
 	var segments := 64
 	for index in segments:
@@ -201,7 +209,42 @@ func _make_vertical_ribbon(offset: float, y_center: float, half_height: float, z
 
 
 func _build_boundaries() -> void:
-	ShoreGeometry.add_box_collider(self, "SouthBoundaryBlocker", Vector3(_road_center(-74.0), 25.0, -74.0), Vector3(8000.0, 180.0, 1.5))
+	# Actual exposed rock faces contain the reachable island. Their visible mesh
+	# IS their collider, including the storm fall behind spawn.
+	var st := SurfaceTool.new(); st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for i in 80:
+		var z0 := -89.0+float(i)*2.9
+		var z1 := z0+2.9
+		if z1>ShoreGeometry.fracture_z(_road_center(z1)+87.0): break
+		var x0 := _road_center(z0)+86.0+sin(z0*0.07)*3.0
+		var x1 := _road_center(z1)+86.0+sin(z1*0.07)*3.0
+		var a := Vector3(x0,ground.height(x0,z0)-2.0,z0)
+		var b := Vector3(x1,ground.height(x1,z1)-2.0,z1)
+		var c := a+Vector3(2.0,23.0+sin(z0*0.23)*3.0,0)
+		var d := b+Vector3(2.0,23.0+sin(z1*0.23)*3.0,0)
+		ShoreGeometry.add_triangle(st,a,c,b); ShoreGeometry.add_triangle(st,b,c,d)
+		ShoreGeometry.add_triangle(st,c,c+Vector3(30,-16,0),d)
+		ShoreGeometry.add_triangle(st,d,c+Vector3(30,-16,0),d+Vector3(30,-16,0))
+	# The landslide continues to the sea floor, so swimming around the road end
+	# still encounters the same visible headland rather than a hidden box.
+	for i in 36:
+		var offset := -90.0+i*5.0
+		var a := Vector3(_road_center(-76)+offset,ShoreGeometry.coast_height(offset,-76)-8.0,-77)
+		var b := Vector3(a.x+5.0,ShoreGeometry.coast_height(offset+5,-76)-8.0,-77)
+		var peak := 15.0+sin(i*1.71)*2.0
+		var c := Vector3(a.x,maxf(peak,a.y+24.0),-79-sin(i*1.3))
+		var d := Vector3(b.x,maxf(peak+sin(i),b.y+24.0),-79-sin((i+1)*1.3))
+		ShoreGeometry.add_triangle(st,a,c,b); ShoreGeometry.add_triangle(st,b,c,d)
+		ShoreGeometry.add_triangle(st,c,c+Vector3(0,-4,-25),d)
+		ShoreGeometry.add_triangle(st,d,c+Vector3(0,-4,-25),d+Vector3(0,-4,-25))
+	st.generate_normals()
+	ShoreGeometry.add_static_mesh(self,"StormBrokenHeadland",st.commit(),ShoreGeometry.make_ps1_material(Color("35403c"),Color("142324"),0.4,0,0.38),true)
+	# Rubble toes make the large scar read as a collapse, with no false doorway.
+	for i in 9:
+		var stone := PrismMesh.new(); stone.size=Vector3(3.6,3.0+sin(i)*1.2,5.0)
+		var node := ShoreGeometry.add_static_mesh(self,"RoadfallRubble",stone,ShoreGeometry.make_ps1_material(Color("3a4541"),Color("18292a"),0.6,0,0.4),true)
+		node.position=Vector3(_road_center(-72)+(i-4)*2.3,0.7,-74+sin(i*2.4)*1.2)
+		node.rotation.y=i*0.71
 
 
 func _build_sealed_sides() -> void:

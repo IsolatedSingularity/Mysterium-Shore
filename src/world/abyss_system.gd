@@ -24,6 +24,8 @@ func build(road_curve: Callable) -> void:
 		_edge_vertices.append(Vector3(float(_road_curve.call(z))+offset,ShoreGeometry.coast_height(offset,z),z))
 	_material = ShaderMaterial.new()
 	_material.shader = load("res://shaders/environment/abyss_ground.gdshader")
+	_material.set_shader_parameter("rock_color",load("res://assets/textures/environment/chasm/rock_face_03_diff_1k.jpg"))
+	_material.set_shader_parameter("rock_normal",load("res://assets/textures/environment/chasm/rock_face_03_nor_gl_1k.jpg"))
 	_build_throat()
 	_build_headland()
 	_route = preload("res://src/world/descent_route.gd").new()
@@ -77,6 +79,14 @@ func route_point(t: float) -> Vector3:
 	p.y = -depth + 0.025
 	return p
 
+func excavated_point(angle: float,depth: float) -> Vector3:
+	var p := wall_point(angle,depth)
+	# Large intersecting joint sets, recessed beyond the protected gallery route.
+	var joint := absf(sin(angle*11.0+depth*0.019))*3.8
+	joint += absf(sin(angle*7.0-depth*0.047))*2.5
+	joint *= smoothstep(0.0,14.0,depth)
+	return p+Vector3(sin(angle),0,-cos(angle))*joint
+
 func _build_throat() -> void:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -86,7 +96,7 @@ func _build_throat() -> void:
 		for i in SEGMENTS:
 			var a0 := TAU*float(i)/SEGMENTS
 			var a1 := TAU*float(i+1)/SEGMENTS
-			_quad(st,wall_point(a0,d0),wall_point(a1,d0),wall_point(a0,d1),wall_point(a1,d1))
+			_quad(st,excavated_point(a0,d0),excavated_point(a1,d0),excavated_point(a0,d1),excavated_point(a1,d1))
 	st.generate_normals()
 	ShoreGeometry.add_static_mesh(self,"ExcavatedThroat",st.commit(),_material,true)
 	# A closed floor below the explorable galleries; falls recover before impact.

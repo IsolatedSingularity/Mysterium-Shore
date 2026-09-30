@@ -54,9 +54,13 @@ func _process(delta: float) -> void:
 	rain_target += _chasm_influence * 0.38
 	if _qa_override >= 0.0:
 		rain_target = _qa_override
-	rain_target = clampf(rain_target, 0.68, 0.98)
+	# Height/exposure creates a legible climb into weather. The coast still rains.
+	var exposure := smoothstep(4.0,40.0,_player.position.y)
+	rain_target = clampf(rain_target,0.42,0.72)+exposure*0.26
+	if _qa_override>=0.0: rain_target=_qa_override
 	var wind_target := float(profile["wind"]) + _gust * float(profile["gust_wind"])
 	wind_target += _chasm_influence * 0.32
+	wind_target += exposure*0.28
 	wind_target = clampf(wind_target, 0.12, 1.0)
 	var coastal_angle := -2.86 + sin(_clock * 0.047) * 0.34 + sin(_clock * 0.23) * (0.09 + _gust * 0.18)
 	var coastal_direction := Vector2(cos(coastal_angle), sin(coastal_angle))
@@ -300,7 +304,7 @@ func _apply_weather() -> void:
 		_environment.fog_height_density = 0.008
 	if _fog_material != null:
 		_fog_material.set_shader_parameter("fog_clock",_clock)
-		_fog_material.set_shader_parameter("density",0.038+_current_rain*0.010)
+		_fog_material.set_shader_parameter("density",(0.038+_current_rain*0.010)*0.75)
 		var color := Color("75868d").lerp(Color("b2bdba"),_daylight)
 		_fog_material.set_shader_parameter("fog_color",Vector3(color.r,color.g,color.b))
 	if _world != null and _world.has_method("update_weather"):

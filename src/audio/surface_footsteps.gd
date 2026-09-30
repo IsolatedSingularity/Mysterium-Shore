@@ -19,8 +19,10 @@ func choose(player: ShorePlayer) -> String:
 	query.exclude=[player.get_rid()]
 	var hit := player.get_world_3d().direct_space_state.intersect_ray(query)
 	if hit.is_empty(): return "gravel"
+	if hit.collider.has_meta("footstep_surface"):
+		return String(hit.collider.get_meta("footstep_surface"))
 	var path := str(hit.collider.get_path())
-	if "GallerySupport" in path or "ObservationPier" in path or "Collars" in path or "Containment" in path: return "metal"
+	if "GallerySupport" in path or "ObservationPier" in path or "Collars" in path or "SwimAccessRamp" in path: return "metal"
 	if "Morrow" in path or "Launch" in path: return "wood"
 	if "RoadBed" in path or "RoadCollision" in path or "Asphalt" in path: return "asphalt"
 	if "Cliff" in path: return "grass"

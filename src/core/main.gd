@@ -21,6 +21,7 @@ var _panorama: ShaderMaterial
 var _post_material: ShaderMaterial
 var _fade_rect: ColorRect
 var _is_respawning := false
+var _respawn_tween: Tween
 var _cycle_time := 0.0
 var _cycle_duration := 48.0
 var _performance_enabled := false
@@ -33,6 +34,7 @@ var _qa_daylight := -1.0
 
 func _ready() -> void:
 	_arguments = _collect_arguments()
+	if "--raster=360" in _arguments: get_window().content_scale_size=Vector2i(640,360)
 	_setup_lighting_and_environment()
 	_world = WorldScript.new()
 	_world.name = "ShoreWorld"
@@ -43,6 +45,7 @@ func _ready() -> void:
 	_player.position = Vector3(_world.road_center(-31.0) - 0.8, 1.08, -31.0)
 	_player.rotation.y = PI
 	add_child(_player)
+	_player.debug_respawn_requested.connect(_debug_respawn)
 	_ambience = AmbienceScript.new()
 	_ambience.name = "Ambience"
 	add_child(_ambience)
@@ -57,17 +60,27 @@ func _ready() -> void:
 	var exploration := preload("res://src/systems/shore_exploration.gd").new()
 	add_child(exploration)
 	exploration.configure(_player,_world.get_node("Ocean"))
+	var ritual := preload("res://src/systems/shore_ritual.gd").new()
+	add_child(ritual)
+	ritual.configure(self)
 	_configure_qa_modes()
 	_handle_smoke_test()
 	_handle_qa_capture()
 
 
 func _process(delta: float) -> void:
+	if _player == null: return
 	_cycle_time += delta * (8.0 if Input.is_physical_key_pressed(KEY_T) else 1.0)
 	var phase := fmod(_cycle_time, _cycle_duration) / _cycle_duration
 	var daylight := _qa_daylight if _qa_daylight >= 0.0 else opening_daylight(_cycle_time)
 	var attention := smoothstep(0.62,1.0,_progression.get_influence()) if _progression != null else 0.0
+	var approach := smoothstep(72.0,143.0,_player.position.z)
+	daylight *= lerpf(1.0,0.3,approach)
 	daylight *= lerpf(1.0,0.5,attention)
+	if _post_material != null:
+		_post_material.set_shader_parameter("underwater_depth",_player.underwater_depth)
+		_post_material.set_shader_parameter("red_water",1.0 if _player.is_in_red_water else 0.0)
+		_post_material.set_shader_parameter("attention_pulse",_player.attention_pulse)
 	var darkness := 1.0 - daylight
 	var twilight := pow(maxf(0.0, 1.0 - absf(daylight - 0.38) / 0.31), 2.0)
 	if _panorama != null:
@@ -139,6 +152,7 @@ func _setup_lighting_and_environment() -> void:
 	_moonlight.name = "PredawnMoonlight"
 	_moonlight.light_color = Color("9db5c4")
 	_moonlight.light_energy = 0.92
+	_moonlight.light_specular = 0.28
 	_moonlight.rotation_degrees = Vector3(-48.0, -37.0, 0.0)
 	_moonlight.shadow_enabled = true
 	_moonlight.directional_shadow_max_distance = 42.0
@@ -187,7 +201,7 @@ func _setup_control_hints() -> void:
 	layer.layer = 21
 	var label := Label.new()
 	label.name = "ControlHint"
-	label.text = "WASD move   SHIFT run   SPACE swim   E take   ESC cursor"
+	label.text = "WASD move  SHIFT run  SPACE jump/swim  E use  F8 detail  R reset"
 	var font := ShoreResourceCatalog.get_resource("res://assets/fonts/SpaceGrotesk.ttf") as Font
 	if font != null:
 		label.add_theme_font_override("font", font)
@@ -219,15 +233,32 @@ func _on_abyss_fall(body: Node3D) -> void:
 	_is_respawning = true
 	if _ambience != null and _ambience.has_method("play_abyss_fall_cue"):
 		_ambience.play_abyss_fall_cue()
-	var tween := create_tween()
-	tween.tween_property(_fade_rect, "color:a", 1.0, 0.82)
-	tween.tween_callback(func():
-		_player.position = Vector3(_world.road_center(-31.0) - 0.8, 1.08, -31.0)
-		_player.rotation = Vector3(0.0, PI, 0.0)
-		_player.velocity = Vector3.ZERO
+	_player.set_physics_process(false)
+	_respawn_tween = create_tween()
+	_respawn_tween.tween_property(_fade_rect, "color:a", 1.0, 0.82)
+	_respawn_tween.tween_callback(func():
+		get_node("ShoreRitual").reset_effects()
+		_world.get_node("Abyss/DescentRoute/RedTidalBasin").reset_after_respawn()
+		_ambience.get_node("ContextScore").reset()
+		_progression.force_influence_for_qa(0.0)
+		_player.reset_to_spawn()
+		_player.set_physics_process(true)
 	)
-	tween.tween_property(_fade_rect, "color:a", 0.0, 1.45)
-	tween.tween_callback(func(): _is_respawning = false)
+	_respawn_tween.tween_property(_fade_rect, "color:a", 0.0, 1.45)
+	_respawn_tween.tween_callback(func(): _is_respawning = false)
+
+func _debug_respawn() -> void:
+	if _respawn_tween != null and _respawn_tween.is_valid():
+		_respawn_tween.kill()
+	_is_respawning = false
+	_fade_rect.color.a = 0.0
+	get_node("ShoreRitual").reset_effects()
+	_player.reset_to_spawn()
+	_player.set_physics_process(true)
+	_progression.force_influence_for_qa(0.0)
+	var score := _ambience.get_node_or_null("ContextScore")
+	if score != null: score.reset()
+	_world.get_node("Abyss/DescentRoute/RedTidalBasin").reset_after_respawn()
 
 
 func _configure_qa_modes() -> void:
@@ -272,16 +303,32 @@ func _configure_qa_modes() -> void:
 		forced_influence = 1.0
 		reframe_watching_lighthouse = true
 	elif "--capture-trees-watch" in _arguments:
-		_frame_target(Vector3(_world.road_center(120.0), 18.0, 120.0), Vector3(_world.road_center(136.0) + 25.0, 39.0, 136.0))
+		var witness := _world.get_node("Props/ForestWitness") as Node3D
+		var eye := witness.position+Vector3(-12,0,-12)
+		eye.y=ShoreGeometry.coast_height(eye.x-_world.road_center(eye.z),eye.z)+0.85
+		_frame_target(eye,witness.position+Vector3.UP*7)
 		forced_influence = 1.0
+	elif "--capture-finale" in _arguments:
+		get_node("ShoreRitual").set_physics_process(false)
+		_world.get_node("LighthouseLandmark").finale_pressure=1.0
+		ShoreRedSeaState.rise=ShoreExperience.FLOOD_RISE_METRES
+		ShoreRedSeaState.agitation=1.0
+		_frame_target(Vector3(60,-98,245),Vector3(0,50,196))
+		forced_influence=1.0
+	elif "--capture-aftermath" in _arguments:
+		_world.get_node("LighthouseLandmark").persistent_red=true
+		_world.get_node("LighthouseLandmark")._aftermath.age=30.0
+		_frame_target(Vector3(0,1,40),Vector3(-1000,450,400))
 	elif "--capture-lighthouse" in _arguments:
 		_frame_target(Vector3(_world.road_center(-10.0) - 1.2, 1.08, -10.0), _world.get_lighthouse_target())
 	elif "--capture-beach" in _arguments:
 		_frame_target(Vector3(_world.road_center(18.0) - 0.8, 2.7, 18.0), Vector3(_world.road_center(28.0) - 25.0, -3.2, 28.0))
 	elif "--capture-boat" in _arguments:
-		_frame_target(Vector3(-43,-2.7,34),Vector3(-48,-3.3,40))
+		_frame_target(Vector3(-69,-2.7,48),Vector3(-74,-2.6,54))
+	elif "--capture-red-sea" in _arguments:
+		_frame_target(Vector3(0,ShoreRedSeaState.LEVEL-0.1,196),Vector3(0,ShoreRedSeaState.LEVEL,250))
 	elif "--capture-sump" in _arguments:
-		_frame_target(Vector3(0,-270,191),Vector3(0,-310,196))
+		_frame_target(Vector3(8,-111,188),Vector3(6,-114,199))
 	elif "--capture-moon" in _arguments:
 		_frame_target(Vector3(-18.0,-1.7,28.0),Vector3(-9000,1400,-3500))
 	elif "--capture-car-sedan" in _arguments:

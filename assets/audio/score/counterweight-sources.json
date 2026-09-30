@@ -1,0 +1,252 @@
+[
+  {
+    "lane": "foundation",
+    "catalog": {
+      "id": "motor_417553",
+      "filename": "workspace/corpus/motor/motor_417553.wav",
+      "category": "motor",
+      "tags": [
+        "engine",
+        "free",
+        "operation",
+        "machine",
+        "diesel",
+        "field_recording",
+        "hum",
+        "generator",
+        "motor"
+      ],
+      "duration": 69.47,
+      "sample_rate": 48000,
+      "channels": 1,
+      "source_url": "https://freesound.org/people/Wakerone/sounds/417553/",
+      "creator": "Wakerone",
+      "license": "CC0-1.0",
+      "source_pack": "freesound_motor",
+      "acquired": "2026-09-17T18:11:03.213275+00:00",
+      "notes": "Freesound #417553: Engine Train Idle. HQ MP3 preview, converted to WAV.",
+      "model_input": false
+    },
+    "events": [
+      [
+        0,
+        5,
+        20,
+        1,
+        false
+      ]
+    ],
+    "preparation_gain": 4.792677518282614,
+    "pitch_octaves_in_rack": -0.9,
+    "source_kind": "Existing preview derivative; original untouched"
+  },
+  {
+    "lane": "pressure",
+    "catalog": {
+      "id": "metal_friction_407294",
+      "filename": "workspace/corpus/metal_friction/metal_friction_407294.wav",
+      "category": "metal_friction",
+      "tags": [
+        "scrape",
+        "turning",
+        "small",
+        "cement",
+        "friction",
+        "empty",
+        "grind",
+        "metal",
+        "mixer"
+      ],
+      "duration": 58.41,
+      "sample_rate": 48000,
+      "channels": 1,
+      "source_url": "https://freesound.org/people/kyles/sounds/407294/",
+      "creator": "kyles",
+      "license": "CC0-1.0",
+      "source_pack": "freesound_metal_friction",
+      "acquired": "2026-09-17T17:46:34.699194+00:00",
+      "notes": "Freesound #407294: cement mixer small empty turning with horrible grinding metal friction on and of. HQ MP3 preview, converted to WAV.",
+      "model_input": false
+    },
+    "events": [
+      [
+        0,
+        18,
+        12,
+        1,
+        true
+      ]
+    ],
+    "preparation_gain": 1.856543909348442,
+    "pitch_octaves_in_rack": -1.6,
+    "source_kind": "Existing preview derivative; original untouched"
+  },
+  {
+    "lane": "stress",
+    "catalog": {
+      "id": "metal_451709",
+      "filename": "workspace/corpus/metal/metal_451709.wav",
+      "category": "metal",
+      "tags": [
+        "open",
+        "back",
+        "door",
+        "metal",
+        "creak",
+        "bus",
+        "groan",
+        "long",
+        "int",
+        "close"
+      ],
+      "duration": 49.82,
+      "sample_rate": 48000,
+      "channels": 1,
+      "source_url": "https://freesound.org/people/kyles/sounds/451709/",
+      "creator": "kyles",
+      "license": "CC0-1.0",
+      "source_pack": "freesound_metal",
+      "acquired": "2026-09-17T18:08:41.432110+00:00",
+      "notes": "Freesound #451709: school bus truck int back door open, close roomy from other end of bus metal cre. HQ MP3 preview, converted to WAV.",
+      "model_input": false
+    },
+    "events": [
+      [
+        3.5,
+        0.7,
+        2.2,
+        0.8,
+        false
+      ],
+      [
+        14.2,
+        27.5,
+        2.5,
+        1,
+        true
+      ],
+      [
+        25.5,
+        45,
+        2.3,
+        0.65,
+        false
+      ]
+    ],
+    "preparation_gain": 1.2169348848724932,
+    "pitch_octaves_in_rack": -1.25,
+    "source_kind": "Existing preview derivative; original untouched"
+  },
+  {
+    "lane": "detail",
+    "catalog": {
+      "id": "chain_453382",
+      "filename": "workspace/corpus/chain/chain_453382.wav",
+      "category": "chain",
+      "tags": [
+        "fast",
+        "thick",
+        "shop",
+        "pull",
+        "metal",
+        "track",
+        "rattle",
+        "chain",
+        "hoist",
+        "chains"
+      ],
+      "duration": 67.98,
+      "sample_rate": 48000,
+      "channels": 1,
+      "source_url": "https://freesound.org/people/kyles/sounds/453382/",
+      "creator": "kyles",
+      "license": "CC0-1.0",
+      "source_pack": "freesound_chain",
+      "acquired": "2026-09-17T18:07:59.849941+00:00",
+      "notes": "Freesound #453382: metal shop hoist chains thick rattle pull on track fast2.flac. HQ MP3 preview, converted to WAV.",
+      "model_input": false
+    },
+    "events": [
+      [
+        5.6,
+        39.8,
+        1.4,
+        0.5,
+        false
+      ],
+      [
+        11.7,
+        46.2,
+        1.8,
+        0.6,
+        true
+      ],
+      [
+        21.8,
+        50,
+        1.2,
+        0.75,
+        false
+      ],
+      [
+        29.1,
+        1,
+        1.3,
+        0.5,
+        true
+      ]
+    ],
+    "preparation_gain": 1.7056901207264492,
+    "pitch_octaves_in_rack": -0.35,
+    "source_kind": "Existing preview derivative; original untouched"
+  },
+  {
+    "lane": "mass",
+    "catalog": {
+      "id": "motor_328175",
+      "filename": "workspace/corpus/motor/motor_328175.wav",
+      "category": "motor",
+      "tags": [
+        "engine",
+        "fan",
+        "machine",
+        "mid_frequency",
+        "freezer",
+        "industrial",
+        "air_conditioner",
+        "electric_machine",
+        "hum",
+        "motor"
+      ],
+      "duration": 23.7,
+      "sample_rate": 48000,
+      "channels": 1,
+      "source_url": "https://freesound.org/people/kentspublicdomain/sounds/328175/",
+      "creator": "kentspublicdomain",
+      "license": "CC0-1.0",
+      "source_pack": "freesound_motor",
+      "acquired": "2026-09-17T18:10:17.481565+00:00",
+      "notes": "Freesound #328175: Electric machine engine, rumble, large air-conditioner. HQ MP3 preview, converted to WAV.",
+      "model_input": false
+    },
+    "events": [
+      [
+        0,
+        11,
+        11.8,
+        0.8,
+        false
+      ],
+      [
+        16.8,
+        2.2,
+        12.2,
+        0.65,
+        true
+      ]
+    ],
+    "preparation_gain": 2.4071107967905307,
+    "pitch_octaves_in_rack": -0.55,
+    "source_kind": "Existing preview derivative; original untouched"
+  }
+]

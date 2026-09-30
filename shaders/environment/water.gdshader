@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode unshaded, cull_disabled;
+render_mode cull_disabled;
 uniform vec3 deep_color : source_color = vec3(0.006,0.026,0.046);
 uniform vec3 mid_color : source_color = vec3(0.028,0.102,0.142);
 uniform vec3 foam_tint : source_color = vec3(0.46,0.57,0.59);
@@ -8,11 +8,12 @@ uniform float wind_strength = 0.45;
 uniform float storm_factor = 0.45;
 uniform float sea_clock = 0.0;
 uniform float lure_active = 1.0;
-uniform vec4 waves[4];
+uniform vec4 waves[6];
 uniform vec2 wind_direction = vec2(-0.7,0.2);
 varying vec3 world_position;
 varying float crest;
 varying float beach;
+varying vec2 water_slope;
 float road(float z) { return sin(z*0.031)*4.3+sin(z*0.078+0.6)*1.15; }
 float hash_water(vec2 p) { return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
 float noise_water(vec2 p) {
@@ -26,14 +27,15 @@ void vertex() {
 	float gain = (0.65+wind_strength*0.65)*(1.0-beach*0.58);
 	float wave = 0.0;
 	vec2 slope = vec2(0.0);
-	for(int i=0;i<4;i++) {
+	for(int i=0;i<6;i++) {
 		vec4 w=waves[i];
 		float phase=dot(p.xz,w.xy)-sea_clock*sqrt(9.81*length(w.xy))+w.w;
-		wave+=sin(phase)*w.z*gain;
-		slope+=cos(phase)*w.z*gain*w.xy;
+		wave+=(sin(phase)+0.16*sin(phase*2.0))*w.z*gain;
+		slope+=(cos(phase)+0.32*cos(phase*2.0))*w.z*gain*w.xy;
 	}
 	VERTEX.y+=wave;
 	NORMAL=normalize(vec3(-slope.x,1.0,-slope.y));
+	water_slope=slope;
 	crest=wave;
 	world_position = (MODEL_MATRIX * vec4(VERTEX,1.0)).xyz;
 }
@@ -45,31 +47,36 @@ void fragment() {
 	float near_detail = 1.0-smoothstep(60.0,320.0,distance(CAMERA_POSITION_WORLD,p));
 	// Thin, broken wash and sparse crest flecks; no repeating cellular foam sheet.
 	vec2 drift=p.xz+wind_direction*sea_clock*0.22;
-	float lace=noise_water(drift*1.7+vec2(noise_water(drift*0.21)*2.0));
-	float fine_foam=noise_water(drift*6.3);
-	float wash=smoothstep(-31.0,-17.0,p.x-road(p.z));
-	float foam=smoothstep(0.62,0.83,lace)*smoothstep(0.38,0.72,fine_foam)*wash*0.22;
-	foam+=smoothstep(0.31,0.52,crest)*smoothstep(0.57,0.79,lace)*storm_factor*0.23;
+	float lace=noise_water(drift*1.1+vec2(noise_water(drift*0.19)*1.6));
+	float fine_foam=noise_water(drift*3.7);
+	// Same coastal profile as ShoreGeometry.coast_height, including rock ribs.
+	float offset=p.x-road(p.z);
+	float bed=-pow(max(0.0,-offset-4.35),0.86)*0.28;
+	bed+=sin(p.z*0.034+offset*0.12)*smoothstep(6.0,20.0,-offset)*0.45;
+	bed+=pow(max(0.0,sin(offset*0.38+p.z*0.10)),6.0)*0.65*smoothstep(8.0,15.0,-offset)*smoothstep(6.0,12.0,abs(p.z-28.0));
+	float depth=p.y-bed;
+	// A narrow advancing lip trails a much fainter, broken retreating film.
+	// Broad high-contrast patches were reading as holes in the surface.
+	float lip=exp(-pow((depth-0.11-lace*0.15)/0.13,2.0));
+	float film=exp(-max(depth,0.0)*3.4)*smoothstep(0.48,0.72,lace+fine_foam*0.16);
+	float foam=(lip*0.68+film*0.22)*smoothstep(-0.08,0.06,depth);
+	foam+=smoothstep(0.40,0.67,crest)*smoothstep(0.66,0.84,lace)*storm_factor*0.23;
+	foam+=smoothstep(52.0,78.0,-p.z)*smoothstep(0.3,0.6,crest)*smoothstep(0.5,0.8,lace)*0.30;
 	foam*=near_detail;
 	vec3 body = mix(deep_color,mid_color,0.27+beach*0.36+crest*0.12);
-	float ripple = sin(p.x*3.1+p.z*1.7+TIME*4.0)*sin(p.z*2.6-p.x*1.4-TIME*3.1)*near_detail*storm_factor;
-	NORMAL = normalize(NORMAL+vec3(ripple*0.018,0.0,ripple*0.012));
-	float wave_shade = 0.7 + crest * 0.18 + ripple * 0.035;
-	ALBEDO = mix(body * wave_shade,foam_tint * 0.38,clamp(foam,0.0,0.75));
-	ROUGHNESS = mix(0.32,0.78,foam);
-	SPECULAR = 0.46;
+	float ripple = sin(p.x*1.7+p.z*1.1+sea_clock*2.0)*sin(p.z*2.6-p.x*1.4-sea_clock*2.1)*near_detail*storm_factor;
+	vec2 capillary=vec2(cos(p.x*1.7+p.z*0.7-sea_clock*1.9),sin(p.z*2.3-p.x*0.9+sea_clock*2.4))*0.075*near_detail;
+	vec3 water_normal=normalize(vec3(-water_slope.x+capillary.x+ripple*0.045,1.0,-water_slope.y+capillary.y+ripple*0.038));
+	NORMAL=normalize((VIEW_MATRIX*vec4(water_normal*(FRONT_FACING?1.0:-1.0),0.0)).xyz);
+	float wave_shade = 0.72 + crest * 0.24 + ripple * 0.08;
+	ALBEDO = mix(body * wave_shade,foam_tint * 0.82,clamp(foam,0.0,0.75));
+	ROUGHNESS = mix(0.24,0.82,foam);
+	SPECULAR = 0.5;
 	vec3 moon_direction = normalize(vec3(-9000.0,4000.0,-3500.0));
-	vec2 horizontal = p.xz-CAMERA_POSITION_WORLD.xz;
-	float moon_alignment = max(0.0,dot(normalize(horizontal+vec2(0.001)),normalize(moon_direction.xz)));
-	vec2 along_moon=normalize(moon_direction.xz);
-	vec2 across_moon=vec2(-along_moon.y,along_moon.x);
-	vec2 glint_uv=vec2(dot(p.xz,across_moon)*2.5,dot(p.xz,along_moon)*12.0+sea_clock*0.8);
-	glint_uv.x+=noise_water(glint_uv*0.18+vec2(TIME*0.06))*2.3;
-	float glints=noise_water(glint_uv);
-	float glint_filter=clamp(length(fwidth(glint_uv))*0.16,0.0,1.0);
-	float broken_reflection = mix(smoothstep(0.46,0.76,glints),0.24,glint_filter);
-	float spread = 24.0 + 55.0*smoothstep(0.0,100.0,length(horizontal));
-	float silver = pow(moon_alignment,spread) * broken_reflection * smoothstep(1.0,8.0,length(horizontal));
+	vec3 eye=normalize(CAMERA_POSITION_WORLD-p);
+	vec3 half_vector=normalize(moon_direction+eye);
+	float fresnel=0.03+0.97*pow(1.0-max(dot(water_normal,eye),0.0),5.0);
+	float silver=pow(max(dot(water_normal,half_vector),0.0),72.0)*fresnel*(1.0-foam);
 	float lure = exp(-dot(p.xz-vec2(-26.0,28.0),p.xz-vec2(-26.0,28.0))/12.0);
-	ALBEDO += vec3(0.26,0.36,0.46) * silver + vec3(0.045,0.24,0.15) * lure_active * lure * (0.7+0.3*sin(TIME*1.1));
+	EMISSION = vec3(0.48,0.60,0.71)*silver+body*0.12+vec3(0.025,0.12,0.065)*lure_active*lure*(0.7+0.3*sin(TIME*1.1));
 }

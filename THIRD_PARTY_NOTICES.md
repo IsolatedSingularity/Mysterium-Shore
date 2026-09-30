@@ -44,3 +44,35 @@ Third-party assets use the licenses recorded below. The surface footsteps includ
 - CC-BY 3.0 terms: https://creativecommons.org/licenses/by/3.0/ . CC0 terms: https://creativecommons.org/publicdomain/zero/1.0/ .
 - `water_belches.wav`, `lighthouse_pressure.wav`, `metallic_chasm.wav`, `anchor_pickup.wav` and `lens_pickup.wav` are original SuperCollider performances, released with this project under CC0. Editable instruments and scores: `tools/assets/horror_sound_design.scd`; mastering: `tools/assets/prepare_horror_audio.py`.
 - SuperCollider 3.14.1 is an offline authoring tool, downloaded from https://github.com/supercollider/supercollider/releases/tag/Version-3.14.1 . Its executable is excluded from the game and repository. No Vital or Surge instrument/preset is used in these renders.
+
+## September 2026 stair material and Horror Audio selections
+
+- Stair tread diffuse/normal maps: **Metal Grate Rusty**, photography by Dimitrios Savva, processing by Rob Tuytel, Poly Haven, CC0. https://polyhaven.com/a/metal_grate_rusty . Original 1K JPG maps, used with material tiling and reduced normal strength. Stair geometry is authored for this route, informed by industrial stringer/handrail construction; no third-party stair mesh is bundled.
+- Counterweight Vault, Listening Membrane, Lacuna Relay and Dead Letter Circuit are the user's selected Horror Audio performances, copied unchanged into `assets/audio/score/`. `provenance.json` identifies the original selected runs, durations, baked gains and checksums. Adjacent source JSON files preserve the lab's recorded-material credits and licenses. Playback gain/fades are applied in game; original WAVs are unchanged.
+- Lacuna Relay's recorded spatial rendering uses **HUTUBS**, by Fabian Brinkmann, Manoj Dinakaran, Robert Pelzer, Jan Joschka Wohlgemuth, Fabian Seipel, Daniel Voss, Peter Grosche and Stefan Weinzierl, CC BY 4.0, https://doi.org/10.14279/depositonce-8487 . License: https://creativecommons.org/licenses/by/4.0/ . The lab's native SuperCollider rendering transforms and combines the response data with recorded materials; Shore reuses the resulting stereo performance.
+- Dead Letter Circuit includes Vurca's CC0 **Running Gear**, https://freesound.org/people/Vurca/sounds/315753/ . Other admitted CC0 field-recording credits are retained in the adjacent source records.
+
+### Chasm rock surface
+
+Rock Face 03, Poly Haven, by Dario Barresi and Rico Cilliers, CC0.
+Source: https://polyhaven.com/a/rock_face_03
+The 1K diffuse and OpenGL normal maps are used in continuous triplanar mapping.
+API metadata is retained in `assets/textures/environment/chasm/source.json`.
+
+## Lighthouse polish
+
+The transparent lighthouse logo was generated for this project using OpenAI image
+generation; the ICO is a multi-resolution conversion of that PNG. The hooded
+passenger and distant wreck are original procedural geometry. New mono horn,
+climax and creature cues are generated from the project's original earth groan,
+water belches and synthesized partials, without additional third-party recordings.
+`assets/audio/maritime/polish/provenance.json` records their source hashes.
+
+## Coherence refinement
+
+The timber trail, chamber floor, lighthouse reef and twelve distant silhouettes
+are original procedural geometry. The new files under `assets/audio/maritime/ritual/`
+are original SuperCollider synthesis, released with this project under CC0.
+Editable synthesis and mastering tools plus output hashes accompany the assets.
+No new third-party model, texture, sample, instrument preset or runtime dependency
+was added in this refinement. Existing scanned rock and recording credits remain.

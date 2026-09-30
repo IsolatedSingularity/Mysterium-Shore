@@ -34,12 +34,14 @@ func _run() -> void:
 	var slot := AudioServer.get_bus_effect_count(0)
 	AudioServer.add_bus_effect(0,recorder)
 	recorder.set_recording_active(true)
-	# 60 seconds in real water crosses the 49-second loop boundary.
+	# 60 seconds in real water includes a whole 36-second piece and a repeat gap.
 	player.position=Vector3(-36,ocean.surface_height(Vector3(-36,0,30))-0.12,30)
 	player.velocity=Vector3.ZERO
 	progression.force_influence_for_qa(0.0)
+	Input.action_press("swim")
 	for second in 84:
 		if second==60:
+			Input.action_release("swim")
 			player.position=abyss.route_point(0.75)+Vector3.UP*0.84
 			player.velocity=Vector3.ZERO
 			progression.force_influence_for_qa(1.0)
@@ -54,13 +56,13 @@ func _run() -> void:
 			exploration._pickup.play()
 		await create_timer(1.0).timeout
 		if second>10 and second<59:
-			check(exploration._howl.playing and player.is_in_water,"water sound interrupted at "+str(second))
-			check(absf(exploration._howl.volume_db+10.0)<0.1,"water gain cap changed")
-		if second==62: check(not exploration._howl.playing,"water did not stop on exit")
+			check(game.get_node("Ambience/ContextScore").desired=="ocean" and player.is_in_water,"water context lost at "+str(second))
+			check(game.get_node("Ambience/ContextScore").voice.volume_db<=-2.99,"water score exceeds gain cap")
+		if second==62: check(game.get_node("Ambience/ContextScore").desired=="stairs","descent context not selected")
 	recorder.set_recording_active(false)
 	var recording := recorder.get_recording()
 	check(recording!=null and recording.get_length()>80,"missing sustained mix")
 	if recording!=null: recording.save_to_wav("res://artifacts/qa/sustained-water-chasm-mix.wav")
 	AudioServer.remove_bus_effect(0,slot)
-	print("HORROR_AUDIO_","FAIL" if failed else "PASS"," water=60s loop=49s surfaces=6 nonrepeat=96")
+	print("HORROR_AUDIO_","FAIL" if failed else "PASS"," water=60s piece=36s surfaces=6 nonrepeat=96")
 	await game._quit_cleanly(2 if failed else 0)

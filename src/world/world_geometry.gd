@@ -54,6 +54,11 @@ static func add_static_mesh(parent: Node3D, node_name: String, mesh: Mesh, mater
 	if with_collision and mesh != null:
 		var body := StaticBody3D.new()
 		body.name = node_name + "Collision"
+		# Builders label the physical surface once. Foley reads contact metadata.
+		var surface := "gravel"
+		if node_name in ["CliffMass","CliffBackRidge"]: surface="grass"
+		elif node_name in ["GallerySupport","ObservationPier","SwimAccessRamp","Collars"]: surface="metal"
+		body.set_meta("footstep_surface",surface)
 		var collision := CollisionShape3D.new()
 		var shape := mesh.create_trimesh_shape()
 		shape.backface_collision = true

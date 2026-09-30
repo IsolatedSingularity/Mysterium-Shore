@@ -2,6 +2,9 @@ shader_type canvas_item;
 render_mode unshaded;
 uniform sampler2D screen_texture : hint_screen_texture,filter_nearest;
 uniform float abyss_influence = 0.0;
+uniform float underwater_depth = 0.0;
+uniform float red_water = 0.0;
+uniform float attention_pulse = 0.0;
 uniform vec4 drops[16];
 void fragment() {
 	vec2 uv=SCREEN_UV;
@@ -20,7 +23,15 @@ void fragment() {
 		displacement+=bead*body*0.004+vec2(sin(q.y*190.0)*0.001,0.0)*tail;
 		glint+=(1.0-smoothstep(0.035,0.15,abs(d-0.82)))*max(0.0,-bead.y)*drop.w*0.055;
 	}
-	vec3 color=texture(screen_texture,clamp(uv+displacement,vec2(0.001),vec2(0.999))).rgb;
+	float submerged=smoothstep(0.0,0.3,underwater_depth);
+	displacement+=vec2(sin(uv.y*19.0+TIME*1.7),cos(uv.x*17.0-TIME*1.3))*0.0025*submerged;
+	vec2 sample_uv=clamp(uv+displacement,vec2(0.004),vec2(0.996));
+	vec3 color=texture(screen_texture,sample_uv).rgb;
+	vec3 blur=(texture(screen_texture,sample_uv+vec2(0.002,0.0)).rgb+texture(screen_texture,sample_uv-vec2(0.002,0.0)).rgb)*0.5;
+	color=mix(color,blur,submerged*0.32);
+	vec3 tint=mix(vec3(0.48,0.79,0.83),vec3(0.9,0.38,0.29),red_water);
+	color*=mix(vec3(1.0),tint*max(0.30,exp(-underwater_depth*0.10)),submerged);
+	color*=1.0-attention_pulse*0.20;
 	color+=vec3(0.65,0.8,1.0)*glint;
 	// Stable tonal steps. Spatial pixels come from the real 480x270 viewport.
 	// 20% wider tonal steps; unchanged pixel size, stationary ordered dither.

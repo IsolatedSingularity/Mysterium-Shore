@@ -1,0 +1,18 @@
+shader_type spatial;
+render_mode unshaded, fog_disabled;
+uniform float height=500.0;
+uniform float phase=0.0;
+uniform float reveal=0.0;
+varying vec3 local;
+void vertex() { local=VERTEX; }
+void fragment() {
+	float grain=fract(sin(dot(floor(local.xz*2.0)+floor(local.yy*2.0),vec2(12.9898,78.233)))*43758.5453);
+	if(grain>reveal) discard;
+	float band=step(0.5,fract(local.y/height*4.0));
+	vec3 color=mix(vec3(0.25,0.29,0.29),vec3(0.14,0.062,0.045),band);
+	float facet=0.5+0.5*dot(normalize((INV_VIEW_MATRIX*vec4(NORMAL,0.0)).xyz),normalize(vec3(-0.5,0.6,-0.4)));
+	color*=0.55+facet*0.45;
+	float lantern=step(height*0.89,local.y)*(1.0-step(height*0.97,local.y));
+	float pulse=0.28+0.72*pow(0.5+0.5*sin(TIME*0.48-phase),6.0);
+	ALBEDO=mix(color,vec3(0.65,0.017,0.008)*pulse,lantern);
+}

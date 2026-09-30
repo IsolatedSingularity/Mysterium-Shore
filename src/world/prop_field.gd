@@ -12,6 +12,7 @@ const UTILITY_POLE_ZS := [-56.0, -39.0, -22.0, -5.0, 12.0, 29.0, 46.0, 63.0, 80.
 const UTILITY_CONDUCTOR_OFFSETS := [-0.92, 0.0, 0.92]
 
 var _road_curve: Callable
+var ground: ShoreGroundSurface
 var _rng := RandomNumberGenerator.new()
 var _hazard_lights: Array[OmniLight3D] = []
 var _hazard_timer := 0.0
@@ -25,6 +26,7 @@ var _prop_materials: Array[ShaderMaterial] = []
 
 func build(road_curve: Callable) -> void:
 	_road_curve = road_curve
+	ground=(get_parent().get_node("Terrain") as ShoreTerrain).ground
 	_rng.seed = 19081996
 	name = "Props"
 	_place_nature_batches()
@@ -33,6 +35,9 @@ func build(road_curve: Callable) -> void:
 	_build_power_lines()
 	_place_maritime_buoy()
 	_batch_infrastructure()
+	var witness := preload("res://src/world/forest_witness.gd").new()
+	add_child(witness)
+	witness.build(_road_curve)
 
 func _batch_infrastructure() -> void:
 	# Preserve authored parts as hidden construction records; draw shared materials once.
@@ -63,7 +68,8 @@ func _process(delta: float) -> void:
 		lens.visible = hazards_on
 	_buoy_timer += delta
 	if _buoy != null and is_instance_valid(_buoy):
-		_buoy.position.y = -3.4 + sin(_buoy_timer * 1.2) * 0.18
+		var ocean := get_parent().get_node("Ocean") as ShoreOcean
+		_buoy.position.y = ocean.surface_height(_buoy.position)+0.32
 		_buoy.rotation.z = sin(_buoy_timer * 0.85) * 0.08
 		_buoy.rotation.x = cos(_buoy_timer * 0.72) * 0.06
 	if _buoy_light != null and is_instance_valid(_buoy_light):
@@ -108,7 +114,7 @@ func _place_nature_batches() -> void:
 					crowded = true
 					break
 			if crowded: continue
-			var y := ShoreGeometry.coast_height(offset,z)
+			var y := ground.height(_road_center(z)+offset,z)
 			var slope := absf(ShoreGeometry.coast_height(offset+1.0,z)-ShoreGeometry.coast_height(offset-1.0,z))*0.5
 			if slope > 2.8: continue
 			occupied.append(point)
@@ -120,7 +126,7 @@ func _place_nature_batches() -> void:
 		var offset := _rng.randf_range(5.1,13.0) if i%3 != 0 else _rng.randf_range(-10.0,-6.0)
 		if absf(z-28.0)<8 and offset<0: continue
 		var size := _rng.randf_range(0.5,1.2)
-		_append_transform(groups,NATURE_ROOT+"Grass_Wispy_Tall.gltf",Vector3(_road_center(z)+offset,ShoreGeometry.coast_height(offset,z)-0.08,z),Vector3(size,size*0.8,size),_rng.randf()*TAU)
+		_append_transform(groups,NATURE_ROOT+"Grass_Wispy_Tall.gltf",Vector3(_road_center(z)+offset,ground.height(_road_center(z)+offset,z)-0.08,z),Vector3(size,size*0.8,size),_rng.randf()*TAU)
 	for path in groups:
 		_create_multimesh_group(String(path), groups[path] as Array, true)
 
@@ -129,6 +135,7 @@ func _append_transform(groups: Dictionary, path: String, position: Vector3, scal
 	if not groups.has(path):
 		groups[path] = []
 	var transforms: Array = groups[path]
+	if "nature/" in path and ShoreExperience.on_hill_path(position.x-_road_center(position.z),position.z): return
 	transforms.append(Transform3D(Basis(Vector3.UP, yaw).scaled(scale_value), position))
 	groups[path] = transforms
 
@@ -166,6 +173,8 @@ func _create_multimesh_group(path: String, transforms: Array, foliage: bool) -> 
 		var instance := MultiMeshInstance3D.new()
 		instance.name = "NatureBatch_" + path.get_file().get_basename()
 		instance.multimesh = multimesh
+		instance.extra_cull_margin=0.25
+		instance.lod_bias=2.0
 		add_child(instance,true)
 
 
@@ -403,6 +412,23 @@ func _place_maritime_buoy() -> void:
 	_buoy = _place_model("res://assets/models/props/maritime/maritime-buoy.glb", Vector3(-62.0, -3.4, -20.0), Vector3.ONE * 1.3, 0.0, null)
 	if _buoy != null:
 		_buoy.name = "MaritimeBuoy"
+		var finish := ShaderMaterial.new()
+		finish.shader=load("res://shaders/environment/buoy.gdshader")
+		for mesh in _buoy.find_children("*","MeshInstance3D",true,false):
+			mesh.material_override=finish
+		var lens := SphereMesh.new()
+		lens.radius=0.14; lens.height=0.28; lens.radial_segments=12; lens.rings=6
+		var emissive := StandardMaterial3D.new()
+		emissive.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+		emissive.albedo_color=Color("e0a049")
+		var beacon := ShoreGeometry.add_static_mesh(_buoy,"BeaconLens",lens,emissive,false)
+		beacon.position=Vector3(0,3.2,0)
+		var halo := QuadMesh.new()
+		halo.size=Vector2(1.3,1.3)
+		var glow := ShaderMaterial.new()
+		glow.shader=load("res://shaders/effects/signal_glow.gdshader")
+		glow.set_shader_parameter("glow_color",Vector3(1.0,0.5,0.1))
+		ShoreGeometry.add_static_mesh(beacon,"BeaconHalo",halo,glow,false)
 		_buoy_light = OmniLight3D.new()
 		_buoy_light.name = "BuoyBeaconLight"
 		_buoy_light.light_color = Color("ffaa33")

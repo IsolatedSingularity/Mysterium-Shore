@@ -2,9 +2,28 @@ extends RefCounted
 
 static func build(item: Node3D,id: String) -> void:
 	var iron := ShaderMaterial.new()
-	iron.shader=load("res://shaders/environment/abyss_ground.gdshader")
-	iron.set_shader_parameter("industrial",1.0)
-	if id=="green":
+	iron.shader=load("res://shaders/environment/relic_iron.gdshader")
+	if id=="red":
+		var fork := Node3D.new()
+		fork.name="DrownedRitualFork"
+		item.add_child(fork)
+		fork.rotation_degrees=Vector3(9,24,-12)
+		_rod(fork,Vector3(0,-0.8,0),Vector3(0,0.56,0),0.055,iron)
+		for side in [-1.0,1.0]:
+			var previous := Vector3(0,0.15,0)
+			for i in 12:
+				var t := float(i+1)/12.0
+				var point := Vector3(side*sin(t*PI*0.5)*0.36,0.15+t*t*0.65,0)
+				_rod(fork,previous,point,lerpf(0.048,0.008,t),iron)
+				previous=point
+		_rod(fork,Vector3(0,0.56,0),Vector3(0,1.03,0),0.022,iron)
+		for i in 7:
+			var ring := TorusMesh.new()
+			ring.inner_radius=0.056; ring.outer_radius=0.072
+			ring.rings=12; ring.ring_segments=5
+			var collar := ShoreGeometry.add_static_mesh(fork,"GripCollar",ring,iron,false)
+			collar.position.y=-0.6+float(i)*0.10
+	elif id=="green":
 		var algae := StandardMaterial3D.new()
 		algae.albedo_color=Color("39715b")
 		algae.emission_enabled=true

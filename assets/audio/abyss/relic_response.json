@@ -1,0 +1,9 @@
+{
+  "sources": {
+    "earth_groan.wav": "457d44e2dd5864be4c19ad3d8af55e7727fc955c864ecc499672d8eaa5344e61",
+    "water_belches.wav": "53c8f53bd40d95376951cd7a1fb81f91c27be69394da77b2fd735b506b690aa2"
+  },
+  "seconds": 14,
+  "peak_db": -2.0,
+  "energy_25_120_hz": 0.9731668181929066
+}

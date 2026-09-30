@@ -8,6 +8,8 @@ set "BUNDLED_GODOT=%PROJECT_ROOT%\.tools\godot\Godot_v4.7.1-stable_win64.exe"
 set "LAUNCH_LOG=%PROJECT_ROOT%\.godot\launch.log"
 
 cd /d "%PROJECT_ROOT%"
+if not exist "%PROJECT_ROOT%\.godot" mkdir "%PROJECT_ROOT%\.godot"
+set "VERSION_LOG=%PROJECT_ROOT%\.godot\runtime-version.txt"
 
 if exist "%BUNDLED_GODOT%" goto launch_bundled
 
@@ -22,13 +24,19 @@ pause
 exit /b 1
 
 :launch_bundled
-"%BUNDLED_GODOT%" --log-file "%LAUNCH_LOG%" --path "%PROJECT_ROOT%" %*
+"%BUNDLED_GODOT%" --version > "%VERSION_LOG%" 2>&1
+findstr /b /c:"4.7.1.stable." "%VERSION_LOG%" >nul
+if errorlevel 1 goto version_failed
+"%BUNDLED_GODOT%" --log-file "%LAUNCH_LOG%" --path "%PROJECT_ROOT%" --fullscreen %*
 set "LAUNCH_EXIT=%ERRORLEVEL%"
 if not "%LAUNCH_EXIT%"=="0" goto launch_failed
 exit /b 0
 
 :launch_system
-godot.exe --log-file "%LAUNCH_LOG%" --path "%PROJECT_ROOT%" %*
+godot.exe --version > "%VERSION_LOG%" 2>&1
+findstr /b /c:"4.7.1.stable." "%VERSION_LOG%" >nul
+if errorlevel 1 goto version_failed
+godot.exe --log-file "%LAUNCH_LOG%" --path "%PROJECT_ROOT%" --fullscreen %*
 set "LAUNCH_EXIT=%ERRORLEVEL%"
 if not "%LAUNCH_EXIT%"=="0" goto launch_failed
 exit /b 0
@@ -39,3 +47,10 @@ echo Mysterium Shore exited with code %LAUNCH_EXIT%.
 echo Diagnostic log: %LAUNCH_LOG%
 pause
 exit /b %LAUNCH_EXIT%
+
+:version_failed
+echo Mysterium Shore requires Godot 4.7.1 stable.
+echo Detected runtime:
+type "%VERSION_LOG%"
+pause
+exit /b 1
