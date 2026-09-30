@@ -1,27 +1,51 @@
 # Working in Mysterium Shore
 
-Start with `MASTER_CONTEXT.md` for targeted reading leads and `README.md` for the
-product, controls and run commands. Follow the relevant directory README only
-when working in that area. Do not bulk-read assets, `.godot`, `.tools`, or legacy.
+Start with `docs/ROADMAP.md`, then `MASTER_CONTEXT.md`, `docs/WORLD_DESIGN.md`,
+`docs/CONTRACTS.md` and `PROJECT_MAP.json`. Read only the owning source/tests for
+the current phase instead of bulk-reading assets, `.godot`, `.tools` or history.
 
-- Work toward one primary objective at a time. Order dependent deliverables and
-  implement them sequentially. Use parallel agents only when explicitly requested
-  and the work is independent.
-- Inspect relevant files before editing. Keep changes focused and preserve the
-  existing architecture and behavior unless the objective requires otherwise.
-- For substantial visual changes, first audit and present clarifying choices and
-  optional suggestions. Wait for the user's direction unless execution is already
-  authorized in the current conversation. Do not repeatedly ask for approval.
-- When ambiguity materially changes implementation, ask one concise question.
-  Otherwise state the assumption and proceed.
-- Once authorized, continue through implementation and verification. Evaluate each
-  visual piece in its surroundings before moving to the next piece.
-- Preserve the chasm's overall design and the established forest placement/style.
-  Treat isolated material defects separately from redesign requests.
-- Ask before adding production dependencies, changing public APIs, deleting user
-  data, modifying files outside the workspace, or deploying/publishing.
-- Run relevant tests after code changes. Visual work also needs real renderer
-  captures; audio needs a recorded mix and a clear distinction between measured
-  levels and subjective listening. Never claim an unrun check passed.
-- At completion, report changes, verification, remaining uncertainties and the
-  next logical task. Leave changes unstaged and uncommitted unless requested.
+- Work on **one primary roadmap objective at a time**. Do not bundle unrelated
+  lighthouse, flood, stairs, creature, renderer and audio work merely because a
+  strong model is available. Complete the current phase gate before starting the next.
+- Inspect the known-good baseline and relevant files before editing. Preserve
+  user-owned changes and existing behavior outside the objective.
+- Identify the affected zone(s) in `docs/world_layout.json` and the relevant
+  player-facing contract(s) in `docs/CONTRACTS.md`.
+- Classify the implementation before building it. Continuous mathematical systems
+  such as terrain, sea state and chasm surfaces may remain procedural. Authored
+  rooms, encounters, structures, secrets and reusable set pieces should usually be
+  inspectable as focused builders/scenes/resources/data.
+- Do not guess at established engine, rendering, physics or audio techniques. For
+  non-trivial work, check exact Godot 4.7 documentation first and use a credible
+  implementation/reference when useful. Prototype an approximation only when no
+  established technique fits the intended result.
+- For recognizable ordinary assets or humanoids, search compatible CC0/licensed
+  sources before constructing a crude procedural substitute. Verify license and
+  provenance before admission. Bespoke impossible architecture/geology may remain
+  procedural.
+- Words such as “massive”, “tiny” and “megalophobic” are design intent, not a
+  request for a uniform scale multiplier. Separate height, thickness, distance,
+  detail scale, articulated-part scale and apparent screen occupancy. Use fresh
+  renderer reference frames for important scale decisions.
+- Preserve the island identity: coastal road/shore, hill branch, excavated chasm
+  and descent, red chamber and impossible lighthouse. Exact coordinates may evolve.
+  Expansion should deepen the same island through branches, tunnels/mines, vertical
+  spaces, interiors and nearshore/underwater areas, not new islands or worlds.
+- Puzzle-gated progression is not a default design tool. Exploration, architecture,
+  sound, traversal, uncertainty and threat should justify spaces first.
+- Preserve the established forest character unless a phase explicitly changes it.
+  Treat isolated material defects separately from broad redesign.
+- For substantial visual changes, use fresh real-renderer captures and inspect them
+  in context. Tests can guard objective failures; human review remains authoritative
+  for composition, horror, apparent scale, animation quality, fog and materials.
+- Audio changes require measured runtime evidence plus explicit subjective listening
+  when quality/localization is the acceptance criterion. Never invent listening.
+- Ask before adding production dependencies, deleting uncertain/user-owned assets,
+  changing public APIs, writing outside the workspace or deploying/publishing.
+  Conclusively obsolete tracked scaffolding may be removed when superseded by this
+  roadmap and preserved in Git history.
+- Run the cheapest relevant checks first, then only the route/render/audio/performance
+  harnesses required by the current phase. Never claim an unrun check passed.
+- Close each phase with baseline/final commit, checks/evidence, limitations and one
+  disposition: **PASS to next phase**, **REVISE current phase**, or explicit
+  **DEFER nonblocking issue**.

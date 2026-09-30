@@ -1,8 +1,10 @@
 # Runtime ownership
 
-Start with `../PROJECT_MAP.json` for a machine-readable category, owner and test
-index. `../MASTER_CONTEXT.md` is the short human reading guide. This document
-explains the contracts between systems; it is not another list of tuning values.
+Start with `ROADMAP.md` for sequence/gates, `WORLD_DESIGN.md` for design intent,
+`CONTRACTS.md` for player-facing acceptance, `world_layout.json` for spatial topology
+and `../PROJECT_MAP.json` for code/test ownership. `../MASTER_CONTEXT.md` is the
+short human reading guide. This document explains runtime boundaries; it is not
+another list of tuning values.
 
 ## Composition and data
 
@@ -49,6 +51,22 @@ The audio director owns bus gain arbitration. Ritual/hill events request changes
 they must not race against weather or score updates by directly writing the same
 bus elsewhere. Original score files remain immutable source media. New synthesis
 is generated offline by tools, with provenance and a measured in-game recording.
+
+## Lighthouse representation
+
+The current principal lighthouse uses nominal artistic coordinates plus camera-relative
+render compression. The roadmap preserves that useful separation but does not preserve
+the current single-arc deformation as a design requirement. R1 replaces it with an
+articulated observer: independently controlled body thickness/height/distance, rigid
+lantern/head, explicit optical watch origin and staged megalophobic screen occupancy.
+The crown must never be accepted merely because a beam-direction dot product passes.
+
+## Flood representation
+
+`red_sea_state.gd` owns physical flood height. R2 may replace the current rectangular
+render surface with a procedural water-volume surface derived from the existing chasm
+cross-section. Do not introduce an unrelated second shaft equation. Physical height,
+major GPU displacement, player transport, underwater state and reset remain coherent.
 
 ## Rendering and verification
 

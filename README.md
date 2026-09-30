@@ -4,7 +4,7 @@
 
 A short coastal walk opens in pale rain and darkens into a moonlit storm over nine seconds. A submerged signal draws the player onto the shore; the road leads to an excavated shaft with a 112-metre maintenance-gallery descent and a continuous route back up. Rain, surf and intermittent distorted civil-defence warnings carry the soundscape. Dense conifer stands remain still apart from wind, while an impossible lighthouse bows its beacon chamber toward the observer.
 
-Start with [Master Context](MASTER_CONTEXT.md) for targeted reading, [PROJECT_MAP.json](PROJECT_MAP.json) for categories and system/test ownership, [Architecture](docs/ARCHITECTURE.md) for shared contracts, and [AGENTS.md](AGENTS.md) for the working agreement.
+Start with the [Roadmap](docs/ROADMAP.md) for phase sequencing, [World Design](docs/WORLD_DESIGN.md) for spatial/art direction, [Player Contracts](docs/CONTRACTS.md) for acceptance, [Master Context](MASTER_CONTEXT.md) for targeted reading, [PROJECT_MAP.json](PROJECT_MAP.json) for code/test ownership, and [AGENTS.md](AGENTS.md) for the working agreement.
 
 ## Controls
 
@@ -39,8 +39,8 @@ Start with [Master Context](MASTER_CONTEXT.md) for targeted reading, [PROJECT_MA
 ## Repository layout
 
 ```text
-PROJECT_MAP.json        Categories, system owners, related files and checks
-docs/                   Architecture and dated verification records
+PROJECT_MAP.json        Code owners, related files and checks
+docs/                   Roadmap, world design, contracts, topology, architecture and dated QA
 assets/                 Runtime-only audio, fonts, models, sky, and textures
 scenes/                 Small authored entry scenes
 shaders/

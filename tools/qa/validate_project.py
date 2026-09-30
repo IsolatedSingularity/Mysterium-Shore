@@ -35,6 +35,11 @@ REQUIRED_FILES = (
     "assets/models/vehicles/psx/sedan/Car2.obj",
     "assets/models/vehicles/psx/wagon/Car.obj",
     "assets/models/vehicles/psx/burned/Car6.obj",
+    "docs/ROADMAP.md",
+    "docs/WORLD_DESIGN.md",
+    "docs/CONTRACTS.md",
+    "docs/world_layout.json",
+    "docs/.gdignore",
     "tools/.gdignore",
 )
 
@@ -130,17 +135,51 @@ def validate_project_configuration() -> None:
 def validate_project_map() -> None:
     data = json.loads((ROOT / 'PROJECT_MAP.json').read_text(encoding='utf-8'))
     require(data['schema_version'] == 1, 'Unknown project map schema')
-    paths = data['start_here'] + [data['tuning']]
+    paths = data['start_here'] + [data['tuning'], data['roadmap'], data['world_design'], data['player_contracts'], data['design_topology']]
     for system in data['systems'].values():
         paths += [system['owner']] + system['related'] + system['checks']
     for name in paths:
         require((ROOT / name).is_file(), f'Project map points to missing file: {name}')
 
 
+
+def validate_world_layout() -> None:
+    data = json.loads((ROOT / "docs/world_layout.json").read_text(encoding="utf-8"))
+    require(data.get("schema_version") == 1, "Unknown world layout schema")
+    require(data.get("authority") == "design_topology", "World layout authority must be design_topology")
+    scope = data.get("scope", {})
+    require(scope.get("world") == "single_island", "World scope changed from single_island")
+    require(scope.get("new_islands") is False, "New islands are outside the current design contract")
+    require(scope.get("puzzle_gated_progression") is False, "Puzzle-gated progression is outside the current design contract")
+
+    zones = data.get("zones", [])
+    require(isinstance(zones, list) and zones, "World layout has no zones")
+    ids = [zone.get("id") for zone in zones]
+    require(all(isinstance(zone_id, str) and zone_id for zone_id in ids), "World zones need non-empty ids")
+    require(len(ids) == len(set(ids)), "World zone ids must be unique")
+    known = set(ids)
+    for zone in zones:
+        status = zone.get("status", "current")
+        owner = zone.get("runtime_owner")
+        if status == "future":
+            require(owner is None or (ROOT / owner).is_file(), f"Future zone owner missing: {zone.get('id')} -> {owner}")
+        else:
+            require(isinstance(owner, str) and (ROOT / owner).is_file(), f"Current zone owner missing: {zone.get('id')} -> {owner}")
+        for connected in zone.get("connects", []):
+            require(connected in known, f"Unknown zone connection: {zone.get('id')} -> {connected}")
+
+    for route in data.get("current_routes", []):
+        route_zones = route.get("zones", [])
+        require(len(route_zones) >= 2, f"Incomplete route: {route.get('id')}")
+        for zone_id in route_zones:
+            require(zone_id in known, f"Unknown route zone: {route.get('id')} -> {zone_id}")
+
+
 def main() -> None:
     checks = (
         ("structure", validate_structure),
         ("project map", validate_project_map),
+        ("world layout", validate_world_layout),
         ("source architecture", validate_source_architecture),
         ("resource references", validate_resource_references),
         ("model integrity", validate_models),

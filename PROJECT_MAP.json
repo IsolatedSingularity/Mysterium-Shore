@@ -6,8 +6,11 @@
   },
   "start_here": [
     "AGENTS.md",
+    "docs/ROADMAP.md",
     "MASTER_CONTEXT.md",
-    "README.md",
+    "docs/WORLD_DESIGN.md",
+    "docs/CONTRACTS.md",
+    "PROJECT_MAP.json",
     "docs/ARCHITECTURE.md"
   ],
   "tuning": "src/core/experience.gd",
@@ -138,7 +141,14 @@
     "Terrain mesh and root placements sample the same triangles.",
     "Water clocks and wave coefficients are shared with GPU displacement.",
     "Ritual owns phase progression and reset; ambience owns mix arbitration.",
+    "The principal lighthouse lantern remains rigid under articulation; apparent megalophobia is accepted in rendered reference frames.",
+    "The red ritual flood must fill the authored chasm volume wall-to-wall, not only change a scalar height.",
+    "The long descent prioritizes smooth reliable traversal while visible stairs remain coherent architecture.",
     "Far lighthouse representations do not add per-tower physics or shadow lights.",
     "Rendering and recorded audio are separate acceptance layers from headless checks."
-  ]
+  ],
+  "roadmap": "docs/ROADMAP.md",
+  "world_design": "docs/WORLD_DESIGN.md",
+  "player_contracts": "docs/CONTRACTS.md",
+  "design_topology": "docs/world_layout.json"
 }

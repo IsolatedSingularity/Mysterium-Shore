@@ -1,14 +1,26 @@
 # Master Context
 
 Mysterium Shore is a small Godot 4.7.1 coastal horror walk using GL Compatibility.
-Read `AGENTS.md`, then this guide. `README.md` has the full directory map and run
-commands; this file tells you where to look for a particular change.
-
-The machine-readable category/owner/test index is `PROJECT_MAP.json`.
-Read `docs/ARCHITECTURE.md` for cross-system contracts and `src/core/experience.gd`
-for authored timing, scale and route settings.
+Read `AGENTS.md`, then `docs/ROADMAP.md` and this guide. `docs/WORLD_DESIGN.md`
+owns spatial/design intent, `docs/CONTRACTS.md` owns player-facing regression
+contracts, and `docs/world_layout.json` maps the island topology. The machine-readable
+code owner/test index is `PROJECT_MAP.json`; `docs/ARCHITECTURE.md` explains runtime
+boundaries and `src/core/experience.gd` owns current authored timing/scale settings.
 
 ## Current direction
+
+- Follow `docs/ROADMAP.md`: one primary implementation phase per substantial agent
+  chat. Current next phase is R0 baseline consolidation before the lighthouse rewrite.
+- The world remains one finite island. Future density may come from mines/tunnels,
+  vertical/interior spaces, underwater routes and eventually the same lighthouse's
+  interior; no new islands or disconnected worlds.
+- Megalophobia is intentional. The lighthouse may dominate a large fraction of the
+  sky in approved views. Future articulation must keep the lantern/crown rigid rather
+  than shrinking, squashing or shearing it as it looks toward the player.
+- The ritual flood target is wall-to-wall chasm water, not merely a rising plane.
+- The long descent favors smooth reliable traversal while its visible stairs remain
+  credible architecture. The witness first gains subtle procedural contortion and
+  unseen repositioning; full procedural locomotion/chase is a later gated phase.
 
 - 480x270 nearest/integer presentation, cold moonlit rain and dense low sea fog.
   Keep nearby footing, the fence and shore access readable.
@@ -53,6 +65,8 @@ for authored timing, scale and route settings.
 
 | Change | Read first | Then, only if needed |
 | --- | --- | --- |
+| Roadmap / phase handoff | `docs/ROADMAP.md`, `docs/CONTRACTS.md` | `PROJECT_MAP.json`, current phase owner/tests |
+| World design / placement / branch | `docs/WORLD_DESIGN.md`, `docs/world_layout.json` | owning runtime files |
 | Startup, sky, QA camera | `src/core/main.gd` | `project.godot`, `scenes/main.tscn` |
 | Pixelation/lens rain | `project.godot`, `shaders/post/postprocess.gdshader` | `src/systems/lens_rain.gd` |
 | Lighthouse shape/light | `src/world/lighthouse_system.gd` | `shaders/environment/lighthouse_monolith.gdshader`, `shaders/effects/lighthouse_beam.gdshader` |

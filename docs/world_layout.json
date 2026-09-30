@@ -1,0 +1,243 @@
+{
+  "schema_version": 1,
+  "authority": "design_topology",
+  "note": "Approximate player-facing topology only. Runtime geometry/collision remain authoritative in their owning source files.",
+  "scope": {
+    "world": "single_island",
+    "topology": "spine_with_dense_branches_vertical_spaces_and_secrets",
+    "puzzle_gated_progression": false,
+    "new_islands": false
+  },
+  "zones": [
+    {
+      "id": "south_approach",
+      "label": "Southern road approach and spawn",
+      "role": [
+        "spine"
+      ],
+      "status": "current",
+      "runtime_owner": "src/world/terrain_builder.gd",
+      "connects": [
+        "shore_threshold",
+        "coastal_spine"
+      ]
+    },
+    {
+      "id": "shore_threshold",
+      "label": "Guardrail opening and shore access",
+      "role": [
+        "threshold",
+        "branch_entry"
+      ],
+      "status": "current",
+      "runtime_owner": "src/world/terrain_builder.gd",
+      "connects": [
+        "south_approach",
+        "nearshore_exploration",
+        "coastal_spine"
+      ]
+    },
+    {
+      "id": "nearshore_exploration",
+      "label": "Signals, swim space, motor launch and passenger",
+      "role": [
+        "branch",
+        "encounter"
+      ],
+      "status": "current",
+      "runtime_owner": "src/world/ocean_system.gd",
+      "connects": [
+        "shore_threshold"
+      ]
+    },
+    {
+      "id": "coastal_spine",
+      "label": "Road toward the excavation",
+      "role": [
+        "spine"
+      ],
+      "status": "current",
+      "runtime_owner": "src/world/terrain_builder.gd",
+      "connects": [
+        "south_approach",
+        "shore_threshold",
+        "hill_branch",
+        "chasm_rim"
+      ]
+    },
+    {
+      "id": "hill_branch",
+      "label": "Timber switchback to hill lookout",
+      "role": [
+        "branch",
+        "vertical_route"
+      ],
+      "status": "current",
+      "runtime_owner": "src/world/hill_route.gd",
+      "connects": [
+        "coastal_spine",
+        "forest_witness"
+      ]
+    },
+    {
+      "id": "forest_witness",
+      "label": "Hill witness clearing",
+      "role": [
+        "encounter",
+        "secret_like_reveal"
+      ],
+      "status": "current",
+      "runtime_owner": "src/world/forest_witness.gd",
+      "connects": [
+        "hill_branch"
+      ]
+    },
+    {
+      "id": "chasm_rim",
+      "label": "Excavated chasm mouth",
+      "role": [
+        "anchor",
+        "threshold"
+      ],
+      "status": "current",
+      "runtime_owner": "src/world/abyss_system.gd",
+      "connects": [
+        "coastal_spine",
+        "descent_gallery"
+      ]
+    },
+    {
+      "id": "descent_gallery",
+      "label": "Sixteen-flight maintenance descent",
+      "role": [
+        "vertical_route",
+        "branch"
+      ],
+      "status": "current",
+      "runtime_owner": "src/world/descent_route.gd",
+      "connects": [
+        "chasm_rim",
+        "red_chamber"
+      ]
+    },
+    {
+      "id": "red_chamber",
+      "label": "Red sea, causeway, ritual fork and basin floor",
+      "role": [
+        "anchor",
+        "ritual_space",
+        "swim_space"
+      ],
+      "status": "current",
+      "runtime_owner": "src/world/chasm_basin.gd",
+      "connects": [
+        "descent_gallery"
+      ]
+    },
+    {
+      "id": "lighthouse_landmark",
+      "label": "Impossible offshore lighthouse and reef",
+      "role": [
+        "distant_anchor",
+        "observer",
+        "finale_actor"
+      ],
+      "status": "current_nontraversable",
+      "runtime_owner": "src/world/lighthouse_system.gd",
+      "connects": []
+    },
+    {
+      "id": "lighthouse_interior",
+      "label": "Future lighthouse base/interior",
+      "role": [
+        "future_branch",
+        "secret_payoff"
+      ],
+      "status": "future",
+      "runtime_owner": null,
+      "connects": [
+        "lighthouse_landmark"
+      ],
+      "note": "May use a near-origin interior representation while remaining the same fictional island/lighthouse."
+    }
+  ],
+  "current_routes": [
+    {
+      "id": "main_spine",
+      "zones": [
+        "south_approach",
+        "coastal_spine",
+        "chasm_rim"
+      ]
+    },
+    {
+      "id": "shore_excursion",
+      "zones": [
+        "shore_threshold",
+        "nearshore_exploration",
+        "shore_threshold"
+      ]
+    },
+    {
+      "id": "hill_out_and_back",
+      "zones": [
+        "coastal_spine",
+        "hill_branch",
+        "forest_witness",
+        "hill_branch",
+        "coastal_spine"
+      ]
+    },
+    {
+      "id": "descent_ritual",
+      "zones": [
+        "chasm_rim",
+        "descent_gallery",
+        "red_chamber"
+      ]
+    }
+  ],
+  "future_capacity": [
+    {
+      "id": "subsurface_network",
+      "allowed": true,
+      "examples": [
+        "mines",
+        "service_tunnels",
+        "buried_chambers"
+      ]
+    },
+    {
+      "id": "vertical_interiors",
+      "allowed": true,
+      "examples": [
+        "stacked_buildings",
+        "shafts",
+        "elevated_structures"
+      ]
+    },
+    {
+      "id": "underwater_extension",
+      "allowed": true,
+      "constraint": "remain part of the same island/nearshore system"
+    },
+    {
+      "id": "lighthouse_interior",
+      "allowed": true,
+      "constraint": "same fictional lighthouse/island"
+    },
+    {
+      "id": "new_islands",
+      "allowed": false
+    },
+    {
+      "id": "planet_or_level_hopping",
+      "allowed": false
+    },
+    {
+      "id": "puzzle_chains",
+      "allowed": false,
+      "note": "Do not manufacture progression with filler puzzles."
+    }
+  ]
+}

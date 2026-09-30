@@ -1,5 +1,7 @@
 # Tests
 
+Use `docs/CONTRACTS.md` for player-facing acceptance and `docs/ROADMAP.md` for the current phase gate. Prefer traversal, coherence and fresh renderer/audio evidence over incidental node counts or private implementation shape.
+
 Use the bundled Godot 4.7.1 executable in `.tools/godot/`, or an equivalent installed build.
 
 | Test | Coverage |
