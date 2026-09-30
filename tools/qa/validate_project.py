@@ -38,6 +38,7 @@ REQUIRED_FILES = (
     "docs/WORLD_DESIGN.md",
     "docs/world_layout.json",
     "docs/CONTRACTS.md",
+    "docs/.gdignore",
     "tools/.gdignore",
 )
 

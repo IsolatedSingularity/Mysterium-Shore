@@ -24,6 +24,8 @@ controls and run commands. Follow a directory README only when working in that a
 - For substantial visual changes, first audit and present clarifying choices and
   optional suggestions. Wait for the user's direction unless execution is already
   authorized in the current conversation. Do not repeatedly ask for approval.
+- When ambiguity materially changes implementation, ask one concise question.
+  Otherwise state the assumption and proceed.
 - Once authorized, continue through implementation and verification. Evaluate each
   visual piece in its surroundings before moving to the next piece.
 - Preserve the island's current identity: coastal road/shore, excavated chasm and
@@ -31,6 +33,8 @@ controls and run commands. Follow a directory README only when working in that a
   evolve. Expansion should deepen the same island through branches, loops, tunnels,
   vertical spaces or nearshore/underwater areas, not new islands or disconnected
   worlds.
+- Preserve the established conifer clusters and forest character unless a change
+  explicitly targets them; treat isolated material defects separately from redesign.
 - Puzzle-gated progression is not a default design tool. Exploration, traversal,
   atmosphere, architecture, sound and threat should justify spaces first.
 - Ask before adding production dependencies, changing public APIs, deleting user

@@ -83,7 +83,6 @@ directory map and run commands; this file tells you where to look for a particul
 existing traversal/coherence tests, but do not add brittle exact-count assertions
 unless the exact count is itself a design requirement.
 
-
 Start with `python tools/qa/validate_project.py`; `tests/README.md` routes the tests.
 Use `.tools/godot/Godot_v4.7.1-stable_win64_console.exe` with an **absolute**
 `--log-file` under `artifacts/qa/` in restricted environments. `--fixed-fps 60`
