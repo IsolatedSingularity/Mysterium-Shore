@@ -7,6 +7,7 @@
   "start_here": [
     "AGENTS.md",
     "docs/ROADMAP.md",
+    "docs/roadmap_status.json",
     "MASTER_CONTEXT.md",
     "docs/WORLD_DESIGN.md",
     "docs/CONTRACTS.md",
@@ -150,5 +151,6 @@
   "roadmap": "docs/ROADMAP.md",
   "world_design": "docs/WORLD_DESIGN.md",
   "player_contracts": "docs/CONTRACTS.md",
-  "design_topology": "docs/world_layout.json"
+  "design_topology": "docs/world_layout.json",
+  "roadmap_status": "docs/roadmap_status.json"
 }

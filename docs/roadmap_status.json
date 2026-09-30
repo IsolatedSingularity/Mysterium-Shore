@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source_runtime_baseline": "4f90f243607d10ecb6ddc440db85a9edf0fcb78d",
+  "roadmap_contract_commit": "09612ad30cae7e1b989ffefad6fad7f9e2a09abd",
+  "current_phase": "R0",
+  "state": "READY_FOR_REVIEW",
+  "next_phase": "R1",
+  "next_phase_allowed_when": "R0 disposition is PASS to next phase",
+  "blocking_issues": [],
+  "note": "Update this file only when a roadmap phase is explicitly opened, passed, revised or deferred. Do not advance phases implicitly."
+}

@@ -36,6 +36,7 @@ REQUIRED_FILES = (
     "assets/models/vehicles/psx/wagon/Car.obj",
     "assets/models/vehicles/psx/burned/Car6.obj",
     "docs/ROADMAP.md",
+    "docs/roadmap_status.json",
     "docs/WORLD_DESIGN.md",
     "docs/CONTRACTS.md",
     "docs/world_layout.json",
@@ -135,12 +136,23 @@ def validate_project_configuration() -> None:
 def validate_project_map() -> None:
     data = json.loads((ROOT / 'PROJECT_MAP.json').read_text(encoding='utf-8'))
     require(data['schema_version'] == 1, 'Unknown project map schema')
-    paths = data['start_here'] + [data['tuning'], data['roadmap'], data['world_design'], data['player_contracts'], data['design_topology']]
+    paths = data['start_here'] + [data['tuning'], data['roadmap'], data['roadmap_status'], data['world_design'], data['player_contracts'], data['design_topology']]
     for system in data['systems'].values():
         paths += [system['owner']] + system['related'] + system['checks']
     for name in paths:
         require((ROOT / name).is_file(), f'Project map points to missing file: {name}')
 
+
+
+
+def validate_roadmap_status() -> None:
+    data = json.loads((ROOT / "docs/roadmap_status.json").read_text(encoding="utf-8"))
+    require(data.get("schema_version") == 1, "Unknown roadmap status schema")
+    require(data.get("current_phase") in {f"R{i}" for i in range(11)}, "Invalid roadmap phase")
+    require(data.get("state") in {"READY_FOR_REVIEW", "IN_PROGRESS", "PASS", "REVISE", "DEFERRED"}, "Invalid roadmap state")
+    baseline = data.get("source_runtime_baseline", "")
+    require(isinstance(baseline, str) and len(baseline) == 40, "Roadmap source baseline must be a full commit SHA")
+    require(data.get("next_phase_allowed_when"), "Roadmap status must state its phase gate")
 
 
 def validate_world_layout() -> None:
@@ -179,6 +191,7 @@ def main() -> None:
     checks = (
         ("structure", validate_structure),
         ("project map", validate_project_map),
+        ("roadmap status", validate_roadmap_status),
         ("world layout", validate_world_layout),
         ("source architecture", validate_source_architecture),
         ("resource references", validate_resource_references),
