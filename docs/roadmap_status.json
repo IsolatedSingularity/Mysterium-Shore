@@ -8,10 +8,10 @@
   "next_phase": "R2",
   "next_phase_allowed_when": "R1 PASS requires objective verification and explicit human approval of fresh rendered lighthouse references. R2 must start in a later chat.",
   "blocking_issues": [
-    "Explicit human visual approval of the fourth E14-D105 candidate is required. Check restored ocean/horizon context, megalophobia, body/crown response, proportions, joints and slow ritual approach before R1 can pass."
+    "Explicit human visual approval of the fifth candidate is required: 950 km, complete coast/approach crown, independent gross gaze, slimmer body and slow ritual. Shaft occlusion, apparent megalophobia and motion remain human judgments."
   ],
   "note": "Update this file only when a roadmap phase is explicitly opened, passed, revised or deferred. Do not advance phases implicitly.",
-  "reviewed_branch_head": "4728c775e1ac1d0bee3130d9a2ec70663bcde229",
+  "reviewed_branch_head": "789109fdbabe2d4c699353c8ca7df48388a2d73e",
   "completed_phases": [
     "R0"
   ],
@@ -23,7 +23,7 @@
     "Historical generators/shaders and uncertain source media are retained. Re-audit export attribution/contents before distribution; the legacy grafting entry point is now fail-closed.",
     "Before R9 expansion, review the current z-based approach signal plus local shaft-depth boost; it is not general distance-to-chasm progression."
   ],
-  "review_report": "docs/R1_FOURTH_PASS_2026_10_01.md",
+  "review_report": "docs/R1_FIFTH_PASS_2026_10_01.md",
   "verified_runtime": {
     "version": "4.7.1.stable.official.a13da4feb",
     "engine_hash": "a13da4feb8d8aefc283c3763d33a2f170a18d541",
@@ -38,7 +38,7 @@
     "previous_effective_direct_space_class": "GodotPhysicsDirectSpaceState3D"
   },
   "fresh_checks": [
-    "Fourth-pass focused unit/integration, 80 fixed-camera Compatibility comparisons, 24 GPU projection probes, nine beam cases, acquisition/ritual clips, joint/temporal probes and four cancellation phases passed. Lip/watch/finale p95: 4.76/3.76/5.15 ms. See R1_FOURTH_PASS_2026_10_01.md for exact evidence and limits. HUMAN VISUAL GATE READY, not R1 PASS."
+    "Fifth-pass static/Python, 2525-pose rig, eight state gaze/framing checks, 168 m watch/finale tracking, smoke, ritual journey and four cancellations pass. Twelve views, 24 GPU probes, nine beam cases and motion/temporal checks completed. Final lip/watch/finale p95 4.47/2.65/4.41 ms. See fifth-pass report for limits. R1 REVISE - HUMAN VISUAL GATE READY."
   ],
   "accepted_R0_record": {
     "schema_version": 1,
@@ -87,9 +87,9 @@
       "Retired legacy packager exits 2 with RETIRED and performs no packaging."
     ]
   },
-  "revision_baseline": "4728c775e1ac1d0bee3130d9a2ec70663bcde229",
+  "revision_baseline": "789109fdbabe2d4c699353c8ca7df48388a2d73e",
   "human_review": {
-    "checkpoint": "4728c775e1ac1d0bee3130d9a2ec70663bcde229",
+    "checkpoint": "789109fdbabe2d4c699353c8ca7df48388a2d73e",
     "approved": false,
     "date": "2026-10-01",
     "direction_retained": [
@@ -97,8 +97,8 @@
       "Eight-section distributed articulation, recessed same-stone joints and independent optical gimbal",
       "Slow ritual approach, Compatibility volume beam and progressive red finale"
     ],
-    "requested": "Reduce apparent presentation around 30 percent and move somewhat offshore; correct bulbous proportions, crown discontinuity, giant veins and weak live gross observer response. E8 remains the rejected lower bracket."
+    "requested": "Materially farther offshore; slender independent proportions; whole crown visible on approach; canonical target point with real independent gross head rotation and residual gimbal; preserve slow ritual. Fourth pass rejected."
   },
-  "implementation_commit": "f3cbfc9b56f1104b8201c1577ca0743a8f674125",
+  "implementation_commit": "0b738f2134d6b24d802d15ef66f042e245074a00",
   "disposition": "R1 REVISE - HUMAN VISUAL GATE READY"
 }

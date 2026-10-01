@@ -177,3 +177,23 @@ and `seal` modes do not need them. All outputs remain human-review evidence.
 The rig unit additionally checks full upper-spine/neck frame continuity, live body
 and crown response through finale, and pose invariance under E11-E14/compression.
 The ordinary-input attention test measures gross body/crown motion as well as beam dot.
+
+## R1 fifth-pass focused review
+
+`lighthouse_visual_loop.gd -- --stage=c-final` captures the selected eight states,
+including production ritual ages, separate crown/whole masks and gross/optical
+metrics. Stages `a` and `b` are small exploratory comparisons using the current
+builder; retained draft images are historical iterations, not current goldens.
+`lighthouse_motion_test.gd` captures an eight-second acquisition sweep and a
+40-second production-clock ritual with paired playable/diagnostic views.
+`attention_tracking_test.gd` follows the road over 168 m with ordinary input,
+holding acquisition fixed to isolate live gaze; add `-- --finale` for full pressure.
+The geometric unit now checks nominal pose invariance under distance as well as
+both visual scales, independent applied crown rotation and actual -Z gaze.
+
+Use the bundled Godot console with an absolute workspace `--log-file`. Headless
+input tests use `--headless --fixed-fps 60`; graphical harnesses use
+`--rendering-method gl_compatibility`. Run benchmarks serially without fixed FPS.
+`python tools/qa/r1_fifth_evidence.py assemble` needs the available Pillow/NumPy
+runtime; `seal` uses only the standard library and records final HEAD/source hashes.
+See `docs/R1_FIFTH_PASS_2026_10_01.md` for executed checks and the human gate.

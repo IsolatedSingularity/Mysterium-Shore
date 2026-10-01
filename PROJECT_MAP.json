@@ -74,6 +74,8 @@
         "tests/integration/lighthouse_joint_probe.gd",
         "tests/integration/lighthouse_beam_test.gd",
         "tests/integration/lighthouse_presentation_test.gd",
+        "tests/integration/lighthouse_visual_loop.gd",
+        "tests/integration/lighthouse_motion_test.gd",
         "tests/integration/smoke_test.gd"
       ]
     },

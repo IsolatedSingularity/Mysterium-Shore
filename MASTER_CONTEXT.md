@@ -36,18 +36,19 @@ These implementation details are not acceptance of future R1/R2/R6 targets.
   Keep nearby footing, the fence and shore access readable.
 - Preserve the conifer clusters and the excavated chasm, including the continuous
   112-metre gallery and return route. Its rock uses continuous triplanar scanned texture mapping.
-- The fourth R1 candidate is E14-D105: magnification 14, roughly 630 km offshore,
-  compression 0.003, eight rigid 32 km sections, body radial control 16.4,
-  foundation radius 29 km, and rigid crown controls 26 / 320000. The canonical
-  island attention origin is (-240,160,340), independent of magnification,
-  compression and fictional distance. Live target bearing/elevation drives the
-  distributed body; the neck continues the upper spine with a bounded relative
-  nod, and the optical gimbal tracks independently. Recessed joints remain.
-- The bounded Compatibility beam and warm/red/blood-red finale remain. The slow
-  ritual owner/timing is unchanged. Checkpoint 4728c775 (E16) received a negative
-  human review; its extreme scale is the upper artistic bracket. The fourth
-  candidate awaits human visual approval. See `docs/R1_FOURTH_PASS_2026_10_01.md`.
-  R1 remains REVISE; there is no R1 PASS or R2 authorization.
+- The fifth R1 candidate is 950 km offshore, magnification 4.8, compression 0.003.
+  Eight rigid 24 km drums have independently tapered lower/upper radii, flattened
+  recessed sockets, a narrow neck and a taller-than-wide rigid lantern room.
+  A fixed nominal target point maps the live player with bounded authored gains.
+  Body bearing follows that point with at most 12 degrees of finale staging bias;
+  a signed bounded neck nod and independent rigid crown rotation keep gross -Z
+  gaze on target. The optical gimbal supplies exact residual aim. Idle scanning
+  is now a bounded five-degree sweep around gross gaze.
+- The fourth checkpoint 789109f was human-rejected for distance, proportions,
+  cropped crown and attention. See `docs/R1_FIFTH_PASS_2026_10_01.md` for current
+  evidence and limitations. Slow ritual timing/ownership, weathering, beam,
+  flood, free look and Jolt remain. R1 is REVISE at the human visual gate;
+  there is no R1 PASS or R2 authorization.
 - Walk through the guardrail opening near road z=28. Green signal at (-26,28);
   amber signal in the lit Morrow motor launch at (-74,54). E takes a nearby
   signal while looking toward it. Space jumps on land; hold to rise in water, release to sink.
