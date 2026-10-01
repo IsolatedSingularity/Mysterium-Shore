@@ -30,6 +30,7 @@ gates remain pending. `roadmap_status.json` alone records phase disposition.
 - Session-local discoveries remain session-local across the intended resets.
 - Fall recovery, debug return and ritual recovery cannot race.
 - Ritual cancellation clears every temporary force, flood state, shake, audio state and presentation effect. Cleanup is idempotent; recovery/completion transitions are exactly once, not every helper call.
+- OS mouse capture requires active focused play. Focus loss, minimization, window close and test teardown release it; scripted QA must not retain confinement.
 
 ## C3 — Shared world state
 
@@ -48,10 +49,11 @@ The lighthouse is accepted by rendered behavior, not by nominal kilometre values
 - The lantern room itself articulates as the “head”.
 - Gross body and crown orientation respond to meaningful live island-local target bearing/elevation, including at full finale pressure. Exact optical aim alone is insufficient.
 - Gross pose is independent of apparent magnification and render compression. Any authored attention space has explicit coordinate ownership.
-- The neck continues the upper spine through bounded relative rotation; the rigid crown must not reset to an unrelated absolute angle.
+- The crown seat continues the upper spine without a skinny or independently bending neck; the rigid crown tracks the live camera without shear.
 - An explicit optical `WatchOrigin`/equivalent is the aiming source for the beam.
 - CPU attachment and GPU deformation/articulation agree.
 - No tested watch/finale state produces tower self-intersection, accidental shaft clipping or culling disappearance.
+- Sixth-pass user direction explicitly permits partial crown entry below the chasm rim at ritual climax. The main shaft remains outside the excavation. This exception does not authorize accidental body clipping or flood changes.
 - Human-approved reference frames define acceptable megalophobic occupancy. Once approved, objective image guards may ensure later changes remain within a conservative envelope.
 - The ritual may intentionally let the lantern/beam dominate a large part of the sky.
 

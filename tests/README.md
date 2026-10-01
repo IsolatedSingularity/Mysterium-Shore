@@ -159,7 +159,7 @@ No old images are reused. The harness captures E11/E12/E13/E14 at 1.05/1.10
 historical distance and E8/E16 historical controls, with eight fixed cameras and
 view-specific FOV fixed across candidates (69 degrees coast, 55 degrees watch). Mask occupancy is diagnostic, not an artistic acceptance test.
 
-All lighthouse renderer evidence now writes to `artifacts/qa/r1-fourth/`:
+The fourth-pass evidence was written to `artifacts/qa/r1-fourth/`:
 - `lighthouse_r1_render_test.gd`: 12 playable/diagnostic views and 24 GPU probes.
 - `lighthouse_beam_test.gd`: nine outside/inside/opaque-occluder cases.
 - `lighthouse_presentation_test.gd`: 27 proportion views, paired acquisition
@@ -198,3 +198,25 @@ input tests use `--headless --fixed-fps 60`; graphical harnesses use
 `python tools/qa/r1_fifth_evidence.py assemble` needs the available Pillow/NumPy
 runtime; `seal` uses only the standard library and records final HEAD/source hashes.
 See `docs/R1_FIFTH_PASS_2026_10_01.md` for executed checks and the human gate.
+
+## R1 sixth-pass recovery
+
+Fourth/fifth reports and captures are historical rejected candidates. Current
+render, beam, joint and motion harnesses write to `artifacts/qa/r1-sixth/`.
+Run `python tools/qa/r1_sixth_evidence.py prepare`, then the real-renderer
+`lighthouse_recovery_test.gd`. It compares six identical playable cameras against
+the historical E16 source, including untouched spawn and deep-chasm free look
+within the normal pitch limit. `assemble` produces `final-review/review.png` and
+the three-pair `key-review.png`; `motion` produces playable GIFs and measurements
+after the motion/joint harnesses; `seal` records final HEAD and source/evidence hashes.
+Assembly needs the available QA Pillow/NumPy runtime; prepare/seal are stdlib-only.
+
+The rig unit checks rigid geometry, continuity, actual live gaze, reset and scale
+independence. Triangle/slab checks exclude the main shaft from the excavation;
+an explicit positive check requires the user-authorized crown entry below the rim
+at full pressure. The previous universal above-ground guard no longer describes
+this authored connected-structure approach. See the sixth-pass report for limits.
+Ordinary moving-player attention checks measure actual camera rays and crown
+translation as well as orientation. `mouse_focus_test.gd` uses native windows to
+verify focus, minimization, close and no background recapture; scripted launches
+otherwise leave the pointer visible. Benchmark runs remain serial, without fixed FPS.

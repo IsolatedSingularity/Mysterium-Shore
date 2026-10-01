@@ -40,7 +40,8 @@
         "tests/integration/smoke_test.gd",
         "tests/integration/motion_capture_test.gd",
         "tests/unit/test_resource_catalog.gd",
-        "tests/unit/test_atmosphere.gd"
+        "tests/unit/test_atmosphere.gd",
+        "tests/integration/mouse_focus_test.gd"
       ]
     },
     "ground_and_routes": {
@@ -76,7 +77,8 @@
         "tests/integration/lighthouse_presentation_test.gd",
         "tests/integration/lighthouse_visual_loop.gd",
         "tests/integration/lighthouse_motion_test.gd",
-        "tests/integration/smoke_test.gd"
+        "tests/integration/smoke_test.gd",
+        "tests/integration/lighthouse_recovery_test.gd"
       ]
     },
     "water": {

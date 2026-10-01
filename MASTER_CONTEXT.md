@@ -36,19 +36,23 @@ These implementation details are not acceptance of future R1/R2/R6 targets.
   Keep nearby footing, the fence and shore access readable.
 - Preserve the conifer clusters and the excavated chasm, including the continuous
   112-metre gallery and return route. Its rock uses continuous triplanar scanned texture mapping.
-- The fifth R1 candidate is 950 km offshore, magnification 4.8, compression 0.003.
-  Eight rigid 24 km drums have independently tapered lower/upper radii, flattened
-  recessed sockets, a narrow neck and a taller-than-wide rigid lantern room.
-  A fixed nominal target point maps the live player with bounded authored gains.
-  Body bearing follows that point with at most 12 degrees of finale staging bias;
-  a signed bounded neck nod and independent rigid crown rotation keep gross -Z
-  gaze on target. The optical gimbal supplies exact residual aim. Idle scanning
-  is now a bounded five-degree sweep around gross gaze.
-- The fourth checkpoint 789109f was human-rejected for distance, proportions,
-  cropped crown and attention. See `docs/R1_FIFTH_PASS_2026_10_01.md` for current
-  evidence and limitations. Slow ritual timing/ownership, weathering, beam,
-  flood, free look and Jolt remain. R1 is REVISE at the human visual gate;
-  there is no R1 PASS or R2 authorization.
+- The sixth R1 candidate restores magnification 16, compression 0.003, with a
+  resting anchor at (-600000,-90,398937), approximately 720.5 km offshore.
+  The latest placement change is lateral oceanward, retaining recovered road-axis Z.
+  Eight broad rigid drums continue into a full-width masonry crown seat with no
+  independent neck nod. Crown proportions are reduced locally; organic surface
+  noise and the moving sine veil are removed. The crown and beam track the live eye.
+- A distributed bow and translation of the entire connected structure bring the
+  crown overhead, then partly below the chasm rim at climax as explicitly requested.
+  Lower offshore masonry descends below sea level; the main shaft remains outside
+  the tested excavation envelope. This is an authored impossible motion, not a
+  fixed-base structural simulation. See `docs/R1_SIXTH_PASS_2026_10_01.md` for
+  current evidence and limits; fourth/fifth reports remain rejected history.
+  Slow ritual timing/ownership, beam, flood, free look and Jolt remain.
+  R1 is REVISE at the human visual gate; R2 is not authorized.
+- Mouse capture requires a focused visible play window. Focus loss, minimization,
+  close and teardown release it; click resumes play capture. Scripted QA leaves
+  the OS pointer released.
 - Walk through the guardrail opening near road z=28. Green signal at (-26,28);
   amber signal in the lit Morrow motor launch at (-74,54). E takes a nearby
   signal while looking toward it. Space jumps on land; hold to rise in water, release to sink.
