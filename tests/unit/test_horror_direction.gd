@@ -1,13 +1,16 @@
 extends SceneTree
 
 var failed := false
+var failures:Dictionary={}
 var poses := 0
 var min_clearance := INF
 var max_attachment_error := 0.0
 
 func _initialize() -> void: call_deferred("run")
 func check(ok: bool, message: String) -> void:
-	if not ok and not failed: push_error("HORROR_DIRECTION_FAIL " + message)
+	if not ok and not failures.has(message):
+		push_error("HORROR_DIRECTION_FAIL " + message)
+		failures[message]=true
 	failed = failed or not ok
 
 func run() -> void:
@@ -43,8 +46,10 @@ func run() -> void:
 				check(lamp.mesh.get_aabb().size == rest_dimensions, "crown mesh dimensions changed")
 				for axis in [Vector3.RIGHT, Vector3.UP, Vector3.BACK]:
 					var local_span: Vector3 = rest_dimensions * axis
-					check(absf((lamp.global_basis*local_span).length()/lighthouse.render_scale-local_span.length())<0.1, "rendered crown dimension changed")
-				var expected: Vector3 = eye+(lighthouse._curve_point(ShoreLighthouse.CROWN_T)-eye)*lighthouse.render_scale
+					check(absf((lamp.global_basis*local_span).length()/(lighthouse.render_scale*lighthouse.apparent_scale)-local_span.length())<0.1, "rendered crown dimension changed")
+				# Evaluate the nominal optical offset before adding the distant base.
+				# This avoids float32 cancellation in the legacy absolute-coordinate API.
+				var expected: Vector3 = eye+(lighthouse.landmark_position-eye)*lighthouse.render_scale + (lighthouse._head_pose*optical.position)*(lighthouse.apparent_scale*lighthouse.render_scale)
 				var error := optical.global_position.distance_to(expected)
 				max_attachment_error = maxf(max_attachment_error, error)
 				check(error < 0.003, "nominal/renderer optical attachment disagrees")
@@ -53,27 +58,42 @@ func run() -> void:
 				var source := beam.global_transform * Vector3(0, -190000, 0)
 				check(source.distance_to(optical.global_position)<0.003, "actual cone source detached from optical center")
 				if influence == 1.0 and pressure == 1.0:
-					check(Vector2(optical.global_position.x, optical.global_position.z-196).length()<0.01, "finale optical center misses shaft opening")
+					check(Vector2(optical.global_position.x, optical.global_position.z-196).length()<0.01, "finale optical center misses shaft opening eye=%s actual=%s"%[eye,optical.global_position])
 				if lighthouse.acquisition == 1.0:
 					var forward := -optical.global_basis.z.normalized()
 					check(forward.dot((eye-optical.global_position).normalized())>0.99999, "optical head/beam misses watcher")
-				var shoulder: Vector3 = lighthouse._shoulder_pose.origin
-				var elbow: Vector3 = lighthouse._elbow_pose.origin
-				var wrist: Vector3 = lighthouse._neck_pose.origin
-				check(absf(shoulder.distance_to(elbow)-lighthouse.spine_length)<0.05 and absf(elbow.distance_to(wrist)-lighthouse.spine_length)<0.05, "spine length changed")
-				# Conservative nonadjacent body envelopes. Shared sockets deliberately
-				# house adjacent link ends; they are not accidental intersections.
-				var nearest := Geometry3D.get_closest_points_between_segments(Vector3.ZERO, shoulder, elbow, wrist)
-				check(nearest[0].distance_to(nearest[1]) > (1600+820)*lighthouse.body_radius_scale, "upper spine intersects foundation envelope")
-				# The optical room must not penetrate either solid spine. Socket and
+				for j in lighthouse.SPINE_SECTIONS:
+					var link: Transform3D = lighthouse._spine_poses[j]
+					var tip: Vector3 = lighthouse._spine_poses[j+1].origin if j+1<lighthouse.SPINE_SECTIONS else lighthouse._neck_pose.origin
+					check(absf(link.origin.distance_to(tip)-lighthouse.spine_length)<0.05, "rigid section length changed")
+					var prior: float = lighthouse._spine_angles[j-1] if j>0 else 0.0
+					check(absf(lighthouse._spine_angles[j]-prior)<=lighthouse.MAX_SPINE_JOINT+0.00001, "excessive local bend")
+					check(lighthouse._spine_angles[j]>=lighthouse.MIN_SPINE_TILT-0.00001 and lighthouse._spine_angles[j]<=lighthouse.MAX_SPINE_TILT+0.00001, "folded tangent")
+					if j>=3:
+						var separation:Vector3=(link.origin-Vector3.UP*lighthouse.foundation_height*0.5).normalized()
+						var radial_projection:=sqrt(maxf(0,1-pow(separation.y,2)))
+						var base_max:=maxf(1600*lighthouse.body_radius_scale*radial_projection,lighthouse.foundation_height*separation.y+1200*lighthouse.body_radius_scale*radial_projection)
+						check(base_max<section_interval(lighthouse,j,separation).x,"spine intersects foundation")
+					# Four section spacings exceed the combined rounded housing radii.
+					# Exclude overlapping adjacent housings; nonlocal centreline
+					# distances must exceed both tapered radial envelopes.
+					for k in range(j+4,lighthouse.SPINE_SECTIONS):
+						var other: Transform3D=lighthouse._spine_poses[k]
+						# Finite cone + rounded housing support, rather than capsules
+						# which falsely overlap along the straight tower axis.
+						var axis:Vector3=(other.origin-link.origin).normalized()
+						var first:=section_interval(lighthouse,j,axis)
+						var second:=section_interval(lighthouse,k,axis)
+						check(first.y<second.x,"nonlocal spine intersection")
+				# The optical room must not penetrate any solid spine section. Socket and
 				# corbel overlaps are intentional housings, excluded from this check.
 				for vertex in lamp.mesh.get_faces():
 					var nominal: Vector3 = lighthouse._head_pose * vertex
-					for link in [lighthouse._shoulder_pose, lighthouse._elbow_pose]:
+					for j in lighthouse.SPINE_SECTIONS:
+						var link:Transform3D=lighthouse._spine_poses[j]
 						var point: Vector3 = link.affine_inverse() * nominal
 						if point.y > 0 and point.y < lighthouse.spine_length:
-							var first_link: bool = link == lighthouse._shoulder_pose
-							var radius := lerpf(1200 if first_link else 820, 820 if first_link else 600, point.y/lighthouse.spine_length)*lighthouse.body_radius_scale
+							var radius := lerpf(1200,600,(j+point.y/lighthouse.spine_length)/lighthouse.SPINE_SECTIONS)*lighthouse.body_radius_scale
 							check(Vector2(point.x, point.z).length() > radius, "lantern room intersects spine watch=%s pressure=%s eye=%s local=%s radius=%s" % [influence, pressure, eye, point, radius])
 				if influence == 1.0 and pressure >= 0.3:
 					# Every solid vertex must stay above the shaft's top (y=0) if its
@@ -113,9 +133,18 @@ func run() -> void:
 		check((-variant._watch_origin.global_basis.z.normalized()).dot((Vector3(0,1,139)-variant._watch_origin.global_position).normalized())>0.99999, "control broke head alignment: "+control)
 		variant.queue_free()
 	# Runtime head size remains independent of authoring height/thickness/distance.
-	check(lighthouse.lantern_radius_scale == 34.2 and lighthouse.lantern_axial_scale == 429000, "unrequested crown enlargement")
+	check(lighthouse.lantern_radius_scale == 47.88 and lighthouse.lantern_axial_scale == 600600, "candidate crown dimensions drifted")
 	lighthouse.queue_free()
 	await process_frame
 	ShoreResourceCatalog.clear_for_tests()
 	print("HORROR_DIRECTION_", "FAIL" if failed else "PASS", " poses=", poses, " max_optical_error_m=", max_attachment_error, " shaft_vertex_clearance_m=", min_clearance)
 	quit(2 if failed else 0)
+
+func section_interval(rig:ShoreLighthouse,index:int,axis:Vector3)->Vector2:
+	var pose:Transform3D=rig._spine_poses[index]
+	var r0:=lerpf(1200,600,float(index)/8)*rig.body_radius_scale
+	var r1:=lerpf(1200,600,float(index+1)/8)*rig.body_radius_scale
+	var p0:=pose.origin.dot(axis)
+	var p1:=(pose.origin+pose.basis.y*rig.spine_length).dot(axis)
+	var projected_radius:=sqrt(maxf(0,1-pow(axis.dot(pose.basis.y),2)))
+	return Vector2(minf(p0-r0*0.98,minf(p0-r0*projected_radius,p1-r1*projected_radius)),maxf(p0+r0*0.98,maxf(p0+r0*projected_radius,p1+r1*projected_radius)))

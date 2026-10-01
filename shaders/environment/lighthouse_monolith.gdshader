@@ -25,12 +25,12 @@ void fragment() {
 	float facet = dot(normalize(curved_normal), normalize(vec3(-0.6, 0.3, -0.8))) * 0.5 + 0.5;
 	vec3 paint = base_color;
 	if (paint_bands) {
-		float band = step(0.5, fract(masonry_position.y / tower_height * 4.0 + 0.15));
+		float band = step(0.5, fract(UV.y / tower_height * 4.0 + 0.15));
 		paint = mix(base_color, vec3(0.23,0.075,0.06), band);
 	}
 	if (emission_strength > 0.1) paint = mix(base_color,vec3(0.72,0.08,0.04),red_attention);
 	vec3 stone = paint * mix(0.36, 1.0, facet);
-	float mortar = smoothstep(0.94,0.995,sin(masonry_position.y*0.0012+sin(masonry_position.x*0.0012)));
+	float mortar = smoothstep(0.94,0.995,sin((paint_bands ? UV.y : masonry_position.y)*0.0012+sin(masonry_position.x*0.0012)));
 	float runoff = pow(0.5+0.5*sin(masonry_position.x*0.0017+sin(masonry_position.z*0.0007)),12.0);
 	stone *= 1.0 - (mortar*0.16 + runoff*0.22) * (1.0-step(0.1,emission_strength));
 	float veil = pow(0.5 + 0.5 * sin(world_position.y * 0.004 + world_position.x * 0.0008 + TIME * 0.021), 12.0);

@@ -77,11 +77,21 @@ is generated offline by tools, with provenance and a measured in-game recording.
 ## Lighthouse representation
 
 The principal lighthouse is a focused authored builder in `lighthouse_system.gd`.
-A foundation supports two fixed-length spine links, a socket/neck and a rigid
+A foundation supports eight rigid 25 km spine sections, a neck and a rigid
 lantern head. The optical `WatchOrigin` is the lantern-room midpoint; the beam
-inherits its full transform. A law-of-cosines solve articulates the spine toward
-an authored wrist target. The finale instead targets the optical center above
-the shaft and subtracts the rigid head/neck offset to solve the wrist.
+inherits its full transform. An equal-angle chain distributes curvature with a
+22-degree local limit, including the foundation joint. Its chord length is
+`L*sin(N*b/2)/sin(b/2)`; bounded bisection solves the bend, then forward kinematics
+places every rigid section. Global tangents stay between -12 and 170 degrees.
+An unreachable authoring target saturates these limits and reports
+`pose_target_error`; the default finale reaches the optical target over the shaft.
+The head separately solves its optical offset and aims at the actual watcher.
+
+Sections share the render root as siblings: direct nominal transforms avoid
+accumulated float32 error from eight inverse/multiply parent transforms. This is
+still scene-owned rigid articulation. Open body ends and recessed, same-stone
+joint covers replace coplanar caps and black sockets. Rest-height UVs keep paint
+and mortar continuous across sections without removing the weathered material.
 
 Foundation/link height, body radius, lantern axial/radial dimensions, nominal
 landmark distance and apparent magnification have separate authoring controls.
@@ -96,7 +106,7 @@ therefore describe the geometry actually drawn without enormous custom AABBs.
 `_curve_point` retains nominal coordinates for existing audio/camera consumers,
 but samples rigid sections. The surface contact light remains a local proxy.
 
-R1 is ready for human review, not accepted. See `R1_REVIEW_2026_09_30.md`.
+R1 is ready for human review, not accepted. See `R1_REVISION_2026_10_01.md`.
 The fresh frames are candidates until the user approves scale and composition.
 
 ## Flood representation

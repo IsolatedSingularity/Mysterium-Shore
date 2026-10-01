@@ -14,9 +14,9 @@ The controlled migration and clean-checkout evidence are in
 | :--- | :--- |
 | `unit/test_progression.gd` | Monotonic, clamped proximity. |
 | `unit/test_resource_catalog.gd` | One-load resource and mesh caching. |
-| `unit/test_horror_direction.gd` | 2,525 rigid poses, optical alignment, independent dimensions, spine/room clearance and shaft clearance. |
+| `unit/test_horror_direction.gd` | 2,525 rigid poses, optical alignment, independent dimensions, 22-degree joint limits, foundation/nonlocal body/room clearance and shaft vertex clearance. |
 | `unit/test_atmosphere.gd` | Nine-second opening, bounded night pulse and immediate rain. |
-| `integration/lighthouse_r1_render_test.gd` | Six R1 review captures and 21 CPU triangle raster / actual GPU silhouette comparisons, including the beam. Requires Compatibility renderer. |
+| `integration/lighthouse_r1_render_test.gd` | Nine revised R1 review captures and 24 CPU triangle raster / actual GPU silhouette comparisons, including the beam. Requires Compatibility renderer. |
 | `integration/smoke_test.gd` | Real scene, grounded player, live fracture geometry, resource batching, rain, trees and audio limiter. |
 | `integration/collision_sequence_test.gd` | Ten road samples and a centreline traversal to z=130. |
 | `integration/coastal_walk_test.gd` | Real controller input through the shore access in both directions, then approach/retreat at the fracture; graphical runs capture seven walking-height views. |
@@ -146,3 +146,13 @@ music to exceed the environment by at least 6 dB.
 renderer (run with `--fixed-fps 60`): passenger tremor, ocean highlights, maximum
 red flood and crown while moving. Output is `artifacts/qa/refinement/motion/`.
 It isolates visual motion; it does not replace ordinary-input journey tests.
+
+R1 revision evidence and limitations: `docs/R1_REVISION_2026_10_01.md`.
+`lighthouse_scale_comparison.gd` records fixed-camera A/B/C alternatives and
+unoccluded projected-solid masks. `lighthouse_temporal_test.gd -- --label=final
+--diagnose` captures settled spawn plus weather/shader/depth isolation cases.
+`lighthouse_joint_probe.gd` compares normal and diagnostic near-plane precision
+at two body joints, with identical subpixel camera motion. All require the real
+Compatibility renderer and `--fixed-fps 60`; their defaults need no ignored input
+files. Outputs are under `artifacts/qa/r1-revision/`. These are measurements and
+review evidence, not automatic artistic acceptance.

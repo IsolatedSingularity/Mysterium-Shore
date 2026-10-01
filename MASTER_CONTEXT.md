@@ -37,13 +37,15 @@ These implementation details are not acceptance of future R1/R2/R6 targets.
 - Preserve the conifer clusters and the excavated chasm, including the continuous
   112-metre gallery and return route. Its rock uses continuous triplanar scanned texture mapping.
 - The lighthouse remains deliberately impossible and about 263 km offshore.
-  R1 replaces its continuous arc with a 45.76 km foundation, two 140 km rigid
-  spine links, a 30 km neck and the existing crown dimensions. Height/reach,
-  thickness, crown dimensions, distance and apparent magnification are separate.
-  Camera-relative rendering remains at 0.015. The lantern itself aims at the
-  observer; its optical midpoint carries the beam. The finale articulates that
-  midpoint over the shaft without shifting/deforming the body. R1 captures are
-  pending human approval; see `docs/R1_REVIEW_2026_09_30.md`.
+  The revised R1 candidate uses a 45.76 km foundation, eight rigid 25 km spine
+  sections with 22-degree local limits, and a 30 km neck. The selected A profile
+  uses 1.35 apparent magnification and 1.4 times the prior crown's axial/radial
+  dimensions; body-radius controls and fictional distance remain independent.
+  Camera-relative rendering remains at 0.015. The lantern's optical midpoint
+  carries the beam and reaches over the shaft in the finale. Recessed stone
+  joint covers replace the rejected black, depth-sensitive socket rings.
+  The pushed da3095a checkpoint failed human review. Revised captures await
+  approval; see `docs/R1_REVISION_2026_10_01.md`.
 - Warm-white normal beam; red during the watching approach and camera-locked at full attention. Long gradual fade.
 - Walk through the guardrail opening near road z=28. Green signal at (-26,28);
   amber signal in the lit Morrow motor launch at (-74,54). E takes a nearby

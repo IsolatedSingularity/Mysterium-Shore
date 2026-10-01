@@ -1,6 +1,6 @@
 extends SceneTree
 ## Real Compatibility captures plus CPU projection / actual GPU silhouette probes.
-const OUT := "res://artifacts/qa/r1/"
+const OUT := "res://artifacts/qa/r1-revision/final/"
 var game: Node3D
 var tower: ShoreLighthouse
 var failed := false
@@ -20,17 +20,20 @@ func run() -> void:
 	game.get_node("ShoreRitual").set_physics_process(false)
 	game.get_node("HUDLayer/ControlHint").hide()
 	tower = game.get_node("ShoreWorld/LighthouseLandmark")
+	await shot("00-spawn", Vector3(-5.44,1.08,-31),0,0)
+	await shot("01-acquisition",Vector3(1.16,1,100),0.6,0)
 	await shot("01-coastal", Vector3(-20, 1, 28), 0, 0)
 	await shot("02-watch", Vector3(0, 0.85, 139), 1, 0)
 	await shot("03-approach-articulation", Vector3(-60, 1, 100), 0.90, 0)
 	await shot("04-finale", Vector3(60, -90, 245), 1, 1)
 	await shot("05-oblique-alignment", Vector3(0, 0.85, 139), 1, 0, true)
 	await shot("06-finale-oblique", Vector3(60, -90, 245), 1, 1, true)
+	await close_joint()
 	await gpu_probes()
 	var file := FileAccess.open(OUT+"render-manifest.json", FileAccess.WRITE)
 	file.store_string(JSON.stringify({"created_utc": Time.get_datetime_string_from_system(true), "engine": Engine.get_version_info(), "renderer": RenderingServer.get_current_rendering_method(), "human_approved": false, "frames": manifest}, "  "))
 	file.close()
-	print("R1_RENDER_", "FAIL" if failed else "PASS", " frames=6 GPU_projection_probes=21")
+	print("R1_RENDER_", "FAIL" if failed else "PASS", " frames=9 GPU_projection_probes=24")
 	await game._quit_cleanly(2 if failed else 0)
 
 func shot(label: String, at: Vector3, influence: float, pressure: float, oblique := false) -> void:
@@ -49,7 +52,7 @@ func shot(label: String, at: Vector3, influence: float, pressure: float, oblique
 		tower.set_process(false)
 		var head := tower._watch_origin.global_position
 		eye.global_position = head + Vector3(2200, 800, 2200)
-		eye.look_at((head+tower._elbow.global_position)*0.5, Vector3.UP)
+		eye.look_at((head+tower._spine[4].global_position)*0.5, Vector3.UP)
 		for i in 3: await process_frame
 	await RenderingServer.frame_post_draw
 	var frame := root.get_texture().get_image()
@@ -57,6 +60,19 @@ func shot(label: String, at: Vector3, influence: float, pressure: float, oblique
 	check(frame.save_png(OUT+label+".png")==OK, label+" save")
 	manifest.append({"file": label+".png", "watch": influence, "pressure": pressure, "camera": str(eye.global_transform), "optical": str(tower._watch_origin.global_transform), "diagnostic_camera": oblique})
 	print("R1_CAPTURE ", label)
+
+func close_joint()->void:
+	tower.finale_pressure=0
+	tower.update_abyss_watch(0,Vector3(-5.44,1.72,-31))
+	tower.set_process(false)
+	var eye:=game.get_node("Player/FirstPersonCamera") as Camera3D
+	var joint:Vector3=tower._spine[4].global_position
+	eye.global_position=joint+Vector3(1100,-300,-1000)
+	eye.look_at(joint,Vector3.UP)
+	for i in 3:await process_frame
+	await RenderingServer.frame_post_draw
+	root.get_texture().get_image().save_png(OUT+"07-joint-close.png")
+	manifest.append({"file":"07-joint-close.png","diagnostic_camera":true,"camera":str(eye.global_transform)})
 
 func gpu_probes() -> void:
 	# Use the exact production vertex source with a white diagnostic fragment.
@@ -99,7 +115,7 @@ func gpu_probes() -> void:
 		eye.position = Vector3(60, -90, 245)
 		rig.finale_pressure = spec[1]
 		rig.update_abyss_watch(spec[0], eye.position)
-		for label in ["LowerMasonry", "LowerSpine", "UpperSpine", "GalleryDeck", "LanternRoom", "GalleryCorbel", "LighthouseBeam"]:
+		for label in ["LowerMasonry", "SpineSection0", "SpineSection4", "SpineSection7", "GalleryDeck", "LanternRoom", "GalleryCorbel", "LighthouseBeam"]:
 			var mesh := rig._rig.find_child(label, true, false) as MeshInstance3D
 			check(mesh != null, "missing probe mesh "+label)
 			mesh.visible = true

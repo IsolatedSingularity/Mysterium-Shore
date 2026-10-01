@@ -16,17 +16,21 @@ const BEAM_SHADER_PATH := "res://shaders/effects/lighthouse_beam.gdshader"
 # Independent authoring controls. Extending the spine's reach is necessary to
 # articulate over a landmark 263 km away without translating the upper body.
 @export var foundation_height := 45760.0
-@export var spine_length := 140000.0 # Two equal rigid links; law-of-cosines pose.
+const SPINE_SECTIONS := 8
+const MAX_SPINE_JOINT := 22.0 * PI / 180.0
+const MIN_SPINE_TILT := -12.0 * PI / 180.0
+const MAX_SPINE_TILT := 170.0 * PI / 180.0
+@export var spine_length := 25000.0 # Fixed length of each rigid masonry drum.
 @export var neck_length := 30000.0
 @export var body_radius_scale := 34.2
-@export var lantern_radius_scale := 34.2
-@export var lantern_axial_scale := 286000.0 * ShoreExperience.CROWN_STRETCH
+@export var lantern_radius_scale := 47.88
+@export var lantern_axial_scale := 286000.0 * ShoreExperience.CROWN_STRETCH * 1.4
 @export var landmark_position := ISLAND_POSITION
 @export var render_scale := LANDMARK_RENDER_SCALE
-@export var apparent_scale := 1.0 # Magnifies geometry at fixed fictional distance.
+@export var apparent_scale := 1.35 # Magnifies geometry at fixed fictional distance.
 # Authored full-watch reach and finale altitude, independent of crown dimensions.
-@export var watch_reach := 0.68
-@export var watch_altitude := 150000.0
+@export var watch_reach := 0.80
+@export var watch_altitude := 165000.0
 @export var finale_altitude := 60000.0
 
 var _watch_influence := 0.0
@@ -35,8 +39,10 @@ var _influence := 0.0
 var _timer := 0.0
 var _monolith_materials: Array[ShaderMaterial] = []
 var _rig: Node3D
-var _shoulder: Node3D
-var _elbow: Node3D
+var _spine: Array[Node3D] = []
+var _spine_poses: Array[Transform3D] = []
+var _spine_angles: Array[float] = []
+var pose_target_error := 0.0
 var _neck: Node3D
 var _head: Node3D
 var _watch_origin: Marker3D
@@ -46,8 +52,6 @@ var finale_pressure := 0.0
 var persistent_red := false
 var _contact_light: SpotLight3D
 var _aftermath: Node3D
-var _shoulder_pose := Transform3D.IDENTITY
-var _elbow_pose := Transform3D.IDENTITY
 var _neck_pose := Transform3D.IDENTITY
 var _head_pose := Transform3D.IDENTITY
 
@@ -60,14 +64,19 @@ func build() -> void:
 	stone.set_shader_parameter("paint_bands", true)
 	var iron := _material(Color("0c1518"), 0.0)
 	var lamp := _material(Color("d8cda6"), 0.65)
-	_segment(_rig, "LowerMasonry", 0, foundation_height, 1600, 1200, stone, 1, Vector2.ZERO, true, body_radius_scale, 1)
-	_shoulder = _joint(_rig, "Shoulder")
-	_segment(_shoulder, "LowerSpine", 0, spine_length, 1200, 820, stone, 1, Vector2.ZERO, true, body_radius_scale, 1)
-	_socket(_shoulder, "ShoulderSocket", 1200 * body_radius_scale, iron)
-	_elbow = _joint(_shoulder, "Elbow")
-	_segment(_elbow, "UpperSpine", 0, spine_length, 820, 600, stone, 1, Vector2.ZERO, true, body_radius_scale, 1)
-	_socket(_elbow, "ElbowSocket", 820 * body_radius_scale, iron)
-	_neck = _joint(_elbow, "Neck")
+	_segment(_rig, "LowerMasonry", 0, foundation_height, 1600, 1200, stone, 1, Vector2.ZERO, false, body_radius_scale, 1)
+	for i in SPINE_SECTIONS:
+		var joint := _joint(_rig, "SpineJoint%d" % i)
+		var r0 := lerpf(1200, 600, float(i)/SPINE_SECTIONS)
+		var r1 := lerpf(1200, 600, float(i+1)/SPINE_SECTIONS)
+		var paint_offset := foundation_height + i*spine_length
+		# Open ends sit inside same-stone rounded joints. No facing cap pair,
+		# black elbow disc or independent shader deformation at the bend.
+		# Recess the cover 2% so its equator cannot z-fight the straight shell.
+		_segment(joint, "SpineSection%d" % i, 0, spine_length, r0, r1, stone, 1, Vector2.ZERO, false, body_radius_scale, 1, paint_offset)
+		_socket(joint, "SpineSocket%d" % i, r0*body_radius_scale*0.98, stone, paint_offset)
+		_spine.append(joint)
+	_neck = _joint(_rig, "Neck")
 	_socket(_neck, "NeckSocket", 600 * body_radius_scale, iron)
 	_segment(_neck, "NeckStem", 0, neck_length, 350, 300, iron, 1, Vector2.ZERO, true, body_radius_scale, 1)
 	_head = _joint(_neck, "LanternHead")
@@ -102,13 +111,20 @@ func _joint(parent: Node3D, label: String) -> Node3D:
 	parent.add_child(joint)
 	return joint
 
-func _socket(parent: Node3D, label: String, radius: float, material: Material) -> void:
+func _socket(parent: Node3D, label: String, radius: float, material: Material, paint_offset := 0.0) -> void:
 	var mesh := SphereMesh.new()
 	mesh.radius = radius
 	mesh.height = radius * 2.0
 	mesh.radial_segments = 32
 	mesh.rings = 12
-	var instance := ShoreGeometry.add_static_mesh(parent, label, mesh, material, false)
+	var arrays := mesh.surface_get_arrays(0)
+	var vertices: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var uv: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV]
+	for i in vertices.size(): uv[i] = Vector2(vertices[i].x, vertices[i].y+paint_offset)
+	arrays[Mesh.ARRAY_TEX_UV] = uv
+	var painted_mesh := ArrayMesh.new()
+	painted_mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	var instance := ShoreGeometry.add_static_mesh(parent, label, painted_mesh, material, false)
 	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 func _batch_head() -> void:
@@ -134,7 +150,7 @@ func _material(color: Color, emission: float) -> ShaderMaterial:
 	_monolith_materials.append(material)
 	return material
 
-func _segment(parent: Node3D, label: String, start: float, finish: float, r0: float, r1: float, material: Material, rings: int, radial_offset := Vector2.ZERO, capped := true, radius_scale := RADIUS_SCALE, axial_scale := TOWER_HEIGHT) -> void:
+func _segment(parent: Node3D, label: String, start: float, finish: float, r0: float, r1: float, material: Material, rings: int, radial_offset := Vector2.ZERO, capped := true, radius_scale := RADIUS_SCALE, axial_scale := TOWER_HEIGHT, paint_offset := 0.0) -> void:
 	r0 *= radius_scale
 	r1 *= radius_scale
 	radial_offset *= radius_scale
@@ -151,15 +167,20 @@ func _segment(parent: Node3D, label: String, start: float, finish: float, r0: fl
 			var b := Vector3(cos(a1) * lerpf(r0, r1, t0) + radial_offset.x, a.y, sin(a1) * lerpf(r0, r1, t0) + radial_offset.y)
 			var c := Vector3(cos(a0) * lerpf(r0, r1, t1) + radial_offset.x, lerpf(start, finish, t1) * axial_scale, sin(a0) * lerpf(r0, r1, t1) + radial_offset.y)
 			var d := Vector3(cos(a1) * lerpf(r0, r1, t1) + radial_offset.x, c.y, sin(a1) * lerpf(r0, r1, t1) + radial_offset.y)
-			ShoreGeometry.add_triangle(st, a, c, b)
-			ShoreGeometry.add_triangle(st, b, c, d)
+			_paint_triangle(st, a, c, b, paint_offset)
+			_paint_triangle(st, b, c, d, paint_offset)
 			if ring == 0 and capped:
-				ShoreGeometry.add_triangle(st, Vector3(radial_offset.x, a.y, radial_offset.y), a, b)
+				_paint_triangle(st, Vector3(radial_offset.x, a.y, radial_offset.y), a, b, paint_offset)
 			if ring == rings - 1 and capped:
-				ShoreGeometry.add_triangle(st, Vector3(radial_offset.x, c.y, radial_offset.y), d, c)
+				_paint_triangle(st, Vector3(radial_offset.x, c.y, radial_offset.y), d, c, paint_offset)
 	st.generate_normals()
 	var instance := ShoreGeometry.add_static_mesh(parent, label, st.commit(), material, false)
 	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+func _paint_triangle(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, offset: float) -> void:
+	for vertex in [a, b, c]:
+		st.set_uv(Vector2(vertex.x, vertex.y+offset))
+		st.add_vertex(vertex)
 
 func update_chasm_influence(influence: float) -> void:
 	_influence = clampf(influence, 0.0, 1.0)
@@ -188,14 +209,30 @@ func _sync_pose() -> void:
 	var bend_toward := Vector3(target.x, 0, target.z).normalized()
 	var axis := Vector3.UP.cross(bend_toward)
 	var horizontal := Vector2(target.x, target.z).length()
-	var reach := minf(Vector2(horizontal, target.y).length(), 2.0 * spine_length)
-	var theta := atan2(horizontal, target.y)
-	var half_elbow := acos(clampf(reach / (2.0 * spine_length), 0.0, 1.0))
-	var lower_basis := Basis(axis, (theta - half_elbow) * _watch_influence)
-	var upper_basis := Basis(axis, (theta + half_elbow) * _watch_influence)
-	_shoulder_pose = Transform3D(lower_basis, shoulder)
-	_elbow_pose = Transform3D(upper_basis, shoulder + lower_basis.y * spine_length)
-	var neck := _elbow_pose.origin + upper_basis.y * spine_length
+	var reach := Vector2(horizontal, target.y).length()
+	# Equal-length rigid sections with an evenly distributed joint angle.
+	# Their endpoint chord is L*sin(N*b/2)/sin(b/2), not a deformed mesh.
+	# Bound each local angle and the end tangent before solving orientation.
+	var lo := 0.0
+	var hi := MAX_SPINE_JOINT
+	for iteration in 24:
+		var bend := (lo+hi)*0.5
+		var chord := spine_length*sin(SPINE_SECTIONS*bend*0.5)/sin(bend*0.5)
+		if chord > reach: lo = bend
+		else: hi = bend
+	var joint_angle := (lo+hi)*0.5
+	var half_span := joint_angle*(SPINE_SECTIONS-1)*0.5
+	var mean_angle := clampf(atan2(horizontal, target.y), MIN_SPINE_TILT+half_span, minf(MAX_SPINE_TILT-half_span, MAX_SPINE_JOINT+half_span))
+	_spine_poses.clear()
+	_spine_angles.clear()
+	var neck := shoulder
+	for i in SPINE_SECTIONS:
+		var angle := (mean_angle+(float(i)-(SPINE_SECTIONS-1)*0.5)*joint_angle)*_watch_influence
+		var frame := Basis(axis, angle)
+		_spine_poses.append(Transform3D(frame, neck))
+		_spine_angles.append(angle)
+		neck += frame.y*spine_length
+	pose_target_error = neck.distance_to(shoulder+target)
 	var to_eye := (_watcher_position - landmark_position) / apparent_scale - neck
 	# Aim from an optical point above the wrist. Solving the offset analytically
 	# avoids either detaching the neck or aiming the beam from the roof tip.
@@ -209,9 +246,9 @@ func _sync_pose() -> void:
 	var camera := get_viewport().get_camera_3d() if is_inside_tree() else null
 	var render_eye: Vector3 = camera.global_position if camera != null else _watcher_position
 	_rig.transform = Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * render_scale * apparent_scale), render_eye + (landmark_position - render_eye) * render_scale)
-	_shoulder.transform = _shoulder_pose
-	_elbow.transform = _shoulder_pose.affine_inverse() * _elbow_pose
-	_neck.transform = _elbow_pose.affine_inverse() * _neck_pose
+	for i in _spine.size():
+		_spine[i].transform = _spine_poses[i]
+	_neck.transform = _neck_pose
 	_head.position = Vector3.UP*neck_length
 	for material in _monolith_materials:
 		material.set_shader_parameter("render_eye", render_eye)
@@ -223,11 +260,13 @@ func _curve_point(t: float) -> Vector3:
 	# callers. It now samples rigid links; the shader does no independent pose.
 	if t >= CROWN_ROOT:
 		return landmark_position + (_head_pose * Vector3(0, (t-CROWN_ROOT)*lantern_axial_scale, 0)) * apparent_scale
-	var distance_up := t / CROWN_ROOT * (foundation_height + 2.0*spine_length)
+	var distance_up := t / CROWN_ROOT * (foundation_height + SPINE_SECTIONS*spine_length + neck_length)
 	if distance_up <= foundation_height: return landmark_position + Vector3.UP*distance_up*apparent_scale
-	if distance_up <= foundation_height + spine_length:
-		return landmark_position + (_shoulder_pose * Vector3(0, distance_up-foundation_height, 0))*apparent_scale
-	return landmark_position + (_elbow_pose * Vector3(0, distance_up-foundation_height-spine_length, 0))*apparent_scale
+	var on_spine := distance_up-foundation_height
+	if on_spine < SPINE_SECTIONS*spine_length:
+		var index := mini(int(on_spine/spine_length), SPINE_SECTIONS-1)
+		return landmark_position + (_spine_poses[index]*Vector3(0,on_spine-index*spine_length,0))*apparent_scale
+	return landmark_position + (_neck_pose*Vector3(0,on_spine-SPINE_SECTIONS*spine_length,0))*apparent_scale
 
 func get_landmark_target() -> Vector3:
 	return _curve_point(lerpf(0.43, CROWN_T, _watch_influence))

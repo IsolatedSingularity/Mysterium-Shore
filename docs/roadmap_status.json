@@ -8,22 +8,22 @@
   "next_phase": "R2",
   "next_phase_allowed_when": "R1 PASS requires objective verification and explicit human approval of fresh rendered lighthouse references. R2 must start in a later chat.",
   "blocking_issues": [
-    "Human approval of apparent scale, menace, silhouette, articulation and finale composition remains required."
+    "Human approval of revised apparent scale, distributed silhouette, ring repair and finale composition is pending."
   ],
   "note": "Update this file only when a roadmap phase is explicitly opened, passed, revised or deferred. Do not advance phases implicitly.",
-  "reviewed_branch_head": "9c8c5f8db1271d048a1fcd605b213ab943929fc6",
+  "reviewed_branch_head": "da3095a9474ad999f492448a4f3d0c1900c00beb",
   "completed_phases": [
     "R0"
   ],
   "next_phase_authorized": false,
   "nonblocking_debt": [
-    "R2: derive the flood perimeter/containment from actual excavated wall triangles and collars, not a circular radius or the present square surface.",
+    "R2: observed floating chasm/flood visual issue; derive containment from actual excavated walls. No flood geometry work is authorized in R1.",
     "R3/R4: retain smooth gallery collision until measured; handle Compatibility-specific depth reconstruction in the later renderer experiment and distinguish 60-fps minimum from 144-fps target.",
     "R6-R8: humanoid admission, constrained motion and spatial-audio listening acceptance remain future gates; no new assets, rig or DSP backend admitted.",
     "Historical generators/shaders and uncertain source media are retained. Re-audit export attribution/contents before distribution; the legacy grafting entry point is now fail-closed.",
     "Before R9 expansion, review the current z-based approach signal plus local shaft-depth boost; it is not general distance-to-chasm progression."
   ],
-  "review_report": "docs/R1_REVIEW_2026_09_30.md",
+  "review_report": "docs/R1_REVISION_2026_10_01.md",
   "verified_runtime": {
     "version": "4.7.1.stable.official.a13da4feb",
     "engine_hash": "a13da4feb8d8aefc283c3763d33a2f170a18d541",
@@ -38,7 +38,7 @@
     "previous_effective_direct_space_class": "GodotPhysicsDirectSpaceState3D"
   },
   "fresh_checks": [
-    "R1 objective evidence and pending human gate are recorded in docs/R1_REVIEW_2026_09_30.md. The unchanged accepted R0 record is preserved below."
+    "Revised R1 objective suite and fresh Compatibility evidence passed; see docs/R1_REVISION_2026_10_01.md. This is not R1 PASS. Accepted R0 record remains unchanged."
   ],
   "accepted_R0_record": {
     "schema_version": 1,
@@ -86,5 +86,16 @@
       "Final candidate verified again in a second cold clone; git diff --check passed.",
       "Retired legacy packager exits 2 with RETIRED and performs no packaging."
     ]
+  },
+  "revision_baseline": "da3095a9474ad999f492448a4f3d0c1900c00beb",
+  "human_review": {
+    "checkpoint": "da3095a9474ad999f492448a4f3d0c1900c00beb",
+    "approved": false,
+    "date": "2026-10-01",
+    "direction_retained": [
+      "Rigid optical head and scene-owned transforms",
+      "Slow approach/look into chasm"
+    ],
+    "requested": "Bounded larger-scale comparisons, restrained distributed articulation, stationary flicker diagnosis/repair and a new human gate."
   }
 }
