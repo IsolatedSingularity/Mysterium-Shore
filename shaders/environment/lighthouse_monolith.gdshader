@@ -6,6 +6,8 @@ uniform float tower_height = 286000.0;
 uniform bool reef = false;
 uniform bool paint_bands = false;
 uniform float red_attention = 0.0;
+uniform vec3 attention_color : source_color = vec3(0.93,0.2,0.1);
+uniform float finale_pressure = 0.0;
 uniform vec3 render_eye = vec3(0.0);
 uniform float render_scale = 0.015;
 varying vec3 world_position;
@@ -28,7 +30,7 @@ void fragment() {
 		float band = step(0.5, fract(UV.y / tower_height * 4.0 + 0.15));
 		paint = mix(base_color, vec3(0.23,0.075,0.06), band);
 	}
-	if (emission_strength > 0.1) paint = mix(base_color,vec3(0.72,0.08,0.04),red_attention);
+	if (emission_strength > 0.1) paint = mix(base_color,attention_color,red_attention);
 	vec3 stone = paint * mix(0.36, 1.0, facet);
 	float mortar = smoothstep(0.94,0.995,sin((paint_bands ? UV.y : masonry_position.y)*0.0012+sin(masonry_position.x*0.0012)));
 	float runoff = pow(0.5+0.5*sin(masonry_position.x*0.0017+sin(masonry_position.z*0.0007)),12.0);
@@ -43,5 +45,5 @@ void fragment() {
 		float breakup=0.5+0.5*sin(masonry_position.x*0.00013+sin(masonry_position.z*0.00021)+TIME*0.3);
 		stone=mix(stone,vec3(0.26,0.34,0.35),wash*breakup*0.55);
 	}
-	ALBEDO = stone + paint * emission_strength * (0.85 + 0.15 * sin(TIME * 0.22));
+	ALBEDO = stone + paint * emission_strength * (1.0+finale_pressure*0.8) * (0.85 + 0.15 * sin(TIME * 0.22));
 }

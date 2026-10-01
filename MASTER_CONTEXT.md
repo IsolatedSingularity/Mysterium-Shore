@@ -36,17 +36,17 @@ These implementation details are not acceptance of future R1/R2/R6 targets.
   Keep nearby footing, the fence and shore access readable.
 - Preserve the conifer clusters and the excavated chasm, including the continuous
   112-metre gallery and return route. Its rock uses continuous triplanar scanned texture mapping.
-- The lighthouse remains deliberately impossible and about 263 km offshore.
-  The revised R1 candidate uses a 45.76 km foundation, eight rigid 25 km spine
-  sections with 22-degree local limits, and a 30 km neck. The selected A profile
-  uses 1.35 apparent magnification and 1.4 times the prior crown's axial/radial
-  dimensions; body-radius controls and fictional distance remain independent.
-  Camera-relative rendering remains at 0.015. The lantern's optical midpoint
-  carries the beam and reaches over the shaft in the finale. Recessed stone
-  joint covers replace the rejected black, depth-sensitive socket rings.
-  The pushed da3095a checkpoint failed human review. Revised captures await
-  approval; see `docs/R1_REVISION_2026_10_01.md`.
-- Warm-white normal beam; red during the watching approach and camera-locked at full attention. Long gradual fade.
+- The lighthouse remains deliberately impossible. The third R1 candidate uses
+  eight rigid 25 km sections, shared smooth acquisition, a restrained rigid crown,
+  and an independent optical beam gimbal. Body bend limits and recessed joint
+  covers remain guarded. The E16 profile uses magnification 16, body radial control
+  20.52, and restored compact crown controls 34.2 / 286000. Its approximately
+  600 km fixed offshore base and 0.003 compression keep the giant foundation clear
+  of the island. Pose angles are independent of magnification and compression.
+- The beam integrates a bounded light volume using Compatibility depth, with
+  warm -> red -> blood-red pressure staging. The head no longer follows its scan.
+  Both da3095a and de4fa8b failed human review. E16 awaits review; see
+  `docs/R1_EXTREME_REVIEW_2026_10_01.md`. No R1 PASS or R2 authorization.
 - Walk through the guardrail opening near road z=28. Green signal at (-26,28);
   amber signal in the lit Morrow motor launch at (-74,54). E takes a nearby
   signal while looking toward it. Space jumps on land; hold to rise in water, release to sink.

@@ -77,37 +77,39 @@ is generated offline by tools, with provenance and a measured in-game recording.
 ## Lighthouse representation
 
 The principal lighthouse is a focused authored builder in `lighthouse_system.gd`.
-A foundation supports eight rigid 25 km spine sections, a neck and a rigid
-lantern head. The optical `WatchOrigin` is the lantern-room midpoint; the beam
-inherits its full transform. An equal-angle chain distributes curvature with a
-22-degree local limit, including the foundation joint. Its chord length is
-`L*sin(N*b/2)/sin(b/2)`; bounded bisection solves the bend, then forward kinematics
-places every rigid section. Global tangents stay between -12 and 170 degrees.
-An unreachable authoring target saturates these limits and reports
-`pose_target_error`; the default finale reaches the optical target over the shaft.
-The head separately solves its optical offset and aims at the actual watcher.
+Eight rigid sections use inspectable watch/finale angular poses and forward
+kinematics. A shared quintic progression drives the body and gross crown tilt;
+local body bends are guarded at 22 degrees. The crown nods 12 degrees in watch
+and 24 in finale. A separate optical gimbal at the lantern-room `WatchOrigin`
+owns scanning and exact player tracking. Scanning never spins the crown.
 
-Sections share the render root as siblings: direct nominal transforms avoid
-accumulated float32 error from eight inverse/multiply parent transforms. This is
-still scene-owned rigid articulation. Open body ends and recessed, same-stone
-joint covers replace coplanar caps and black sockets. Rest-height UVs keep paint
-and mortar continuous across sections without removing the weathered material.
+One affine chain maps a posed rig point `q` into fictional and render worlds:
+`p = L + a*q`; `r = C + c*(p-C)`, where L is the fixed fictional base, a is
+apparent magnification, C is the render eye, and c is compression. These are
+`rig_to_world` and `rig_to_render`. Pose angles never depend on a or c. Exact
+beam aim uses the actual render-space WatchOrigin and player eye. This removes
+the old inverse-scale wrist solve and its saturation. The finale has an authored
+bearing into the opening from the ritual causeway, not a forced centimetre-exact
+head-center position. No upper body or base translation stages the finale.
 
-Foundation/link height, body radius, lantern axial/radial dimensions, nominal
-landmark distance and apparent magnification have separate authoring controls.
-Crown stretch is baked into its mesh once. Joint bases remain orthonormal;
-only the render root has a constant uniform compression/magnification scale.
-Settings are authoring inputs used before `build()`, not live mesh rebuild APIs.
+Sections share one render root as siblings. The crown stays rigid; its independent
+radial/axial dimensions are baked at build time. Open body ends, recessed 2% stone
+joint covers and continuous rest-height material coordinates preserve the ring
+repair. The surrounding reef has a separate unmagnified root so it cannot engulf
+the playable coast as the tower grows. Both use the same world compression map.
 
-Camera-relative compression is applied once to the scene root. Both lighthouse
-shaders now use Godot's normal MODELVIEW projection; the tower reads MODEL_MATRIX
-for surface shading. There is no shader arc or finale translation. Mesh bounds
-therefore describe the geometry actually drawn without enormous custom AABBs.
-`_curve_point` retains nominal coordinates for existing audio/camera consumers,
-but samples rigid sections. The surface contact light remains a local proxy.
+The beam uses a bounding box only for raster coverage. Its Compatibility fragment
+shader analytically intersects a finite conical volume, integrates density along
+16 samples, and clips at reconstructed opaque scene depth. It shades path length,
+not a cone shell. It supports inside/outside views and a warm/red/blood-red palette
+with rising energy. This is a bounded local volume approximation without volumetric
+shadow maps or global multiple scattering; the nearby surface spotlight remains
+a proxy. Vertex projection and CPU culling remain standard scene-transform paths.
 
-R1 is ready for human review, not accepted. See `R1_REVISION_2026_10_01.md`.
-The fresh frames are candidates until the user approves scale and composition.
+The E16 review candidate uses magnification 16, compression 0.003, body radius
+control 20.52, crown radius 34.2 and crown axial scale 286000. Its fixed base is
+approximately 600 km offshore. See `R1_EXTREME_REVIEW_2026_10_01.md` for the 4/8/16
+comparison and pending human gate. R1 is not accepted.
 
 ## Flood representation
 

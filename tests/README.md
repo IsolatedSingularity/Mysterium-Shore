@@ -14,7 +14,7 @@ The controlled migration and clean-checkout evidence are in
 | :--- | :--- |
 | `unit/test_progression.gd` | Monotonic, clamped proximity. |
 | `unit/test_resource_catalog.gd` | One-load resource and mesh caching. |
-| `unit/test_horror_direction.gd` | 2,525 rigid poses, optical alignment, independent dimensions, 22-degree joint limits, foundation/nonlocal body/room clearance and shaft vertex clearance. |
+| `unit/test_horror_direction.gd` | 2,525 rigid poses, optical alignment, independent dimensions, 22-degree joint limits, foundation/nonlocal body/room clearance and whole-foundation envelope and nonfoundation height clearance. |
 | `unit/test_atmosphere.gd` | Nine-second opening, bounded night pulse and immediate rain. |
 | `integration/lighthouse_r1_render_test.gd` | Nine revised R1 review captures and 24 CPU triangle raster / actual GPU silhouette comparisons, including the beam. Requires Compatibility renderer. |
 | `integration/smoke_test.gd` | Real scene, grounded player, live fracture geometry, resource batching, rain, trees and audio limiter. |
@@ -147,12 +147,22 @@ renderer (run with `--fixed-fps 60`): passenger tremor, ocean highlights, maximu
 red flood and crown while moving. Output is `artifacts/qa/refinement/motion/`.
 It isolates visual motion; it does not replace ordinary-input journey tests.
 
-R1 revision evidence and limitations: `docs/R1_REVISION_2026_10_01.md`.
-`lighthouse_scale_comparison.gd` records fixed-camera A/B/C alternatives and
+Historical second-candidate evidence: `docs/R1_REVISION_2026_10_01.md`.
+`lighthouse_scale_comparison.gd` records fixed-camera E4/E8/E16 alternatives and
 unoccluded projected-solid masks. `lighthouse_temporal_test.gd -- --label=final
 --diagnose` captures settled spawn plus weather/shader/depth isolation cases.
 `lighthouse_joint_probe.gd` compares normal and diagnostic near-plane precision
 at two body joints, with identical subpixel camera motion. All require the real
 Compatibility renderer and `--fixed-fps 60`; their defaults need no ignored input
-files. Outputs are under `artifacts/qa/r1-revision/`. These are measurements and
+files. Outputs are under `artifacts/qa/r1-extreme/`. These are measurements and
 review evidence, not automatic artistic acceptance.
+
+The third R1 candidate adds `lighthouse_beam_test.gd` (nine real-renderer outside,
+inside and opaque-occluder cases) and `lighthouse_presentation_test.gd` (three crown
+proportions and paired 240-frame acquisition sweeps). Current lighthouse outputs
+are under `artifacts/qa/r1-extreme/`; earlier `r1-revision/` files remain historical.
+The scale bracket is 4/8/16 with identical playable cameras and projected-solid
+masks. E16 is the review candidate, not an approved reference. The rig unit also
+checks pose invariance under scale/compression changes, separated idle scanning,
+shared acquisition, pressure palette/energy and rest-pose reset. See
+`docs/R1_EXTREME_REVIEW_2026_10_01.md` for evidence and limitations.

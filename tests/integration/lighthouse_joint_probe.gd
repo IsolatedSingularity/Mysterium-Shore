@@ -1,6 +1,6 @@
 extends SceneTree
 ## Real-renderer socket depth comparison at the ordinary spawn position.
-const OUT:="res://artifacts/qa/r1-revision/ring-final/"
+const OUT:="res://artifacts/qa/r1-extreme/ring-final/"
 func _initialize()->void:call_deferred("run")
 func run()->void:
 	if DisplayServer.get_name()=="headless":quit(2);return
@@ -12,7 +12,7 @@ func run()->void:
 		var shader:=Shader.new();shader.code=FileAccess.get_file_as_string("res://shaders/environment/lighthouse_monolith.gdshader").replace("TIME","0.0");mat.shader=shader
 	var camera_poses:Array[Transform3D]=[]
 	for h in [rig.foundation_height*rig.apparent_scale,(rig.foundation_height+4*rig.spine_length)*rig.apparent_scale]:
-		eye.look_at(eye.position+(Vector3(-203500,h-90,166500)-eye.position)*0.015,Vector3.UP)
+		eye.look_at(eye.position+(Vector3(rig.landmark_position.x,h+rig.landmark_position.y,rig.landmark_position.z)-eye.position)*rig.render_scale,Vector3.UP)
 		camera_poses.append(eye.transform)
 	for mode in ["original","near10","sockets-hidden"]:
 		eye.near=10.0 if mode=="near10" else 0.16

@@ -1,6 +1,6 @@
 extends SceneTree
 ## Real Compatibility captures plus CPU projection / actual GPU silhouette probes.
-const OUT := "res://artifacts/qa/r1-revision/final/"
+const OUT := "res://artifacts/qa/r1-extreme/final/"
 var game: Node3D
 var tower: ShoreLighthouse
 var failed := false
@@ -44,14 +44,14 @@ func shot(label: String, at: Vector3, influence: float, pressure: float, oblique
 	game._frame_target(at, at+Vector3.FORWARD)
 	var eye := game.get_node("Player/FirstPersonCamera") as Camera3D
 	game.get_node("ChasmProgression").force_influence_for_qa(influence)
-	game._frame_target(at, tower.get_landmark_target())
+	game._frame_target(at, Vector3(0,50,196) if pressure==1 else tower.get_landmark_target())
 	for i in 60: await process_frame
 	if oblique:
 		# Freeze the actual runtime pose/compression, then move ONLY the QA camera
 		# in render space to expose sockets and the optical beam. Not a play view.
 		tower.set_process(false)
 		var head := tower._watch_origin.global_position
-		eye.global_position = head + Vector3(2200, 800, 2200)
+		eye.global_position = head + Vector3(120000,70000,140000)*tower.render_scale*tower.apparent_scale
 		eye.look_at((head+tower._spine[4].global_position)*0.5, Vector3.UP)
 		for i in 3: await process_frame
 	await RenderingServer.frame_post_draw
@@ -67,7 +67,7 @@ func close_joint()->void:
 	tower.set_process(false)
 	var eye:=game.get_node("Player/FirstPersonCamera") as Camera3D
 	var joint:Vector3=tower._spine[4].global_position
-	eye.global_position=joint+Vector3(1100,-300,-1000)
+	eye.global_position=joint+Vector3(65000,-20000,-60000)*tower.render_scale*tower.apparent_scale
 	eye.look_at(joint,Vector3.UP)
 	for i in 3:await process_frame
 	await RenderingServer.frame_post_draw
@@ -97,6 +97,7 @@ func gpu_probes() -> void:
 	rig.build()
 	rig.set_process(false)
 	rig._contact_light.visible = false
+	rig._reef_root.visible = false
 	var shader := Shader.new()
 	var source := FileAccess.get_file_as_string(ShoreLighthouse.MONOLITH_SHADER_PATH)
 	shader.code = source.substr(0, source.find("void fragment()"))+"void fragment() { ALBEDO = vec3(1.0); }"
@@ -122,7 +123,7 @@ func gpu_probes() -> void:
 			var center := mesh.global_transform * mesh.mesh.get_aabb().get_center()
 			# Camera offset is independent of target: exposes the full head/beam
 			# transform and prevents an on-axis aim test from hiding disagreement.
-			eye.global_position = center + Vector3(1700, 1100, 2500) * maxf(1.0, (mesh.mesh.get_aabb().size*rig.render_scale).length()/2000.0)
+			eye.global_position = center + Vector3(1700, 1100, 2500) * maxf(1.0, (mesh.mesh.get_aabb().size*rig.render_scale*rig.apparent_scale).length()/2000.0)
 			eye.look_at(center, Vector3.UP)
 			var expected := raster_bounds(mesh, eye)
 			for i in 3: await process_frame

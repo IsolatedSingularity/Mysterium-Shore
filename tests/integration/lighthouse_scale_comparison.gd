@@ -1,6 +1,6 @@
 extends SceneTree
 ## Fixed playable cameras and bounded apparent-scale comparison, no auto approval.
-const OUT := "res://artifacts/qa/r1-revision/comparison-final/"
+const OUT := "res://artifacts/qa/r1-extreme/comparison/"
 var game: Node3D
 var records: Array=[]
 func _initialize()->void:call_deferred("run")
@@ -21,9 +21,10 @@ func run()->void:
 		["acquisition",Vector3(world.road_center(100),1,100),0.6,0.0],
 		["watch",Vector3(world.road_center(139),0.85,139),1.0,0.0],
 		["finale",Vector3(60,-90,245),1.0,1.0]]
-	# Frozen headings from rejected da3095a, same origins/FOV for every variant.
-	var directions=[Vector3(-0.660096,0.521982,0.540193),Vector3(-0.660137,0.522052,0.540075),Vector3(-0.660259,0.522094,0.539885),Vector3(-0.165301,0.976941,0.135137),Vector3(-0.066421,0.996316,-0.054244)]
-	for spec in [["distributed-1x",1.0],["A",1.35],["B",1.7],["C",2.1]]:
+	# Frozen coast/watch headings; finale looks through the actual opening.
+	# Every variant uses identical camera origins, headings and FOV.
+	var directions=[Vector3(-0.660096,0.521982,0.540193),Vector3(-0.660137,0.522052,0.540075),Vector3(-0.660259,0.522094,0.539885),Vector3(-0.165301,0.976941,0.135137),Vector3(-60,139.2,-49).normalized()]
+	for spec in [["E4",4.0],["E8",8.0],["E16",16.0]]:
 		var tower:=world.get_node("LighthouseLandmark") as ShoreLighthouse
 		tower.apparent_scale=spec[1]
 		for i in views.size():
@@ -37,11 +38,11 @@ func run()->void:
 			var name:String=spec[0]+"-"+view[0]
 			root.get_texture().get_image().save_png(OUT+name+".png")
 			var metrics:=await mask(tower,eye,name)
-			metrics.merge({"variant":spec[0],"apparent_scale":spec[1],"view":view[0],"camera":str(eye.global_transform),"fov":eye.fov,"joint_limit_deg":rad_to_deg(tower.MAX_SPINE_JOINT),"joint_angles":str(tower._spine_angles),"section_length":tower.spine_length,"target_error_nominal":tower.pose_target_error})
+			metrics.merge({"variant":spec[0],"apparent_scale":spec[1],"view":view[0],"camera":str(eye.global_transform),"fov":eye.fov,"joint_limit_deg":rad_to_deg(tower.MAX_SPINE_JOINT),"joint_angles":str(tower._spine_angles),"section_length":tower.spine_length})
 			records.append(metrics)
 			print("SCALE_CAPTURE ",name," occupancy=",metrics.occupancy)
 	var file:=FileAccess.open(OUT+"manifest.json",FileAccess.WRITE);file.store_string(JSON.stringify(records,"  "));file.close()
-	print("SCALE_COMPARISON_PASS variants=4 cameras=5")
+	print("SCALE_COMPARISON_PASS variants=3 cameras=5")
 	await game._quit_cleanly(0)
 func mask(tower:ShoreLighthouse,eye:Camera3D,label:String)->Dictionary:
 	var vp:=SubViewport.new();vp.size=Vector2i(480,270);vp.world_3d=eye.get_world_3d();vp.render_target_update_mode=SubViewport.UPDATE_ALWAYS;root.add_child(vp)
