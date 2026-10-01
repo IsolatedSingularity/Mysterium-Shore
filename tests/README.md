@@ -147,22 +147,33 @@ renderer (run with `--fixed-fps 60`): passenger tremor, ocean highlights, maximu
 red flood and crown while moving. Output is `artifacts/qa/refinement/motion/`.
 It isolates visual motion; it does not replace ordinary-input journey tests.
 
-Historical second-candidate evidence: `docs/R1_REVISION_2026_10_01.md`.
-`lighthouse_scale_comparison.gd` records fixed-camera E4/E8/E16 alternatives and
-unoccluded projected-solid masks. `lighthouse_temporal_test.gd -- --label=final
---diagnose` captures settled spawn plus weather/shader/depth isolation cases.
-`lighthouse_joint_probe.gd` compares normal and diagnostic near-plane precision
-at two body joints, with identical subpixel camera motion. All require the real
-Compatibility renderer and `--fixed-fps 60`; their defaults need no ignored input
-files. Outputs are under `artifacts/qa/r1-extreme/`. These are measurements and
-review evidence, not automatic artistic acceptance.
+Historical R1 reports remain in `docs/R1_REVISION_2026_10_01.md` and
+`docs/R1_EXTREME_REVIEW_2026_10_01.md`; all three earlier candidates failed human
+review. Current evidence is described in `docs/R1_FOURTH_PASS_2026_10_01.md`.
 
-The third R1 candidate adds `lighthouse_beam_test.gd` (nine real-renderer outside,
-inside and opaque-occluder cases) and `lighthouse_presentation_test.gd` (three crown
-proportions and paired 240-frame acquisition sweeps). Current lighthouse outputs
-are under `artifacts/qa/r1-extreme/`; earlier `r1-revision/` files remain historical.
-The scale bracket is 4/8/16 with identical playable cameras and projected-solid
-masks. E16 is the review candidate, not an approved reference. The rig unit also
-checks pose invariance under scale/compression changes, separated idle scanning,
-shared acquisition, pressure palette/energy and rest-pose reset. See
-`docs/R1_EXTREME_REVIEW_2026_10_01.md` for evidence and limitations.
+Before `lighthouse_scale_comparison.gd`, run
+`python tools/qa/r1_fourth_evidence.py prepare`. It extracts the historical E8/E16
+control owner/material from Git checkpoint 4728c775 into ignored evidence paths.
+No old images are reused. The harness captures E11/E12/E13/E14 at 1.05/1.10
+historical distance and E8/E16 historical controls, with eight fixed cameras and
+view-specific FOV fixed across candidates (69 degrees coast, 55 degrees watch). Mask occupancy is diagnostic, not an artistic acceptance test.
+
+All lighthouse renderer evidence now writes to `artifacts/qa/r1-fourth/`:
+- `lighthouse_r1_render_test.gd`: 12 playable/diagnostic views and 24 GPU probes.
+- `lighthouse_beam_test.gd`: nine outside/inside/opaque-occluder cases.
+- `lighthouse_presentation_test.gd`: 27 proportion views, paired acquisition
+  frames, and a 40-second controlled production-ritual clock with rising camera.
+  Ordinary input is independently verified by `ritual_journey_test.gd`.
+- `lighthouse_temporal_test.gd -- --label=fourth --diagnose`: stationary,
+  isolated/time-frozen, detail and subpixel motion controls.
+- `lighthouse_joint_probe.gd`: identical camera trajectories with normal/near-10
+  precision and sockets hidden. Near-10 is a diagnostic, not a gameplay change.
+
+Use the actual Compatibility renderer, without headless, for those captures.
+`r1_fourth_evidence.py assemble` uses QA-only Pillow/numpy to build contact sheets,
+GIFs and temporal measurements; `seal` records source/evidence hashes and Git HEAD.
+These packages are available in the Codex bundled Python. The pure-stdlib `prepare`
+and `seal` modes do not need them. All outputs remain human-review evidence.
+The rig unit additionally checks full upper-spine/neck frame continuity, live body
+and crown response through finale, and pose invariance under E11-E14/compression.
+The ordinary-input attention test measures gross body/crown motion as well as beam dot.

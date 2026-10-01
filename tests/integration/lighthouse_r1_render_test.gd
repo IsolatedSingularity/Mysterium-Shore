@@ -40,12 +40,14 @@ func run() -> void:
 	await game._quit_cleanly(2 if failed else 0)
 
 func shot(label: String, at: Vector3, influence: float, pressure: float, oblique := false) -> void:
+	var eye := game.get_node("Player/FirstPersonCamera") as Camera3D
+	eye.position=Vector3(0,ShorePlayer.CAMERA_EYE_HEIGHT,0);eye.rotation=Vector3.ZERO
 	tower.set_process(true)
 	ShoreRedSeaState.rise = ShoreExperience.FLOOD_RISE_METRES if pressure == 1.0 else 0.0
 	ShoreRedSeaState.agitation = pressure
 	tower.finale_pressure = pressure
 	game._frame_target(at, at+Vector3.FORWARD)
-	var eye := game.get_node("Player/FirstPersonCamera") as Camera3D
+	check(eye.global_position.distance_to(at+Vector3.UP*ShorePlayer.CAMERA_EYE_HEIGHT)<0.01,label+" camera left playable location")
 	game.get_node("ChasmProgression").force_influence_for_qa(influence)
 	game._frame_target(at, Vector3(0,50,196) if pressure==1 else tower.get_landmark_target())
 	for i in 60: await process_frame

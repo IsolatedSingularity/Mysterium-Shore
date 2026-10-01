@@ -77,11 +77,20 @@ is generated offline by tools, with provenance and a measured in-game recording.
 ## Lighthouse representation
 
 The principal lighthouse is a focused authored builder in `lighthouse_system.gd`.
-Eight rigid sections use inspectable watch/finale angular poses and forward
-kinematics. A shared quintic progression drives the body and gross crown tilt;
-local body bends are guarded at 22 degrees. The crown nods 12 degrees in watch
-and 24 in finale. A separate optical gimbal at the lantern-room `WatchOrigin`
-owns scanning and exact player tracking. Scanning never spins the crown.
+Eight rigid sections use forward kinematics driven by a canonical observer in
+island/player metres at A=(-240,160,340). For the live player eye P, P-A supplies
+horizontal bearing and depression. This is authored attention amplification,
+not the fictional lighthouse position. The upper tangent depends on depression
+plus smooth ritual pressure; eight section angles distribute that bend with
+bounded local changes. Finale bearing is a 70-percent staging bias at full
+pressure, retaining live bearing and elevation response. Neither apparent scale,
+render compression nor fictional offshore distance enters this pose mapping.
+
+The neck inherits the upper spine frame, with at most six degrees of relative
+nod. The rigid crown continues that frame, including its yaw; it never resets to
+an unrelated absolute nod. The shared quintic acquisition remains. A separate
+optical gimbal at the lantern-room WatchOrigin owns scanning and exact beam aim.
+It does not feed its orientation back into the gross body/crown pose.
 
 One affine chain maps a posed rig point `q` into fictional and render worlds:
 `p = L + a*q`; `r = C + c*(p-C)`, where L is the fixed fictional base, a is
@@ -106,10 +115,14 @@ with rising energy. This is a bounded local volume approximation without volumet
 shadow maps or global multiple scattering; the nearby surface spotlight remains
 a proxy. Vertex projection and CPU culling remain standard scene-transform paths.
 
-The E16 review candidate uses magnification 16, compression 0.003, body radius
-control 20.52, crown radius 34.2 and crown axial scale 286000. Its fixed base is
-approximately 600 km offshore. See `R1_EXTREME_REVIEW_2026_10_01.md` for the 4/8/16
-comparison and pending human gate. R1 is not accepted.
+The E14-D105 fourth candidate uses magnification 14, compression 0.003, a fixed
+approximately 630 km offshore base, foundation radius 29000, eight 32000-long
+sections, body radius control 16.4, crown radius 26 and crown axial scale 320000.
+Foundation, taper and crown dimensions were examined separately. Two bounded
+value-noise scales replace long nested-sine surface streaks; derivative filtering
+suppresses unresolved fine detail. The cold paint identity and red escalation remain.
+The human-rejected E16 checkpoint is 4728c775. See `R1_FOURTH_PASS_2026_10_01.md`
+for the new bracket, measurements and pending human gate. R1 is not accepted.
 
 ## Flood representation
 

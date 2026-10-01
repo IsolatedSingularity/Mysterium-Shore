@@ -35,9 +35,13 @@ func run()->void:
   await save_frame(OUT+"acquisition-oblique/%03d.png"%frame)
  var f:=FileAccess.open(OUT+"manifest.json",FileAccess.WRITE);f.store_string(JSON.stringify({"sequence":"8-second QA progression sweep, not a player-speed benchmark","playable_camera":str(playable),"playable_fov":playable_fov,"oblique_camera":str(oblique),"oblique_fov":55,"frames":records},"  "));f.close()
  # Controlled 40-second ritual staging using the production ritual owner.
+ # Diagnostic global transforms changed the player camera local translation.
+ eye.position=Vector3(0,ShorePlayer.CAMERA_EYE_HEIGHT,0);eye.rotation=Vector3.ZERO
  var ritual:=game.get_node("ShoreRitual")
  game._frame_target(Vector3(60,-110,245),Vector3(0,50,196))
  var ritual_camera:=eye.global_transform
+ if ritual_camera.origin.distance_to(Vector3(60,-110+ShorePlayer.CAMERA_EYE_HEIGHT,245))>0.01:
+  push_error("RITUAL_CAPTURE_FAIL camera left playable causeway");await game._quit_cleanly(2);return
  var ritual_records:Array=[]
  DirAccess.make_dir_recursive_absolute(OUT+"ritual-playable")
  DirAccess.make_dir_recursive_absolute(OUT+"ritual-oblique")

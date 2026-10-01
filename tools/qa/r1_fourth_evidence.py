@@ -6,6 +6,8 @@ Codex bundled Python. No runtime assets or production dependencies are added.
 import argparse
 import hashlib
 import json
+import math
+import re
 from datetime import datetime, timezone
 from pathlib import Path
 import subprocess
@@ -39,6 +41,10 @@ def prepare():
 def assemble():
     from PIL import Image, ImageDraw, ImageFilter
     import numpy as np
+
+    comparisons = json.loads((OUT / "comparison/selected/manifest.json").read_text())
+    for view in {row["view"] for row in comparisons}:
+        assert len({(row["camera"], row["fov"]) for row in comparisons if row["view"] == view}) == 1, view
 
     def sheet(name, folder, rows, columns, filename):
         result = Image.new("RGB", (480 * len(columns), 294 * len(rows)))
@@ -98,6 +104,24 @@ def assemble():
                 interior.append(int((diff & mask).sum()))
             temporal[f"joint{joint}-{control}"] = {"max_changed_pixels": max(changed), "max_interior_changed_pixels": max(interior)}
     (OUT / "temporal-metrics.json").write_text(json.dumps(temporal, indent=2)+"\n")
+    acquisition = json.loads((OUT / "presentation/manifest.json").read_text())["frames"]
+    ritual = json.loads((OUT / "presentation/ritual-manifest.json").read_text())["frames"]
+
+    def numbers(value):
+        return [float(x) for x in re.findall(r"-?\d+\.\d+", value)]
+
+    def angle(first, second):
+        a, b = numbers(first)[3:6], numbers(second)[3:6]
+        dot = sum(x*y for x, y in zip(a, b)) / math.sqrt(sum(x*x for x in a)*sum(x*x for x in b))
+        return math.degrees(math.acos(max(-1, min(1, dot))))
+
+    motion = {"acquisition_max_tilt_deg_per_frame": max(abs(b["head_tilt"]-a["head_tilt"]) for a, b in zip(acquisition, acquisition[1:])),
+              "ritual_max_head_tangent_deg_per_0_3s": max(angle(a["head"], b["head"]) for a, b in zip(ritual, ritual[1:])),
+              "ritual_start_pressure": ritual[0]["pressure"], "ritual_end_pressure": ritual[-1]["pressure"],
+              "fixed_camera_comparison": "all eight camera/FOV pairs identical across ten candidates"}
+    for label, frame in [("start", ritual[0]), ("end", ritual[-1])]:
+        motion[f"ritual_{label}_optical_distance_render_metres"] = math.dist(numbers(frame["eye"])[-3:], numbers(frame["optical"]))
+    (OUT / "motion-metrics.json").write_text(json.dumps(motion, indent=2)+"\n")
     print(json.dumps(temporal, indent=2))
 
 

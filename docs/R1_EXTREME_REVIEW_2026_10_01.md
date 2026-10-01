@@ -1,10 +1,16 @@
-# R1 third candidate: HUMAN VISUAL GATE READY
+# R1 third candidate: human reviewed and rejected
 
-Baseline: `de4fa8be678057d46e2b3e84a12fe85b342f4c64`, locally verified HEAD and
-tracking ref on `agent/roadmap-baseline`. Candidate: uncommitted E16 working tree.
-The live remote query was unavailable in the restricted network. Nothing was
-pushed. **R1 is not PASS; R2 is not started or authorized.** The previous two
-candidates remain rejected. Human composition, scale and motion approval is pending.
+Historical checkpoint: `4728c775e1ac1d0bee3130d9a2ec70663bcde229`, pushed on
+`agent/roadmap-baseline`, parent `de4fa8be678057d46e2b3e84a12fe85b342f4c64`.
+The human reviewed E16 on 2026-10-01 and rejected its framing, bulbous geometry,
+crown tilt, giant surface veins and weak gross observer response. E16 reached the
+right megalophobia category and is retained as the upper artistic bracket; E8 is
+the rejected lower bracket. The slow ritual approach and successful architecture
+remain valuable. R1 stayed REVISE. R2 was not authorized.
+
+The third-pass findings below are historical, not current acceptance evidence.
+The fourth candidate and fresh inspection set are recorded in
+`R1_FOURTH_PASS_2026_10_01.md`.
 
 Scope: authored `lighthouse_landmark`, viewed from coastal approach, chasm rim and
 ritual causeway. Contracts C4 (lighthouse), C2/C3 (reset/shared state), and C9 (performance)
@@ -52,7 +58,7 @@ projected-solid masks**, excluding beam, terrain and weather occlusion.
 | Watch | 4.26% | 10.34% | 32.93% |
 | Finale | 7.67% | 17.56% | 40.99% |
 
-**Recommend E16 for inspection**, with intentional partial framing. This is not
+**Historical recommendation was E16**, with intentional partial framing. This is not
 an approved megalophobia reference. Finale bearing is authored for the eastern
 ritual causeway, rather than forcing the head center onto the shaft center.
 
@@ -99,5 +105,5 @@ and move slightly across body joints. Follow the road past the shore opening,
 approach the chasm for acquisition/watch, descend the gallery to the embedded fork,
 press E and look through the opening during the rise. R cancels/returns.
 
-Disposition: **REVISE current phase pending human visual approval**.
-Machine state: `READY_FOR_REVIEW`. Stop here; no R2 work.
+Disposition after human review: **REVISE current phase, E16 rejected**.
+The fourth-pass record now owns the active review state. No R2 work was authorized.
