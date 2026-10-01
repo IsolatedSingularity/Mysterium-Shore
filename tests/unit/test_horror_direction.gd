@@ -71,7 +71,7 @@ func run() -> void:
 					if j>=3:
 						var separation:Vector3=(link.origin-Vector3.UP*lighthouse.foundation_height*0.5).normalized()
 						var radial_projection:=sqrt(maxf(0,1-pow(separation.y,2)))
-						var base_max:=maxf(lighthouse.foundation_radius*radial_projection,lighthouse.foundation_height*separation.y+1200*lighthouse.body_radius_scale*radial_projection)
+						var base_max:=maxf(lighthouse.foundation_radius*radial_projection,lighthouse.foundation_height*separation.y+lighthouse._body_radius(0)*radial_projection)
 						check(base_max<section_interval(lighthouse,j,separation).x,"spine intersects foundation")
 					# Four section spacings exceed the combined rounded housing radii.
 					# Exclude overlapping adjacent housings; nonlocal centreline
@@ -86,7 +86,8 @@ func run() -> void:
 						check(first.y<second.x,"nonlocal spine intersection")
 				check(lighthouse._spine_poses[-1].basis.y.angle_to(lighthouse._neck_pose.basis.y)<=lighthouse.MAX_NECK_JOINT+0.0001, "upper spine to neck discontinuity")
 				check(lighthouse._spine_poses[-1].basis.get_rotation_quaternion().angle_to(lighthouse._neck_pose.basis.get_rotation_quaternion())<=lighthouse.MAX_NECK_JOINT+0.001, "neck twist discontinuity")
-				check(lighthouse._neck_pose.basis.is_equal_approx(lighthouse._head_pose.basis), "crown resets neck orientation")
+				check((lighthouse._neck_pose*lighthouse._head.transform).is_equal_approx(lighthouse._head_pose), "independent crown rotation not applied")
+				check(float(lighthouse.attention_metrics().gross_residual_degrees)<1.0,"gross -Z gaze misses nominal target")
 				# The optical room must not penetrate any solid spine section. Socket and
 				# corbel overlaps are intentional housings, excluded from this check.
 				for vertex in lamp.mesh.get_faces():
@@ -95,7 +96,7 @@ func run() -> void:
 						var link:Transform3D=lighthouse._spine_poses[j]
 						var point: Vector3 = link.affine_inverse() * nominal
 						if point.y > 0 and point.y < lighthouse.spine_length:
-							var radius := lerpf(1200,600,(j+point.y/lighthouse.spine_length)/lighthouse.SPINE_SECTIONS)*lighthouse.body_radius_scale
+							var radius := lerpf(lighthouse._body_radius(j),lighthouse._body_radius(j+1),point.y/lighthouse.spine_length)
 							check(Vector2(point.x, point.z).length() > radius, "lantern room intersects spine watch=%s pressure=%s eye=%s local=%s radius=%s" % [influence, pressure, eye, point, radius])
 				# A giant face can cover the whole shaft without any vertex inside
 				# its XY footprint. Check the foundation's full radial envelope,
@@ -125,6 +126,13 @@ func run() -> void:
 			for j in lighthouse.SPINE_SECTIONS:
 				check(lighthouse._spine_poses[j].is_equal_approx(reference_poses[j]),"visual scale changed articulation")
 			check(lighthouse._head_pose.is_equal_approx(reference_head),"visual scale changed gross head")
+	var original_base:=lighthouse.landmark_position
+	for distance in [600000.0,750000.0,950000.0,1200000.0]:
+		lighthouse.landmark_position=original_base.normalized()*distance
+		lighthouse.update_abyss_watch(0.83,Vector3(60,-90,245))
+		check(lighthouse._head_pose.is_equal_approx(reference_head),"fictional distance changed gross head")
+		for j in lighthouse.SPINE_SECTIONS:check(lighthouse._spine_poses[j].is_equal_approx(reference_poses[j]),"fictional distance changed spine")
+	lighthouse.landmark_position=original_base
 	lighthouse.apparent_scale=16.0
 	lighthouse.render_scale=0.003
 	# Hold acquisition fixed to separate live gross response from progression.
@@ -164,14 +172,17 @@ func run() -> void:
 	# Both begin within the same progression interval; angular velocity is
 	# continuous at its endpoints and there is no head-only intermediate stage.
 	lighthouse.finale_pressure=0
-	var old_tilt:=0.0
-	var old_spine:=0.0
+	lighthouse.update_abyss_watch(0,Vector3(0,1,139))
+	var old_tilt:=lighthouse.get_watch_angle_degrees()
+	var old_spine:=rad_to_deg(lighthouse._spine_angles[-1])
+	var rest_tilt:=old_tilt
+	var rest_bend:=old_spine
 	for step in 1001:
 		lighthouse.update_abyss_watch(float(step)/1000,Vector3(0,1,139))
 		var tilt:=lighthouse.get_watch_angle_degrees()
 		var bend:=rad_to_deg(lighthouse._spine_angles[-1])
 		if lighthouse.acquisition>0.05 and lighthouse.acquisition<0.95:
-			check(tilt>0.1 and bend>1.0,"sequential head/body acquisition")
+			check(absf(tilt-rest_tilt)>0.1 and bend-rest_bend>1.0,"sequential head/body acquisition")
 		check(absf(tilt-old_tilt)<0.1 and absf(bend-old_spine)<0.2,"acquisition velocity discontinuity")
 		old_tilt=tilt;old_spine=bend
 	# A rotating scan must acquire a nearly vertical target without frame-roll
@@ -195,13 +206,16 @@ func run() -> void:
 	check(blood_color.y/blood_color.x<red_color.y/red_color.x,"finale red did not deepen")
 	check(float(beam_material.get_shader_parameter("beam_energy"))>red_energy,"finale reduced optical energy")
 	lighthouse.finale_pressure=0.0;lighthouse.update_abyss_watch(0.0,Vector3.ZERO)
-	check(lighthouse._spine_angles.all(func(angle:float)->bool:return angle==0.0),"reset left a bent spine")
-	check(lighthouse.get_watch_angle_degrees()<0.1,"reset left head tilted")
+	var reset_reference:=ShoreLighthouse.new()
+	reset_reference.update_abyss_watch(0,Vector3.ZERO)
+	check(lighthouse._spine_angles==reset_reference._spine_angles,"reset failed to restore authored rest spine")
+	check(lighthouse._head_pose.is_equal_approx(reset_reference._head_pose),"reset failed to restore authored rest gaze")
+	reset_reference.free()
 	check(float(lighthouse._monolith_materials[0].get_shader_parameter("finale_pressure"))==0.0,"reset left pressure tint")
 	# No independent crown component disappeared during batching (indexed sockets
 	# must not cause unindexed roof/mullion triangles to be discarded).
 	var iron := crown.get_node("GalleryDeck") as MeshInstance3D
-	check(iron.mesh.get_aabb().end.y > 0.125*lighthouse.lantern_axial_scale, "batched crown lost its roof/spire")
+	check(iron.mesh.get_aabb().end.y >= lighthouse.deck_height+0.08*lighthouse.lantern_axial_scale+lighthouse.roof_height+lighthouse.spire_height-0.1, "batched crown lost its roof/spire")
 	for node in crown.get_children():
 		if node is MeshInstance3D and node.mesh is ArrayMesh:
 			check(node.mesh.get_faces().size() >= 192, "empty/incomplete crown batch")
@@ -222,9 +236,9 @@ func run() -> void:
 		check((-variant._beacon_pivot.global_basis.z.normalized()).dot((Vector3(0,1,139)-variant._watch_origin.global_position).normalized())>0.99999, "control broke head alignment: "+control)
 		variant.queue_free()
 	# Runtime head size remains independent of authoring height/thickness/distance.
-	check(rest_dimensions.x > rest_dimensions.y and rest_dimensions.x < rest_dimensions.y*2.0, "lantern room lost bounded upright proportions")
-	DirAccess.make_dir_recursive_absolute("res://artifacts/qa/r1-fourth")
-	var report:=FileAccess.open("res://artifacts/qa/r1-fourth/observer-metrics.json",FileAccess.WRITE)
+	check(rest_dimensions.y > rest_dimensions.x and rest_dimensions.y < rest_dimensions.x*2.0, "lantern room lost bounded upright proportions")
+	DirAccess.make_dir_recursive_absolute("res://artifacts/qa/r1-fifth")
+	var report:=FileAccess.open("res://artifacts/qa/r1-fifth/observer-metrics.json",FileAccess.WRITE)
 	report.store_string(JSON.stringify(observer_records,"  "));report.close()
 	lighthouse.queue_free()
 	await process_frame
@@ -234,8 +248,8 @@ func run() -> void:
 
 func section_interval(rig:ShoreLighthouse,index:int,axis:Vector3)->Vector2:
 	var pose:Transform3D=rig._spine_poses[index]
-	var r0:=lerpf(1200,600,float(index)/8)*rig.body_radius_scale
-	var r1:=lerpf(1200,600,float(index+1)/8)*rig.body_radius_scale
+	var r0:=rig._body_radius(index)
+	var r1:=rig._body_radius(index+1)
 	var p0:=pose.origin.dot(axis)
 	var p1:=(pose.origin+pose.basis.y*rig.spine_length).dot(axis)
 	var projected_radius:=sqrt(maxf(0,1-pow(axis.dot(pose.basis.y),2)))

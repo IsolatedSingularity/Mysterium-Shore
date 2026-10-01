@@ -1,6 +1,6 @@
 extends SceneTree
 ## Reproducible stationary Compatibility probe; --diagnose isolates shader/depth/pose.
-const OUT := "res://artifacts/qa/r1-fourth/"
+const OUT := "res://artifacts/qa/r1-fifth/"
 var game: Node3D
 var records: Array = []
 var label := "baseline"

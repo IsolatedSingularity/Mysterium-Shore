@@ -3,7 +3,7 @@ extends Node3D
 
 ## Authored rigid observer. Nominal pose is compressed once at the render root;
 ## mesh transforms, WatchOrigin, shader positions and CPU culling then agree.
-const ISLAND_POSITION := Vector3(-487599.0, -90.0, 398937.0)
+const ISLAND_POSITION := Vector3(-735264.85, -90.0, 601569.45)
 const ISLAND_HEIGHT := 0.0
 const TOWER_HEIGHT := 286000.0 # Legacy axial coordinate used by callers/paint.
 const RADIUS_SCALE := 34.2
@@ -13,28 +13,37 @@ const LANDMARK_RENDER_SCALE := 0.003
 const MONOLITH_SHADER_PATH := "res://shaders/environment/lighthouse_monolith.gdshader"
 const BEAM_SHADER_PATH := "res://shaders/effects/lighthouse_beam.gdshader"
 
-# Independent dimensions and a fixed offshore base. The 630 km placement
+# Independent dimensions and a fixed offshore base. The 950 km placement
 # keeps the extreme foundation outside the playable island.
-@export var foundation_height := 45760.0
-@export var foundation_radius := 29000.0
+@export var foundation_height := 35000.0
+@export var foundation_radius := 14000.0
 const SPINE_SECTIONS := 8
 const MAX_SPINE_JOINT := 22.0 * PI / 180.0
 const MIN_SPINE_TILT := -12.0 * PI / 180.0
 const MAX_SPINE_TILT := 170.0 * PI / 180.0
-@export var spine_length := 32000.0 # Fixed length of each rigid masonry drum.
+@export var spine_length := 24000.0 # Fixed length of each rigid masonry drum.
 @export var neck_length := 30000.0
-@export var body_radius_scale := 16.4
-@export var lantern_radius_scale := 26.0
-@export var lantern_axial_scale := 320000.0
+@export var body_radius_scale := 1.0
+@export var lower_body_radii := Vector3(9000,8500,8000)
+@export var upper_body_radii := Vector2(7500,4500)
+@export var joint_axial_ratio := 0.38
+@export var neck_radius := 3600.0
+@export var gallery_radius := 17500.0
+@export var corbel_height := 4200.0
+@export var deck_height := 2200.0
+@export var roof_radius_ratio := 1.07
+@export var roof_height := 8500.0
+@export var spire_height := 6500.0
+@export var lantern_radius_scale := 18.0
+@export var lantern_axial_scale := 500000.0
 @export var landmark_position := ISLAND_POSITION
 @export var render_scale := LANDMARK_RENDER_SCALE
-@export var apparent_scale := 14.0 # Magnifies geometry at fixed fictional distance.
-# Canonical island attention space, in player metres. This virtual observer is
-# deliberately independent of the distant fictional base and either visual scale.
-const ATTENTION_ORIGIN := Vector3(-240.0, 160.0, 340.0)
-const MAX_NECK_JOINT := 6.0 * PI / 180.0
-# Authored bearing into the opening as seen from the eastern ritual causeway.
-const FINALE_BEARING := Vector3(-0.96,0.0,-0.28)
+@export var apparent_scale := 4.8 # Magnifies geometry at fixed fictional distance.
+# Canonical target point in nominal rig metres. Fixed authored anchors/gains
+# never read the fictional base, magnification or render compression.
+const ATTENTION_ANCHOR := Vector3(153200, 0, -125300)
+const PLAYER_ANCHOR := Vector3(0, 1, 139)
+const MAX_NECK_JOINT := 12.0 * PI / 180.0
 const BEAM_LENGTH := 500000.0
 const BEAM_RADIUS := 60000.0
 const BEAM_SOURCE_RADIUS := 2400.0
@@ -72,46 +81,52 @@ func build() -> void:
 	stone.set_shader_parameter("paint_bands", true)
 	var iron := _material(Color("0c1518"), 0.0)
 	var lamp := _material(Color("d8cda6"), 0.65)
-	_segment(_rig, "LowerMasonry", 0, foundation_height, foundation_radius, 1200*body_radius_scale, stone, 1, Vector2.ZERO, false, 1, 1)
+	_segment(_rig, "LowerMasonry", 0, foundation_height, foundation_radius, _body_radius(0), stone, 1, Vector2.ZERO, false, 1, 1)
 	for i in SPINE_SECTIONS:
 		var joint := _joint(_rig, "SpineJoint%d" % i)
-		var r0 := lerpf(1200, 600, float(i)/SPINE_SECTIONS)
-		var r1 := lerpf(1200, 600, float(i+1)/SPINE_SECTIONS)
+		var r0 := _body_radius(i)
+		var r1 := _body_radius(i+1)
 		var paint_offset := foundation_height + i*spine_length
 		# Open ends sit inside same-stone rounded joints. No facing cap pair,
 		# black elbow disc or independent shader deformation at the bend.
 		# Recess the cover 2% so its equator cannot z-fight the straight shell.
-		_segment(joint, "SpineSection%d" % i, 0, spine_length, r0, r1, stone, 1, Vector2.ZERO, false, body_radius_scale, 1, paint_offset)
-		_socket(joint, "SpineSocket%d" % i, r0*body_radius_scale*0.98, stone, paint_offset)
+		_segment(joint, "SpineSection%d" % i, 0, spine_length, r0, r1, stone, 1, Vector2.ZERO, false, 1, 1, paint_offset)
+		_socket(joint, "SpineSocket%d" % i, r0*0.98, stone, paint_offset)
 		_spine.append(joint)
 	_neck = _joint(_rig, "Neck")
-	_socket(_neck, "NeckSocket", 600 * body_radius_scale * 0.98, stone, foundation_height+SPINE_SECTIONS*spine_length)
-	_segment(_neck, "NeckStem", 0, neck_length, 350, 300, iron, 1, Vector2.ZERO, true, body_radius_scale, 1)
+	_socket(_neck, "NeckSocket", _body_radius(SPINE_SECTIONS) * 0.98, stone, foundation_height+SPINE_SECTIONS*spine_length)
+	_segment(_neck, "NeckStem", 0, neck_length, neck_radius, neck_radius*0.85, iron, 1, Vector2.ZERO, true, 1, 1)
 	_head = _joint(_neck, "LanternHead")
 	# Crown geometry is baked once in its own local coordinates, including the
 	# established axial stretch. No animated/nonuniform scale enters the head.
-	_segment(_head, "GalleryCorbel", -0.02, 0, 600, 930, stone, 1, Vector2.ZERO, true, lantern_radius_scale, lantern_axial_scale)
-	_segment(_head, "GalleryDeck", 0, 0.007, 950, 950, iron, 1, Vector2.ZERO, true, lantern_radius_scale, lantern_axial_scale)
-	_segment(_head, "LanternRoom", 0.007, 0.087, 730, 730, lamp, 1, Vector2.ZERO, true, lantern_radius_scale, lantern_axial_scale)
-	_segment(_head, "LanternRoof", 0.087, 0.111, 780, 75, iron, 1, Vector2.ZERO, true, lantern_radius_scale, lantern_axial_scale)
-	_segment(_head, "RoofSpire", 0.111, 0.126, 50, 3, iron, 1, Vector2.ZERO, true, lantern_radius_scale, lantern_axial_scale)
-	_segment(_head, "GalleryHandrail", 0.020, 0.022, 936, 936, iron, 1, Vector2.ZERO, false, lantern_radius_scale, lantern_axial_scale)
+	var room_radius := 730.0*lantern_radius_scale
+	var room_top := deck_height+0.08*lantern_axial_scale
+	_segment(_head,"GalleryCorbel",-corbel_height,0,neck_radius*1.2,gallery_radius*0.97,stone,1,Vector2.ZERO,true,1,1)
+	_segment(_head,"GalleryDeck",0,deck_height,gallery_radius,gallery_radius,iron,1,Vector2.ZERO,true,1,1)
+	_segment(_head,"LanternRoom",deck_height,room_top,room_radius,room_radius,lamp,1,Vector2.ZERO,true,1,1)
+	_segment(_head,"LanternRoof",room_top,room_top+roof_height,room_radius*roof_radius_ratio,room_radius*0.09,iron,1,Vector2.ZERO,true,1,1)
+	_segment(_head,"RoofSpire",room_top+roof_height,room_top+roof_height+spire_height,room_radius*0.06,room_radius*0.004,iron,1,Vector2.ZERO,true,1,1)
+	_segment(_head,"GalleryHandrail",deck_height+2800,deck_height+3040,gallery_radius*0.985,gallery_radius*0.985,iron,1,Vector2.ZERO,false,1,1)
 	for i in 32:
 		var angle := TAU * float(i) / 32.0
-		_segment(_head, "GalleryBaluster_%d" % i, 0.007, 0.021, 9, 9, iron, 1, Vector2(cos(angle), sin(angle)) * 930, true, lantern_radius_scale, lantern_axial_scale)
+		_segment(_head,"GalleryBaluster_%d"%i,deck_height,deck_height+2800,125,125,iron,1,Vector2(cos(angle),sin(angle))*gallery_radius*0.985,true,1,1)
 	for i in 12:
 		var angle := TAU * float(i) / 12.0
-		_segment(_head, "LanternMullion_%d" % i, 0.007, 0.087, 22, 22, iron, 1, Vector2(cos(angle), sin(angle)) * 740, true, lantern_radius_scale, lantern_axial_scale)
+		_segment(_head,"LanternMullion_%d"%i,deck_height,room_top,room_radius*0.025,room_radius*0.025,iron,1,Vector2(cos(angle),sin(angle))*room_radius*1.014,true,1,1)
 	_batch_head()
 	_watch_origin = Marker3D.new()
 	_watch_origin.name = "WatchOrigin"
-	_watch_origin.position.y = (CROWN_T - CROWN_ROOT) * lantern_axial_scale
+	_watch_origin.position.y = deck_height+0.04*lantern_axial_scale
 	_head.add_child(_watch_origin)
 	_build_beacon()
 	_build_reef()
 	_aftermath = preload("res://src/world/horizon_lighthouses.gd").new()
 	add_child(_aftermath)
 	_sync_pose()
+
+func _body_radius(index: int) -> float:
+	if index<3:return lower_body_radii[index]*body_radius_scale
+	return lerpf(upper_body_radii.x,upper_body_radii.y,float(index-3)/(SPINE_SECTIONS-3))*body_radius_scale
 
 func _joint(parent: Node3D, label: String) -> Node3D:
 	var joint := Node3D.new()
@@ -122,7 +137,7 @@ func _joint(parent: Node3D, label: String) -> Node3D:
 func _socket(parent: Node3D, label: String, radius: float, material: Material, paint_offset := 0.0) -> void:
 	var mesh := SphereMesh.new()
 	mesh.radius = radius
-	mesh.height = radius * 2.0
+	mesh.height = radius * 2.0 * joint_axial_ratio
 	mesh.radial_segments = 32
 	mesh.rings = 12
 	var arrays := mesh.surface_get_arrays(0)
@@ -203,32 +218,45 @@ func update_abyss_watch(influence: float, watcher_position: Vector3) -> void:
 static func _ease(t:float)->float:
 	return t*t*t*(t*(t*6.0-15.0)+10.0)
 
+# Target gains are authored in nominal metres, never derived from visual scale.
+func canonical_attention_target() -> Vector3:
+	var offset := _watcher_position-PLAYER_ANCHOR
+	var lateral := Vector2(offset.x*200.0,offset.z*100.0)
+	lateral=lateral.limit_length(40000.0)
+	return ATTENTION_ANCHOR+Vector3(lateral.x,clampf(offset.y*80.0,-12000,8000),lateral.y)
+
 func _sync_pose() -> void:
-	var attention := _watcher_position-ATTENTION_ORIGIN
-	var toward := Vector3(attention.x,0,attention.z).normalized()
-	if toward.length_squared()<0.5:toward=Vector3.FORWARD
-	var depression := atan2(-attention.y,maxf(Vector2(attention.x,attention.z).length(),1.0))
+	var target := canonical_attention_target()
+	var bend_bearing := Vector3(target.x,0,target.z).normalized()
 	var pressure := _ease(clampf(finale_pressure,0,1))
-	# Staging biases the bend plane, but retains 30% live bearing at full pressure.
-	var bend_bearing:=toward.slerp(FINALE_BEARING.normalized(),pressure*0.7)
+	bend_bearing=bend_bearing.rotated(Vector3.UP,pressure*deg_to_rad(12))
 	var axis := Vector3.UP.cross(bend_bearing)
-	var tip_angle := clampf(depression*0.65+deg_to_rad(8.0),deg_to_rad(12.0),deg_to_rad(44.0))+pressure*deg_to_rad(62.0)
+	var target_angle := Vector3.UP.angle_to(target-Vector3.UP*foundation_height)
+	var tip_angle := lerpf(deg_to_rad(-12),target_angle*0.24,acquisition)+pressure*deg_to_rad(82)
 	_spine_poses.clear()
 	_spine_angles.clear()
 	var neck := Vector3.UP*foundation_height
 	for i in SPINE_SECTIONS:
-		var weight := lerpf(0.0,1.0,float(i)/(SPINE_SECTIONS-1))
-		var angle := tip_angle*weight*acquisition
+		var distribution := lerpf(float(i)/(SPINE_SECTIONS-1),minf(float(i)/5.0,1.0),pressure)
+		var angle := tip_angle*distribution
 		var frame := Basis(axis,angle)*Basis.looking_at(bend_bearing,Vector3.UP)
 		_spine_poses.append(Transform3D(frame,neck))
 		_spine_angles.append(angle)
 		neck += frame.y*spine_length
-	# The neck inherits the upper tangent, with only a restrained relative nod.
-	# Crown yaw uses the same bend plane; the independent gimbal owns exact aim.
-	var nod := clampf(depression-tip_angle,-MAX_NECK_JOINT,MAX_NECK_JOINT)*acquisition
-	var head_basis := Basis(axis,_spine_angles[-1]+nod)*Basis.looking_at(bend_bearing,Vector3.UP)
-	_neck_pose=Transform3D(head_basis,neck)
-	_head_pose=Transform3D(head_basis,neck+head_basis.y*neck_length)
+	var base_frame := _spine_poses[-1].basis
+	var desired := (target-neck).normalized()
+	var neck_nod := clampf(atan2(axis.dot((-base_frame.z).cross(desired)),(-base_frame.z).dot(desired)),-MAX_NECK_JOINT,MAX_NECK_JOINT)
+	var neck_basis := Basis(axis,neck_nod)*base_frame
+	_neck_pose=Transform3D(neck_basis,neck)
+	var pivot := neck+neck_basis.y*neck_length
+	var head_basis := neck_basis
+	# Minimal independent swing preserves inherited roll. Two further optical-center
+	# refinements orient rigid geometry; they never solve a chain endpoint.
+	for iteration in 3:
+		var optical := pivot+head_basis.y*(deck_height+0.04*lantern_axial_scale)
+		var ray := (target-optical).normalized()
+		head_basis=Basis(Quaternion((-head_basis.z).normalized(),ray))*head_basis
+	_head_pose=Transform3D(head_basis.orthonormalized(),pivot)
 	if _rig==null:return
 	var camera:=get_viewport().get_camera_3d() if is_inside_tree() else null
 	var render_eye:Vector3=camera.global_position if camera!=null else _watcher_position
@@ -241,10 +269,10 @@ func _sync_pose() -> void:
 	if _reef_root!=null:_reef_root.transform=world_to_render*Transform3D(Basis.IDENTITY,landmark_position)
 	for i in _spine.size():_spine[i].transform=_spine_poses[i]
 	_neck.transform=_neck_pose
-	_head.position=Vector3.UP*neck_length
+	_head.transform=Transform3D(_neck_pose.basis.inverse()*_head_pose.basis,Vector3.UP*neck_length)
 	# Exact fine tracking is solved in render/player space at WatchOrigin.
 	var target_ray:=(_watcher_position-_watch_origin.global_position).normalized()
-	var sweep:=Vector3(cos(_timer*TAU/28.0),-0.10,sin(_timer*TAU/28.0)).normalized()
+	var sweep:=(_head_pose.basis*Basis(Vector3.UP,sin(_timer*TAU/28.0)*deg_to_rad(5.0))*Vector3.FORWARD).normalized()
 	# Interpolate the ray, not complete frames: changing an up reference near
 	# vertical must not kick the beam sideways during partial acquisition.
 	var optical_direction:=sweep.slerp(target_ray,acquisition).normalized()
@@ -264,11 +292,25 @@ func _sync_pose() -> void:
 	mat.set_shader_parameter("volume_density",12.0+pressure*8.0)
 	mat.set_shader_parameter("beam_energy",1.1+pressure*0.6)
 
+func attention_metrics() -> Dictionary:
+	var optical := _head_pose*Vector3(0,deck_height+0.04*lantern_axial_scale,0)
+	var gross := -_head_pose.basis.z
+	var actual := (_watcher_position-_watch_origin.global_position).normalized()
+	var beam := -_beacon_pivot.global_basis.orthonormalized().z
+	var target := canonical_attention_target()
+	return {"live_player":str(_watcher_position),"canonical_target":str(target),
+		"body_bearing":str(Vector3(_spine_poses[-1].basis.y.x,0,_spine_poses[-1].basis.y.z).normalized()),
+		"bend_plane_bearing":str(Vector3(target.x,0,target.z).normalized().rotated(Vector3.UP,_ease(finale_pressure)*deg_to_rad(12))),
+		"signed_tip_degrees":rad_to_deg(_spine_angles[-1]),"gross_forward":str(gross),
+		"gross_residual_degrees":rad_to_deg(gross.angle_to((target-optical).normalized())),
+		"actual_player_ray":str(actual),"gimbal_correction_degrees":rad_to_deg(gross.angle_to(beam)),
+		"exact_player_residual_degrees":rad_to_deg(gross.angle_to(actual)),"beam_dot":beam.dot(actual)}
+
 func _curve_point(t: float) -> Vector3:
 	# Retain the existing nominal-coordinate sampling interface for camera/audio
 	# callers. It now samples rigid links; the shader does no independent pose.
 	if t >= CROWN_ROOT:
-		return rig_to_world * (_head_pose * Vector3(0, (t-CROWN_ROOT)*lantern_axial_scale, 0))
+		return rig_to_world * (_head_pose * Vector3(0, (t-CROWN_ROOT)/(CROWN_T-CROWN_ROOT)*_watch_origin.position.y, 0))
 	var distance_up := t / CROWN_ROOT * (foundation_height + SPINE_SECTIONS*spine_length + neck_length)
 	if distance_up <= foundation_height: return rig_to_world * (Vector3.UP*distance_up)
 	var on_spine := distance_up-foundation_height

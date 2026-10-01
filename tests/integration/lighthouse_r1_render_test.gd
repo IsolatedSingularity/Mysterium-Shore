@@ -1,6 +1,6 @@
 extends SceneTree
 ## Real Compatibility captures plus CPU projection / actual GPU silhouette probes.
-const OUT := "res://artifacts/qa/r1-fourth/final/"
+const OUT := "res://artifacts/qa/r1-fifth/final/"
 var game: Node3D
 var tower: ShoreLighthouse
 var failed := false

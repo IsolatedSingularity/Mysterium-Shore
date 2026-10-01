@@ -21,21 +21,37 @@ func _run() -> void:
 	Input.action_release("move_forward")
 	check(player.position.z>132.0,"sprint did not approach lighthouse")
 	for i in 600: await physics_frame
+	game.get_node("ShoreRitual").set_physics_process(false)
+	lighthouse.finale_pressure=1.0 if "--finale" in OS.get_cmdline_user_args() else 0.0
+	lighthouse.update_abyss_watch(1.0,eye.global_position)
 	var start := player.position
-	var body_start:Vector3=lighthouse._spine_poses[-1].basis.y
-	var crown_start:Vector3=lighthouse._head_pose.basis.y
-	Input.action_press("move_right")
+	var body_start:Vector3=lighthouse._spine_poses[-1].basis.x
+	var crown_start:Vector3=-lighthouse._head_pose.basis.z
+	game.get_node("ChasmProgression").set_process(false)
+	Input.action_press("move_forward")
 	var minimum_dot := 1.0
-	for i in 90:
+	var max_residual:=0.0
+	var target_start:=lighthouse.canonical_attention_target()
+	for i in 2100:
+		var next:=Vector3(world.road_center(player.position.z-3),player.position.y,player.position.z-3)
+		player.rotation.y=atan2(-(next-player.position).x,-(next-player.position).z)
 		await physics_frame
+		lighthouse.update_abyss_watch(1.0,eye.global_position)
+		max_residual=maxf(max_residual,float(lighthouse.attention_metrics().gross_residual_degrees))
 		minimum_dot=minf(minimum_dot,(-beacon.global_basis.z).normalized().dot((eye.global_position-beacon.global_position).normalized()))
+		if player.position.z< -31:break
 		check(beacon.global_position.distance_to((lighthouse.find_child("WatchOrigin", true, false) as Node3D).global_position)<1.0,"beam detached from bending lantern")
-	Input.action_release("move_right")
+	Input.action_release("move_forward")
 	Input.action_release("sprint")
-	check(player.position.distance_to(start)>2.0,"moving target check did not move")
-	var body_motion:=rad_to_deg(body_start.angle_to(lighthouse._spine_poses[-1].basis.y))
-	var crown_motion:=rad_to_deg(crown_start.angle_to(lighthouse._head_pose.basis.y))
-	check(body_motion>0.1 and crown_motion>0.1,"body/crown failed to follow moving player")
+	check(player.position.distance_to(start)>100.0,"moving target check did not move")
+	var body_motion:=rad_to_deg(body_start.angle_to(lighthouse._spine_poses[-1].basis.x))
+	var crown_motion:=rad_to_deg(crown_start.angle_to(-lighthouse._head_pose.basis.z))
+	check(body_motion>1.5 and crown_motion>2.0,"body/crown failed to follow moving player")
+	var target_end:=lighthouse.canonical_attention_target()
+	var expected_start:Vector3=(target_start-lighthouse._head_pose.origin).normalized()
+	var expected_end:Vector3=(target_end-lighthouse._head_pose.origin).normalized()
+	check((expected_end-expected_start).dot(-lighthouse._head_pose.basis.z-crown_start)>0,"gross response turns away from moving target")
+	check(max_residual<1.0,"moving gross gaze misses target")
 	check(minimum_dot>0.9999,"red beam did not track sprinting player: "+str(minimum_dot))
 	if DisplayServer.get_name()!="headless":
 		game._qa_daylight=0.12
@@ -49,5 +65,5 @@ func _run() -> void:
 			var frame := root.get_texture().get_image()
 			check(frame.get_width()==480 and frame.get_height()==270,"presentation dimensions changed")
 			check(frame.save_png("res://artifacts/qa/".path_join("attention-%03d.png"%int(float(influence)*100)))==OK,"capture failed")
-	print("ATTENTION_","FAIL" if failed else "PASS"," moving_beam_dot=",minimum_dot," body_motion_deg=",body_motion," crown_motion_deg=",crown_motion)
+	print("ATTENTION_","FAIL" if failed else "PASS"," moving_beam_dot=",minimum_dot," body_motion_deg=",body_motion," crown_motion_deg=",crown_motion," displacement_m=",player.position.distance_to(start)," max_gross_residual=",max_residual)
 	await game._quit_cleanly(2 if failed else 0)
