@@ -8,10 +8,10 @@
   "next_phase": "R2",
   "next_phase_allowed_when": "R1 PASS requires objective verification and explicit human approval of fresh rendered lighthouse references. R2 must start in a later chat.",
   "blocking_issues": [
-    "Explicit human visual approval of the sixth candidate is required: restored colossal mass, lateral oceanward placement, live gaze, close crown and authorized partial crown intrusion. Framing, strong red emission and motion remain human judgments."
+    "R1 seventh pass remains required before full visual approval: straighten the rest pose, stage bend progressively before the preserved sinking/lowering approach, remove crown/gallery-to-seat self-clipping, modestly reduce final chasm intrusion if separable, and shift spawn composition laterally right without changing scale/distance/mass."
   ],
   "note": "Update this file only when a roadmap phase is explicitly opened, passed, revised or deferred. Do not advance phases implicitly.",
-  "reviewed_branch_head": "8ff2b10497bc56b90a4d3307a9ee37ac0ec36e95",
+  "reviewed_branch_head": "d8494cd3e3442bd7b161081043ef5ab5eba7245f",
   "completed_phases": [
     "R0"
   ],
@@ -87,18 +87,18 @@
       "Retired legacy packager exits 2 with RETIRED and performs no packaging."
     ]
   },
-  "revision_baseline": "8ff2b10497bc56b90a4d3307a9ee37ac0ec36e95",
+  "revision_baseline": "d8494cd3e3442bd7b161081043ef5ab5eba7245f",
   "human_review": {
-    "checkpoint": "8ff2b10497bc56b90a4d3307a9ee37ac0ec36e95",
+    "checkpoint": "d8494cd3e3442bd7b161081043ef5ab5eba7245f",
     "approved": false,
     "date": "2026-10-01",
     "direction_retained": [
-      "Recovered E16 mass accepted as direction, not final visual approval",
-      "Broad continuous masonry, rigid crown, no skinny neck or visible veins",
-      "Slow ritual, live-camera gaze, Compatibility beam, free look and Jolt"
+      "Sixth-pass colossal/megalophobic mass family and current general scale relationship",
+      "Broad masonry silhouette, rigid proportionate crown, no skinny neck, and no vein-like procedural deformation",
+      "Sinking/lowering/closing-in is the hero approach behavior; live crown/beam attention and current ritual timing/ownership remain preserved"
     ],
-    "requested": "Preserve recovered mass. Shift laterally oceanward with recovered longitudinal position unchanged. Bring the crown close overhead and partly below the chasm rim at ritual peak; preserve a coherent monolithic silhouette. Isolated Windows mouse-confinement fix. Fifth pass rejected."
+    "requested": "R1 seventh pass: begin substantially straighter through both distributed spine and crown-seat region; stage straight rest -> progressive bend -> sinking/lowering -> close climax; preserve crown proportions while preventing gallery/corbel self-clipping into the seat/chin region; modestly reduce final crown intrusion into the chasm if cleanly separable; shift the lighthouse somewhat farther right from the actual spawn gameplay camera by lateral placement only. Do not change distance, apparent scale, mass, materials, VFX, flood, environment, or ritual ownership."
   },
   "implementation_commit": "285cbe453743ee9af114bcacc4ba884d739b3024",
-  "disposition": "R1 REVISE - HUMAN VISUAL GATE READY"
+  "disposition": "R1 REVISE - SIXTH-PASS DIRECTION PARTIALLY FROZEN; SEVENTH PASS REQUIRED"
 }
