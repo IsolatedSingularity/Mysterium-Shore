@@ -14,22 +14,6 @@ varying vec3 world_position;
 varying vec3 curved_normal;
 varying vec3 masonry_position;
 
-float weather_hash(vec3 p) {
-	p = fract(p * 0.1031);
-	p += dot(p, p.yzx + 33.33);
-	return fract((p.x + p.y) * p.z);
-}
-
-float weather_noise(vec3 p) {
-	vec3 i = floor(p);
-	vec3 f = fract(p);
-	f = f*f*(3.0-2.0*f);
-	return mix(mix(mix(weather_hash(i), weather_hash(i+vec3(1,0,0)), f.x),
-		mix(weather_hash(i+vec3(0,1,0)), weather_hash(i+vec3(1,1,0)), f.x), f.y),
-		mix(mix(weather_hash(i+vec3(0,0,1)), weather_hash(i+vec3(1,0,1)), f.x),
-		mix(weather_hash(i+vec3(0,1,1)), weather_hash(i+vec3(1,1,1)), f.x), f.y), f.z);
-}
-
 void vertex() {
 	// Node hierarchy owns the complete rigid pose and camera-relative scale.
 	// Default MODELVIEW projection and the engine's CPU bounds use this same mesh.
@@ -48,17 +32,10 @@ void fragment() {
 	}
 	if (emission_strength > 0.1) paint = mix(base_color,attention_color,red_attention);
 	vec3 stone = paint * mix(0.36, 1.0, facet);
-	// Rest-height coordinates continue across recessed joints. Low contrast,
-	// short-correlated cells replace the giant nested-sine veins. Filter fine
-	// variation as it becomes smaller than a pixel, avoiding crawling detail.
-	vec3 rest = vec3(masonry_position.x, paint_bands ? UV.y : masonry_position.y, masonry_position.z);
-	vec3 detail = rest / 420.0;
-	float resolved = 1.0-smoothstep(0.4,1.2,length(fwidth(detail)));
-	float weathering = 0.055*weather_noise(rest/1800.0) + 0.035*mix(0.5,weather_noise(detail+vec3(13,7,29)),resolved);
-	stone *= 1.0 - weathering * (1.0-step(0.1,emission_strength));
-	float veil = pow(0.5 + 0.5 * sin(world_position.y * 0.004 + world_position.x * 0.0008 + TIME * 0.021), 12.0);
+	// Plain painted masonry: no organic noise or moving world-space sine veil.
+	// At colossal magnification those patterns read as veins, not weathering.
 	float distance_mist = smoothstep(500.0, 16000.0, distance(CAMERA_POSITION_WORLD, world_position));
-	stone = mix(stone, vec3(0.13, 0.18, 0.20), distance_mist * 0.10 + veil * 0.035);
+	stone = mix(stone, vec3(0.13, 0.18, 0.20), distance_mist * 0.10);
 	float foundation_mist = 1.0 - smoothstep(-100.0, 650.0, world_position.y);
 	stone = mix(stone, vec3(0.14, 0.19, 0.21), foundation_mist * 0.60);
 	if (reef) {

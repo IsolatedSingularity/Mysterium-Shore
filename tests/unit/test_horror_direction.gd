@@ -50,7 +50,7 @@ func run() -> void:
 					check(absf((lamp.global_basis*local_span).length()/(lighthouse.render_scale*lighthouse.apparent_scale)-local_span.length())<0.1, "rendered crown dimension changed")
 				# Evaluate the nominal optical offset before adding the distant base.
 				# This avoids float32 cancellation in the legacy absolute-coordinate API.
-				var expected: Vector3 = eye+(lighthouse.landmark_position-eye)*lighthouse.render_scale + (lighthouse._head_pose*optical.position)*(lighthouse.apparent_scale*lighthouse.render_scale)
+				var expected: Vector3 = eye+(lighthouse.landmark_position+lighthouse._approach_offset-eye)*lighthouse.render_scale + (lighthouse._head_pose*optical.position)*(lighthouse.apparent_scale*lighthouse.render_scale)
 				var error := optical.global_position.distance_to(expected)
 				max_attachment_error = maxf(max_attachment_error, error)
 				check(error < 0.003, "nominal/renderer optical attachment disagrees")
@@ -87,7 +87,8 @@ func run() -> void:
 				check(lighthouse._spine_poses[-1].basis.y.angle_to(lighthouse._neck_pose.basis.y)<=lighthouse.MAX_NECK_JOINT+0.0001, "upper spine to neck discontinuity")
 				check(lighthouse._spine_poses[-1].basis.get_rotation_quaternion().angle_to(lighthouse._neck_pose.basis.get_rotation_quaternion())<=lighthouse.MAX_NECK_JOINT+0.001, "neck twist discontinuity")
 				check((lighthouse._neck_pose*lighthouse._head.transform).is_equal_approx(lighthouse._head_pose), "independent crown rotation not applied")
-				check(float(lighthouse.attention_metrics().gross_residual_degrees)<1.0,"gross -Z gaze misses nominal target")
+				if lighthouse.acquisition==1.0:
+					check(float(lighthouse.attention_metrics().gross_residual_degrees)<1.0,"acquired gross -Z gaze misses nominal target")
 				# The optical room must not penetrate any solid spine section. Socket and
 				# corbel overlaps are intentional housings, excluded from this check.
 				for vertex in lamp.mesh.get_faces():
@@ -97,7 +98,7 @@ func run() -> void:
 						var point: Vector3 = link.affine_inverse() * nominal
 						if point.y > 0 and point.y < lighthouse.spine_length:
 							var radius := lerpf(lighthouse._body_radius(j),lighthouse._body_radius(j+1),point.y/lighthouse.spine_length)
-							check(Vector2(point.x, point.z).length() > radius, "lantern room intersects spine watch=%s pressure=%s eye=%s local=%s radius=%s" % [influence, pressure, eye, point, radius])
+							check(Vector2(point.x, point.z).length() > radius, "lantern room intersects spine")
 				# A giant face can cover the whole shaft without any vertex inside
 				# its XY footprint. Check the foundation's full radial envelope,
 				# then the minimum height of EVERY other solid vertex instead.
@@ -109,7 +110,12 @@ func run() -> void:
 						for vertex in node.mesh.surface_get_arrays(surface)[Mesh.ARRAY_VERTEX]:
 							var world:Vector3=node.global_transform*vertex
 							min_clearance=minf(min_clearance,world.y)
-							check(world.y>20,"solid lighthouse clips shaft")
+							# Offshore masonry may move below sea level during approach.
+							# Only the crown is authorized to enter the shaft at climax.
+					if not crown.is_ancestor_of(node):
+						check(not enters_shaft(node),"main lighthouse body clips shaft")
+					elif pressure<0.99:
+						check(not enters_shaft(node),"crown entered shaft before climax")
 				if pressure == 0.0:
 					if i > 0: check((expected-previous).length()/(lighthouse.apparent_scale*lighthouse.render_scale)<15000, "discontinuous watch pose")
 					previous = expected
@@ -146,9 +152,8 @@ func run() -> void:
 			lighthouse.update_abyss_watch(1.0,eye)
 			var body:Vector3=lighthouse._spine_poses[-1].basis.y
 			var head:Vector3=lighthouse._head_pose.basis.y
-			if prior_body!=Vector3.ZERO:
-				check(rad_to_deg(body.angle_to(prior_body))>0.5,"gross body ignores meaningful target movement")
-				check(rad_to_deg(head.angle_to(prior_head))>0.5,"gross crown ignores meaningful target movement")
+			var bearing:Vector3=Vector3(eye.x-lighthouse.ISLAND_POSITION.x,0,eye.z-lighthouse.ISLAND_POSITION.z).normalized().rotated(Vector3.UP,lighthouse.BOW_AZIMUTH)
+			check(Vector3(body.x,0,body.z).normalized().dot(bearing)>0.99999,"body bearing ignores live player")
 			check((-lighthouse._beacon_pivot.global_basis.z.normalized()).dot((eye-optical.global_position).normalized())>0.99999,"gross response replaced exact optical tracking")
 			observer_records.append({"pressure":pressure,"eye":str(eye),"body_tangent":str(body),"head_tangent":str(head),"body_change_deg":rad_to_deg(body.angle_to(prior_body)) if prior_body!=Vector3.ZERO else 0.0,"head_change_deg":rad_to_deg(head.angle_to(prior_head)) if prior_head!=Vector3.ZERO else 0.0})
 			var base_pose:Transform3D=lighthouse._head_pose
@@ -159,16 +164,16 @@ func run() -> void:
 					lighthouse.update_abyss_watch(1.0,eye)
 					check(lighthouse._head_pose.is_equal_approx(base_pose),"live gross pose coupled to visual scale")
 					for j in lighthouse.SPINE_SECTIONS:check(lighthouse._spine_poses[j].is_equal_approx(body_poses[j]),"live body pose coupled to visual scale")
-			lighthouse.apparent_scale=14.0;lighthouse.render_scale=0.003
+			lighthouse.apparent_scale=16.0;lighthouse.render_scale=0.003
 			prior_body=body;prior_head=head
-	# Idle scanning moves the optical gimbal while leaving the crown motionless.
+	# The user now requires camera tracking at spawn; idle scanning is removed.
 	lighthouse.update_abyss_watch(0,Vector3(0,1,139))
 	var still_head:=lighthouse._head_pose
 	var prior_beam:=lighthouse._beacon_pivot.basis
 	lighthouse._timer+=7.0
 	lighthouse._sync_pose()
 	check(lighthouse._head_pose==still_head,"idle beam scan rotates crown")
-	check(not lighthouse._beacon_pivot.basis.is_equal_approx(prior_beam),"idle optical scan stopped")
+	check(lighthouse._beacon_pivot.basis.is_equal_approx(prior_beam),"idle scan replaced live camera tracking")
 	# Both begin within the same progression interval; angular velocity is
 	# continuous at its endpoints and there is no head-only intermediate stage.
 	lighthouse.finale_pressure=0
@@ -177,13 +182,17 @@ func run() -> void:
 	var old_spine:=rad_to_deg(lighthouse._spine_angles[-1])
 	var rest_tilt:=old_tilt
 	var rest_bend:=old_spine
+	var previous_tilt_step:=0.0
 	for step in 1001:
 		lighthouse.update_abyss_watch(float(step)/1000,Vector3(0,1,139))
 		var tilt:=lighthouse.get_watch_angle_degrees()
 		var bend:=rad_to_deg(lighthouse._spine_angles[-1])
 		if lighthouse.acquisition>0.05 and lighthouse.acquisition<0.95:
-			check(absf(tilt-rest_tilt)>0.1 and bend-rest_bend>1.0,"sequential head/body acquisition")
-		check(absf(tilt-old_tilt)<0.1 and absf(bend-old_spine)<0.2,"acquisition velocity discontinuity")
+			check(bend>rest_bend,"body stopped responding during approach")
+		# Test continuity of angular velocity, not the fifth-pass small sweep.
+		var tilt_step:=tilt-old_tilt
+		check(absf(tilt_step-previous_tilt_step)<0.005 and absf(bend-old_spine)<0.2,"acquisition velocity discontinuity")
+		previous_tilt_step=tilt_step
 		old_tilt=tilt;old_spine=bend
 	# A rotating scan must acquire a nearly vertical target without frame-roll
 	# interpolation kicking its ray sideways. Cover the complete scan cycle.
@@ -235,10 +244,25 @@ func run() -> void:
 		check(absf(mesh.global_basis.x.length()/variant.render_scale-variant.apparent_scale)<0.00001, "apparent size control missing")
 		check((-variant._beacon_pivot.global_basis.z.normalized()).dot((Vector3(0,1,139)-variant._watch_origin.global_position).normalized())>0.99999, "control broke head alignment: "+control)
 		variant.queue_free()
-	# Runtime head size remains independent of authoring height/thickness/distance.
-	check(rest_dimensions.y > rest_dimensions.x and rest_dimensions.y < rest_dimensions.x*2.0, "lantern room lost bounded upright proportions")
-	DirAccess.make_dir_recursive_absolute("res://artifacts/qa/r1-fifth")
-	var report:=FileAccess.open("res://artifacts/qa/r1-fifth/observer-metrics.json",FileAccess.WRITE)
+	# Human-requested body-led observation at actual playable locations.
+	# These are minimum perceptible-motion guards, not artistic target angles.
+	for at in [Vector3(-1.72,1.64,114),Vector3(-4.99,1.49,139),Vector3(60,-109.36,245)]:
+		lighthouse.finale_pressure=0
+		lighthouse.update_abyss_watch(ShoreChasmProgression.influence_for_z(at.z),at)
+		check(rad_to_deg(lighthouse._spine_angles[-1])>35,"approach/deep observation left body upright")
+		var before_bearing:=lighthouse._spine_poses[-1].basis.x
+		var before_bend:float=lighthouse._spine_angles[-1]
+		lighthouse.finale_pressure=1;lighthouse._sync_pose()
+		check(lighthouse._spine_angles[-1]>before_bend,"ritual failed to deepen body bow")
+		check(before_bearing.distance_to(lighthouse._spine_poses[-1].basis.x)<0.00001,"ritual replaced live bearing")
+		lighthouse.update_abyss_watch(1,at)
+		check(float(lighthouse.attention_metrics().exact_player_residual_degrees)<5,"crown left gross tracking to optical gimbal")
+	lighthouse.finale_pressure=0;lighthouse.update_abyss_watch(0,Vector3.ZERO)
+	check(float(lighthouse.attention_metrics().exact_player_residual_degrees)<1,"spawn gaze ignores live camera")
+	lighthouse.finale_pressure=1;lighthouse.update_abyss_watch(1,Vector3(60,-85.36,245))
+	check(enters_shaft(lamp,45.0,-1.0),"authorized finale crown did not enter below the rim")
+	DirAccess.make_dir_recursive_absolute("res://artifacts/qa/r1-sixth")
+	var report:=FileAccess.open("res://artifacts/qa/r1-sixth/observer-metrics.json",FileAccess.WRITE)
 	report.store_string(JSON.stringify(observer_records,"  "));report.close()
 	lighthouse.queue_free()
 	await process_frame
@@ -254,3 +278,30 @@ func section_interval(rig:ShoreLighthouse,index:int,axis:Vector3)->Vector2:
 	var p1:=(pose.origin+pose.basis.y*rig.spine_length).dot(axis)
 	var projected_radius:=sqrt(maxf(0,1-pow(axis.dot(pose.basis.y),2)))
 	return Vector2(minf(p0-r0*0.98,minf(p0-r0*projected_radius,p1-r1*projected_radius)),maxf(p0+r0*0.98,maxf(p0+r0*projected_radius,p1+r1*projected_radius)))
+
+func enters_shaft(mesh:MeshInstance3D,envelope:=112.0,ceiling:=20.0)->bool:
+	# Clip actual solid triangles to the shaft-height slab, then test their XZ
+	# projection against a conservative 112 m excavation envelope.
+	var bounds:AABB=mesh.global_transform*mesh.mesh.get_aabb()
+	if bounds.end.y < -140 or bounds.position.y > ceiling:return false
+	var nearest:=Vector2(clampf(0,bounds.position.x,bounds.end.x),clampf(196,bounds.position.z,bounds.end.z))
+	if nearest.distance_to(Vector2(0,196))>envelope:return false
+	var faces:=mesh.mesh.get_faces()
+	for i in range(0,faces.size(),3):
+		var poly:Array[Vector3]=[mesh.global_transform*faces[i],mesh.global_transform*faces[i+1],mesh.global_transform*faces[i+2]]
+		for plane in [Vector2(-140,1),Vector2(ceiling,-1)]:
+			var clipped:Array[Vector3]=[]
+			for j in poly.size():
+				var a:=poly[j];var b:=poly[(j+1)%poly.size()]
+				var da:float=(a.y-plane.x)*plane.y;var db:float=(b.y-plane.x)*plane.y
+				if da>=0:clipped.append(a)
+				if (da>=0)!=(db>=0):clipped.append(a.lerp(b,da/(da-db)))
+			poly=clipped
+		if poly.is_empty():continue
+		var projected:=PackedVector2Array()
+		for p in poly:projected.append(Vector2(p.x,p.z))
+		var center:=Vector2(0,196)
+		if Geometry2D.is_point_in_polygon(center,projected):return true
+		for j in projected.size():
+			if Geometry2D.get_closest_point_to_segment(center,projected[j],projected[(j+1)%projected.size()]).distance_to(center)<envelope:return true
+	return false

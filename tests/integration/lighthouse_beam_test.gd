@@ -1,5 +1,5 @@
 extends SceneTree
-const OUT:="res://artifacts/qa/r1-fifth/beam/"
+const OUT:="res://artifacts/qa/r1-sixth/beam/"
 var failed:=false
 func _initialize()->void:call_deferred("run")
 func check(ok:bool,message:String)->void:
@@ -22,7 +22,8 @@ func run()->void:
    cam.position=frame*Vector3(rig.BEAM_RADIUS*1.7,rig.BEAM_RADIUS*0.2,-rig.BEAM_LENGTH*0.3)
    var target:Vector3=frame*Vector3(0,0,-rig.BEAM_LENGTH*0.3)
    if view=="inside":cam.position=frame*Vector3(0,0,-rig.BEAM_LENGTH*0.3);target=frame.origin
-   cam.look_at(target,Vector3.UP)
+   var direction:Vector3=(target-cam.position).normalized()
+   cam.look_at(target,Vector3.FORWARD if absf(direction.dot(Vector3.UP))>0.999 else Vector3.UP)
    occluder.visible=view=="occluded"
    occluder.global_transform=cam.global_transform;occluder.position-=cam.global_basis.z*10.0
    for i in 4:await process_frame

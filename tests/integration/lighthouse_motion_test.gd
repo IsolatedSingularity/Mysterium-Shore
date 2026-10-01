@@ -1,6 +1,6 @@
 extends SceneTree
 ## Fixed-view acquisition sweep and independent crown proportion references.
-const OUT:="res://artifacts/qa/r1-fifth/motion/"
+const OUT:="res://artifacts/qa/r1-sixth/motion/"
 var records:Array=[]
 func _initialize()->void:call_deferred("run")
 func run()->void:
