@@ -3,7 +3,7 @@ extends Node3D
 
 ## Authored rigid observer. Nominal pose is compressed once at the render root;
 ## mesh transforms, WatchOrigin, shader positions and CPU culling then agree.
-const ISLAND_POSITION := Vector3(-464380.0, -90.0, 379940.0)
+const ISLAND_POSITION := Vector3(-487599.0, -90.0, 398937.0)
 const ISLAND_HEIGHT := 0.0
 const TOWER_HEIGHT := 286000.0 # Legacy axial coordinate used by callers/paint.
 const RADIUS_SCALE := 34.2
@@ -13,26 +13,28 @@ const LANDMARK_RENDER_SCALE := 0.003
 const MONOLITH_SHADER_PATH := "res://shaders/environment/lighthouse_monolith.gdshader"
 const BEAM_SHADER_PATH := "res://shaders/effects/lighthouse_beam.gdshader"
 
-# Independent dimensions and a fixed offshore base. The 600 km placement
+# Independent dimensions and a fixed offshore base. The 630 km placement
 # keeps the extreme foundation outside the playable island.
 @export var foundation_height := 45760.0
+@export var foundation_radius := 29000.0
 const SPINE_SECTIONS := 8
 const MAX_SPINE_JOINT := 22.0 * PI / 180.0
 const MIN_SPINE_TILT := -12.0 * PI / 180.0
 const MAX_SPINE_TILT := 170.0 * PI / 180.0
-@export var spine_length := 25000.0 # Fixed length of each rigid masonry drum.
+@export var spine_length := 32000.0 # Fixed length of each rigid masonry drum.
 @export var neck_length := 30000.0
-@export var body_radius_scale := 20.52
-@export var lantern_radius_scale := 34.2
-@export var lantern_axial_scale := 286000.0
+@export var body_radius_scale := 16.4
+@export var lantern_radius_scale := 26.0
+@export var lantern_axial_scale := 320000.0
 @export var landmark_position := ISLAND_POSITION
 @export var render_scale := LANDMARK_RENDER_SCALE
-@export var apparent_scale := 16.0 # Magnifies geometry at fixed fictional distance.
-# Authored angular poses are independent of optical aim and magnification.
-const WATCH_POSE := [0.0,4.0,8.0,12.0,16.0,20.0,24.0,28.0]
-const FINALE_POSE := [2.0,16.0,30.0,44.0,58.0,72.0,86.0,100.0]
+@export var apparent_scale := 14.0 # Magnifies geometry at fixed fictional distance.
+# Canonical island attention space, in player metres. This virtual observer is
+# deliberately independent of the distant fictional base and either visual scale.
+const ATTENTION_ORIGIN := Vector3(-240.0, 160.0, 340.0)
+const MAX_NECK_JOINT := 6.0 * PI / 180.0
 # Authored bearing into the opening as seen from the eastern ritual causeway.
-const FINALE_BEARING := Vector3(-0.68,0.0,-0.733212)
+const FINALE_BEARING := Vector3(-0.96,0.0,-0.28)
 const BEAM_LENGTH := 500000.0
 const BEAM_RADIUS := 60000.0
 const BEAM_SOURCE_RADIUS := 2400.0
@@ -70,7 +72,7 @@ func build() -> void:
 	stone.set_shader_parameter("paint_bands", true)
 	var iron := _material(Color("0c1518"), 0.0)
 	var lamp := _material(Color("d8cda6"), 0.65)
-	_segment(_rig, "LowerMasonry", 0, foundation_height, 1600, 1200, stone, 1, Vector2.ZERO, false, body_radius_scale, 1)
+	_segment(_rig, "LowerMasonry", 0, foundation_height, foundation_radius, 1200*body_radius_scale, stone, 1, Vector2.ZERO, false, 1, 1)
 	for i in SPINE_SECTIONS:
 		var joint := _joint(_rig, "SpineJoint%d" % i)
 		var r0 := lerpf(1200, 600, float(i)/SPINE_SECTIONS)
@@ -83,7 +85,7 @@ func build() -> void:
 		_socket(joint, "SpineSocket%d" % i, r0*body_radius_scale*0.98, stone, paint_offset)
 		_spine.append(joint)
 	_neck = _joint(_rig, "Neck")
-	_socket(_neck, "NeckSocket", 600 * body_radius_scale, iron)
+	_socket(_neck, "NeckSocket", 600 * body_radius_scale * 0.98, stone, foundation_height+SPINE_SECTIONS*spine_length)
 	_segment(_neck, "NeckStem", 0, neck_length, 350, 300, iron, 1, Vector2.ZERO, true, body_radius_scale, 1)
 	_head = _joint(_neck, "LanternHead")
 	# Crown geometry is baked once in its own local coordinates, including the
@@ -202,23 +204,29 @@ static func _ease(t:float)->float:
 	return t*t*t*(t*(t*6.0-15.0)+10.0)
 
 func _sync_pose() -> void:
-	var toward := Vector3(_watcher_position.x-landmark_position.x,0,_watcher_position.z-landmark_position.z).normalized()
+	var attention := _watcher_position-ATTENTION_ORIGIN
+	var toward := Vector3(attention.x,0,attention.z).normalized()
 	if toward.length_squared()<0.5:toward=Vector3.FORWARD
+	var depression := atan2(-attention.y,maxf(Vector2(attention.x,attention.z).length(),1.0))
 	var pressure := _ease(clampf(finale_pressure,0,1))
-	var bend_bearing:=toward.slerp(FINALE_BEARING.normalized(),pressure)
+	# Staging biases the bend plane, but retains 30% live bearing at full pressure.
+	var bend_bearing:=toward.slerp(FINALE_BEARING.normalized(),pressure*0.7)
 	var axis := Vector3.UP.cross(bend_bearing)
+	var tip_angle := clampf(depression*0.65+deg_to_rad(8.0),deg_to_rad(12.0),deg_to_rad(44.0))+pressure*deg_to_rad(62.0)
 	_spine_poses.clear()
 	_spine_angles.clear()
 	var neck := Vector3.UP*foundation_height
 	for i in SPINE_SECTIONS:
-		var angle := deg_to_rad(lerpf(WATCH_POSE[i],FINALE_POSE[i],pressure))*acquisition
-		var frame := Basis(axis,angle)
+		var weight := lerpf(0.0,1.0,float(i)/(SPINE_SECTIONS-1))
+		var angle := tip_angle*weight*acquisition
+		var frame := Basis(axis,angle)*Basis.looking_at(bend_bearing,Vector3.UP)
 		_spine_poses.append(Transform3D(frame,neck))
 		_spine_angles.append(angle)
 		neck += frame.y*spine_length
-	# Crown stays upright apart from a small shared-progress nod. Its yaw is
-	# the island bearing, never the scanning or exact optical beam rotation.
-	var head_basis := Basis(Vector3.UP.cross(toward),deg_to_rad(lerpf(12.0,24.0,pressure))*acquisition)*Basis.looking_at(toward,Vector3.UP)
+	# The neck inherits the upper tangent, with only a restrained relative nod.
+	# Crown yaw uses the same bend plane; the independent gimbal owns exact aim.
+	var nod := clampf(depression-tip_angle,-MAX_NECK_JOINT,MAX_NECK_JOINT)*acquisition
+	var head_basis := Basis(axis,_spine_angles[-1]+nod)*Basis.looking_at(bend_bearing,Vector3.UP)
 	_neck_pose=Transform3D(head_basis,neck)
 	_head_pose=Transform3D(head_basis,neck+head_basis.y*neck_length)
 	if _rig==null:return

@@ -22,6 +22,8 @@ func _run() -> void:
 	check(player.position.z>132.0,"sprint did not approach lighthouse")
 	for i in 600: await physics_frame
 	var start := player.position
+	var body_start:Vector3=lighthouse._spine_poses[-1].basis.y
+	var crown_start:Vector3=lighthouse._head_pose.basis.y
 	Input.action_press("move_right")
 	var minimum_dot := 1.0
 	for i in 90:
@@ -31,6 +33,9 @@ func _run() -> void:
 	Input.action_release("move_right")
 	Input.action_release("sprint")
 	check(player.position.distance_to(start)>2.0,"moving target check did not move")
+	var body_motion:=rad_to_deg(body_start.angle_to(lighthouse._spine_poses[-1].basis.y))
+	var crown_motion:=rad_to_deg(crown_start.angle_to(lighthouse._head_pose.basis.y))
+	check(body_motion>0.1 and crown_motion>0.1,"body/crown failed to follow moving player")
 	check(minimum_dot>0.9999,"red beam did not track sprinting player: "+str(minimum_dot))
 	if DisplayServer.get_name()!="headless":
 		game._qa_daylight=0.12
@@ -44,5 +49,5 @@ func _run() -> void:
 			var frame := root.get_texture().get_image()
 			check(frame.get_width()==480 and frame.get_height()==270,"presentation dimensions changed")
 			check(frame.save_png("res://artifacts/qa/".path_join("attention-%03d.png"%int(float(influence)*100)))==OK,"capture failed")
-	print("ATTENTION_","FAIL" if failed else "PASS"," moving_beam_dot=",minimum_dot)
+	print("ATTENTION_","FAIL" if failed else "PASS"," moving_beam_dot=",minimum_dot," body_motion_deg=",body_motion," crown_motion_deg=",crown_motion)
 	await game._quit_cleanly(2 if failed else 0)

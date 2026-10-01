@@ -1,6 +1,6 @@
 extends SceneTree
 ## Real-renderer socket depth comparison at the ordinary spawn position.
-const OUT:="res://artifacts/qa/r1-extreme/ring-final/"
+const OUT:="res://artifacts/qa/r1-fourth/ring-final/"
 func _initialize()->void:call_deferred("run")
 func run()->void:
 	if DisplayServer.get_name()=="headless":quit(2);return

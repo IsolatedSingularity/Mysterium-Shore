@@ -1,6 +1,6 @@
 extends SceneTree
 ## Real Compatibility captures plus CPU projection / actual GPU silhouette probes.
-const OUT := "res://artifacts/qa/r1-extreme/final/"
+const OUT := "res://artifacts/qa/r1-fourth/final/"
 var game: Node3D
 var tower: ShoreLighthouse
 var failed := false
@@ -28,12 +28,15 @@ func run() -> void:
 	await shot("04-finale", Vector3(60, -90, 245), 1, 1)
 	await shot("05-oblique-alignment", Vector3(0, 0.85, 139), 1, 0, true)
 	await shot("06-finale-oblique", Vector3(60, -90, 245), 1, 1, true)
+	await shot("08-descent",game.get_node("ShoreWorld/Abyss").route_point(0.55)+Vector3.UP*0.85,1,0.15)
+	await shot("09-chasm",Vector3(60,-110,245),1,0.3)
+	await shot("10-chasm-oblique",Vector3(60,-110,245),1,0.3,true)
 	await close_joint()
 	await gpu_probes()
 	var file := FileAccess.open(OUT+"render-manifest.json", FileAccess.WRITE)
 	file.store_string(JSON.stringify({"created_utc": Time.get_datetime_string_from_system(true), "engine": Engine.get_version_info(), "renderer": RenderingServer.get_current_rendering_method(), "human_approved": false, "frames": manifest}, "  "))
 	file.close()
-	print("R1_RENDER_", "FAIL" if failed else "PASS", " frames=9 GPU_projection_probes=24")
+	print("R1_RENDER_", "FAIL" if failed else "PASS", " frames=12 GPU_projection_probes=24")
 	await game._quit_cleanly(2 if failed else 0)
 
 func shot(label: String, at: Vector3, influence: float, pressure: float, oblique := false) -> void:
@@ -58,7 +61,7 @@ func shot(label: String, at: Vector3, influence: float, pressure: float, oblique
 	var frame := root.get_texture().get_image()
 	check(frame.get_width()==480 and frame.get_height()==270, label+" dimensions")
 	check(frame.save_png(OUT+label+".png")==OK, label+" save")
-	manifest.append({"file": label+".png", "watch": influence, "pressure": pressure, "camera": str(eye.global_transform), "optical": str(tower._watch_origin.global_transform), "diagnostic_camera": oblique})
+	manifest.append({"file": label+".png", "watch": influence, "pressure": pressure, "camera": str(eye.global_transform), "optical": str(tower._watch_origin.global_transform), "diagnostic_camera": oblique,"watcher":str(tower._watcher_position),"head_pose":str(tower._head_pose),"spine_angles":str(tower._spine_angles),"fov":eye.fov})
 	print("R1_CAPTURE ", label)
 
 func close_joint()->void:

@@ -1,5 +1,5 @@
 extends SceneTree
-const OUT:="res://artifacts/qa/r1-extreme/beam/"
+const OUT:="res://artifacts/qa/r1-fourth/beam/"
 var failed:=false
 func _initialize()->void:call_deferred("run")
 func check(ok:bool,message:String)->void:

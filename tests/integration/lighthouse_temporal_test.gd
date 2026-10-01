@@ -1,6 +1,6 @@
 extends SceneTree
 ## Reproducible stationary Compatibility probe; --diagnose isolates shader/depth/pose.
-const OUT := "res://artifacts/qa/r1-extreme/"
+const OUT := "res://artifacts/qa/r1-fourth/"
 var game: Node3D
 var records: Array = []
 var label := "baseline"
@@ -53,7 +53,7 @@ func run() -> void:
 				if mode in ["time-frozen","near-10","sockets-hidden","masonry-only","flat","subpixel-motion","subpixel-flat","subpixel-no-detail","subpixel-near-10"]: source=source.replace("TIME","0.0")
 				if mode in ["flat","subpixel-flat"]: source=source.substr(0,source.find("void fragment()"))+"void fragment(){ALBEDO=base_color;}"
 				if mode=="detail-only":source=source.replace("TIME","0.0").replace("veil * 0.035","0.0")
-				if mode=="subpixel-no-detail": source=source.replace("mortar*0.16 + runoff*0.22", "0.0").replace("veil * 0.035", "0.0")
+				if mode=="subpixel-no-detail": source=source.replace("weathering *", "0.0 *").replace("veil * 0.035", "0.0")
 				var shader:=Shader.new();shader.code=source;mat.shader=shader;mesh.material_override=mat
 			await capture(mode,vp,48,cam if mode.begins_with("subpixel-") else null)
 		vp.queue_free();await process_frame

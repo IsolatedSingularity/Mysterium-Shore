@@ -3,6 +3,7 @@ extends SceneTree
 var failed := false
 var failures:Dictionary={}
 var poses := 0
+var observer_records:Array=[]
 var min_clearance := INF
 var max_attachment_error := 0.0
 
@@ -70,7 +71,7 @@ func run() -> void:
 					if j>=3:
 						var separation:Vector3=(link.origin-Vector3.UP*lighthouse.foundation_height*0.5).normalized()
 						var radial_projection:=sqrt(maxf(0,1-pow(separation.y,2)))
-						var base_max:=maxf(1600*lighthouse.body_radius_scale*radial_projection,lighthouse.foundation_height*separation.y+1200*lighthouse.body_radius_scale*radial_projection)
+						var base_max:=maxf(lighthouse.foundation_radius*radial_projection,lighthouse.foundation_height*separation.y+1200*lighthouse.body_radius_scale*radial_projection)
 						check(base_max<section_interval(lighthouse,j,separation).x,"spine intersects foundation")
 					# Four section spacings exceed the combined rounded housing radii.
 					# Exclude overlapping adjacent housings; nonlocal centreline
@@ -83,6 +84,9 @@ func run() -> void:
 						var first:=section_interval(lighthouse,j,axis)
 						var second:=section_interval(lighthouse,k,axis)
 						check(first.y<second.x,"nonlocal spine intersection")
+				check(lighthouse._spine_poses[-1].basis.y.angle_to(lighthouse._neck_pose.basis.y)<=lighthouse.MAX_NECK_JOINT+0.0001, "upper spine to neck discontinuity")
+				check(lighthouse._spine_poses[-1].basis.get_rotation_quaternion().angle_to(lighthouse._neck_pose.basis.get_rotation_quaternion())<=lighthouse.MAX_NECK_JOINT+0.001, "neck twist discontinuity")
+				check(lighthouse._neck_pose.basis.is_equal_approx(lighthouse._head_pose.basis), "crown resets neck orientation")
 				# The optical room must not penetrate any solid spine section. Socket and
 				# corbel overlaps are intentional housings, excluded from this check.
 				for vertex in lamp.mesh.get_faces():
@@ -97,7 +101,7 @@ func run() -> void:
 				# its XY footprint. Check the foundation's full radial envelope,
 				# then the minimum height of EVERY other solid vertex instead.
 				var foundation_xz:=Vector2(lighthouse._rig.global_position.x,lighthouse._rig.global_position.z-196)
-				check(foundation_xz.length()-1600*lighthouse.body_radius_scale*lighthouse.render_scale*lighthouse.apparent_scale>112,"foundation intersects excavation envelope")
+				check(foundation_xz.length()-lighthouse.foundation_radius*lighthouse.render_scale*lighthouse.apparent_scale>112,"foundation intersects excavation envelope")
 				for node in lighthouse._rig.find_children("*", "MeshInstance3D", true, false):
 					if node.name in ["LighthouseBeam", "LowerMasonry"]: continue
 					for surface in node.mesh.get_surface_count():
@@ -113,7 +117,7 @@ func run() -> void:
 	lighthouse.update_abyss_watch(0.83,Vector3(60,-90,245))
 	var reference_poses:=lighthouse._spine_poses.duplicate()
 	var reference_head:=lighthouse._head_pose
-	for magnification in [1.35,4.0,8.0,16.0]:
+	for magnification in [1.35,8.0,11.0,12.0,13.0,14.0,16.0]:
 		for compression in [0.003,0.015]:
 			lighthouse.apparent_scale=magnification
 			lighthouse.render_scale=compression
@@ -123,6 +127,32 @@ func run() -> void:
 			check(lighthouse._head_pose.is_equal_approx(reference_head),"visual scale changed gross head")
 	lighthouse.apparent_scale=16.0
 	lighthouse.render_scale=0.003
+	# Hold acquisition fixed to separate live gross response from progression.
+	# All are actual island approach/rim/gallery/causeway coordinates.
+	for pressure in [0.0,1.0]:
+		lighthouse.finale_pressure=pressure
+		var eyes := [Vector3(-20,1,100),Vector3(0,1,139),Vector3(-65,-60,196),Vector3(60,-90,245)]
+		var prior_body := Vector3.ZERO
+		var prior_head := Vector3.ZERO
+		for eye in eyes:
+			lighthouse.update_abyss_watch(1.0,eye)
+			var body:Vector3=lighthouse._spine_poses[-1].basis.y
+			var head:Vector3=lighthouse._head_pose.basis.y
+			if prior_body!=Vector3.ZERO:
+				check(rad_to_deg(body.angle_to(prior_body))>0.5,"gross body ignores meaningful target movement")
+				check(rad_to_deg(head.angle_to(prior_head))>0.5,"gross crown ignores meaningful target movement")
+			check((-lighthouse._beacon_pivot.global_basis.z.normalized()).dot((eye-optical.global_position).normalized())>0.99999,"gross response replaced exact optical tracking")
+			observer_records.append({"pressure":pressure,"eye":str(eye),"body_tangent":str(body),"head_tangent":str(head),"body_change_deg":rad_to_deg(body.angle_to(prior_body)) if prior_body!=Vector3.ZERO else 0.0,"head_change_deg":rad_to_deg(head.angle_to(prior_head)) if prior_head!=Vector3.ZERO else 0.0})
+			var base_pose:Transform3D=lighthouse._head_pose
+			var body_poses:=lighthouse._spine_poses.duplicate()
+			for magnification in [11.0,12.0,13.0,14.0]:
+				for compression in [0.003,0.015]:
+					lighthouse.apparent_scale=magnification;lighthouse.render_scale=compression
+					lighthouse.update_abyss_watch(1.0,eye)
+					check(lighthouse._head_pose.is_equal_approx(base_pose),"live gross pose coupled to visual scale")
+					for j in lighthouse.SPINE_SECTIONS:check(lighthouse._spine_poses[j].is_equal_approx(body_poses[j]),"live body pose coupled to visual scale")
+			lighthouse.apparent_scale=14.0;lighthouse.render_scale=0.003
+			prior_body=body;prior_head=head
 	# Idle scanning moves the optical gimbal while leaving the crown motionless.
 	lighthouse.update_abyss_watch(0,Vector3(0,1,139))
 	var still_head:=lighthouse._head_pose
@@ -176,7 +206,7 @@ func run() -> void:
 		if node is MeshInstance3D and node.mesh is ArrayMesh:
 			check(node.mesh.get_faces().size() >= 192, "empty/incomplete crown batch")
 	# Independent authored controls, checked on built geometry and rendered spans.
-	for control in ["spine_length", "body_radius_scale", "lantern_radius_scale", "lantern_axial_scale", "landmark_position", "apparent_scale"]:
+	for control in ["foundation_radius", "spine_length", "body_radius_scale", "lantern_radius_scale", "lantern_axial_scale", "landmark_position", "apparent_scale"]:
 		var variant := ShoreLighthouse.new()
 		if control == "landmark_position": variant.landmark_position *= 1.05
 		else: variant.set(control, float(variant.get(control))*1.05)
@@ -192,7 +222,10 @@ func run() -> void:
 		check((-variant._beacon_pivot.global_basis.z.normalized()).dot((Vector3(0,1,139)-variant._watch_origin.global_position).normalized())>0.99999, "control broke head alignment: "+control)
 		variant.queue_free()
 	# Runtime head size remains independent of authoring height/thickness/distance.
-	check(lighthouse.lantern_radius_scale == 34.2 and lighthouse.lantern_axial_scale == 286000, "candidate crown dimensions drifted")
+	check(rest_dimensions.x > rest_dimensions.y and rest_dimensions.x < rest_dimensions.y*2.0, "lantern room lost bounded upright proportions")
+	DirAccess.make_dir_recursive_absolute("res://artifacts/qa/r1-fourth")
+	var report:=FileAccess.open("res://artifacts/qa/r1-fourth/observer-metrics.json",FileAccess.WRITE)
+	report.store_string(JSON.stringify(observer_records,"  "));report.close()
 	lighthouse.queue_free()
 	await process_frame
 	ShoreResourceCatalog.clear_for_tests()
