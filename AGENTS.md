@@ -3,6 +3,8 @@
 Start with `docs/ROADMAP.md`, then `MASTER_CONTEXT.md`, `docs/WORLD_DESIGN.md`,
 `docs/CONTRACTS.md` and `PROJECT_MAP.json`. Read only the owning source/tests for
 the current phase instead of bulk-reading assets, `.godot`, `.tools` or history.
+For any perceptual/hybrid edit, also read `docs/VISUAL_WORKFLOW.md`; asset admission
+uses `docs/ASSET_STRATEGY.md`. Baseline records live under `docs/visual_baselines/`.
 
 - Work on **one primary roadmap objective at a time**. Do not bundle unrelated
   lighthouse, flood, stairs, creature, renderer and audio work merely because a
@@ -49,3 +51,26 @@ the current phase instead of bulk-reading assets, `.godot`, `.tools` or history.
 - Close each phase with baseline/final commit, checks/evidence, limitations and one
   disposition: **PASS to next phase**, **REVISE current phase**, or explicit
   **DEFER nonblocking issue**.
+
+## Bounded visual work
+
+- Declare deterministic, perceptual or hybrid work. Use BASELINE / PRESERVE /
+  MODIFY / FORBID / ACCEPTANCE VIEWS / STOP CONDITION before perceptual edits.
+- Accepted properties are frozen unless the user explicitly unlocks them. An
+  artistic bracket or mechanically passing candidate is not an accepted baseline.
+  “Improve” never authorizes unrelated silhouette, material or mechanism changes.
+- Use existing controls first; expose a missing control in a separate preserving
+  migration, not through an unannounced geometry rewrite. Do not fix gaze through
+  new extreme body/neck bending or fix distance through silent scale/FOV changes.
+- Default to one artistic objective and 2–4 related controls. Run minimum safety
+  checks, capture the actual candidate from fixed views, compare, then STOP for
+  user review. Reject visibly wrong results before long QA, polish or refactoring.
+  At most one bounded corrective attempt is allowed; do not run an autonomous search.
+- Never change a capture camera, simulation state or tested configuration to make
+  a failing candidate look correct. Declare unmatched evidence non-comparable.
+- Report mechanical status and visual status separately. Only a recorded user
+  decision accepts visuals; accepted visuals still need the phase's technical gate.
+- Preserve accepted packets and rollback commits. Do not overwrite captures or
+  infer acceptance from silence. Coordinate via an isolated branch/worktree when
+  another agent owns the runtime; never reset or switch its active worktree.
+- Every handoff states Browser or Codex, model/effort, and SAME CHAT or NEW CHAT.
