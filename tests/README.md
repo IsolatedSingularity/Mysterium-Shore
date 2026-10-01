@@ -14,8 +14,9 @@ The controlled migration and clean-checkout evidence are in
 | :--- | :--- |
 | `unit/test_progression.gd` | Monotonic, clamped proximity. |
 | `unit/test_resource_catalog.gd` | One-load resource and mesh caching. |
-| `unit/test_horror_direction.gd` | Continuous bow, rigid crown proportions and minimum distance from observer. |
+| `unit/test_horror_direction.gd` | 2,525 rigid poses, optical alignment, independent dimensions, spine/room clearance and shaft clearance. |
 | `unit/test_atmosphere.gd` | Nine-second opening, bounded night pulse and immediate rain. |
+| `integration/lighthouse_r1_render_test.gd` | Six R1 review captures and 21 CPU triangle raster / actual GPU silhouette comparisons, including the beam. Requires Compatibility renderer. |
 | `integration/smoke_test.gd` | Real scene, grounded player, live fracture geometry, resource batching, rain, trees and audio limiter. |
 | `integration/collision_sequence_test.gd` | Ten road samples and a centreline traversal to z=130. |
 | `integration/coastal_walk_test.gd` | Real controller input through the shore access in both directions, then approach/retreat at the fracture; graphical runs capture seven walking-height views. |

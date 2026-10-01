@@ -11,7 +11,7 @@ func _run() -> void:
 	var player := game.get_node("Player") as ShorePlayer
 	var world := game.get_node("ShoreWorld")
 	var lighthouse := world.get_node("LighthouseLandmark") as ShoreLighthouse
-	var beacon := lighthouse.get_node("LighthouseBeaconPivot") as Node3D
+	var beacon := lighthouse.find_child("LighthouseBeaconPivot", true, false) as Node3D
 	var eye := player.get_node("FirstPersonCamera") as Camera3D
 	player.position=Vector3(world.road_center(114.0),1.0,114)
 	player.rotation.y=PI
@@ -26,8 +26,8 @@ func _run() -> void:
 	var minimum_dot := 1.0
 	for i in 90:
 		await physics_frame
-		minimum_dot=minf(minimum_dot,(-beacon.global_basis.z).dot((eye.global_position-beacon.global_position).normalized()))
-		check(beacon.position.distance_to(lighthouse._curve_point(ShoreLighthouse.CROWN_T))<1.0,"beam detached from bending lantern")
+		minimum_dot=minf(minimum_dot,(-beacon.global_basis.z).normalized().dot((eye.global_position-beacon.global_position).normalized()))
+		check(beacon.global_position.distance_to((lighthouse.find_child("WatchOrigin", true, false) as Node3D).global_position)<1.0,"beam detached from bending lantern")
 	Input.action_release("move_right")
 	Input.action_release("sprint")
 	check(player.position.distance_to(start)>2.0,"moving target check did not move")

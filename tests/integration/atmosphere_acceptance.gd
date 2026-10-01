@@ -84,11 +84,11 @@ func _run() -> void:
 			game._frame_target(player.position, lighthouse.get_landmark_target())
 			for _frame in 15:
 				await process_frame
-			var beacon := lighthouse.get_node("LighthouseBeaconPivot") as Node3D
-			_check(beacon.position.distance_to(lighthouse._curve_point(ShoreLighthouse.CROWN_T)) < 0.01, "beacon detached from crown")
+			var beacon := lighthouse.find_child("LighthouseBeaconPivot", true, false) as Node3D
+			_check(beacon.global_position.distance_to((lighthouse.find_child("WatchOrigin", true, false) as Node3D).global_position) < 0.01, "beacon detached from crown")
 			if float(spec[1]) >= 1.0:
 				for _frame in 180: await process_frame
-				_check((-beacon.global_basis.z).dot((lighthouse._watcher_position-beacon.global_position).normalized())>0.9999, "watch beam misses player")
+				_check((-beacon.global_basis.z).normalized().dot((lighthouse._watcher_position-beacon.global_position).normalized())>0.9999, "watch beam misses player")
 				_check((-beacon.global_basis.z).y<0.0,"bowed beacon scans into sky")
 			await RenderingServer.frame_post_draw
 			var output := OUTPUT_DIR.path_join("acceptance-watch-%d.png" % int(spec[0]))

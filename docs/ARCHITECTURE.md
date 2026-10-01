@@ -76,20 +76,28 @@ is generated offline by tools, with provenance and a measured in-game recording.
 
 ## Lighthouse representation
 
-The current principal lighthouse uses nominal artistic coordinates plus camera-relative
-render compression. The roadmap preserves that useful separation but does not preserve
-the current single-arc deformation as a design requirement. R1 replaces it with an
-articulated observer: independently controlled body thickness/height/distance, rigid
-lantern/head, explicit optical watch origin and staged megalophobic screen occupancy.
-The crown must never be accepted merely because a beam-direction dot product passes.
+The principal lighthouse is a focused authored builder in `lighthouse_system.gd`.
+A foundation supports two fixed-length spine links, a socket/neck and a rigid
+lantern head. The optical `WatchOrigin` is the lantern-room midpoint; the beam
+inherits its full transform. A law-of-cosines solve articulates the spine toward
+an authored wrist target. The finale instead targets the optical center above
+the shaft and subtracts the rigid head/neck offset to solve the wrist.
 
-Current code has a straight lower section, one arc, fixed crown axial stretch and
-finale translation; it has no articulated hierarchy or explicit `WatchOrigin`. Both
-tower and beam shaders compress camera-relative distance by 0.015. The tower shader
-reconstructs nominal positions without `MODEL_MATRIX`, while the beam uses that matrix.
-A future node hierarchy therefore needs an explicit shader/pose contract; simply
-parenting existing meshes to new joints is insufficient. Compression preserves angular
-projection, not physical distance or all occlusion/precision behavior.
+Foundation/link height, body radius, lantern axial/radial dimensions, nominal
+landmark distance and apparent magnification have separate authoring controls.
+Crown stretch is baked into its mesh once. Joint bases remain orthonormal;
+only the render root has a constant uniform compression/magnification scale.
+Settings are authoring inputs used before `build()`, not live mesh rebuild APIs.
+
+Camera-relative compression is applied once to the scene root. Both lighthouse
+shaders now use Godot's normal MODELVIEW projection; the tower reads MODEL_MATRIX
+for surface shading. There is no shader arc or finale translation. Mesh bounds
+therefore describe the geometry actually drawn without enormous custom AABBs.
+`_curve_point` retains nominal coordinates for existing audio/camera consumers,
+but samples rigid sections. The surface contact light remains a local proxy.
+
+R1 is ready for human review, not accepted. See `R1_REVIEW_2026_09_30.md`.
+The fresh frames are candidates until the user approves scale and composition.
 
 ## Flood representation
 

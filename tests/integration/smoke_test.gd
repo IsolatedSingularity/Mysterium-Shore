@@ -80,8 +80,8 @@ func _run() -> void:
 		return
 	world.update_abyss_watch(1.0, player.global_position)
 	var lighthouse := world.find_child("LighthouseLandmark", true, false)
-	if lighthouse == null or absf(float(lighthouse.get_watch_angle_degrees())-150.0)>0.2:
-		_fail("lighthouse crown has an inverted or missing natural bow")
+	if lighthouse == null or lighthouse.find_child("WatchOrigin", true, false) == null or lighthouse.get_watch_angle_degrees() < 10.0:
+		_fail("lighthouse is missing its articulated optical head")
 		return
 	var tower := lighthouse.find_child("ColossalLighthouseTower", true, false)
 	var tower_segment: MeshInstance3D = null

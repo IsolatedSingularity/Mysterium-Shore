@@ -63,8 +63,8 @@ func _run() -> void:
 	for i in [0.0,0.72,0.86,1.0]:
 		lighthouse.update_abyss_watch(i,Vector3(0,0.84,139))
 		await shot("coherence-watch-"+str(int(i*100)),Vector3(0,0.84,139),lighthouse.get_landmark_target())
-		var pivot := lighthouse.get_node("LighthouseBeaconPivot") as Node3D
-		check(pivot.position.distance_to(lighthouse._curve_point(lighthouse.CROWN_T))<0.1,"beam detached during bow")
+		var pivot := lighthouse.find_child("LighthouseBeaconPivot", true, false) as Node3D
+		check(pivot.global_position.distance_to((lighthouse.find_child("WatchOrigin", true, false) as Node3D).global_position)<0.1,"beam detached during bow")
 	var abyss := world.get_node("Abyss") as ShoreAbyss
 	var deck := abyss.find_child("ContinuousGallery",true,false) as MeshInstance3D
 	var arrays := deck.mesh.surface_get_arrays(0)

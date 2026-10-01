@@ -16,7 +16,7 @@ approved target, not evidence of the binary/backend used in a particular run.
 ## Current direction
 
 - Follow `docs/ROADMAP.md`: one primary implementation phase per substantial agent
-  chat. R0 must receive PASS before R1 lighthouse work is authorized.
+  chat. R0 is accepted. R1 is open and requires human visual approval before PASS.
 - The world remains one finite island. Future density may come from mines/tunnels,
   vertical/interior spaces, underwater routes and eventually the same lighthouse's
   interior; no new islands or disconnected worlds.
@@ -36,11 +36,14 @@ These implementation details are not acceptance of future R1/R2/R6 targets.
   Keep nearby footing, the fence and shore access readable.
 - Preserve the conifer clusters and the excavated chasm, including the continuous
   112-metre gallery and return route. Its rock uses continuous triplanar scanned texture mapping.
-- The lighthouse is deliberately impossible: 286 km nominal model, about 263 km offshore,
-  with weathered off-white/red bands and a 50% taller rigid lantern above a broken reef.
-  The lower 16% stays straight; the upper body bows smoothly to 150 degrees.
-  The bend plane follows the player; the wider lantern looms nearly overhead.
-  These are artistic world units. Ocean geometry does not extend to the tower.
+- The lighthouse remains deliberately impossible and about 263 km offshore.
+  R1 replaces its continuous arc with a 45.76 km foundation, two 140 km rigid
+  spine links, a 30 km neck and the existing crown dimensions. Height/reach,
+  thickness, crown dimensions, distance and apparent magnification are separate.
+  Camera-relative rendering remains at 0.015. The lantern itself aims at the
+  observer; its optical midpoint carries the beam. The finale articulates that
+  midpoint over the shaft without shifting/deforming the body. R1 captures are
+  pending human approval; see `docs/R1_REVIEW_2026_09_30.md`.
 - Warm-white normal beam; red during the watching approach and camera-locked at full attention. Long gradual fade.
 - Walk through the guardrail opening near road z=28. Green signal at (-26,28);
   amber signal in the lit Morrow motor launch at (-74,54). E takes a nearby
@@ -97,7 +100,8 @@ These implementation details are not acceptance of future R1/R2/R6 targets.
 
 ## Connections to preserve
 
-- Lighthouse CPU and shader curves must agree; CPU positions carry the beam.
+- Lighthouse scene transforms own articulation, beam attachment and culling;
+  shaders must not introduce a separate pose or compression.
 - `sea_state.gd` wave coefficients and ocean physics clock also drive shader
   displacement, swimming and four-point boat flotation. Do not add a separate bob.
 - Terrain mesh triangles feed `ground_surface.gd`; roots and timber trail use exact

@@ -18,9 +18,6 @@ float hash21(vec2 p) {
 
 void vertex() {
 	local_position = VERTEX;
-	vec3 world=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz;
-	vec3 rendered=CAMERA_POSITION_WORLD+(world-CAMERA_POSITION_WORLD)*0.015;
-	POSITION=PROJECTION_MATRIX*VIEW_MATRIX*vec4(rendered,1.0);
 }
 
 void fragment() {
