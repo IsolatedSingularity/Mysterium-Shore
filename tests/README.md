@@ -18,6 +18,7 @@ The controlled migration and clean-checkout evidence are in
 | `unit/test_atmosphere.gd` | Nine-second opening, bounded night pulse and immediate rain. |
 | `integration/lighthouse_r1_render_test.gd` | Nine revised R1 review captures and 24 CPU triangle raster / actual GPU silhouette comparisons, including the beam. Requires Compatibility renderer. |
 | `integration/smoke_test.gd` | Real scene, grounded player, live fracture geometry, resource batching, rain, trees and audio limiter. |
+| `integration/mouse_focus_test.gd` | Native window focus loss, background capture rejection, focus return, minimize, close and ordinary play recapture. Scripted/QA launches leave the OS cursor free. Run graphically, without fixed FPS. |
 | `integration/collision_sequence_test.gd` | Ten road samples and a centreline traversal to z=130. |
 | `integration/coastal_walk_test.gd` | Real controller input through the shore access in both directions, then approach/retreat at the fracture; graphical runs capture seven walking-height views. |
 | `integration/time_sequence_test.gd` | 22 seconds of actual startup: continuous rain, light-to-dark transition and the first siren; optional screenshots. |

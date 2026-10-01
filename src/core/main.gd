@@ -415,6 +415,7 @@ func _handle_qa_capture() -> void:
 
 
 func _quit_cleanly(exit_code: int) -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	if _test_quitting:
 		return
 	_test_quitting = true

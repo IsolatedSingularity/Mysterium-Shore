@@ -37,6 +37,7 @@ var _camera: Camera3D
 var _footstep_player: AudioStreamPlayer
 var _surface_steps: RefCounted
 var _last_surface := "gravel"
+var _automated_input := false
 
 func _ready() -> void:
 	_spawn_position = global_position
@@ -58,7 +59,38 @@ func _ready() -> void:
 	_setup_collision_body()
 	_setup_camera()
 	_setup_footstep_audio()
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	# Scripted/QA launches never need the OS pointer. Ordinary play captures only
+	# a focused visible window, and requires a click to resume after focus loss.
+	var arguments := OS.get_cmdline_args()+OS.get_cmdline_user_args()
+	_automated_input = DisplayServer.get_name()=="headless" or "--script" in arguments or "-s" in arguments
+	for argument in arguments:
+		if argument.begins_with("--capture") or argument in ["--performance-test","--smoke-test","--test"]:
+			_automated_input = true
+	get_window().focus_exited.connect(_release_mouse)
+	get_window().close_requested.connect(_release_mouse)
+	get_window().visibility_changed.connect(_check_mouse_focus)
+	_capture_mouse.call_deferred()
+
+func _capture_mouse() -> void:
+	if not _automated_input and get_window().has_focus() and get_window().visible and get_window().mode!=Window.MODE_MINIMIZED:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	else:
+		_release_mouse()
+
+func _release_mouse() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+func _check_mouse_focus() -> void:
+	if _automated_input or not get_window().has_focus() or not get_window().visible or get_window().mode==Window.MODE_MINIMIZED:
+		_release_mouse()
+
+func _process(_delta: float) -> void:
+	# Also handles platform focus/minimize transitions missed by a signal.
+	if Input.mouse_mode!=Input.MOUSE_MODE_VISIBLE:
+		_check_mouse_focus()
+
+func _exit_tree() -> void:
+	_release_mouse()
 
 func _setup_collision_body() -> void:
 	var capsule := CapsuleShape3D.new()
@@ -89,7 +121,7 @@ func _setup_footstep_audio() -> void:
 	add_child(_footstep_player)
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and get_window().has_focus():
 		var motion := event as InputEventMouseMotion
 		rotation.y -= motion.relative.x * MOUSE_SENSITIVITY
 		_camera_pitch = clampf(_camera_pitch - motion.relative.y * MOUSE_SENSITIVITY, -PITCH_LIMIT, PITCH_LIMIT)
@@ -101,9 +133,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event is InputEventKey and event.is_pressed() and not event.is_echo() and event.keycode == KEY_F8:
 		get_window().content_scale_size=Vector2i(640,360) if get_window().content_scale_size.x==480 else Vector2i(480,270)
 	elif event.is_action_pressed("toggle_cursor") or (event is InputEventKey and event.is_pressed() and event.keycode == KEY_ESCAPE):
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		_release_mouse()
 	elif event is InputEventMouseButton and event.is_pressed():
-		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		_capture_mouse()
 
 func _physics_process(delta: float) -> void:
 	_environment_clock += delta
