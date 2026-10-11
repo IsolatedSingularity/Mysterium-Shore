@@ -82,10 +82,11 @@ func run() -> void:
 	Engine.time_scale=1.0
 	if capture_motion and not failed:
 		game.process_mode=Node.PROCESS_MODE_INHERIT
-		game.get_node("Player").set_physics_process(true)
 		game.get_node("ChasmProgression").set_process(true)
 		game.get_node("ShoreRitual").set_physics_process(true)
 		game._frame_target(views[0][1],views[0][2])
+		# _frame_target deliberately disables controller physics for still captures.
+		game.get_node("Player").set_physics_process(true)
 		game.get_node("ChasmProgression").force_influence_for_qa(0.0)
 		for i in 30: await physics_frame
 		var start: Vector3=game.get_node("Player").global_position
@@ -97,6 +98,7 @@ func run() -> void:
 				if root.get_texture().get_image().save_png(OUT+"motion-%03d.png"%(tick/4))!=OK: failed=true
 		Input.action_release("move_forward")
 		var finish: Vector3=game.get_node("Player").global_position
+		if start.distance_to(finish)<=1.0: failed=true; push_error("Motion sample did not move")
 		manifest["motion_sample"]["start"]=str(start)
 		manifest["motion_sample"]["finish"]=str(finish)
 		manifest["motion_sample"]["displacement"]=start.distance_to(finish)
