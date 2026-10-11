@@ -7,12 +7,12 @@ from PIL import Image, ImageChops, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[2]
 parser = argparse.ArgumentParser()
-parser.add_argument("--run", default="root-065-20261011")
+parser.add_argument("--run", default="root-080-20261011")
 args = parser.parse_args()
 OUT = ROOT / "artifacts/qa/r1-dither" / args.run
 data = json.loads((OUT / "manifest.json").read_text(encoding="utf-8"))
 assert data["matched_state"] and data["viewport"] == [480, 270]
-assert data["amplitude_before"] == 0.42 and data["amplitude_after"] == 0.65
+assert data["amplitude_before"] == 0.65 and data["amplitude_after"] == 0.80
 assert data["view_settle_frames"] == 30
 assert data["engine"]["major"] == 4 and data["engine"]["minor"] == 7 and data["engine"]["patch"] == 1
 assert data["renderer"] == "gl_compatibility" and data["driver"] == "opengl3"
@@ -41,7 +41,7 @@ for y, view in enumerate(views):
                     "changed_percent": changed / (480 * 270) * 100, "mean_rgb_delta_8bit": mean_delta,
                     "maximum_channel_delta_8bit": max(max(pixel) for pixel in pixels), "crop": crop}
     for x, variant in enumerate(["before", "after"]):
-        label = f'{view} / {variant} / {"0.42" if x == 0 else "0.65"}'
+        label = f'{view} / {variant} / {"0.65" if x == 0 else "0.80"}'
         sheet.paste(images[variant], (480 * x, 294 * y + 24))
         ImageDraw.Draw(sheet).text((480 * x + 8, 294 * y + 6), label, fill="white")
         detail = images[variant].crop(crop).resize((480, 320), Image.Resampling.NEAREST)

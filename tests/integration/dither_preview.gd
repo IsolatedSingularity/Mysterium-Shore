@@ -1,7 +1,7 @@
 extends SceneTree
 ## One frozen scene; only the postprocess shader's Bayer amplitude differs.
 const ROOT := "res://artifacts/qa/r1-dither/"
-var OUT := ROOT+"root-065-20261011/"
+var OUT := ROOT+"root-080-20261011/"
 var game: Node3D
 var eye: Camera3D
 var tower: ShoreLighthouse
@@ -30,8 +30,8 @@ func run() -> void:
 	Engine.time_scale=0.0
 	game.process_mode=Node.PROCESS_MODE_DISABLED
 	var current: Shader=game._post_material.shader
-	var before:=Shader.new(); before.code=FileAccess.get_file_as_string(ROOT+"before.gdshader").replace("\r\n","\n")
-	if current.code.replace("\r\n","\n")!=before.code.replace("threshold*0.42","threshold*0.65"):
+	var before:=Shader.new(); before.code=FileAccess.get_file_as_string(ROOT+"before-065.gdshader").replace("\r\n","\n")
+	if current.code.replace("\r\n","\n")!=before.code.replace("threshold*0.65","threshold*0.80"):
 		push_error("Shader differs beyond admitted amplitude"); Engine.time_scale=1.0; await game._quit_cleanly(2); return
 	var world:=game.get_node("ShoreWorld")
 	var abyss:=world.get_node("Abyss")
@@ -72,10 +72,10 @@ func run() -> void:
 	var source_hashes: Dictionary={}
 	for path in ["shaders/post/postprocess.gdshader","src/world/lighthouse_system.gd","project.godot","tests/integration/dither_preview.gd"]:
 		source_hashes[path]=FileAccess.get_sha256("res://"+path)
-	var manifest:={"engine":Engine.get_version_info(),"renderer":RenderingServer.get_current_rendering_method(),"driver":RenderingServer.get_current_rendering_driver_name(),"gpu":RenderingServer.get_video_adapter_name(),"physics":game.get_world_3d().direct_space_state.get_class(),"seed":711,"warmup_frames":30,"view_settle_frames":30,"clock_policy":"fixed-fps warmup, then Engine.time_scale=0 and disabled simulation; paired interleaved repeats","daylight_override":0.12,"amplitude_before":0.42,"amplitude_after":0.65,"viewport":[480,270],"human_approved":false,"matched_state":not failed,"frames":records}
+	var manifest:={"engine":Engine.get_version_info(),"renderer":RenderingServer.get_current_rendering_method(),"driver":RenderingServer.get_current_rendering_driver_name(),"gpu":RenderingServer.get_video_adapter_name(),"physics":game.get_world_3d().direct_space_state.get_class(),"seed":711,"warmup_frames":30,"view_settle_frames":30,"clock_policy":"fixed-fps warmup, then Engine.time_scale=0 and disabled simulation; paired interleaved repeats","daylight_override":0.12,"amplitude_before":0.65,"amplitude_after":0.80,"viewport":[480,270],"human_approved":false,"matched_state":not failed,"frames":records}
 	manifest["source_commit"]=OS.get_environment("SHORE_CAPTURE_COMMIT")
 	manifest["source_sha256"]=source_hashes
-	manifest["baseline_shader_sha256"]=FileAccess.get_sha256(ROOT+"before.gdshader")
+	manifest["baseline_shader_sha256"]=FileAccess.get_sha256(ROOT+"before-065.gdshader")
 	manifest["motion_sample"]={"requested":capture_motion,"comparison":false,"description":"Candidate-only 3-second ordinary forward input on coastal road, 60 fixed FPS; 45 raw frames. Not temporal acceptance."}
 	var f:=FileAccess.open(OUT+"manifest.json",FileAccess.WRITE); f.store_string(JSON.stringify(manifest,"  ")); f.close()
 	print("DITHER_CAPTURE_", "FAIL" if failed else "PASS")
