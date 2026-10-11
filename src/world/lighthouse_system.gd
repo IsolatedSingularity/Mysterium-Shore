@@ -175,15 +175,24 @@ func _match_foundation_join_normals() -> void:
 	var first_arrays := first.mesh.surface_get_arrays(0)
 	var first_vertices: PackedVector3Array=first_arrays[Mesh.ARRAY_VERTEX]
 	var first_normals: PackedVector3Array=first_arrays[Mesh.ARRAY_NORMAL]
-	var mating_normals: Dictionary={}
-	for i in first_vertices.size():
-		var vertex := first_vertices[i]
-		if vertex.y==0.0: mating_normals[Vector2(vertex.x,vertex.z)]=first_normals[i]
 	var vertices: PackedVector3Array=arrays[Mesh.ARRAY_VERTEX]
 	var normals: PackedVector3Array=arrays[Mesh.ARRAY_NORMAL]
-	for i in vertices.size():
-		var vertex := vertices[i]
-		if vertex.y==foundation_height: normals[i]=mating_normals[Vector2(vertex.x,vertex.z)]
+	# _segment emits 32 open sectors per ring, triangles (a,c,b), (b,c,d).
+	# Match the shared angular sample, not independently rounded radial positions.
+	# Keep the closing TAU sample distinct from zero, as in the original mesh.
+	const RING_VERTICES := 32*6
+	assert(first_vertices.size()==RING_VERTICES and vertices.size()%RING_VERTICES==0,
+		"Foundation join requires matching open 32-sector rings")
+	var top_start := vertices.size()-RING_VERTICES
+	for side in 32:
+		var start := side*6
+		var next := (side+1)*6 if side<31 else start+3
+		assert(first_vertices[start].y==0.0 and first_vertices[next].y==0.0,
+			"First spine mating ring is not at zero")
+		for pair in [Vector2i(1,start),Vector2i(4,start),Vector2i(5,next)]:
+			var index: int = top_start+start+pair.x
+			assert(vertices[index].y==foundation_height,"Foundation mating ring is not at its top")
+			normals[index]=first_normals[pair.y]
 	arrays[Mesh.ARRAY_NORMAL]=normals
 	var joined := ArrayMesh.new()
 	joined.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
@@ -377,7 +386,11 @@ func _sync_pose() -> void:
 	# cross-section; equal radii alone leave a stepped seam between rotated polygons.
 	_rig.get_node("LowerMasonry").basis=_spine_poses[0].basis
 	_neck.transform=_neck_pose
-	_head.transform=_neck_pose.affine_inverse()*_head_pose
+	# N^-1 H: subtract nearby origins before rotating. Expanding the affine
+	# inverse first subtracts two large rotated positions and loses float32 bits.
+	var inverse_neck := _neck_pose.basis.inverse()
+	_head.transform=Transform3D(inverse_neck*_head_pose.basis,
+		inverse_neck*(_head_pose.origin-_neck_pose.origin))
 	# Exact fine tracking is solved in render/player space at WatchOrigin.
 	var target_ray:=(_watcher_position-_watch_origin.global_position).normalized()
 	# Beam and crown share the awakening. A dormant beam follows the fixed crown

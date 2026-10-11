@@ -38,15 +38,15 @@ def run(name, script, graphical=False, args=(), performance=False):
         assert isolated.replace(prefix, 'res://artifacts/qa/') == source
         test_path = out / Path(script).name
         test_path.write_text(isolated, encoding='utf-8', newline='\n')
-        for folder in ['r1-seventh/history', 'r1-heavy-taper/history', 'r1-sixth']:
+        for folder in ['r1-seventh/history', 'r1-heavy-taper/history', 'r1-repair/history', 'r1-sixth']:
             (out / 'output' / folder).mkdir(parents=True, exist_ok=True)
-        for folder, commit in [('r1-seventh', '94af7e8'), ('r1-heavy-taper', 'a8f221f')]:
+        for folder, commit in [('r1-seventh', '94af7e8'), ('r1-heavy-taper', 'a8f221f'), ('r1-repair', '5e5f032')]:
             data = subprocess.check_output(['git', 'show', commit + ':src/world/lighthouse_system.gd'], cwd=ROOT)
             baseline = data.decode('utf-8').replace('class_name ShoreLighthouse', '')
             (out / 'output' / folder / 'history/baseline_lighthouse.gd').write_text(baseline, encoding='utf-8')
         provenance = {'original': script, 'original_sha256': sha(original),
                       'executed_sha256': sha(test_path.read_bytes()), 'rewrite': 'Only res://artifacts/qa/ prefix',
-                      'isolated_prefix': prefix, 'historical_baselines': {'rest': '94af7e8', 'heavy': 'a8f221f'}}
+                      'isolated_prefix': prefix, 'historical_baselines': {'rest': '94af7e8', 'heavy': 'a8f221f', 'repair': '5e5f032'}}
         command += ['-s', str(test_path)]
     if args:
         command += ['--', *args]
@@ -59,7 +59,10 @@ def run(name, script, graphical=False, args=(), performance=False):
         except subprocess.TimeoutExpired:
             code = 'timeout'
     receipt = {'name': name, 'started_at': start, 'ended_at': datetime.now(timezone.utc).isoformat(),
-               'source_commit': env['SHORE_CAPTURE_COMMIT'], 'command': command, 'exit': code, 'provenance': provenance}
+               'source_commit': env['SHORE_CAPTURE_COMMIT'],
+               'tracked_dirty': bool(subprocess.check_output(['git', 'diff', 'HEAD', '--name-only'], cwd=ROOT).strip()),
+               'lighthouse_source_sha256': sha((ROOT / 'src/world/lighthouse_system.gd').read_bytes()),
+               'command': command, 'exit': code, 'provenance': provenance}
     (out / 'run.json').write_text(json.dumps(receipt, indent=2) + '\n', encoding='utf-8')
     lines = (out / 'stdout.log').read_text(encoding='utf-8').splitlines()
     signals = [line for line in lines if any(x in line for x in ['PASS', 'FAIL', 'ERROR:', 'PERF_'])]

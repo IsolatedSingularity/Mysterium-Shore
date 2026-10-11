@@ -41,6 +41,8 @@ func run() -> void:
 				lighthouse.finale_pressure = pressure
 				lighthouse.update_abyss_watch(influence, eye)
 				poses += 1
+				var pressure_awareness:float=pressure*pressure*pressure*(10.0+pressure*(-15.0+6.0*pressure))
+				check_awareness_bearing(lighthouse,eye,maxf(lighthouse.acquisition,pressure_awareness))
 				var basis: Basis = lighthouse._head_pose.basis
 				check(absf(basis.determinant()-1.0)<0.00001 and basis.is_equal_approx(basis.orthonormalized()), "head basis is not a proper rigid rotation")
 				check(crown.scale.distance_to(Vector3.ONE)<0.00001, "animated head scale")
@@ -256,11 +258,11 @@ func run() -> void:
 		lighthouse.finale_pressure=0
 		lighthouse.update_abyss_watch(ShoreChasmProgression.influence_for_z(at.z),at)
 		check(rad_to_deg(lighthouse._spine_angles[-1])>35,"approach/deep observation left body upright")
-		var before_bearing:=lighthouse._spine_poses[-1].basis.x
+		check_awareness_bearing(lighthouse,at,lighthouse.acquisition)
 		var before_bend:float=lighthouse._spine_angles[-1]
 		lighthouse.finale_pressure=1;lighthouse._sync_pose()
 		check(lighthouse._spine_angles[-1]>before_bend,"ritual failed to deepen body bow")
-		check(before_bearing.distance_to(lighthouse._spine_poses[-1].basis.x)<0.00001,"ritual replaced live bearing")
+		check_awareness_bearing(lighthouse,at,1.0)
 		lighthouse.update_abyss_watch(1,at)
 		check(float(lighthouse.attention_metrics().exact_player_residual_degrees)<5,"crown left gross tracking to optical gimbal")
 	lighthouse.finale_pressure=0;lighthouse.update_abyss_watch(0,Vector3.ZERO)
@@ -275,6 +277,16 @@ func run() -> void:
 	ShoreResourceCatalog.clear_for_tests()
 	print("HORROR_DIRECTION_", "FAIL" if failed else "PASS", " poses=", poses, " max_optical_error_m=", max_attachment_error, " minimum_nonfoundation_height_m=", min_clearance)
 	quit(2 if failed else 0)
+
+func check_awareness_bearing(rig:ShoreLighthouse,eye:Vector3,awareness:float)->void:
+	# Independent planar angle interpolation from island/player positions.
+	# Full ritual pressure completes partial awareness; it must not fix bearing.
+	var rest := atan2(-rig.ISLAND_POSITION.x,-rig.ISLAND_POSITION.z)+rig.BOW_AZIMUTH
+	var live := atan2(eye.x-rig.ISLAND_POSITION.x,eye.z-rig.ISLAND_POSITION.z)+rig.BOW_AZIMUTH
+	var angle := lerp_angle(rest,live,awareness)
+	var expected_right := Vector3(-cos(angle),0,sin(angle))
+	check(expected_right.distance_to(rig._spine_poses[-1].basis.x)<0.00001,
+		"body bearing disagrees with live awareness blend")
 
 func section_interval(rig:ShoreLighthouse,index:int,axis:Vector3)->Vector2:
 	var pose:Transform3D=rig._spine_poses[index]

@@ -150,7 +150,11 @@ func run() -> void:
 		check(tower._head_pose==baseline._head_pose and tower._neck_pose==baseline._neck_pose,"crown/seat transform changed")
 		check(tower._spine_poses==baseline._spine_poses and tower._spine_angles==baseline._spine_angles,"articulated motion changed")
 		check(tower.rig_to_render==baseline.rig_to_render and tower._approach_offset==baseline._approach_offset,"placement/sinking changed")
-		check(tower._watch_origin.global_transform==baseline._watch_origin.global_transform and tower._beacon_pivot.global_transform==baseline._beacon_pivot.global_transform,"optics changed")
+		# The precision repair changes rounded global bits, not attachment semantics.
+		# Preserve the authored socket exactly; the independent ideal below retains
+		# the strict 3 mm rendered bound. Full-domain beam aim/source checks live in
+		# test_horror_direction and test_lighthouse_precision.
+		check(tower._watch_origin.transform==baseline._watch_origin.transform and tower._beacon_pivot.position==baseline._beacon_pivot.position,"optical attachment semantics changed")
 		check(absf(tower._head_pose.basis.determinant()-1)<0.00001,"nonrigid crown")
 		var expected: Vector3=sample[2]+(tower.landmark_position+tower._approach_offset-sample[2])*tower.render_scale+(tower._head_pose*tower._watch_origin.position)*(tower.apparent_scale*tower.render_scale)
 		max_attachment=maxf(max_attachment,tower._watch_origin.global_position.distance_to(expected))
