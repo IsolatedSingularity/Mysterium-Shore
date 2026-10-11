@@ -1,0 +1,10 @@
+{
+  "head": "8352c83a865b201d020098b3b4beed9ae7e4dab3",
+  "clean": true,
+  "sha256": {
+    "shaders/post/postprocess.gdshader": "d8fea646c57e0dbf91a9c5e248a43c9bd5c5749c6e17d5838f6186f2b96e2d60",
+    "src/world/lighthouse_system.gd": "3add8ecc9b92b5c59bb27c71313b472af44af76fe49488e05f805c481afd06c9",
+    "tests/integration/dither_preview.gd": "b50623585229718183c038a36302aa7960e40bc521e0b3b48e7d2c4332849a19",
+    "project.godot": "749baf16047c7b0553d1a10f8d32b69a0440338905bb03f2e5826bd115e8e8aa"
+  }
+}

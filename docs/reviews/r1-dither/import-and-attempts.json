@@ -1,0 +1,41 @@
+{
+  "previous_heavy_import_hash_errors": 7,
+  "current_import_exit": 0,
+  "current_hash_errors": 4,
+  "clean_import_claim": false,
+  "inspection": "All source/output paths in tracked .import files exist. Godot changed one bark-normal texture UID; generated metadata was preserved locally and restored. Cause of get_multiple_md5 errors remains unknown. No cache deletion, reinstall, permissions change or cold-copy campaign.",
+  "warnings": [
+    "WARNING: Missing .uid file for path \"res://tests/integration/lighthouse_beam_test.gd\". The file was re-created from cache.",
+    "WARNING: Missing .uid file for path \"res://tests/integration/lighthouse_joint_probe.gd\". The file was re-created from cache.",
+    "WARNING: Missing .uid file for path \"res://tests/integration/lighthouse_motion_test.gd\". The file was re-created from cache.",
+    "WARNING: Missing .uid file for path \"res://tests/integration/lighthouse_presentation_test.gd\". The file was re-created from cache.",
+    "WARNING: Missing .uid file for path \"res://tests/integration/lighthouse_r1_render_test.gd\". The file was re-created from cache.",
+    "WARNING: Missing .uid file for path \"res://tests/integration/lighthouse_recovery_test.gd\". The file was re-created from cache.",
+    "WARNING: Missing .uid file for path \"res://tests/integration/lighthouse_rest_evidence.gd\". The file was re-created from cache.",
+    "WARNING: Missing .uid file for path \"res://tests/integration/lighthouse_scale_comparison.gd\". The file was re-created from cache.",
+    "WARNING: Missing .uid file for path \"res://tests/integration/lighthouse_taper_evidence.gd\". The file was re-created from cache.",
+    "WARNING: Missing .uid file for path \"res://tests/integration/lighthouse_temporal_test.gd\". The file was re-created from cache.",
+    "WARNING: Missing .uid file for path \"res://tests/integration/lighthouse_visual_loop.gd\". The file was re-created from cache.",
+    "WARNING: Missing .uid file for path \"res://tests/integration/mouse_focus_test.gd\". The file was re-created from cache.",
+    "WARNING: Missing .uid file for path \"res://tests/unit/test_lighthouse_rest_awareness.gd\". The file was re-created from cache.",
+    "WARNING: Missing .uid file for path \"res://tests/unit/test_lighthouse_taper.gd\". The file was re-created from cache.",
+    "ERROR: Condition \"f.is_null()\" is true. Continuing.",
+    "ERROR: Condition \"f.is_null()\" is true. Continuing.",
+    "ERROR: Condition \"f.is_null()\" is true. Continuing.",
+    "ERROR: Condition \"f.is_null()\" is true. Continuing.",
+    "WARNING: OBJ: Ambient light for material 'car2_mat' is ignored in PBR",
+    "WARNING: OBJ: Ambient light texture for material 'car2_mat' is ignored in PBR",
+    "WARNING: OBJ: Ambient light for material 'car_mat' is ignored in PBR",
+    "WARNING: OBJ: Ambient light texture for material 'car_mat' is ignored in PBR",
+    "WARNING: OBJ: Ambient light for material 'car6_mat' is ignored in PBR",
+    "WARNING: OBJ: Ambient light texture for material 'car6_mat' is ignored in PBR"
+  ],
+  "failed_attempts": {
+    "parser": "Explicit String annotation was missing in the new capture harness; fixed and check-only passed.",
+    "capture01": "Initial before-gallery differed by 9824 pixels; before-acquisition by 6. Both after repeats and the remaining pairs were stable. Not admitted as matched evidence.",
+    "correction": "Thirty renderer settling frames after each frozen viewpoint eliminated all repeat differences; no shader strength, camera, state or production behavior changed.",
+    "preserved_at": "artifacts/qa/r1-dither/ (original logs, manifest and images)"
+  },
+  "accepted_run": "candidate02",
+  "runtime": "No script/shader/resource error in final graphical run; all four before/after repeats are pixel-identical."
+}

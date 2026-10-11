@@ -1,0 +1,7 @@
+{
+  "canonical_head": "94af7e8e3b499b414bb8db82c617b4536ec7fa9c",
+  "canonical_status_unchanged": true,
+  "recovery_files_identical": true,
+  "production_delta": "Only threshold*0.42 -> threshold*0.46 in shaders/post/postprocess.gdshader",
+  "heavy_geometry_identical_to": "97faddff5647f350398aff870b5f3d4be9647a22"
+}

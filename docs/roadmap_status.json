@@ -8,11 +8,12 @@
   "next_phase": "R2",
   "next_phase_allowed_when": "R1 PASS requires objective verification and explicit human approval of fresh rendered lighthouse references. R2 must start in a later chat.",
   "blocking_issues": [
-    "User rejected the prior two-slope silhouette. Heavy single-taper candidate broadens the lower/mid body without reducing the base; fresh matched views await user visual review. R1 remains open.",
-    "Stationary approach behavior is a separate later targeted check; sinking speed and player-motion-dependent approach are preserved."
+    "Heavy-taper silhouette direction is satisfactory to the user and frozen. Dithering amplitude 0.46 awaits visual review; R1 is not PASS.",
+    "Lighthouse light/beam fix awaits user clarification: attachment, appearance or aiming. No beam change is authorized yet.",
+    "Motion/stationary approach acceptance and lighthouse sound remain open; existing approach/sinking and audio are preserved."
   ],
   "note": "Update this file only when a roadmap phase is explicitly opened, passed, revised or deferred. Do not advance phases implicitly.",
-  "reviewed_branch_head": "97faddff5647f350398aff870b5f3d4be9647a22",
+  "reviewed_branch_head": "8352c83a865b201d020098b3b4beed9ae7e4dab3",
   "completed_phases": [
     "R0"
   ],
@@ -24,7 +25,7 @@
     "Historical generators/shaders and uncertain source media are retained. Re-audit export attribution/contents before distribution; the legacy grafting entry point is now fail-closed.",
     "Before R9 expansion, review the current z-based approach signal plus local shaft-depth boost; it is not general distance-to-chasm progression."
   ],
-  "review_report": "docs/R1_HEAVY_TAPER_2026_10_11.md",
+  "review_report": "docs/R1_DITHER_PREVIEW_2026_10_11.md",
   "verified_runtime": {
     "version": "4.7.1.stable.official.a13da4feb",
     "engine_hash": "a13da4feb8d8aefc283c3763d33a2f170a18d541",
@@ -39,7 +40,7 @@
     "previous_effective_direct_space_class": "GodotPhysicsDirectSpaceState3D"
   },
   "fresh_checks": [
-    "Heavy-profile focused gate: 23830 assertions pass, no radial slimming, zero foundation/first-spine polygon gap, 19 other meshes and nine sampled poses unchanged. Owner parsing passes. One Compatibility/Jolt graphical session: five matched pairs and two pixel-identical rest repeats; rim crown pair identical. Import exited 0 with seven file-hash errors, explicitly retained and not called a clean import. No broad QA or temporal/performance sweep."
+    "Exact reported heavy-taper ancestry/source admitted and pushed fast-forward from a8f221f to 6cd7be2. Only new production delta is Bayer amplitude 0.42 to 0.46. Corrected harness parsing and real Compatibility/Jolt shader rendering pass. Four matched gameplay pairs and eight exact pixel repeats pass after a 30-frame frozen-view settling correction. Four recurring import-hash errors retained; all tracked import source/output paths exist. Canonical checkout/recovery files unchanged; no full R1 QA."
   ],
   "accepted_R0_record": {
     "schema_version": 1,
@@ -107,6 +108,6 @@
       "judgment": "Better but a taper discontinuity remains; require only one reusable test copy inside Shore."
     }
   },
-  "implementation_commit": "97faddff5647f350398aff870b5f3d4be9647a22",
-  "disposition": "R1 SILHOUETTE CANDIDATE — AWAITING USER VISUAL REVIEW"
+  "implementation_commit": "bbabb993f5f547e5fbfbe2b5fbf602eddf61e10e",
+  "disposition": "R1 DITHERING CANDIDATE — AWAITING USER VISUAL REVIEW"
 }

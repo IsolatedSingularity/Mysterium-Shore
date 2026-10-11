@@ -66,8 +66,12 @@ These implementation details are not acceptance of future R1/R2/R6 targets.
   remaining two-slope silhouette. The heavy-taper candidate at `97faddf` retains
   the full base and upper endpoint while broadening the intervening radii onto
   one axial taper. Fresh matched views and preservation checks are in
-  `docs/R1_HEAVY_TAPER_2026_10_11.md`. User visual review remains pending;
-  this is the current candidate, not an accepted R1 baseline.
+  `docs/R1_HEAVY_TAPER_2026_10_11.md`. The user now finds the heavy-taper silhouette
+  sufficiently satisfactory to proceed and freezes its proportions; see the partial
+  decision in `docs/visual_baselines/R1_HEAVY_TAPER_PARTIAL_DECISION_2026_10_11.md`.
+  This does not accept all of R1. The current small dithering preview changes only
+  Bayer amplitude 0.42 to 0.46; see `docs/R1_DITHER_PREVIEW_2026_10_11.md`.
+  Beam work awaits clarification; light, motion and audio acceptance remain open.
 - A distributed bow and translation of the entire connected structure bring the
   crown overhead, then partly below the chasm rim at climax as explicitly requested.
   Lower offshore masonry descends below sea level; the main shaft remains outside

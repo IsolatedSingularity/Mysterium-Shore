@@ -1,0 +1,74 @@
+{
+  "01-coastal-road": {
+    "matched_state": true,
+    "both_repeats_identical": true,
+    "changed_pixels": 3746,
+    "changed_percent": 2.890432098765432,
+    "mean_rgb_delta_8bit": [
+      -0.0002623456790123457,
+      -0.0037885802469135805,
+      -0.0033641975308641974
+    ],
+    "maximum_channel_delta_8bit": 7,
+    "crop": [
+      180,
+      90,
+      300,
+      170
+    ]
+  },
+  "02-dark-gallery": {
+    "matched_state": true,
+    "both_repeats_identical": true,
+    "changed_pixels": 4525,
+    "changed_percent": 3.4915123456790127,
+    "mean_rgb_delta_8bit": [
+      0.004899691358024692,
+      -0.002029320987654321,
+      -0.02308641975308642
+    ],
+    "maximum_channel_delta_8bit": 7,
+    "crop": [
+      180,
+      90,
+      300,
+      170
+    ]
+  },
+  "03-red-chamber": {
+    "matched_state": true,
+    "both_repeats_identical": true,
+    "changed_pixels": 2770,
+    "changed_percent": 2.1373456790123457,
+    "mean_rgb_delta_8bit": [
+      0.0027623456790123457,
+      -0.020362654320987654,
+      -0.001242283950617284
+    ],
+    "maximum_channel_delta_8bit": 7,
+    "crop": [
+      180,
+      90,
+      300,
+      170
+    ]
+  },
+  "04-lighthouse-acquisition": {
+    "matched_state": true,
+    "both_repeats_identical": true,
+    "changed_pixels": 3951,
+    "changed_percent": 3.048611111111111,
+    "mean_rgb_delta_8bit": [
+      -0.005841049382716049,
+      0.005516975308641975,
+      0.0059490740740740745
+    ],
+    "maximum_channel_delta_8bit": 7,
+    "crop": [
+      180,
+      90,
+      300,
+      170
+    ]
+  }
+}

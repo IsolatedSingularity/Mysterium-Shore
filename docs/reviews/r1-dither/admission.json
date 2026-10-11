@@ -1,0 +1,15 @@
+{
+  "start_local": "6cd7be2819d70d71cb41b259d3d5b328e9b539ab",
+  "start_remote": "a8f221f0f6637284aa1985c40c12531452da5275",
+  "branch": "codex/r1-lower-taper",
+  "ancestry": "exact three reported commits, linear descendant",
+  "heavy_source": "97faddff5647f350398aff870b5f3d4be9647a22",
+  "heavy_evidence": "docs/reviews/r1-heavy-taper",
+  "source_integrity": "all recorded source hashes match; only lighthouse owner changed in production since a8f221f",
+  "canonical_head": "94af7e8e3b499b414bb8db82c617b4536ec7fa9c",
+  "canonical_status": "?? docs/ASTRA_LIGHTHOUSE_HANDOFF_2026_10_11.txt\n?? docs/LOCAL_RECOVERY_2026_10_11.md\n?? tests/integration/lighthouse_beam_test.gd.uid\n?? tests/integration/lighthouse_joint_probe.gd.uid\n?? tests/integration/lighthouse_motion_test.gd.uid\n?? tests/integration/lighthouse_presentation_test.gd.uid\n?? tests/integration/lighthouse_r1_render_test.gd.uid\n?? tests/integration/lighthouse_recovery_test.gd.uid\n?? tests/integration/lighthouse_scale_comparison.gd.uid\n?? tests/integration/lighthouse_temporal_test.gd.uid\n?? tests/integration/lighthouse_visual_loop.gd.uid\n?? tests/integration/mouse_focus_test.gd.uid\n",
+  "recovery_sha256": {
+    "docs/ASTRA_LIGHTHOUSE_HANDOFF_2026_10_11.txt": "dcdd9970fc280318cf8dbcbb42eb30ed39b124ef3b7c4d8be55642136b1bd57c",
+    "docs/LOCAL_RECOVERY_2026_10_11.md": "05eef6fcffa258603ddcf2f8e38cb88e28328c792a0d05c38c81388ac3813a2b"
+  }
+}
