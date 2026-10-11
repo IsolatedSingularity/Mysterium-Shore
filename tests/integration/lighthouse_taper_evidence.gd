@@ -13,6 +13,7 @@ func _initialize() -> void: call_deferred("run")
 func run() -> void:
 	if DisplayServer.get_name()=="headless": quit(2); return
 	if "--revision" in OS.get_cmdline_user_args(): ROOT="res://artifacts/qa/r1-taper-revision/"
+	if "--silhouette" in OS.get_cmdline_user_args(): ROOT="res://artifacts/qa/r1-heavy-taper/"
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--run="): out=ROOT+arg.trim_prefix("--run=")+"/"
 	if DirAccess.dir_exists_absolute(out):

@@ -25,8 +25,10 @@ const MAX_SPINE_TILT := 170.0 * PI / 180.0
 @export var spine_length := 26000.0 # Absorbs the old narrow neck into the masonry.
 @export var neck_length := 22000.0 # Full-width structural crown seat.
 @export var body_radius_scale := 1.0
-@export var lower_body_radii := Vector3(22500,21800,21200)
-@export var upper_body_radii := Vector2(20007,15000)
+# Heavy single taper: retain the 28000 base and 15000 upper endpoint.
+# Intermediate radii lie on their shared axial taper, broadening the old waist.
+@export var lower_body_radii := Vector3(25655.7377,24323.7705,22991.8033)
+@export var upper_body_radii := Vector2(21659.8361,15000)
 @export var joint_axial_ratio := 0.70
 @export var neck_radius := 15000.0
 @export var gallery_radius := 18000.0
@@ -133,8 +135,8 @@ func _body_radius(index: int) -> float:
 	if index<3:return lower_body_radii[index]*body_radius_scale
 	return lerpf(upper_body_radii.x,upper_body_radii.y,float(index-3)/(SPINE_SECTIONS-3))*body_radius_scale
 
-# Only the top of the foundation changes. Preserve both structural radii and
-# the original lower wall; meet the first rigid drum with its own radial slope.
+# Meet the first rigid drum with its radial slope. With the single-taper
+# defaults this is straight; the existing Hermite join supports authored radii.
 # A short straight finish also matches the tessellated edge at the actual joint.
 func _foundation_radius_at(height: float) -> float:
 	var joint_radius := _body_radius(0)

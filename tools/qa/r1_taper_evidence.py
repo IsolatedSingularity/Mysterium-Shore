@@ -25,7 +25,7 @@ def prepare():
 
 
 def record():
-    paths = ["src/world/lighthouse_system.gd", "tests/unit/test_lighthouse_taper.gd",
+    paths = ["src/world/lighthouse_system.gd", "tests/unit/test_lighthouse_taper.gd", "tests/unit/test_lighthouse_heavy_taper.gd",
              "tests/integration/lighthouse_taper_evidence.gd",
              "tools/qa/r1_taper_evidence.py", "project.godot"]
     hashes = {p: hashlib.sha256((ROOT / p).read_bytes()).hexdigest() for p in paths}
@@ -51,7 +51,7 @@ def assemble(run):
         for x, img in enumerate(images):
             assert img.size == (480, 270)
             sheet.paste(img, (480*x, y*294+24))
-            ImageDraw.Draw(sheet).text((480*x+8, y*294+6), f'{(["PREVIOUS CANDIDATE", "JOIN REPAIR"] if BASELINE.startswith("d833086") else ["REVIEWED", "TAPER CANDIDATE"])[x]} / {name}', fill="white")
+            ImageDraw.Draw(sheet).text((480*x+8, y*294+6), f'{(["BEFORE", "HEAVY TAPER"] if BASELINE.startswith("a8f221f") else ["PREVIOUS CANDIDATE", "JOIN REPAIR"] if BASELINE.startswith("d833086") else ["REVIEWED", "TAPER CANDIDATE"])[x]} / {name}', fill="white")
         diff = ImageChops.difference(*images)
         checks[name] = {"changed_pixels": sum(p != (0,0,0) for p in diff.getdata()), "difference_bbox": diff.getbbox(), "matched_state": True}
     sheet.save(folder / "comparison.png")
@@ -85,10 +85,14 @@ if __name__ == "__main__":
     parser.add_argument("action", choices=["prepare", "record", "assemble"])
     parser.add_argument("--run", default="candidate01")
     parser.add_argument("--revision", action="store_true", help="Compare the join repair against d833086")
+    parser.add_argument("--silhouette", action="store_true", help="Compare the heavy taper against a8f221f")
     args = parser.parse_args()
     if args.revision:
         OUT = ROOT / "artifacts/qa/r1-taper-revision"
         BASELINE = "d83308634baf62a60cda12440587628131e381e9"
+    if args.silhouette:
+        OUT = ROOT / "artifacts/qa/r1-heavy-taper"
+        BASELINE = "a8f221f0f6637284aa1985c40c12531452da5275"
     if args.action == "prepare": prepare()
     elif args.action == "record": record()
     else: assemble(args.run)
