@@ -7,7 +7,7 @@ No model-setting change or independent human acceptance is claimed.
 Baseline: canonical `agent/roadmap-baseline` at
 `94af7e8e3b499b414bb8db82c617b4536ec7fa9c`.
 Candidate branch: `agent/r1-seventh-rest-awareness`.
-Rendered implementation: `c21f56d20510712bc9e2366271119e56274255c3`.
+Rendered final implementation: `69a1df490f01ca5e653cc8a7f1c80859236b471c`.
 The subsequent evidence/documentation commit does not change that runtime.
 Original checkout, untracked recovery files and historical captures are preserved.
 
@@ -29,6 +29,14 @@ tuning control was needed.
 - Fully acquired/finale operation and red aftermath still use the existing
   attentive solver and connected-rig approach destination. Ordinary reset returns
   to neutral; completed ritual recovery retains its red attentive aftermath.
+- The user's follow-up explicitly brought the visible chin/gallery intersection
+  into scope. A minimum rigid mounting translation keeps the tapered seat behind
+  the gallery underside, using the support of its two end circles along crown-up.
+  The connected body's offset compensates, preserving the crown's world position,
+  orientation and optical trajectory. Rest needs no correction. No new neck bend,
+  dimensions, geometry or rig owner was introduced. Existing mating overlap inside
+  the corbel housing remains below the gallery, rather than entering its railing
+  and lantern area.
 
 PRESERVE: every physical dimension, broad mass, crown proportions, optical
 attachment, 16x apparent scale, 0.003 compression, anchor
@@ -37,24 +45,28 @@ gameplay camera/FOV, environment, audio, flood and ritual timing/ownership.
 Only the lighthouse runtime owner changed. No geometry, assets, shaders, camera,
 placement, flood, ritual, audio or progression source changed.
 
-FORBID/DEFER: lateral spawn adjustment, crown/gallery-to-seat repair, reduced final
-intrusion, other polish, broad QA, R1 PASS and R2. This candidate does not repair or
-accept those outstanding visual issues. Stop at this one candidate; no artistic
-corrective iteration was taken.
+FORBID/DEFER: lateral spawn adjustment, reduced final intrusion, other polish,
+broad QA, R1 PASS and R2. The first rest/awareness packet remains at
+`c21f56d` and `reviews/r1-seventh/`. One bounded seat-clearance correction followed
+the user's explicit instruction; the final packet below supersedes it for review.
+No further artistic iteration is authorized before the visual decision.
 
 ## Fresh review evidence
 
-The review branch retains [seven paired views](reviews/r1-seventh/comparison.png),
-[eight-second paired motion](reviews/r1-seventh/awakening.gif) and
-[motion contact sheet](reviews/r1-seventh/motion-contact-sheet.png).
+The review branch retains [seven paired views](reviews/r1-seventh-clearance/comparison.png),
+[eight-second paired motion](reviews/r1-seventh-clearance/awakening.gif),
+[motion contact sheet](reviews/r1-seventh-clearance/motion-contact-sheet.png) and
+[before/after seat correction](reviews/r1-seventh-clearance/seat-correction.png).
 Left is fresh `94af7e8` lighthouse source, right is the candidate.
-[Native manifest](reviews/r1-seventh/manifest.json),
-[focused checks](reviews/r1-seventh/focused-checks.json) and
-[delivery hashes](reviews/r1-seventh/delivery-hashes.json) identify source, controls,
+The seat-specific pair instead compares `c21f56d` to `69a1df4`.
+[Native manifest](reviews/r1-seventh-clearance/manifest.json),
+[focused checks](reviews/r1-seventh-clearance/focused-checks.json) and
+[delivery hashes](reviews/r1-seventh-clearance/delivery-hashes.json) identify source, controls,
 actual numeric camera transforms, state and files.
 
 Raw 480x270 PNGs, all 121 paired motion samples, logs and copied historical
-references remain in `artifacts/qa/r1-seventh/` in the isolated worktree:
+references remain in `artifacts/qa/r1-seventh/` in the isolated worktree.
+`candidate02/` is current; `candidate01/` is preserved historical evidence:
 
 `C:/Users/hunkb/.codex/visualizations/2026/10/11/01a12c8f-9227-75e2-be56-505e6c18e577/shore-r1-seventh`
 
@@ -79,22 +91,30 @@ make them unsuitable for exact pixel comparisons.
 ## Verification actually completed
 
 - Isolated Godot import and changed-script parsing: exit 0.
-- Focused rest/awareness test: **3,203 assertions pass**. Dormant eye/time
+- Focused rest/awareness/seat test: **29,524 assertions pass**, including vertex
+  plane checks across 121 onset poses and 16 acquired/pressure/player cases. Dormant eye/time
   independence, vertical rest, onset, monotonic bounded bend, rigid crown/sections,
   optical attachment, live acquired gaze, baseline acquired/finale equivalence,
-  fresh reset and red aftermath.
-- Maximum optical attachment error 0.001954 m, below unchanged 0.003 m guard.
+  fresh reset and red aftermath. The seat's maximum numerical excursion above the
+  gallery plane is 0.02344 nominal metres (1.125 mm rendered), within the new
+  0.05 nominal-metre floating-point guard. No existing tolerance was relaxed.
+- Maximum optical attachment error 0.002932 m, below unchanged 0.003 m guard.
   Minimum acquired beam dot 0.99999994. At 15-fps sweep sampling, maximum crown
   step 1.907 degrees, beam step 2.245 degrees, optical displacement 234.60 rendered
   metres; these are descriptive bounds, not perceptual approval.
 - Sixteen acquired/pressure/player comparisons: maximum optical-position difference
-  from baseline 0.001295 m. Still-image differences at rim/deep/finale are 15/0/4
-  pixels respectively, consistent with tiny float-transform differences.
+  from baseline 0.001942 m. Crown world position/orientation and body articulation
+  remain preserved; the seat correction necessarily changes connected-body
+  translation and its visible junction. Still-image differences at rim/deep/finale
+  are 787/0/9 pixels. All three dormant views are pixel-identical to the first
+  rest/awareness candidate.
 - Progression unit: seven samples pass. Updated old spawn-gaze assertions parse;
   the exhaustive 2,525-pose suite was deliberately **not run**.
-- One graphical session: 258 images, real game debug-reset and aftermath checks
+- Final graphical session: 258 images, real game debug-reset and aftermath checks
   pass, exit 0; all native processes ended. PNG dimensions/nonempty checks,
   matching metadata, repeated-view stability and diff whitespace checks pass.
+  Two graphical sessions ran in total: initial candidate and the user-requested
+  bounded clearance correction. No unrelated QA expansion followed.
 
 Initial launch attempts exposed local path/profile restrictions: a relative log
 path failed before import, then the original portable editor lacked write access.
@@ -115,10 +135,11 @@ so those stills alone communicate the rest change weakly; the motion view is
 decisive. Its middle portion still closes distance aggressively. This timing and
 threat need the user's judgment.
 
-The gallery/seat intersection and highly intrusive, saturated final crown remain
-weaknesses inherited from the partial sixth-pass direction. Slightly rightward
-spawn composition also remains deferred. No claim of universal clearance or final
-artistic success is made.
+The seat-specific comparison now exposes a coherent corbel/gallery edge where
+masonry previously crossed the railing/lantern boundary. The broad full-width
+connection remains. The mounting join still needs human visual acceptance; this
+plane guard is not a universal collision proof. The highly intrusive, saturated
+final crown and slightly rightward spawn composition remain deferred.
 
 Review this candidate before deeper QA or further artistic iteration. The
 canonical branch stays at `94af7e8`; R1 is not PASS and R2 remains unauthorized.

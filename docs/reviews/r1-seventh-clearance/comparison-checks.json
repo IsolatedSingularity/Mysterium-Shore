@@ -1,0 +1,35 @@
+{
+  "00-spawn": {
+    "matched_camera_state_controls": true,
+    "changed_pixels": 57428
+  },
+  "01-coast": {
+    "matched_camera_state_controls": true,
+    "changed_pixels": 101929
+  },
+  "01b-early-before-acquisition": {
+    "matched_camera_state_controls": true,
+    "changed_pixels": 90497
+  },
+  "02-approach": {
+    "matched_camera_state_controls": true,
+    "changed_pixels": 59653
+  },
+  "03-rim": {
+    "matched_camera_state_controls": true,
+    "changed_pixels": 787
+  },
+  "04-deep": {
+    "matched_camera_state_controls": true,
+    "changed_pixels": 0
+  },
+  "05-finale": {
+    "matched_camera_state_controls": true,
+    "changed_pixels": 9
+  },
+  "dormant_views_unchanged_by_clearance": {
+    "00-spawn": true,
+    "01-coast": true,
+    "01b-early-before-acquisition": true
+  }
+}

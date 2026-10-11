@@ -8,11 +8,11 @@
   "next_phase": "R2",
   "next_phase_allowed_when": "R1 PASS requires objective verification and explicit human approval of fresh rendered lighthouse references. R2 must start in a later chat.",
   "blocking_issues": [
-    "Seventh-pass A upright rest and progressive awareness candidate awaits explicit visual approval before deeper QA.",
-    "Deferred R1: slightly rightward spawn composition, crown/gallery-to-seat intersection, and possibly excessive final crown intrusion. Not repaired or accepted by this pass."
+    "Seventh-pass A upright rest/progressive awareness and user-requested gallery-seat clearance correction await explicit visual approval before deeper QA.",
+    "Deferred R1: slightly rightward spawn composition and possibly excessive final crown intrusion. Not repaired or accepted by this pass."
   ],
   "note": "Update this file only when a roadmap phase is explicitly opened, passed, revised or deferred. Do not advance phases implicitly.",
-  "reviewed_branch_head": "c21f56d20510712bc9e2366271119e56274255c3",
+  "reviewed_branch_head": "69a1df490f01ca5e653cc8a7f1c80859236b471c",
   "completed_phases": [
     "R0"
   ],
@@ -39,7 +39,7 @@
     "previous_effective_direct_space_class": "GodotPhysicsDirectSpaceState3D"
   },
   "fresh_checks": [
-    "Seventh-pass A: isolated import/parse, 3203 focused assertions, seven progression samples, one Compatibility/Jolt graphical session with seven paired views and 121 paired motion samples pass. Actual debug-reset and persistent-red aftermath checks pass. Both repeated rim captures have zero differing pixels. Full rig/temporal/performance/ritual QA deferred until user visual decision."
+    "Final seventh-pass A candidate: parse/import gate and focused 121-onset/16-acquired-pose rig, gaze, seat-plane, baseline crown trajectory, reset and aftermath checks pass (29524 assertions). Seven progression samples pass. Two Compatibility/Jolt sessions, initial then one user-requested correction, each captured seven paired views plus 121 paired motion samples. Final repeated rim captures differ by zero pixels. Broad QA deferred."
   ],
   "accepted_R0_record": {
     "schema_version": 1,
@@ -100,6 +100,6 @@
     ],
     "requested": "R1 seventh pass: begin substantially straighter through both distributed spine and crown-seat region; stage straight rest -> progressive bend -> sinking/lowering -> close climax; preserve crown proportions while preventing gallery/corbel self-clipping into the seat/chin region; modestly reduce final crown intrusion into the chasm if cleanly separable; shift the lighthouse somewhat farther right from the actual spawn gameplay camera by lateral placement only. Do not change distance, apparent scale, mass, materials, VFX, flood, environment, or ritual ownership."
   },
-  "implementation_commit": "c21f56d20510712bc9e2366271119e56274255c3",
+  "implementation_commit": "69a1df490f01ca5e653cc8a7f1c80859236b471c",
   "disposition": "R1 CANDIDATE - AWAITING USER VISUAL REVIEW"
 }
