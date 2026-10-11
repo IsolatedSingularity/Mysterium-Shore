@@ -3,7 +3,9 @@
 Current scoped acceptance (2026-10-11):
 [`r1-heavy-080-approved-20261011/record.json`](r1-heavy-080-approved-20261011/record.json).
 The heavy taper and 0.80 dithering are approved and frozen. Motion is only
-provisionally accepted; R1 technical closure remains REVISE. This new record uses
+provisionally accepted; R1 technical closure passed in
+[`../R1_FOCUSED_REPAIR_2026_10_11.md`](../R1_FOCUSED_REPAIR_2026_10_11.md).
+The immutable record below predates that technical repair and uses
 a fresh timestamped capture with states/pixels identical to the approved packet;
 it does not rewrite historical manifests or claim retrospective metadata.
 

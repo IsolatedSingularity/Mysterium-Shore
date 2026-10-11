@@ -1,0 +1,24 @@
+{
+  "source_commit": "f68800d16c2a9ae07200802d21348a33e5cec4b4",
+  "clean_tracked": true,
+  "started_at": "2026-10-11T23:40:20.666427+00:00",
+  "ended_at": "2026-10-11T23:40:46.613995+00:00",
+  "captured_at": "2026-10-11T23:40:45.906644+00:00",
+  "timestamp_definition": "Observed manifest write time at completion of the still capture session, not sealing time",
+  "command": [
+    "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\.tools\\godot\\Godot_v4.7.1-stable_win64_console.exe",
+    "--path",
+    "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore",
+    "--audio-driver",
+    "Dummy",
+    "--fixed-fps",
+    "60",
+    "--log-file",
+    "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\qa\\r1-repair-20261011\\approved-capture\\engine.log",
+    "-s",
+    "tests/integration/dither_preview.gd",
+    "--",
+    "--run=repair-final-20261011"
+  ],
+  "exit": 0
+}

@@ -1,5 +1,14 @@
 # Tests
 
+R1 focused closure: `test_lighthouse_precision.gd` compares all default mesh
+arrays and all 2,525 authored poses against `5e5f032`, and checks strict optical
+attachment plus default/seven independent-control ring joins. Use
+`tools/qa/r1_closure.py` with a fresh run name; it prepares the historical scripts
+in isolated evidence without editing them. `road_profile.gd` observes the existing
+performance flags and reports CPU/GPU indicators; run graphically, serially,
+without fixed FPS. See `docs/R1_FOCUSED_REPAIR_2026_10_11.md` for actual results
+and the distinction between 60 fps minimum and 144 fps nonblocking stretch debt.
+
 Use `docs/CONTRACTS.md` for player-facing acceptance and `docs/ROADMAP.md` for the current phase gate. Prefer traversal, coherence and fresh renderer/audio evidence over incidental node counts or private implementation shape.
 
 Use the bundled Godot 4.7.1 executable in `.tools/godot/`, or an equivalent installed build.

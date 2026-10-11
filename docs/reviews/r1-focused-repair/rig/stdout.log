@@ -1,0 +1,12 @@
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+SCRIPT ERROR: Parse Error: Cannot infer the type of "index" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://src/world/lighthouse_system.gd:193)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+   at: GDScript::reload (res://artifacts/qa/r1-repair-20261011/rig/test_horror_direction.gd:0)
+ERROR: Failed to load script "res://artifacts/qa/r1-repair-20261011/rig/test_horror_direction.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+   at: run (res://artifacts/qa/r1-repair-20261011/rig/test_horror_direction.gd:18)
+   GDScript backtrace (most recent call first):
+       [0] run (res://artifacts/qa/r1-repair-20261011/rig/test_horror_direction.gd:18)

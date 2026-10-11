@@ -1,0 +1,26 @@
+{
+  "01-coastal-road": {
+    "same_state": true,
+    "identical_pixels": true,
+    "changed_pixels": 0,
+    "max_channel_delta": 0
+  },
+  "02-dark-gallery": {
+    "same_state": true,
+    "identical_pixels": true,
+    "changed_pixels": 0,
+    "max_channel_delta": 0
+  },
+  "03-red-chamber": {
+    "same_state": true,
+    "identical_pixels": false,
+    "changed_pixels": 1,
+    "max_channel_delta": 6
+  },
+  "04-lighthouse-acquisition": {
+    "same_state": true,
+    "identical_pixels": true,
+    "changed_pixels": 0,
+    "max_channel_delta": 0
+  }
+}

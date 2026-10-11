@@ -19,10 +19,10 @@ approved target, not evidence of the binary/backend used in a particular run.
 development and gameplay root. Launch `Launch_Mysterium_Shore.bat` directly
 from Shore. Use branches here for candidates; do not create duplicate game
 folders or restore the retired `Shore/Test` workflow. Canonical
-`agent/roadmap-baseline` is the accepted checkpoint `6cd7be2`; the proposed
+`agent/roadmap-baseline` advances through the verified R1 closure; the proposed
 0.65 checkpoint remains on `codex/r1-dither-065`. The user-approved 0.80
 checkpoint is `caa10e0` on `codex/r1-dither-080`. Geometry and dithering are
-frozen; technical closure runs on `codex/r1-technical-close` in Shore.
+frozen; the technical repair is `f68800d` on `codex/r1-technical-close` in Shore.
 Test was retired through normal Git worktree removal after root rendering and
 hash-verified preservation. Its tools, caches and ignored historical evidence
 remain under `artifacts/recovery/test-retirement-20261011/`; its tracked history
@@ -31,15 +31,15 @@ remains on `codex/r1-lower-taper`. Historical reports retain their original path
 ## Current direction
 
 - Follow `docs/ROADMAP.md`: one primary implementation phase per substantial agent
-  chat. R0 is accepted. R1 visuals are approved; technical closure remains REVISE.
-  See `docs/R1_TECHNICAL_CLOSURE_2026_10_11.md` for the attachment precision
-  discrepancy, off-default normal lookup and road performance target shortfall.
+  chat. R0 and R1 are PASS. R2 is authorized for a later architecture chat, not open.
+  See `docs/R1_FOCUSED_REPAIR_2026_10_11.md` for resolved precision/normal/bearing
+  findings and explicit nonblocking road 144 fps stretch debt.
 - Heavy single-taper silhouette at `97faddf` / checkpoint `6cd7be2` is USER
   ACCEPTED/FROZEN. Dither 0.46 is NOT ACCEPTED. The user approved 0.80 after gameplay review;
   its intensity and algorithm are now frozen. Motion is
   provisionally accepted and unchanged. Beam appearance and bespoke lighthouse
   sound are deferred until after R2; beam attachment/aim remain technical
-  contracts. HRTF/spatial localization remains R8. R1 is NOT PASS; R2 is NOT OPEN.
+  contracts. HRTF/spatial localization remains R8. R1 is PASS; R2 is NOT OPEN.
   Current visual decision: `docs/R1_VISUAL_ACCEPTANCE_2026_10_11.md`.
 - The world remains one finite island. Future density may come from mines/tunnels,
   vertical/interior spaces, underwater routes and eventually the same lighthouse's

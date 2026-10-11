@@ -1,0 +1,35 @@
+{
+  "name": "heavy-fixed",
+  "started_at": "2026-10-11T23:37:25.815461+00:00",
+  "ended_at": "2026-10-11T23:37:26.350968+00:00",
+  "source_commit": "5e5f0321607de8f5b916a0463115c2ae336e2f70",
+  "tracked_dirty": true,
+  "lighthouse_source_sha256": "c42bd3a877fc8cd3943b08ea6fd7a9888b3e777d28815d56c45cbe16fa9800d6",
+  "command": [
+    "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\.tools\\godot\\Godot_v4.7.1-stable_win64_console.exe",
+    "--path",
+    "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore",
+    "--audio-driver",
+    "Dummy",
+    "--log-file",
+    "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\qa\\r1-repair-20261011\\heavy-fixed\\engine.log",
+    "--headless",
+    "--fixed-fps",
+    "60",
+    "-s",
+    "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\qa\\r1-repair-20261011\\heavy-fixed\\test_lighthouse_heavy_taper.gd"
+  ],
+  "exit": 0,
+  "provenance": {
+    "original": "tests/unit/test_lighthouse_heavy_taper.gd",
+    "original_sha256": "c807fd09ac763a516b86bea2462f602d99d7a8e492272b8a3b7b1ba97fa79a45",
+    "executed_sha256": "4d28b876e80c3c23930bce3ed77bf4ffa4c8ea4837c1917d2a3f1a32eaa3f958",
+    "rewrite": "Only res://artifacts/qa/ prefix",
+    "isolated_prefix": "res://artifacts/qa/r1-repair-20261011/heavy-fixed/output/",
+    "historical_baselines": {
+      "rest": "94af7e8",
+      "heavy": "a8f221f",
+      "repair": "5e5f032"
+    }
+  }
+}

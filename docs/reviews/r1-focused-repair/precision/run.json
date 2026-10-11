@@ -1,0 +1,35 @@
+{
+  "name": "precision",
+  "started_at": "2026-10-11T23:36:38.915693+00:00",
+  "ended_at": "2026-10-11T23:36:39.561937+00:00",
+  "source_commit": "5e5f0321607de8f5b916a0463115c2ae336e2f70",
+  "tracked_dirty": true,
+  "lighthouse_source_sha256": "c42bd3a877fc8cd3943b08ea6fd7a9888b3e777d28815d56c45cbe16fa9800d6",
+  "command": [
+    "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\.tools\\godot\\Godot_v4.7.1-stable_win64_console.exe",
+    "--path",
+    "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore",
+    "--audio-driver",
+    "Dummy",
+    "--log-file",
+    "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\qa\\r1-repair-20261011\\precision\\engine.log",
+    "--headless",
+    "--fixed-fps",
+    "60",
+    "-s",
+    "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\qa\\r1-repair-20261011\\precision\\test_lighthouse_precision.gd"
+  ],
+  "exit": 0,
+  "provenance": {
+    "original": "tests/unit/test_lighthouse_precision.gd",
+    "original_sha256": "6c47bf13e8b71a3bc2ce314ceca32df60b37d58634da6a8026f69bd90d7aa933",
+    "executed_sha256": "3a23eaad2f555706bbbad8e3c9472301f566f8f3786ac9ff5fe2003bdd76ad31",
+    "rewrite": "Only res://artifacts/qa/ prefix",
+    "isolated_prefix": "res://artifacts/qa/r1-repair-20261011/precision/output/",
+    "historical_baselines": {
+      "rest": "94af7e8",
+      "heavy": "a8f221f",
+      "repair": "5e5f032"
+    }
+  }
+}

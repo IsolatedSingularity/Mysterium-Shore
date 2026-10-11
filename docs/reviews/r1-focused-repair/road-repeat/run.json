@@ -1,0 +1,25 @@
+{
+  "name": "road-repeat",
+  "started_at": "2026-10-11T23:38:08.944004+00:00",
+  "ended_at": "2026-10-11T23:38:32.017343+00:00",
+  "source_commit": "f68800d16c2a9ae07200802d21348a33e5cec4b4",
+  "tracked_dirty": false,
+  "lighthouse_source_sha256": "c42bd3a877fc8cd3943b08ea6fd7a9888b3e777d28815d56c45cbe16fa9800d6",
+  "command": [
+    "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\.tools\\godot\\Godot_v4.7.1-stable_win64_console.exe",
+    "--path",
+    "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore",
+    "--audio-driver",
+    "Dummy",
+    "--log-file",
+    "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\qa\\r1-repair-20261011\\road-repeat\\engine.log",
+    "--fullscreen",
+    "--resolution",
+    "1920x1080",
+    "--",
+    "--performance-test",
+    "--capture-night"
+  ],
+  "exit": 0,
+  "provenance": {}
+}
