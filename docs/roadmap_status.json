@@ -12,7 +12,7 @@
     "Remaining R1 technical gate is not completed by this bounded presentation pass; beam attachment/aim correctness remains required. R1 NOT PASS; R2 NOT OPEN."
   ],
   "note": "Update this file only when a roadmap phase is explicitly opened, passed, revised or deferred. Do not advance phases implicitly.",
-  "reviewed_branch_head": "6cd7be2819d70d71cb41b259d3d5b328e9b539ab",
+  "reviewed_branch_head": "c3eadbc845b317c370049ff1495824f86c311490",
   "completed_phases": [
     "R0"
   ],
@@ -40,7 +40,10 @@
     "previous_effective_direct_space_class": "GodotPhysicsDirectSpaceState3D"
   },
   "fresh_checks": [
-    "Remote heads and ancestry verified; canonical fast-forwarded to exactly 6cd7be2. Root runtime/Jolt and scene smoke passed; original BAT rendered root capture on Compatibility. Test retired normally after all 2944 ignored files were preserved and hash-verified. Import exited 0 with five recurring get_multiple_md5 errors. Candidate parser passed; visual captures pending."
+    "Canonical exactly 6cd7be2 locally/remotely; candidate begins there and excludes rejected 9b92beb ancestry. 347 production files checked: only threshold amplitude 0.42 to 0.65 differs; accepted lighthouse source and original user files unchanged.",
+    "Shore root launcher real graphical capture inspected; exact Godot 4.7.1/Jolt test and scene smoke passed. Test retired normally after all 2944 ignored files were moved and hash-verified. Import exited 0 with five recurring get_multiple_md5 errors and restricted user/cache warnings.",
+    "Final capture c3eadbc: four matched 480x270 Compatibility/OpenGL3/Jolt views, eight identical interleaved repeats, unchanged 30-frame settling, and 45-frame/3-second ordinary-input motion sample with 11.955 m displacement. First motion attempt was rejected and QA ordering corrected; no strength correction.",
+    "Static validator 8/8, parser and git diff --check passed. Images inspected before further QA; no exhaustive R1, audio or performance runs. STOP at USER VISUAL REVIEW."
   ],
   "accepted_R0_record": {
     "schema_version": 1,
@@ -106,5 +109,6 @@
     "spatial_localization": "R8",
     "requested": "Single ordinary Shore root and one amplitude-only dither preview; stop for visual review."
   },
-  "disposition": "REVISE current phase: 0.65 PROPOSED; STOP at USER VISUAL REVIEW. R1 NOT PASS; R2 NOT OPEN."
+  "disposition": "REVISE current phase: 0.65 PROPOSED; STOP at USER VISUAL REVIEW. R1 NOT PASS; R2 NOT OPEN.",
+  "implementation_commit": "485a31d7d7ec2e293ea78221f7029749bcd992b9"
 }
