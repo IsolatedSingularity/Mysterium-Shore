@@ -287,6 +287,15 @@ func _sync_pose() -> void:
 	var gaze := (_watcher_position-destination).normalized()
 	head_basis=_swing((-head_basis.z).normalized(),gaze)*head_basis
 	head_basis=rest_basis.slerp(head_basis.orthonormalized(),awareness)
+	# Keep the full-width seat behind the gallery's underside as the crown nods.
+	# Support of both tapered-seat end circles along crown-up gives the minimum
+	# lift out of the embedded corbel housing; no neck bending or mesh reshaping.
+	# Re-solving the connected rig's offset below preserves the optical trajectory.
+	var crown_up := head_basis.y.normalized()
+	var seat_radial_projection := crown_up.cross(neck_basis.y).length()
+	var seat_support := maxf(neck_radius*0.95*seat_radial_projection,
+		neck_radius*seat_radial_projection-neck_length*crown_up.dot(neck_basis.y))
+	pivot += crown_up*maxf(0.0,seat_support)
 	var optical := pivot+head_basis*optical_local
 	_approach_offset=_watcher_position+(destination-_watcher_position)/LANDMARK_RENDER_SCALE-ISLAND_POSITION-AUTHORING_MAGNIFICATION*optical
 	if awareness==0.0: _approach_offset=Vector3.ZERO
@@ -303,7 +312,7 @@ func _sync_pose() -> void:
 	if _reef_root!=null:_reef_root.transform=world_to_render*Transform3D(Basis.IDENTITY,landmark_position)
 	for i in _spine.size():_spine[i].transform=_spine_poses[i]
 	_neck.transform=_neck_pose
-	_head.transform=Transform3D(_neck_pose.basis.inverse()*_head_pose.basis,Vector3.UP*neck_length)
+	_head.transform=_neck_pose.affine_inverse()*_head_pose
 	# Exact fine tracking is solved in render/player space at WatchOrigin.
 	var target_ray:=(_watcher_position-_watch_origin.global_position).normalized()
 	# Beam and crown share the awakening. A dormant beam follows the fixed crown

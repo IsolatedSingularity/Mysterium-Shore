@@ -39,6 +39,7 @@ func run() -> void:
 	var max_beam_step := 0.0
 	var max_optical_step := 0.0
 	var max_attachment_error := 0.0
+	var max_seat_above_gallery := -INF
 	for frame in 121:
 		var influence := lerpf(0.25,1.0,float(frame)/120)
 		var eye := Vector3(-5,1.49,139)
@@ -56,6 +57,14 @@ func run() -> void:
 		check(tip>=prior_tip-0.00001 and tip<=deg_to_rad(50.001),"bend overshoot/reversal")
 		check(basis.is_equal_approx(basis.orthonormalized()) and absf(basis.determinant()-1)<0.00001,"nonrigid crown")
 		check(lamp.mesh.get_aabb().size==dimensions,"crown proportions changed")
+		# The tilted seat may mate inside the corbel housing, but must never
+		# protrude above the gallery underside into deck, rail or lantern room.
+		var seat := tower._neck.get_node("NeckStem") as MeshInstance3D
+		var seat_to_head := tower._head_pose.affine_inverse()*tower._neck_pose
+		for vertex in seat.mesh.get_faces():
+			var local: Vector3=seat_to_head*vertex
+			max_seat_above_gallery=maxf(max_seat_above_gallery,local.y)
+			check(local.y<0.05,"crown seat penetrates gallery/deck")
 		var optical := tower._watch_origin.global_position
 		var expected := eye+(tower.landmark_position+tower._approach_offset-eye)*tower.render_scale+(tower._head_pose*tower._watch_origin.position)*(tower.apparent_scale*tower.render_scale)
 		max_attachment_error=maxf(max_attachment_error,optical.distance_to(expected))
@@ -84,20 +93,27 @@ func run() -> void:
 			var offset := tower._watch_origin.global_position.distance_to(baseline._watch_origin.global_position)
 			max_preserved_offset=maxf(max_preserved_offset,offset)
 			check(offset<0.01,"acquired/climax optical position changed")
-			check(tower._head_pose.is_equal_approx(baseline._head_pose),"acquired/climax crown changed")
+			# The corrected mounting translation intentionally differs locally;
+			# its world-space crown and optical trajectory must remain preserved.
+			check(tower._head_pose.basis.is_equal_approx(baseline._head_pose.basis),"acquired/climax crown rotation changed")
+			check(tower._head.global_position.distance_to(baseline._head.global_position)<0.01,"acquired/climax crown position changed")
+			var seat := tower._neck.get_node("NeckStem") as MeshInstance3D
+			var seat_to_head := tower._head_pose.affine_inverse()*tower._neck_pose
+			for vertex in seat.mesh.get_faces(): check((seat_to_head*vertex).y<0.05,"finale seat penetrates gallery/deck")
 			for i in tower.SPINE_SECTIONS: check(tower._spine_poses[i].is_equal_approx(baseline._spine_poses[i]),"acquired/climax section changed")
 			var metrics := tower.attention_metrics()
 			minimum_beam_dot=minf(minimum_beam_dot,metrics.beam_dot)
 			check(metrics.beam_dot>0.99999 and metrics.exact_player_residual_degrees<0.01,"acquired live aim inaccurate")
 	for rig in [tower,baseline]:
 		rig.finale_pressure=0; rig.persistent_red=true; rig.update_abyss_watch(0,Vector3(0,1,0)); rig._process(0)
-	check(tower._head_pose.is_equal_approx(baseline._head_pose),"aftermath pose changed")
+	check(tower._head_pose.basis.is_equal_approx(baseline._head_pose.basis),"aftermath rotation changed")
+	check(tower._head.global_position.distance_to(baseline._head.global_position)<0.01,"aftermath crown position changed")
 	check(tower._aftermath.revealed,"aftermath towers lost")
 	check(tower._monolith_materials[0].get_shader_parameter("red_attention")==1.0,"aftermath red lost")
 	tower.persistent_red=false; tower.finale_pressure=0; tower.update_abyss_watch(0,Vector3(60,-90,245))
 	check(tower._head_pose.is_equal_approx(rest_head) and tower._approach_offset==Vector3.ZERO,"fresh reset not dormant")
 	check(tower._monolith_materials[0].get_shader_parameter("red_attention")==0.0,"fresh reset remains red")
-	var report := {"checks":checks,"failed":failed,"max_head_step_degrees_per_15fps_sample":max_head_step,"max_beam_step_degrees_per_15fps_sample":max_beam_step,"max_optical_step_render_metres":max_optical_step,"max_attachment_error_metres":max_attachment_error,"max_preserved_optical_difference_metres":max_preserved_offset,"minimum_acquired_beam_dot":minimum_beam_dot}
+	var report := {"checks":checks,"failed":failed,"max_seat_above_gallery_nominal_metres":max_seat_above_gallery,"max_head_step_degrees_per_15fps_sample":max_head_step,"max_beam_step_degrees_per_15fps_sample":max_beam_step,"max_optical_step_render_metres":max_optical_step,"max_attachment_error_metres":max_attachment_error,"max_preserved_optical_difference_metres":max_preserved_offset,"minimum_acquired_beam_dot":minimum_beam_dot}
 	var file := FileAccess.open("res://artifacts/qa/r1-seventh/focused-checks.json",FileAccess.WRITE)
 	file.store_string(JSON.stringify(report,"  ")); file.close()
 	tower.queue_free(); baseline.queue_free(); await process_frame

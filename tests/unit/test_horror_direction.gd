@@ -87,6 +87,10 @@ func run() -> void:
 				check(lighthouse._spine_poses[-1].basis.y.angle_to(lighthouse._neck_pose.basis.y)<=lighthouse.MAX_NECK_JOINT+0.0001, "upper spine to neck discontinuity")
 				check(lighthouse._spine_poses[-1].basis.get_rotation_quaternion().angle_to(lighthouse._neck_pose.basis.get_rotation_quaternion())<=lighthouse.MAX_NECK_JOINT+0.001, "neck twist discontinuity")
 				check((lighthouse._neck_pose*lighthouse._head.transform).is_equal_approx(lighthouse._head_pose), "independent crown rotation not applied")
+				var seat := lighthouse._neck.get_node("NeckStem") as MeshInstance3D
+				var seat_to_head := lighthouse._head_pose.affine_inverse()*lighthouse._neck_pose
+				for vertex in seat.mesh.get_faces():
+					check((seat_to_head*vertex).y<0.05,"seat penetrates gallery underside")
 				if lighthouse.acquisition==1.0:
 					check(float(lighthouse.attention_metrics().gross_residual_degrees)<1.0,"acquired gross -Z gaze misses nominal target")
 				# The optical room must not penetrate any solid spine section. Socket and
