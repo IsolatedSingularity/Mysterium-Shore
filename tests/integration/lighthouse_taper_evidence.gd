@@ -1,6 +1,6 @@
 extends SceneTree
 ## One finite Compatibility session: matching baseline/candidate views and onset clip.
-const ROOT := "res://artifacts/qa/r1-taper/"
+var ROOT := "res://artifacts/qa/r1-taper/"
 var out := ROOT+"probe01/"
 var game: Node3D
 var current: ShoreLighthouse
@@ -12,6 +12,7 @@ func _initialize() -> void: call_deferred("run")
 
 func run() -> void:
 	if DisplayServer.get_name()=="headless": quit(2); return
+	if "--revision" in OS.get_cmdline_user_args(): ROOT="res://artifacts/qa/r1-taper-revision/"
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--run="): out=ROOT+arg.trim_prefix("--run=")+"/"
 	if DirAccess.dir_exists_absolute(out):

@@ -51,7 +51,7 @@ def assemble(run):
         for x, img in enumerate(images):
             assert img.size == (480, 270)
             sheet.paste(img, (480*x, y*294+24))
-            ImageDraw.Draw(sheet).text((480*x+8, y*294+6), f'{["REVIEWED", "TAPER CANDIDATE"][x]} / {name}', fill="white")
+            ImageDraw.Draw(sheet).text((480*x+8, y*294+6), f'{(["PREVIOUS CANDIDATE", "JOIN REPAIR"] if BASELINE.startswith("d833086") else ["REVIEWED", "TAPER CANDIDATE"])[x]} / {name}', fill="white")
         diff = ImageChops.difference(*images)
         checks[name] = {"changed_pixels": sum(p != (0,0,0) for p in diff.getdata()), "difference_bbox": diff.getbbox(), "matched_state": True}
     sheet.save(folder / "comparison.png")
@@ -84,7 +84,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("action", choices=["prepare", "record", "assemble"])
     parser.add_argument("--run", default="candidate01")
+    parser.add_argument("--revision", action="store_true", help="Compare the join repair against d833086")
     args = parser.parse_args()
+    if args.revision:
+        OUT = ROOT / "artifacts/qa/r1-taper-revision"
+        BASELINE = "d83308634baf62a60cda12440587628131e381e9"
     if args.action == "prepare": prepare()
     elif args.action == "record": record()
     else: assemble(args.run)

@@ -97,6 +97,7 @@ func build() -> void:
 		_segment(joint, "SpineSection%d" % i, 0, spine_length, r0, r1, stone, 1, Vector2.ZERO, false, 1, 1, paint_offset)
 		_socket(joint, "SpineSocket%d" % i, r0*0.98, stone, paint_offset)
 		_spine.append(joint)
+	_match_foundation_join_normals()
 	_neck = _joint(_rig, "Neck")
 	_socket(_neck, "NeckSocket", _body_radius(SPINE_SECTIONS) * 0.98, stone, foundation_height+SPINE_SECTIONS*spine_length)
 	_segment(_neck, "NeckStem", 0, neck_length, neck_radius, neck_radius*0.95, stone, 1, Vector2.ZERO, false, 1, 1, foundation_height+SPINE_SECTIONS*spine_length)
@@ -161,6 +162,30 @@ func _foundation_profile() -> PackedVector2Array:
 		profile.append(Vector2(height,_foundation_radius_at(height)))
 	profile.append(Vector2(foundation_height,_body_radius(0)))
 	return profile
+
+# Separate open meshes average their end-ring triangle normals differently.
+# Reuse the unchanged first drum's mating normals only on the foundation rim.
+# This keeps the shader and every other surface untouched while removing the seam.
+func _match_foundation_join_normals() -> void:
+	var lower := _rig.get_node("LowerMasonry") as MeshInstance3D
+	var first := _spine[0].get_node("SpineSection0") as MeshInstance3D
+	var arrays := lower.mesh.surface_get_arrays(0)
+	var first_arrays := first.mesh.surface_get_arrays(0)
+	var first_vertices: PackedVector3Array=first_arrays[Mesh.ARRAY_VERTEX]
+	var first_normals: PackedVector3Array=first_arrays[Mesh.ARRAY_NORMAL]
+	var mating_normals: Dictionary={}
+	for i in first_vertices.size():
+		var vertex := first_vertices[i]
+		if vertex.y==0.0: mating_normals[Vector2(vertex.x,vertex.z)]=first_normals[i]
+	var vertices: PackedVector3Array=arrays[Mesh.ARRAY_VERTEX]
+	var normals: PackedVector3Array=arrays[Mesh.ARRAY_NORMAL]
+	for i in vertices.size():
+		var vertex := vertices[i]
+		if vertex.y==foundation_height: normals[i]=mating_normals[Vector2(vertex.x,vertex.z)]
+	arrays[Mesh.ARRAY_NORMAL]=normals
+	var joined := ArrayMesh.new()
+	joined.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
+	lower.mesh=joined
 
 func _joint(parent: Node3D, label: String) -> Node3D:
 	var joint := Node3D.new()
@@ -346,6 +371,9 @@ func _sync_pose() -> void:
 	_rig.transform=rig_to_render
 	if _reef_root!=null:_reef_root.transform=world_to_render*Transform3D(Basis.IDENTITY,landmark_position)
 	for i in _spine.size():_spine[i].transform=_spine_poses[i]
+	# The first drum stays vertical but carries the rig's yaw. Match its 32-sided
+	# cross-section; equal radii alone leave a stepped seam between rotated polygons.
+	_rig.get_node("LowerMasonry").basis=_spine_poses[0].basis
 	_neck.transform=_neck_pose
 	_head.transform=_neck_pose.affine_inverse()*_head_pose
 	# Exact fine tracking is solved in render/player space at WatchOrigin.

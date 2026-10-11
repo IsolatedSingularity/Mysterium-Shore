@@ -7,12 +7,53 @@ func check(ok: bool, message: String) -> void:
 	checks+=1
 	if not ok: failed=true; push_error("TAPER_FAIL "+message)
 
+func joint_ring(mesh: MeshInstance3D, height: float, transform: Transform3D) -> Array[Vector3]:
+	var points: Array[Vector3]=[]
+	for vertex in mesh.mesh.get_faces():
+		if absf(vertex.y-height)<0.01 and not points.has(vertex): points.append(vertex)
+	points.sort_custom(func(a: Vector3,b: Vector3) -> bool: return atan2(a.z,a.x)<atan2(b.z,b.x))
+	var result: Array[Vector3]=[]
+	for vertex in points: result.append(transform*vertex)
+	return result
+
+func contour_gap(a: Array[Vector3], b: Array[Vector3]) -> float:
+	var maximum:=0.0
+	for point in a:
+		var closest:=INF
+		for i in b.size():
+			var edge:=b[(i+1)%b.size()]-b[i]
+			var fraction:=clampf((point-b[i]).dot(edge)/edge.length_squared(),0,1)
+			closest=minf(closest,point.distance_to(b[i]+fraction*edge))
+		maximum=maxf(maximum,closest)
+	return maximum
+
+func seam_normal_error(lower: MeshInstance3D, upper: MeshInstance3D, height: float, upper_pose: Transform3D) -> float:
+	var a:=lower.mesh.surface_get_arrays(0)
+	var b:=upper.mesh.surface_get_arrays(0)
+	var maximum:=0.0
+	for i in a[Mesh.ARRAY_VERTEX].size():
+		var vertex: Vector3=a[Mesh.ARRAY_VERTEX][i]
+		if absf(vertex.y-height)>0.01: continue
+		var point: Vector3=lower.transform*vertex
+		# Flat facets duplicate a corner with two different normals. Compare the
+		# corresponding normal within the coincident corner's normal set.
+		var normal_error:=INF
+		for j in b[Mesh.ARRAY_VERTEX].size():
+			var other: Vector3=b[Mesh.ARRAY_VERTEX][j]
+			if absf(other.y)>0.01: continue
+			var distance: float=point.distance_to(upper_pose*other)
+			if distance<0.02:
+				var normal: Vector3=upper_pose.basis*b[Mesh.ARRAY_NORMAL][j]
+				normal_error=minf(normal_error,(lower.basis*a[Mesh.ARRAY_NORMAL][i]-normal).length())
+		maximum=maxf(maximum,normal_error)
+	return maximum
+
 func run() -> void:
 	seed(711)
 	var tower:=ShoreLighthouse.new()
 	root.add_child(tower); tower.build(); tower.set_process(false)
 	seed(711)
-	var baseline: Node3D=load("res://artifacts/qa/r1-taper/history/baseline_lighthouse.gd").new()
+	var baseline: Node3D=load("res://artifacts/qa/r1-taper-revision/history/baseline_lighthouse.gd").new()
 	root.add_child(baseline); baseline.build(); baseline.set_process(false)
 	var h:=tower.foundation_height
 	var low: float=(22500.0-28000.0)/45760.0
@@ -44,6 +85,9 @@ func run() -> void:
 	var mesh: Mesh=tower._rig.get_node("LowerMasonry").mesh
 	var faces:=mesh.get_faces()
 	var arrays:=mesh.surface_get_arrays(0)
+	var old_arrays: Array=baseline._rig.get_node("LowerMasonry").mesh.surface_get_arrays(0)
+	for attribute in [Mesh.ARRAY_VERTEX,Mesh.ARRAY_TEX_UV,Mesh.ARRAY_INDEX]:
+		check(arrays[attribute]==old_arrays[attribute],"join repair changed foundation vertices/paint/topology")
 	var normals: PackedVector3Array=arrays[Mesh.ARRAY_NORMAL]
 	var uv: PackedVector2Array=arrays[Mesh.ARRAY_TEX_UV]
 	var edges: Dictionary={}
@@ -80,10 +124,25 @@ func run() -> void:
 	var max_attachment:=0.0
 	var max_seat:=-INF
 	var poses: Array=[]
+	var max_joint_gap:=0.0
+	var old_joint_gap:=0.0
+	var max_normal_error:=0.0
 	for sample in [[0.0,0.0,Vector3(-20,1.64,28),false],[0.35,0.0,Vector3(4,1.64,80),false],[0.49,0.0,Vector3(-2,1.64,90),false],[0.65,0.0,Vector3(-2,1.64,100),false],[0.85,0.0,Vector3(-2,1.64,114),false],[1.0,0.0,Vector3(-5,1.49,139),false],[1.0,0.0,Vector3(60,-109.36,245),false],[1.0,1.0,Vector3(60,-85.36,245),false],[0.0,0.0,Vector3(-5,1.49,139),true]]:
 		for rig in [tower,baseline]:
 			rig.finale_pressure=sample[1]; rig.persistent_red=sample[3]
 			rig.update_abyss_watch(sample[0],sample[2]); rig._process(0)
+		var lower: MeshInstance3D=tower._rig.get_node("LowerMasonry")
+		var first: MeshInstance3D=tower._spine[0].get_node("SpineSection0")
+		var lower_ring:=joint_ring(lower,h,lower.transform)
+		var first_ring:=joint_ring(first,0,tower._spine_poses[0])
+		check(lower_ring.size()==32 and first_ring.size()==32,"junction topology changed")
+		var gap:=maxf(contour_gap(lower_ring,first_ring),contour_gap(first_ring,lower_ring))
+		max_joint_gap=maxf(max_joint_gap,gap)
+		check(gap<0.02,"actual mating polygon discontinuity")
+		var old_ring:=joint_ring(lower,h,Transform3D.IDENTITY)
+		old_joint_gap=maxf(old_joint_gap,maxf(contour_gap(old_ring,first_ring),contour_gap(first_ring,old_ring)))
+		max_normal_error=maxf(max_normal_error,seam_normal_error(lower,first,h,tower._spine_poses[0]))
+		check(lower.basis.is_equal_approx(lower.basis.orthonormalized()),"foundation no longer rigid")
 		check(tower._head_pose==baseline._head_pose and tower._neck_pose==baseline._neck_pose,"crown/seat transform changed")
 		check(tower._spine_poses==baseline._spine_poses and tower._spine_angles==baseline._spine_angles,"articulated motion changed")
 		check(tower.rig_to_render==baseline.rig_to_render and tower._approach_offset==baseline._approach_offset,"placement/sinking changed")
@@ -95,10 +154,12 @@ func run() -> void:
 		var relative:=tower._head_pose.affine_inverse()*tower._neck_pose
 		for v in seat.get_faces(): max_seat=maxf(max_seat,(relative*v).y)
 		poses.append({"influence":sample[0],"pressure":sample[1],"eye":str(sample[2]),"red":sample[3],"identical_to_baseline":true})
+	check(old_joint_gap>100,"negative control failed to expose old junction")
+	check(max_normal_error<0.0001,"junction tangent-plane mismatch")
 	check(max_attachment<0.003,"optical attachment")
 	check(max_seat<0.05,"seat above gallery")
-	var result:={"pass":not failed,"checks":checks,"old_foundation_slope":low,"first_spine_slope":high,"slope_ratio":low/high,"derivatives":derivatives,"max_radius_change":max_delta,"max_radius_fraction":max_fraction,"foundation_volume_change_fraction":volume_after/volume_before-1,"foundation_triangles":faces.size()/3,"open_end_edges":boundary,"unchanged_meshes":unchanged_meshes,"max_optical_attachment_error":max_attachment,"max_seat_above_gallery":max_seat,"poses":poses}
-	var file:=FileAccess.open("res://artifacts/qa/r1-taper/focused-checks.json",FileAccess.WRITE)
+	var result:={"pass":not failed,"checks":checks,"old_joint_gap":old_joint_gap,"max_joint_gap":max_joint_gap,"max_normal_error":max_normal_error,"old_foundation_slope":low,"first_spine_slope":high,"slope_ratio":low/high,"derivatives":derivatives,"max_radius_change":max_delta,"max_radius_fraction":max_fraction,"foundation_volume_change_fraction":volume_after/volume_before-1,"foundation_triangles":faces.size()/3,"open_end_edges":boundary,"unchanged_meshes":unchanged_meshes,"max_optical_attachment_error":max_attachment,"max_seat_above_gallery":max_seat,"poses":poses}
+	var file:=FileAccess.open("res://artifacts/qa/r1-taper-revision/focused-checks.json",FileAccess.WRITE)
 	file.store_string(JSON.stringify(result,"  ")); file.close()
 	print("TAPER_CHECKS_", "FAIL" if failed else "PASS", " ",JSON.stringify(result))
 	tower.free(); baseline.free(); quit(2 if failed else 0)
