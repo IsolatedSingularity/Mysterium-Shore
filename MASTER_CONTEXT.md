@@ -15,18 +15,27 @@ approved target, not evidence of the binary/backend used in a particular run.
 
 ## Local checkout layout
 
-The user requires one reusable test copy inside Shore: `Shore/Test`. Update it
-in place on the active candidate branch; do not create a full game/worktree per
-iteration or new sibling game folders. Preserve prior versions as commits and
-compact evidence. `Shore` is the canonical checkout; a separate final build is
-optional only when needed. Launch current review with
-`Test/Launch_Mysterium_Shore.bat`. Old `Shore-R1-Review` and `Shore-R1-Taper`
-folders were consolidated; their historical evidence is retained inside Test.
+`C:\Users\hunkb\OneDrive\Documents\Embryo\Shore` is the single ordinary
+development and gameplay root. Launch `Launch_Mysterium_Shore.bat` directly
+from Shore. Use branches here for candidates; do not create duplicate game
+folders or restore the retired `Shore/Test` workflow. Canonical
+`agent/roadmap-baseline` is the accepted checkpoint `6cd7be2`; the proposed
+0.65 dither lives only on `codex/r1-dither-065` pending visual approval.
+Test was retired through normal Git worktree removal after root rendering and
+hash-verified preservation. Its tools, caches and ignored historical evidence
+remain under `artifacts/recovery/test-retirement-20261011/`; its tracked history
+remains on `codex/r1-lower-taper`. Historical reports retain their original paths.
 
 ## Current direction
 
 - Follow `docs/ROADMAP.md`: one primary implementation phase per substantial agent
   chat. R0 is accepted. R1 is open and requires human visual approval before PASS.
+- Heavy single-taper silhouette at `97faddf` / checkpoint `6cd7be2` is USER
+  ACCEPTED/FROZEN. Dither 0.46 is NOT ACCEPTED; 0.65 is PROPOSED. Motion is
+  provisionally accepted and unchanged. Beam appearance and bespoke lighthouse
+  sound are deferred until after R2; beam attachment/aim remain technical
+  contracts. HRTF/spatial localization remains R8. R1 is NOT PASS; R2 is NOT OPEN.
+  Current decision and evidence: `docs/R1_ROOT_DITHER_065_2026_10_11.md`.
 - The world remains one finite island. Future density may come from mines/tunnels,
   vertical/interior spaces, underwater routes and eventually the same lighthouse's
   interior; no new islands or disconnected worlds.
@@ -66,8 +75,8 @@ These implementation details are not acceptance of future R1/R2/R6 targets.
   remaining two-slope silhouette. The heavy-taper candidate at `97faddf` retains
   the full base and upper endpoint while broadening the intervening radii onto
   one axial taper. Fresh matched views and preservation checks are in
-  `docs/R1_HEAVY_TAPER_2026_10_11.md`. User visual review remains pending;
-  this is the current candidate, not an accepted R1 baseline.
+  `docs/R1_HEAVY_TAPER_2026_10_11.md`. The user has now accepted and frozen this
+  heavy single-taper silhouette. This scoped acceptance does not close R1.
 - A distributed bow and translation of the entire connected structure bring the
   crown overhead, then partly below the chasm rim at climax as explicitly requested.
   Lower offshore masonry descends below sea level; the main shaft remains outside

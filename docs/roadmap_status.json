@@ -8,23 +8,24 @@
   "next_phase": "R2",
   "next_phase_allowed_when": "R1 PASS requires objective verification and explicit human approval of fresh rendered lighthouse references. R2 must start in a later chat.",
   "blocking_issues": [
-    "User rejected the prior two-slope silhouette. Heavy single-taper candidate broadens the lower/mid body without reducing the base; fresh matched views await user visual review. R1 remains open.",
-    "Stationary approach behavior is a separate later targeted check; sinking speed and player-motion-dependent approach are preserved."
+    "Dithering 0.46 is NOT ACCEPTED; 0.65 is PROPOSED, awaiting human visual review. Heavy single-taper silhouette is USER ACCEPTED/FROZEN.",
+    "Remaining R1 technical gate is not completed by this bounded presentation pass; beam attachment/aim correctness remains required. R1 NOT PASS; R2 NOT OPEN."
   ],
   "note": "Update this file only when a roadmap phase is explicitly opened, passed, revised or deferred. Do not advance phases implicitly.",
-  "reviewed_branch_head": "97faddff5647f350398aff870b5f3d4be9647a22",
+  "reviewed_branch_head": "6cd7be2819d70d71cb41b259d3d5b328e9b539ab",
   "completed_phases": [
     "R0"
   ],
   "next_phase_authorized": false,
   "nonblocking_debt": [
+    "Beam appearance and bespoke lighthouse sound explicitly deferred until after R2; current motion provisionally accepted and unchanged. Attachment/aim correctness remains a technical contract. HRTF/spatial localization remains R8.",
     "R2: observed floating chasm/flood visual issue; derive containment from actual excavated walls. No flood geometry work is authorized in R1.",
     "R3/R4: retain smooth gallery collision until measured; handle Compatibility-specific depth reconstruction in the later renderer experiment and distinguish 60-fps minimum from 144-fps target.",
     "R6-R8: humanoid admission, constrained motion and spatial-audio listening acceptance remain future gates; no new assets, rig or DSP backend admitted.",
     "Historical generators/shaders and uncertain source media are retained. Re-audit export attribution/contents before distribution; the legacy grafting entry point is now fail-closed.",
     "Before R9 expansion, review the current z-based approach signal plus local shaft-depth boost; it is not general distance-to-chasm progression."
   ],
-  "review_report": "docs/R1_HEAVY_TAPER_2026_10_11.md",
+  "review_report": "docs/R1_ROOT_DITHER_065_2026_10_11.md",
   "verified_runtime": {
     "version": "4.7.1.stable.official.a13da4feb",
     "engine_hash": "a13da4feb8d8aefc283c3763d33a2f170a18d541",
@@ -39,7 +40,7 @@
     "previous_effective_direct_space_class": "GodotPhysicsDirectSpaceState3D"
   },
   "fresh_checks": [
-    "Heavy-profile focused gate: 23830 assertions pass, no radial slimming, zero foundation/first-spine polygon gap, 19 other meshes and nine sampled poses unchanged. Owner parsing passes. One Compatibility/Jolt graphical session: five matched pairs and two pixel-identical rest repeats; rim crown pair identical. Import exited 0 with seven file-hash errors, explicitly retained and not called a clean import. No broad QA or temporal/performance sweep."
+    "Remote heads and ancestry verified; canonical fast-forwarded to exactly 6cd7be2. Root runtime/Jolt and scene smoke passed; original BAT rendered root capture on Compatibility. Test retired normally after all 2944 ignored files were preserved and hash-verified. Import exited 0 with five recurring get_multiple_md5 errors. Candidate parser passed; visual captures pending."
   ],
   "accepted_R0_record": {
     "schema_version": 1,
@@ -88,25 +89,22 @@
       "Retired legacy packager exits 2 with RETIRED and performs no packaging."
     ]
   },
-  "revision_baseline": "d83308634baf62a60cda12440587628131e381e9",
+  "revision_baseline": "6cd7be2819d70d71cb41b259d3d5b328e9b539ab",
   "human_review": {
-    "checkpoint": "3a32d5d4a1dfa67833359b7745f6a6664ac335ec",
+    "checkpoint": "6cd7be2819d70d71cb41b259d3d5b328e9b539ab",
     "approved": false,
     "date": "2026-10-11",
-    "scope": "Partial directional acceptance; lower taper correction pending, not R1 PASS.",
-    "direction_retained": [
-      "Colossal mass and existing apparent scale",
-      "Upright dormant state and progressive awareness",
-      "Rigid crown and seat clearance",
-      "Sinking/closing-in and current player-motion-dependent approach"
-    ],
-    "requested": "Smooth only the confirmed lower-body taper junction, preserving structural endpoints, all pose/timing, cameras, materials and gameplay. Stop for visual review.",
-    "latest_feedback": {
-      "checkpoint": "d83308634baf62a60cda12440587628131e381e9",
-      "accepted": false,
-      "judgment": "Better but a taper discontinuity remains; require only one reusable test copy inside Shore."
-    }
+    "scope": "Heavy single-taper silhouette USER ACCEPTED/FROZEN; not whole-R1 approval.",
+    "geometry_implementation": "97faddff5647f350398aff870b5f3d4be9647a22",
+    "silhouette": "USER ACCEPTED/FROZEN",
+    "dither_046": "NOT ACCEPTED: user found it barely noticeable in play",
+    "dither_065": "PROPOSED: awaiting human review",
+    "motion": "Provisionally accepted; acquisition, approach and sinking unchanged",
+    "beam_appearance": "DEFER until after R2",
+    "bespoke_lighthouse_sound": "DEFER until after R2",
+    "beam_attachment_and_aim": "Technical contract remains; not deferred cosmetics",
+    "spatial_localization": "R8",
+    "requested": "Single ordinary Shore root and one amplitude-only dither preview; stop for visual review."
   },
-  "implementation_commit": "97faddff5647f350398aff870b5f3d4be9647a22",
-  "disposition": "R1 SILHOUETTE CANDIDATE — AWAITING USER VISUAL REVIEW"
+  "disposition": "REVISE current phase: 0.65 PROPOSED; STOP at USER VISUAL REVIEW. R1 NOT PASS; R2 NOT OPEN."
 }
