@@ -13,6 +13,16 @@ and controlled Godot Physics to Jolt comparison. Jolt is now explicitly pinned;
 Compatibility remains the renderer. A version in this guide is an
 approved target, not evidence of the binary/backend used in a particular run.
 
+## Local checkout layout
+
+The user requires one reusable test copy inside Shore: `Shore/Test`. Update it
+in place on the active candidate branch; do not create a full game/worktree per
+iteration or new sibling game folders. Preserve prior versions as commits and
+compact evidence. `Shore` is the canonical checkout; a separate final build is
+optional only when needed. Launch current review with
+`Test/Launch_Mysterium_Shore.bat`. Old `Shore-R1-Review` and `Shore-R1-Taper`
+folders were consolidated; their historical evidence is retained inside Test.
+
 ## Current direction
 
 - Follow `docs/ROADMAP.md`: one primary implementation phase per substantial agent
@@ -49,7 +59,10 @@ These implementation details are not acceptance of future R1/R2/R6 targets.
   The user accepts these directions at reviewed `3a32d5d`; R1 is not yet PASS.
   The successor `codex/r1-lower-taper` changes only the upper foundation radius
   profile to meet the first spine tangentially, retaining endpoints and all motion.
-  See `docs/R1_LOWER_TAPER_2026_10_11.md`; taper visual approval remains pending.
+  The user found `d833086` improved but still discontinuous. The follow-up
+  matches the actual foundation/spine polygon yaw and mating normals while
+  retaining that radius profile and all motion. See
+  `docs/R1_TAPER_JOIN_REVISION_2026_10_11.md`; visual approval remains pending.
 - A distributed bow and translation of the entire connected structure bring the
   crown overhead, then partly below the chasm rim at climax as explicitly requested.
   Lower offshore masonry descends below sea level; the main shaft remains outside
@@ -171,7 +184,7 @@ Second refinement: `dive_relic_test.gd` covers real jump/dive/rise/E pickup,
 response-once and reset. `second_visual_test.gd` renders 14 views; see
 `docs/SECOND_REFINEMENT_QA_2026_09_29.md` for this patch, references and evidence.
 
-Earlier polish: `docs/POLISH_QA_2026_09_29.md`. F8 toggles 270p/360p; 2Ã— MSAA
+Earlier polish: `docs/POLISH_QA_2026_09_29.md`. F8 toggles 270p/360p; 2Ãƒâ€” MSAA
 supports foliage coverage. The icon shortcut targets the BAT. New mono motifs
 have an offline generator and provenance under `assets/audio/maritime/polish/`.
 `polish_contracts_test.gd` checks six real surface contacts, exposure rain and F8;
