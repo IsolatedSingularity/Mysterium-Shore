@@ -3,13 +3,12 @@
   "source_runtime_baseline": "4f90f243607d10ecb6ddc440db85a9edf0fcb78d",
   "roadmap_contract_commit": "09612ad30cae7e1b989ffefad6fad7f9e2a09abd",
   "current_phase": "R1",
-  "state": "READY_FOR_REVIEW",
+  "state": "REVISE",
   "phase_baseline": "3060f9c80760e6a89598d75085f6d91b3a2bec87",
   "next_phase": "R2",
   "next_phase_allowed_when": "R1 PASS requires objective verification and explicit human approval of fresh rendered lighthouse references. R2 must start in a later chat.",
   "blocking_issues": [
-    "Dithering 0.65 overall appearance received partial user acceptance but is slightly too subtle. Only intensity is unlocked; 0.80 is PROPOSED, awaiting human visual review. Heavy single-taper geometry remains USER ACCEPTED/FROZEN.",
-    "Remaining R1 technical gate is not completed by this bounded presentation pass; beam attachment/aim correctness remains required. R1 NOT PASS; R2 NOT OPEN."
+    "R1 technical closure in progress. Broader rig test failed optical residual tolerance, control-variant normal lookup and ritual-bearing assertion; diagnosis pending. Visuals remain accepted/frozen."
   ],
   "note": "Update this file only when a roadmap phase is explicitly opened, passed, revised or deferred. Do not advance phases implicitly.",
   "reviewed_branch_head": "c87dcd635ada342e01138eef4cc03fab0d9de827",
@@ -40,11 +39,7 @@
     "previous_effective_direct_space_class": "GodotPhysicsDirectSpaceState3D"
   },
   "fresh_checks": [
-    "Local/remote canonical 6cd7be2 and prior candidate 7ac7cb5 verified; new codex/r1-dither-080 starts directly at 7ac7cb5 in the only Shore worktree. Original user files unchanged; canonical not advanced.",
-    "Focused parser, exact Godot 4.7.1/Jolt runtime and headless scene smoke passed. 347-file production boundary verifies only threshold amplitude 0.65 to 0.80 changed.",
-    "One actual Compatibility/OpenGL3/Jolt capture: four matched views and eight pixel-identical interleaved repeats. Fresh 0.65 baseline state and pixels exactly match the previous packet. Seed, camera recipes, uniforms and 30-frame settling unchanged.",
-    "Three-second/45-frame walking sample passed with 11.955 m displacement. Native comparisons, crops and all motion frames inspected as sequences; real-time shimmer/crawling acceptance remains user review. Only 0.80 attempted; no strength correction.",
-    "git diff --check passed; only existing restricted shader-cache and Pillow deprecation warnings. No import rerun, broad QA, R1 technical closure or R2 work."
+    "Admission heads and ancestry verified; closure branch created directly from approved caa10e0. Static validation 8/8; Python 77 tests, two skips. Rest-awareness 29524 assertions and heavy-taper 23830 assertions pass. Broad rig gate fails; original logs preserved. Graphical renderer 24 GPU probes and beam-volume nine cases pass."
   ],
   "accepted_R0_record": {
     "schema_version": 1,
@@ -93,12 +88,12 @@
       "Retired legacy packager exits 2 with RETIRED and performs no packaging."
     ]
   },
-  "revision_baseline": "7ac7cb5cbd1ad8205541adb930c8584fb974777b",
+  "revision_baseline": "caa10e0be8c306ff9ae781afbc6d9074b20f2a8c",
   "human_review": {
     "checkpoint": "6cd7be2819d70d71cb41b259d3d5b328e9b539ab",
     "approved": false,
     "date": "2026-10-11",
-    "scope": "Heavy single-taper silhouette USER ACCEPTED/FROZEN; not whole-R1 approval.",
+    "scope": "Heavy-taper geometry and 0.80 dithering accepted/frozen; motion provisionally accepted; technical closure remains separate.",
     "geometry_implementation": "97faddff5647f350398aff870b5f3d4be9647a22",
     "silhouette": "USER ACCEPTED/FROZEN",
     "dither_046": "NOT ACCEPTED: user found it barely noticeable in play",
@@ -108,9 +103,10 @@
     "bespoke_lighthouse_sound": "DEFER until after R2",
     "beam_attachment_and_aim": "Technical contract remains; not deferred cosmetics",
     "spatial_localization": "R8",
-    "requested": "One restrained amplitude-only refinement 0.65 to 0.80 in Shore, matched views and short motion sample; stop for user review.",
-    "dither_080": "PROPOSED: awaiting user visual review"
+    "requested": "R1 technical closure only; no artistic adjustments and no R2 implementation.",
+    "dither_080": "USER APPROVED/FROZEN after gameplay review: yes looks good",
+    "decision_ref": "docs/R1_VISUAL_ACCEPTANCE_2026_10_11.md"
   },
-  "disposition": "REVISE current phase: 0.80 PROPOSED; STOP at USER VISUAL REVIEW. R1 NOT PASS; R2 NOT OPEN.",
+  "disposition": "R1 technical verification in progress; no PASS or canonical promotion yet.",
   "implementation_commit": "c87dcd635ada342e01138eef4cc03fab0d9de827"
 }
