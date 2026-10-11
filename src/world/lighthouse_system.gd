@@ -238,13 +238,19 @@ func canonical_attention_target() -> Vector3:
 func _sync_pose() -> void:
 	_approach_offset=Vector3.ZERO
 	var target := canonical_attention_target()
-	var bend_bearing := Vector3(target.x,0,target.z).normalized().rotated(Vector3.UP,BOW_AZIMUTH)
 	var pressure := _ease(clampf(finale_pressure,0,1))
+	# A fresh session is unaware until the existing acquisition envelope rises.
+	# Completed-ritual aftermath deliberately keeps the old attentive red pose.
+	var awareness := 1.0 if persistent_red else maxf(acquisition,pressure)
+	var rest_bearing := Vector3(-ISLAND_POSITION.x,0,-ISLAND_POSITION.z).normalized().rotated(Vector3.UP,BOW_AZIMUTH)
+	var rest_basis := Basis.looking_at(rest_bearing,Vector3.UP)
+	var live_bearing := Vector3(target.x,0,target.z).normalized().rotated(Vector3.UP,BOW_AZIMUTH)
+	var bend_bearing := rest_bearing.slerp(live_bearing,awareness).normalized()
 	var axis := Vector3.UP.cross(bend_bearing)
 	# The spine makes the observing gesture; the crown only completes it.
 	# Live depth deepens the bow without introducing a fixed finale bearing.
 	var depth := smoothstep(0.0,110.0,-_watcher_position.y)
-	var tip_angle := deg_to_rad(lerpf(30.0,50.0,acquisition)+15.0*depth)+pressure*deg_to_rad(18.0)
+	var tip_angle := (deg_to_rad(lerpf(30.0,50.0,acquisition)+15.0*depth)+pressure*deg_to_rad(18.0))*awareness
 	_spine_poses.clear()
 	_spine_angles.clear()
 	var neck := Vector3.UP*foundation_height
@@ -270,7 +276,7 @@ func _sync_pose() -> void:
 	# Slow physical approach of the connected structure, not a detached head.
 	# The fixed authoring transform keeps pose independent of display compression.
 	var optical_local := Vector3(0,deck_height+0.04*lantern_axial_scale,0)
-	var rest_optical := ISLAND_POSITION+AUTHORING_MAGNIFICATION*(pivot+head_basis*optical_local)
+	var rest_optical := ISLAND_POSITION+AUTHORING_MAGNIFICATION*(pivot+rest_basis.slerp(head_basis.orthonormalized(),awareness)*optical_local)
 	var rest_render := _watcher_position+(rest_optical-_watcher_position)*LANDMARK_RENDER_SCALE
 	var close_watch := _watcher_position+Vector3(0,1800,0)
 	# The human explicitly authorized partial crown entry below the rim.
@@ -280,8 +286,10 @@ func _sync_pose() -> void:
 	var destination := rest_render.lerp(close_watch,acquisition).lerp(mouth,pressure)
 	var gaze := (_watcher_position-destination).normalized()
 	head_basis=_swing((-head_basis.z).normalized(),gaze)*head_basis
+	head_basis=rest_basis.slerp(head_basis.orthonormalized(),awareness)
 	var optical := pivot+head_basis*optical_local
 	_approach_offset=_watcher_position+(destination-_watcher_position)/LANDMARK_RENDER_SCALE-ISLAND_POSITION-AUTHORING_MAGNIFICATION*optical
+	if awareness==0.0: _approach_offset=Vector3.ZERO
 	_head_pose=Transform3D(head_basis.orthonormalized(),pivot)
 	if _rig==null:return
 	var camera:=get_viewport().get_camera_3d() if is_inside_tree() else null
@@ -298,9 +306,9 @@ func _sync_pose() -> void:
 	_head.transform=Transform3D(_neck_pose.basis.inverse()*_head_pose.basis,Vector3.UP*neck_length)
 	# Exact fine tracking is solved in render/player space at WatchOrigin.
 	var target_ray:=(_watcher_position-_watch_origin.global_position).normalized()
-	# Observe the live camera even at spawn. Acquisition changes the gesture and
-	# color, not who the lighthouse watches; no idle scan points at the boat.
-	var optical_direction:=target_ray
+	# Beam and crown share the awakening. A dormant beam follows the fixed crown
+	# forward axis; exact render-space correction is acquired with the same envelope.
+	var optical_direction:=(-_head_pose.basis.z).slerp(target_ray,awareness).normalized()
 	var optical_basis:=Basis.looking_at(optical_direction,Vector3.FORWARD if absf(optical_direction.y)>0.98 else Vector3.UP)
 	_beacon_pivot.basis=_watch_origin.global_basis.orthonormalized().inverse()*optical_basis
 	var red:=maxf(acquisition,1.0 if persistent_red else 0.0)

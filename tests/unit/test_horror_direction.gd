@@ -166,14 +166,17 @@ func run() -> void:
 					for j in lighthouse.SPINE_SECTIONS:check(lighthouse._spine_poses[j].is_equal_approx(body_poses[j]),"live body pose coupled to visual scale")
 			lighthouse.apparent_scale=16.0;lighthouse.render_scale=0.003
 			prior_body=body;prior_head=head
-	# The user now requires camera tracking at spawn; idle scanning is removed.
+	# Seventh-pass direction: a fresh session is upright and unaware of the eye.
+	lighthouse.finale_pressure=0
 	lighthouse.update_abyss_watch(0,Vector3(0,1,139))
 	var still_head:=lighthouse._head_pose
 	var prior_beam:=lighthouse._beacon_pivot.basis
 	lighthouse._timer+=7.0
-	lighthouse._sync_pose()
+	lighthouse.update_abyss_watch(0,Vector3(60,-90,245))
 	check(lighthouse._head_pose==still_head,"idle beam scan rotates crown")
-	check(lighthouse._beacon_pivot.basis.is_equal_approx(prior_beam),"idle scan replaced live camera tracking")
+	check(lighthouse._beacon_pivot.basis.is_equal_approx(prior_beam),"dormant beam tracks live camera")
+	check(lighthouse._head_pose.basis.y.is_equal_approx(Vector3.UP),"dormant crown is not upright")
+	for angle in lighthouse._spine_angles: check(angle==0.0,"dormant spine is bowed")
 	# Both begin within the same progression interval; angular velocity is
 	# continuous at its endpoints and there is no head-only intermediate stage.
 	lighthouse.finale_pressure=0
@@ -194,8 +197,7 @@ func run() -> void:
 		check(absf(tilt_step-previous_tilt_step)<0.005 and absf(bend-old_spine)<0.2,"acquisition velocity discontinuity")
 		previous_tilt_step=tilt_step
 		old_tilt=tilt;old_spine=bend
-	# A rotating scan must acquire a nearly vertical target without frame-roll
-	# interpolation kicking its ray sideways. Cover the complete scan cycle.
+	# Acquisition must be continuous and independent of the unused idle clock.
 	for scan_phase in 8:
 		var old_ray:=Vector3.ZERO
 		for frame in 240:
@@ -258,7 +260,7 @@ func run() -> void:
 		lighthouse.update_abyss_watch(1,at)
 		check(float(lighthouse.attention_metrics().exact_player_residual_degrees)<5,"crown left gross tracking to optical gimbal")
 	lighthouse.finale_pressure=0;lighthouse.update_abyss_watch(0,Vector3.ZERO)
-	check(float(lighthouse.attention_metrics().exact_player_residual_degrees)<1,"spawn gaze ignores live camera")
+	check(float(lighthouse.attention_metrics().exact_player_residual_degrees)>45,"spawn gaze deliberately aims at live camera")
 	lighthouse.finale_pressure=1;lighthouse.update_abyss_watch(1,Vector3(60,-85.36,245))
 	check(enters_shaft(lamp,45.0,-1.0),"authorized finale crown did not enter below the rim")
 	DirAccess.make_dir_recursive_absolute("res://artifacts/qa/r1-sixth")
