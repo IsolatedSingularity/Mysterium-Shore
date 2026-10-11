@@ -8,11 +8,11 @@
   "next_phase": "R2",
   "next_phase_allowed_when": "R1 PASS requires objective verification and explicit human approval of fresh rendered lighthouse references. R2 must start in a later chat.",
   "blocking_issues": [
-    "The first taper candidate was judged improved but still discontinuous. Polygon/normal join repair now awaits user visual review; R1 remains open.",
+    "User rejected the prior two-slope silhouette. Heavy single-taper candidate broadens the lower/mid body without reducing the base; fresh matched views await user visual review. R1 remains open.",
     "Stationary approach behavior is a separate later targeted check; sinking speed and player-motion-dependent approach are preserved."
   ],
   "note": "Update this file only when a roadmap phase is explicitly opened, passed, revised or deferred. Do not advance phases implicitly.",
-  "reviewed_branch_head": "fcbf7f0c0bf2a434a5d5e4a044acdf0453a3101f",
+  "reviewed_branch_head": "97faddff5647f350398aff870b5f3d4be9647a22",
   "completed_phases": [
     "R0"
   ],
@@ -24,7 +24,7 @@
     "Historical generators/shaders and uncertain source media are retained. Re-audit export attribution/contents before distribution; the legacy grafting entry point is now fail-closed.",
     "Before R9 expansion, review the current z-based approach signal plus local shaft-depth boost; it is not general distance-to-chasm progression."
   ],
-  "review_report": "docs/R1_TAPER_JOIN_REVISION_2026_10_11.md",
+  "review_report": "docs/R1_HEAVY_TAPER_2026_10_11.md",
   "verified_runtime": {
     "version": "4.7.1.stable.official.a13da4feb",
     "engine_hash": "a13da4feb8d8aefc283c3763d33a2f170a18d541",
@@ -39,7 +39,7 @@
     "previous_effective_direct_space_class": "GodotPhysicsDirectSpaceState3D"
   },
   "fresh_checks": [
-    "Join-revision focused checks pass (22599), actual mating polygon gap 0 across nine poses versus 103.19551 old negative control; normal error 0.0000621. Foundation vertices/UVs/topology and 35 other meshes unchanged; existing motion/attachment preserved. Five matched Compatibility/Jolt gameplay pairs plus identical repeated rest. No broad QA or performance sweep."
+    "Heavy-profile focused gate: 23830 assertions pass, no radial slimming, zero foundation/first-spine polygon gap, 19 other meshes and nine sampled poses unchanged. Owner parsing passes. One Compatibility/Jolt graphical session: five matched pairs and two pixel-identical rest repeats; rim crown pair identical. Import exited 0 with seven file-hash errors, explicitly retained and not called a clean import. No broad QA or temporal/performance sweep."
   ],
   "accepted_R0_record": {
     "schema_version": 1,
@@ -108,5 +108,5 @@
     }
   },
   "implementation_commit": "fcbf7f0c0bf2a434a5d5e4a044acdf0453a3101f",
-  "disposition": "R1 TAPER CANDIDATE — AWAITING USER VISUAL REVIEW"
+  "disposition": "R1 TAPER CANDIDATE \u2014 AWAITING USER VISUAL REVIEW"
 }

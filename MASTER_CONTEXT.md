@@ -62,7 +62,12 @@ These implementation details are not acceptance of future R1/R2/R6 targets.
   The user found `d833086` improved but still discontinuous. The follow-up
   matches the actual foundation/spine polygon yaw and mating normals while
   retaining that radius profile and all motion. See
-  `docs/R1_TAPER_JOIN_REVISION_2026_10_11.md`; visual approval remains pending.
+  `docs/R1_TAPER_JOIN_REVISION_2026_10_11.md`. The user subsequently rejected the
+  remaining two-slope silhouette. The heavy-taper candidate at `97faddf` retains
+  the full base and upper endpoint while broadening the intervening radii onto
+  one axial taper. Fresh matched views and preservation checks are in
+  `docs/R1_HEAVY_TAPER_2026_10_11.md`. User visual review remains pending;
+  this is the current candidate, not an accepted R1 baseline.
 - A distributed bow and translation of the entire connected structure bring the
   crown overhead, then partly below the chasm rim at climax as explicitly requested.
   Lower offshore masonry descends below sea level; the main shaft remains outside

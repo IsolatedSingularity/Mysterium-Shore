@@ -10,6 +10,13 @@ and actual direct-space implementation. Run it before the ordinary unit/smoke te
 The controlled migration and clean-checkout evidence are in
 `docs/R0_EXECUTION_2026_09_30.md`; they do not establish visual or audio acceptance.
 
+Current bounded R1 silhouette gate: prepare with
+`python tools/qa/r1_taper_evidence.py prepare --silhouette`, then run
+`unit/test_lighthouse_heavy_taper.gd`. See `../docs/R1_HEAVY_TAPER_2026_10_11.md`.
+The older `test_lighthouse_taper.gd` preserves the seam-only candidate's historical
+radius contract and is superseded for this new silhouette; its recorded results
+apply only to that earlier revision. Do not run exhaustive R1 QA before visual review.
+
 | Test | Coverage |
 | :--- | :--- |
 | `unit/test_progression.gd` | Monotonic, clamped proximity. |

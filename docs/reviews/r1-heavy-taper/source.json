@@ -1,0 +1,14 @@
+{
+  "baseline": "a8f221f0f6637284aa1985c40c12531452da5275",
+  "head": "97faddff5647f350398aff870b5f3d4be9647a22",
+  "branch": "codex/r1-lower-taper",
+  "source_sha256": {
+    "src/world/lighthouse_system.gd": "3add8ecc9b92b5c59bb27c71313b472af44af76fe49488e05f805c481afd06c9",
+    "tests/unit/test_lighthouse_taper.gd": "e61a7105045ee8aebced56b424bf06c733c32b7404e5fb259249c29a6a720918",
+    "tests/unit/test_lighthouse_heavy_taper.gd": "d37b531167ebe4828a63685035eb14bf702d3b9b13de176c0eaff14cf82dd609",
+    "tests/integration/lighthouse_taper_evidence.gd": "d7740cb00adf1592855b97071e50e53998dc146ba0f85da5c27d93abe6dbbe59",
+    "tools/qa/r1_taper_evidence.py": "b338025b062d64fa3122b13870b135bd9405146bdb0b0e9d5c402fb0fdf4b341",
+    "project.godot": "749baf16047c7b0553d1a10f8d32b69a0440338905bb03f2e5826bd115e8e8aa"
+  },
+  "baseline_loaded_sha256": "1ffd8ba73db625e6b996d5d4b5fe02515e4ff8b3eba6d112924bd037b76641b8"
+}

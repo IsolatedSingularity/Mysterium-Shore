@@ -1,0 +1,16 @@
+{
+  "exit_code": 0,
+  "script_errors": 0,
+  "errors": [
+    "ERROR: Condition \"f.is_null()\" is true. Continuing.",
+    "ERROR: Condition \"f.is_null()\" is true. Continuing.",
+    "ERROR: Condition \"f.is_null()\" is true. Continuing.",
+    "ERROR: Condition \"f.is_null()\" is true. Continuing.",
+    "ERROR: Condition \"f.is_null()\" is true. Continuing.",
+    "ERROR: Condition \"f.is_null()\" is true. Continuing.",
+    "ERROR: Condition \"f.is_null()\" is true. Continuing."
+  ],
+  "location": "core/io/file_access.cpp:967 get_multiple_md5",
+  "limitation": "Importer emitted seven file-hash errors while scanning retained old evidence/assets. No root cause or clean-import success is claimed. Owner check-only, focused gate and full graphical scene passed without errors.",
+  "full_log": "artifacts/qa/r1-heavy-taper/import.log"
+}
