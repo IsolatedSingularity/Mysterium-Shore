@@ -31,7 +31,9 @@ remains on `codex/r1-lower-taper`. Historical reports retain their original path
 ## Current direction
 
 - Follow `docs/ROADMAP.md`: one primary implementation phase per substantial agent
-  chat. R0 is accepted. R1 is open and requires human visual approval before PASS.
+  chat. R0 is accepted. R1 visuals are approved; technical closure remains REVISE.
+  See `docs/R1_TECHNICAL_CLOSURE_2026_10_11.md` for the attachment precision
+  discrepancy, off-default normal lookup and road performance target shortfall.
 - Heavy single-taper silhouette at `97faddf` / checkpoint `6cd7be2` is USER
   ACCEPTED/FROZEN. Dither 0.46 is NOT ACCEPTED. The user approved 0.80 after gameplay review;
   its intensity and algorithm are now frozen. Motion is

@@ -1,0 +1,31 @@
+{
+  "name": "motion",
+  "started_at": "2026-10-11T23:21:33.305695+00:00",
+  "ended_at": "2026-10-11T23:22:07.030423+00:00",
+  "source_commit": "2106d07b5bd0d1c849dc3b3be59342a1cb3f4eb9",
+  "command": [
+    "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\.tools\\godot\\Godot_v4.7.1-stable_win64_console.exe",
+    "--path",
+    "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore",
+    "--audio-driver",
+    "Dummy",
+    "--log-file",
+    "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\qa\\r1-close-20261011\\motion\\engine.log",
+    "--fixed-fps",
+    "60",
+    "-s",
+    "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\qa\\r1-close-20261011\\motion\\lighthouse_motion_test.gd"
+  ],
+  "exit": 0,
+  "provenance": {
+    "original": "tests/integration/lighthouse_motion_test.gd",
+    "original_sha256": "51a05b8f97c05bef33bbe68427009a7b8bd10d2532081bb4a1a41c6ac4f6bcd5",
+    "executed_sha256": "bb22d1d57d75283e9ad7d45a1bc07cf63efe52c2c6e390f66f33e7ad316173d8",
+    "rewrite": "Only res://artifacts/qa/ prefix",
+    "isolated_prefix": "res://artifacts/qa/r1-close-20261011/motion/output/",
+    "historical_baselines": {
+      "rest": "94af7e8",
+      "heavy": "a8f221f"
+    }
+  }
+}

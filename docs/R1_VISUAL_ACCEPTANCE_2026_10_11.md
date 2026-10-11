@@ -32,3 +32,11 @@ Codex / Astra Medium requested (runtime model/effort not independently exposed) 
 SAME CHAT for this R1 technical closure. A passed closure hands R2 architecture
 to Codex / Astra High / NEW CHAT; otherwise preserve this acceptance and report
 the exact technical blocker without reopening artistic iteration.
+
+The v1 accepted still baseline is
+`docs/visual_baselines/r1-heavy-080-approved-20261011/record.json`. Its capture
+receipt records fresh capture-time provenance at `2106d07`; continuity checks
+prove all four 0.80 states and decoded images match the original approved packet.
+The original manifests, including their then-unreviewed flags, remain untouched.
+This acceptance does not resolve the technical findings in
+`docs/R1_TECHNICAL_CLOSURE_2026_10_11.md`.

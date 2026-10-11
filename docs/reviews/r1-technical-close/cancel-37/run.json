@@ -1,0 +1,34 @@
+{
+  "name": "cancel-37",
+  "started_at": "2026-10-11T23:18:48.011577+00:00",
+  "ended_at": "2026-10-11T23:18:55.651442+00:00",
+  "source_commit": "00b3085308b39deca723be6b6c14c01993104a64",
+  "command": [
+    "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\.tools\\godot\\Godot_v4.7.1-stable_win64_console.exe",
+    "--path",
+    "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore",
+    "--audio-driver",
+    "Dummy",
+    "--log-file",
+    "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\qa\\r1-close-20261011\\cancel-37\\engine.log",
+    "--headless",
+    "--fixed-fps",
+    "60",
+    "-s",
+    "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\qa\\r1-close-20261011\\cancel-37\\ritual_journey_test.gd",
+    "--",
+    "--cancel-at=37"
+  ],
+  "exit": 0,
+  "provenance": {
+    "original": "tests/integration/ritual_journey_test.gd",
+    "original_sha256": "57e94f8884a33940bbcf09fb53bb3327844a41629670885ff68aa6a22f57b199",
+    "executed_sha256": "bf6a2299edf3b37cc055c56b4669dcfe308d703b861a66a5794a66cb47439fa8",
+    "rewrite": "Only res://artifacts/qa/ prefix",
+    "isolated_prefix": "res://artifacts/qa/r1-close-20261011/cancel-37/output/",
+    "historical_baselines": {
+      "rest": "94af7e8",
+      "heavy": "a8f221f"
+    }
+  }
+}

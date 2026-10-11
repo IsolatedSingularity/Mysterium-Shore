@@ -1,0 +1,32 @@
+{
+  "name": "runtime",
+  "started_at": "2026-10-11T23:12:21.176900+00:00",
+  "ended_at": "2026-10-11T23:12:21.508385+00:00",
+  "source_commit": "caa10e0be8c306ff9ae781afbc6d9074b20f2a8c",
+  "command": [
+    "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\.tools\\godot\\Godot_v4.7.1-stable_win64_console.exe",
+    "--path",
+    "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore",
+    "--audio-driver",
+    "Dummy",
+    "--log-file",
+    "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\qa\\r1-close-20261011\\runtime\\engine.log",
+    "--headless",
+    "--fixed-fps",
+    "60",
+    "-s",
+    "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\qa\\r1-close-20261011\\runtime\\test_runtime_baseline.gd"
+  ],
+  "exit": 0,
+  "provenance": {
+    "original": "tests/unit/test_runtime_baseline.gd",
+    "original_sha256": "6d3a61428d85265078a2f21ec3504b29c029c85f4930db3457364f5f2f3834e8",
+    "executed_sha256": "cb7ac427d90e7951a351f7df5ccc9b45d252df39af7269a35c278795a0006c25",
+    "rewrite": "Only res://artifacts/qa/ prefix",
+    "isolated_prefix": "res://artifacts/qa/r1-close-20261011/runtime/output/",
+    "historical_baselines": {
+      "rest": "94af7e8",
+      "heavy": "a8f221f"
+    }
+  }
+}

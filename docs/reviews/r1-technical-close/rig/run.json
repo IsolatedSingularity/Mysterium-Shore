@@ -1,0 +1,32 @@
+{
+  "name": "rig",
+  "started_at": "2026-10-11T23:11:51.675689+00:00",
+  "ended_at": "2026-10-11T23:11:57.899449+00:00",
+  "source_commit": "caa10e0be8c306ff9ae781afbc6d9074b20f2a8c",
+  "command": [
+    "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\.tools\\godot\\Godot_v4.7.1-stable_win64_console.exe",
+    "--path",
+    "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore",
+    "--audio-driver",
+    "Dummy",
+    "--log-file",
+    "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\qa\\r1-close-20261011\\rig\\engine.log",
+    "--headless",
+    "--fixed-fps",
+    "60",
+    "-s",
+    "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\qa\\r1-close-20261011\\rig\\test_horror_direction.gd"
+  ],
+  "exit": 2,
+  "provenance": {
+    "original": "tests/unit/test_horror_direction.gd",
+    "original_sha256": "886ea2f77dfc862819c39c481bdd574edf1d258bdece149996765192b0a5ec95",
+    "executed_sha256": "dbca42aaf48db1b7c7aebac3c541c7a124ab03fbf0afafd3a86e1d728af2eb98",
+    "rewrite": "Only res://artifacts/qa/ prefix",
+    "isolated_prefix": "res://artifacts/qa/r1-close-20261011/rig/output/",
+    "historical_baselines": {
+      "rest": "94af7e8",
+      "heavy": "a8f221f"
+    }
+  }
+}

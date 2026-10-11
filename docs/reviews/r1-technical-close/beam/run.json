@@ -1,0 +1,31 @@
+{
+  "name": "beam",
+  "started_at": "2026-10-11T23:12:52.664936+00:00",
+  "ended_at": "2026-10-11T23:12:54.346527+00:00",
+  "source_commit": "caa10e0be8c306ff9ae781afbc6d9074b20f2a8c",
+  "command": [
+    "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\.tools\\godot\\Godot_v4.7.1-stable_win64_console.exe",
+    "--path",
+    "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore",
+    "--audio-driver",
+    "Dummy",
+    "--log-file",
+    "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\qa\\r1-close-20261011\\beam\\engine.log",
+    "--fixed-fps",
+    "60",
+    "-s",
+    "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\qa\\r1-close-20261011\\beam\\lighthouse_beam_test.gd"
+  ],
+  "exit": 0,
+  "provenance": {
+    "original": "tests/integration/lighthouse_beam_test.gd",
+    "original_sha256": "d5d3b51d46ff3779629763a560c92fb9e880c36ae1803a041ddf67e6606a7241",
+    "executed_sha256": "ea9cbdd06dbf15d915de608144442058a7f0eb7c942e317e145c9250a87aacf0",
+    "rewrite": "Only res://artifacts/qa/ prefix",
+    "isolated_prefix": "res://artifacts/qa/r1-close-20261011/beam/output/",
+    "historical_baselines": {
+      "rest": "94af7e8",
+      "heavy": "a8f221f"
+    }
+  }
+}

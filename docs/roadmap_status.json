@@ -6,12 +6,14 @@
   "state": "REVISE",
   "phase_baseline": "3060f9c80760e6a89598d75085f6d91b3a2bec87",
   "next_phase": "R2",
-  "next_phase_allowed_when": "R1 PASS requires objective verification and explicit human approval of fresh rendered lighthouse references. R2 must start in a later chat.",
+  "next_phase_allowed_when": "R1 technical PASS after scoped precision/validation/performance reconciliation; visuals already approved and frozen. R2 architecture belongs in a later new chat.",
   "blocking_issues": [
-    "R1 technical closure in progress. Broader rig test failed optical residual tolerance, control-variant normal lookup and ritual-bearing assertion; diagnosis pending. Visuals remain accepted/frozen."
+    "Broader rig gate fails: nominal/renderer optical residual 0.00342789967544 m exceeds unchanged 0.003 m threshold. Beam pivot and optical origin coincide in diagnostic; transform precision remains unresolved.",
+    "Independent body_radius_scale=1.05 build has floating-key normal lookup error; production defaults pass. Partial-acquisition ritual-bearing assertion conflicts with accepted awareness blend and remains unreconciled.",
+    "Road p95 9.39 ms passes 60 fps minimum but misses recorded 144 fps stretch target. Other five representative scenes meet both. No target exception or optimization is claimed."
   ],
   "note": "Update this file only when a roadmap phase is explicitly opened, passed, revised or deferred. Do not advance phases implicitly.",
-  "reviewed_branch_head": "c87dcd635ada342e01138eef4cc03fab0d9de827",
+  "reviewed_branch_head": "caa10e0be8c306ff9ae781afbc6d9074b20f2a8c",
   "completed_phases": [
     "R0"
   ],
@@ -24,7 +26,7 @@
     "Historical generators/shaders and uncertain source media are retained. Re-audit export attribution/contents before distribution; the legacy grafting entry point is now fail-closed.",
     "Before R9 expansion, review the current z-based approach signal plus local shaft-depth boost; it is not general distance-to-chasm progression."
   ],
-  "review_report": "docs/R1_DITHER_080_2026_10_11.md",
+  "review_report": "docs/R1_TECHNICAL_CLOSURE_2026_10_11.md",
   "verified_runtime": {
     "version": "4.7.1.stable.official.a13da4feb",
     "engine_hash": "a13da4feb8d8aefc283c3763d33a2f170a18d541",
@@ -39,7 +41,12 @@
     "previous_effective_direct_space_class": "GodotPhysicsDirectSpaceState3D"
   },
   "fresh_checks": [
-    "Admission heads and ancestry verified; closure branch created directly from approved caa10e0. Static validation 8/8; Python 77 tests, two skips. Rest-awareness 29524 assertions and heavy-taper 23830 assertions pass. Broad rig gate fails; original logs preserved. Graphical renderer 24 GPU probes and beam-volume nine cases pass."
+    "Static 8/8; Python 77 run, 75 pass and two skips. Exact 4.7.1/Jolt identity and resource catalog pass.",
+    "Rest-awareness 29524 and heavy-taper 23830 checks pass. Broader 2525-pose rig gate FAIL; diagnostic evidence retained without tolerance changes.",
+    "Graphical renderer 12 frames/24 GPU probes; beam nine cases; normal/finale attention; ordinary-input ritual and cancellation ages 1/10/24/37 all pass.",
+    "Production acquisition/ritual motion: 440 native frames. Sequence samples inspected; no new subjective motion approval claimed.",
+    "Six serial 1440-frame benchmarks at 480x270 internal / 1920x1200 fullscreen: p95 road 9.39, shore 4.53, watch 3.64, chasm 5.12, flood 5.83, aftermath 6.10 ms. All meet 60 fps, road misses 144 fps.",
+    "Fresh accepted visual-baseline record validates; four 0.80 frames/states identical to original approved capture; eight repeats identical. Production source unchanged from caa10e0; 12 user-owned untracked files hash-preserved."
   ],
   "accepted_R0_record": {
     "schema_version": 1,
@@ -105,8 +112,9 @@
     "spatial_localization": "R8",
     "requested": "R1 technical closure only; no artistic adjustments and no R2 implementation.",
     "dither_080": "USER APPROVED/FROZEN after gameplay review: yes looks good",
-    "decision_ref": "docs/R1_VISUAL_ACCEPTANCE_2026_10_11.md"
+    "decision_ref": "docs/R1_VISUAL_ACCEPTANCE_2026_10_11.md",
+    "accepted_baseline": "docs/visual_baselines/r1-heavy-080-approved-20261011/record.json"
   },
-  "disposition": "R1 technical verification in progress; no PASS or canonical promotion yet.",
+  "disposition": "R1 REVISE. Approved geometry/dither frozen, motion provisional. Closure diagnostics only; canonical remains 6cd7be2. R2 NOT OPEN.",
   "implementation_commit": "c87dcd635ada342e01138eef4cc03fab0d9de827"
 }

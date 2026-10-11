@@ -1,6 +1,13 @@
 # Visual baseline records — v1
 
-At reset anchor `8ff2b10497bc56b90a4d3307a9ee37ac0ec36e95`, **no complete R1 visual
+Current scoped acceptance (2026-10-11):
+[`r1-heavy-080-approved-20261011/record.json`](r1-heavy-080-approved-20261011/record.json).
+The heavy taper and 0.80 dithering are approved and frozen. Motion is only
+provisionally accepted; R1 technical closure remains REVISE. This new record uses
+a fresh timestamped capture with states/pixels identical to the approved packet;
+it does not rewrite historical manifests or claim retrospective metadata.
+
+Historical context: at reset anchor `8ff2b10497bc56b90a4d3307a9ee37ac0ec36e95`, **no complete R1 visual
 baseline is accepted**. The fifth candidate awaits the user; E16 is an upper
 artistic bracket, not an accepted implementation (`../roadmap_status.json`).
 This directory intentionally contains no invented acceptance or fabricated frames.

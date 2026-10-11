@@ -1,0 +1,22 @@
+{
+  "01-coastal-road": {
+    "same_state": true,
+    "identical_decoded_pixels": true,
+    "sha256": "a49e9f5bc166547d099ec87429f8f60e001ba4dfa2471986c71b37c39ef95aa0"
+  },
+  "02-dark-gallery": {
+    "same_state": true,
+    "identical_decoded_pixels": true,
+    "sha256": "222cb107d57ef0d47afd58269fd5dabaf3518e9503a5af0335a114beb7eaff33"
+  },
+  "03-red-chamber": {
+    "same_state": true,
+    "identical_decoded_pixels": true,
+    "sha256": "51164d91523ad9ee33bf6aaa7f25e14f7f10df30e9aab0869565c79639f8b9dc"
+  },
+  "04-lighthouse-acquisition": {
+    "same_state": true,
+    "identical_decoded_pixels": true,
+    "sha256": "fd4296e6f8eb567a15f4704c0cf2d25cd9f8a52205cefc6165c702c2eaebddbb"
+  }
+}

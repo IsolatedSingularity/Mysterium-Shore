@@ -1,0 +1,31 @@
+{
+  "name": "render",
+  "started_at": "2026-10-11T23:12:21.620682+00:00",
+  "ended_at": "2026-10-11T23:12:52.557708+00:00",
+  "source_commit": "caa10e0be8c306ff9ae781afbc6d9074b20f2a8c",
+  "command": [
+    "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\.tools\\godot\\Godot_v4.7.1-stable_win64_console.exe",
+    "--path",
+    "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore",
+    "--audio-driver",
+    "Dummy",
+    "--log-file",
+    "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\qa\\r1-close-20261011\\render\\engine.log",
+    "--fixed-fps",
+    "60",
+    "-s",
+    "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\qa\\r1-close-20261011\\render\\lighthouse_r1_render_test.gd"
+  ],
+  "exit": 0,
+  "provenance": {
+    "original": "tests/integration/lighthouse_r1_render_test.gd",
+    "original_sha256": "d11afded658f7a69d7c5269a6f68db338713e9734bf9bc93395dc8c284d31030",
+    "executed_sha256": "d14d2919b14b942a0861afb61bac568677f7cc9d3b81fc18c5c7fc28de715e64",
+    "rewrite": "Only res://artifacts/qa/ prefix",
+    "isolated_prefix": "res://artifacts/qa/r1-close-20261011/render/output/",
+    "historical_baselines": {
+      "rest": "94af7e8",
+      "heavy": "a8f221f"
+    }
+  }
+}

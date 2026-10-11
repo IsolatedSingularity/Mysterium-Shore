@@ -1,0 +1,8 @@
+{
+  "cpu": "AMD Ryzen AI 7 350 w/ Radeon 860M              ",
+  "gpu": {
+    "Name": "AMD Radeon(TM) 860M Graphics",
+    "DriverVersion": "32.0.22032.3003"
+  },
+  "memory_bytes": 33413779456
+}
