@@ -41,7 +41,11 @@ These implementation details are not acceptance of future R1/R2/R6 targets.
   The latest placement change is lateral oceanward, retaining recovered road-axis Z.
   Eight broad rigid drums continue into a full-width masonry crown seat with no
   independent neck nod. Crown proportions are reduced locally; organic surface
-  noise and the moving sine veil are removed. The crown and beam track the live eye.
+  noise and the moving sine veil are removed. Seventh-pass A candidate
+  `c21f56d` starts upright with a fixed neutral crown and beam, acquiring live-eye
+  attention through the existing chasm envelope. Fully acquired and finale poses
+  are preserved. Persistent-red aftermath retains the previous attentive behavior.
+  See `docs/R1_SEVENTH_PASS_A_2026_10_11.md`; visual approval remains pending.
 - A distributed bow and translation of the entire connected structure bring the
   crown overhead, then partly below the chasm rim at climax as explicitly requested.
   Lower offshore masonry descends below sea level; the main shaft remains outside

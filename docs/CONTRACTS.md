@@ -47,9 +47,10 @@ The lighthouse is accepted by rendered behavior, not by nominal kilometre values
 - Lantern/crown geometry remains rigid across all watch and ritual states. Local dimensions do not shrink, squash or shear.
 - Height, body thickness, lantern size, distance and apparent scale are independent controls.
 - The lantern room itself articulates as the “head”.
-- Gross body and crown orientation respond to meaningful live island-local target bearing/elevation, including at full finale pressure. Exact optical aim alone is insufficient.
+- A fresh session begins upright with fixed neutral crown/beam orientation. Existing chasm acquisition smoothly develops the observing gesture; dormant eye motion must not drive the pose.
+- Once acquired, gross body and crown orientation respond to meaningful live island-local target bearing/elevation, including at full finale pressure. Exact optical aim alone is insufficient.
 - Gross pose is independent of apparent magnification and render compression. Any authored attention space has explicit coordinate ownership.
-- The crown seat continues the upper spine without a skinny or independently bending neck; the rigid crown tracks the live camera without shear.
+- The crown seat continues the upper spine without a skinny or independently bending neck; after acquisition the rigid crown tracks the live camera without shear. Reset restores dormancy in a fresh session while completed-ritual persistent-red aftermath remains distinct.
 - An explicit optical `WatchOrigin`/equivalent is the aiming source for the beam.
 - CPU attachment and GPU deformation/articulation agree.
 - No tested watch/finale state produces tower self-intersection, accidental shaft clipping or culling disappearance.

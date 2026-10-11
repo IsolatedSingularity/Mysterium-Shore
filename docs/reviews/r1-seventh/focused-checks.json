@@ -1,0 +1,10 @@
+{
+  "checks": 3203,
+  "failed": false,
+  "max_attachment_error_metres": 0.00195407844148576,
+  "max_beam_step_degrees_per_15fps_sample": 2.24528189599936,
+  "max_head_step_degrees_per_15fps_sample": 1.90677898501439,
+  "max_optical_step_render_metres": 234.600448608398,
+  "max_preserved_optical_difference_metres": 0.00129477365408093,
+  "minimum_acquired_beam_dot": 0.999999940395355
+}
