@@ -85,7 +85,7 @@ func build() -> void:
 	stone.set_shader_parameter("paint_bands", true)
 	var iron := _material(Color("0c1518"), 0.0)
 	var lamp := _material(Color("d8cda6"), 0.65)
-	_segment(_rig, "LowerMasonry", 0, foundation_height, foundation_radius, _body_radius(0), stone, 1, Vector2.ZERO, false, 1, 1)
+	_segment(_rig, "LowerMasonry", 0, foundation_height, foundation_radius, _body_radius(0), stone, 1, Vector2.ZERO, false, 1, 1, 0.0, _foundation_profile())
 	for i in SPINE_SECTIONS:
 		var joint := _joint(_rig, "SpineJoint%d" % i)
 		var r0 := _body_radius(i)
@@ -132,6 +132,36 @@ func _body_radius(index: int) -> float:
 	if index<3:return lower_body_radii[index]*body_radius_scale
 	return lerpf(upper_body_radii.x,upper_body_radii.y,float(index-3)/(SPINE_SECTIONS-3))*body_radius_scale
 
+# Only the top of the foundation changes. Preserve both structural radii and
+# the original lower wall; meet the first rigid drum with its own radial slope.
+# A short straight finish also matches the tessellated edge at the actual joint.
+func _foundation_radius_at(height: float) -> float:
+	var joint_radius := _body_radius(0)
+	var lower_slope := (joint_radius-foundation_radius)/foundation_height
+	var upper_slope := (_body_radius(1)-joint_radius)/spine_length
+	var width := minf(12000.0,foundation_height*0.5)
+	var finish_length := minf(500.0,width*0.05)
+	var start := foundation_height-width
+	var finish := foundation_height-finish_length
+	if height<=start: return foundation_radius+lower_slope*height
+	if height>=finish: return joint_radius+upper_slope*(height-foundation_height)
+	var length := finish-start
+	var t := (height-start)/length
+	var r0 := foundation_radius+lower_slope*start
+	var r1 := joint_radius-upper_slope*finish_length
+	# Cubic Hermite: endpoint radii and derivatives are explicit, in nominal units.
+	return (2*t*t*t-3*t*t+1)*r0+(t*t*t-2*t*t+t)*length*lower_slope+(-2*t*t*t+3*t*t)*r1+(t*t*t-t*t)*length*upper_slope
+
+func _foundation_profile() -> PackedVector2Array:
+	var width := minf(12000.0,foundation_height*0.5)
+	var finish_length := minf(500.0,width*0.05)
+	var profile := PackedVector2Array([Vector2(0,foundation_radius)])
+	for i in 33:
+		var height := lerpf(foundation_height-width,foundation_height-finish_length,float(i)/32.0)
+		profile.append(Vector2(height,_foundation_radius_at(height)))
+	profile.append(Vector2(foundation_height,_body_radius(0)))
+	return profile
+
 func _joint(parent: Node3D, label: String) -> Node3D:
 	var joint := Node3D.new()
 	joint.name = label
@@ -177,23 +207,28 @@ func _material(color: Color, emission: float) -> ShaderMaterial:
 	_monolith_materials.append(material)
 	return material
 
-func _segment(parent: Node3D, label: String, start: float, finish: float, r0: float, r1: float, material: Material, rings: int, radial_offset := Vector2.ZERO, capped := true, radius_scale := RADIUS_SCALE, axial_scale := TOWER_HEIGHT, paint_offset := 0.0) -> void:
+func _segment(parent: Node3D, label: String, start: float, finish: float, r0: float, r1: float, material: Material, rings: int, radial_offset := Vector2.ZERO, capped := true, radius_scale := RADIUS_SCALE, axial_scale := TOWER_HEIGHT, paint_offset := 0.0, profile := PackedVector2Array()) -> void:
 	r0 *= radius_scale
 	r1 *= radius_scale
 	radial_offset *= radius_scale
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var sides := 32 if radial_offset == Vector2.ZERO else 6
+	if not profile.is_empty(): rings=profile.size()-1
 	for ring in rings:
 		var t0 := float(ring) / rings
 		var t1 := float(ring + 1) / rings
+		var bottom_height := lerpf(start,finish,t0)*axial_scale if profile.is_empty() else profile[ring].x*axial_scale
+		var bottom_radius := lerpf(r0,r1,t0) if profile.is_empty() else profile[ring].y*radius_scale
+		var top_height := lerpf(start,finish,t1)*axial_scale if profile.is_empty() else profile[ring+1].x*axial_scale
+		var top_radius := lerpf(r0,r1,t1) if profile.is_empty() else profile[ring+1].y*radius_scale
 		for side in sides:
 			var a0 := TAU * float(side) / sides
 			var a1 := TAU * float(side + 1) / sides
-			var a := Vector3(cos(a0) * lerpf(r0, r1, t0) + radial_offset.x, lerpf(start, finish, t0) * axial_scale, sin(a0) * lerpf(r0, r1, t0) + radial_offset.y)
-			var b := Vector3(cos(a1) * lerpf(r0, r1, t0) + radial_offset.x, a.y, sin(a1) * lerpf(r0, r1, t0) + radial_offset.y)
-			var c := Vector3(cos(a0) * lerpf(r0, r1, t1) + radial_offset.x, lerpf(start, finish, t1) * axial_scale, sin(a0) * lerpf(r0, r1, t1) + radial_offset.y)
-			var d := Vector3(cos(a1) * lerpf(r0, r1, t1) + radial_offset.x, c.y, sin(a1) * lerpf(r0, r1, t1) + radial_offset.y)
+			var a := Vector3(cos(a0) * bottom_radius + radial_offset.x, bottom_height, sin(a0) * bottom_radius + radial_offset.y)
+			var b := Vector3(cos(a1) * bottom_radius + radial_offset.x, a.y, sin(a1) * bottom_radius + radial_offset.y)
+			var c := Vector3(cos(a0) * top_radius + radial_offset.x, top_height, sin(a0) * top_radius + radial_offset.y)
+			var d := Vector3(cos(a1) * top_radius + radial_offset.x, c.y, sin(a1) * top_radius + radial_offset.y)
 			_paint_triangle(st, a, c, b, paint_offset)
 			_paint_triangle(st, b, c, d, paint_offset)
 			if ring == 0 and capped:
