@@ -8,11 +8,11 @@
   "next_phase": "R2",
   "next_phase_allowed_when": "R1 PASS requires objective verification and explicit human approval of fresh rendered lighthouse references. R2 must start in a later chat.",
   "blocking_issues": [
-    "Seventh-pass A upright rest/progressive awareness and user-requested gallery-seat clearance correction await explicit visual approval before deeper QA.",
-    "Deferred R1: slightly rightward spawn composition and possibly excessive final crown intrusion. Not repaired or accepted by this pass."
+    "Local lower-taper candidate awaits user visual decision before the remaining R1 technical gate.",
+    "Stationary approach behavior is a separate later targeted check; sinking speed and player-motion-dependent approach are preserved."
   ],
   "note": "Update this file only when a roadmap phase is explicitly opened, passed, revised or deferred. Do not advance phases implicitly.",
-  "reviewed_branch_head": "69a1df490f01ca5e653cc8a7f1c80859236b471c",
+  "reviewed_branch_head": "a91a26fb61297a69d20ea8e27d1635f2add70bfd",
   "completed_phases": [
     "R0"
   ],
@@ -24,7 +24,7 @@
     "Historical generators/shaders and uncertain source media are retained. Re-audit export attribution/contents before distribution; the legacy grafting entry point is now fail-closed.",
     "Before R9 expansion, review the current z-based approach signal plus local shaft-depth boost; it is not general distance-to-chasm progression."
   ],
-  "review_report": "docs/R1_SEVENTH_PASS_A_2026_10_11.md",
+  "review_report": "docs/R1_LOWER_TAPER_2026_10_11.md",
   "verified_runtime": {
     "version": "4.7.1.stable.official.a13da4feb",
     "engine_hash": "a13da4feb8d8aefc283c3763d33a2f170a18d541",
@@ -39,7 +39,7 @@
     "previous_effective_direct_space_class": "GodotPhysicsDirectSpaceState3D"
   },
   "fresh_checks": [
-    "Final seventh-pass A candidate: parse/import gate and focused 121-onset/16-acquired-pose rig, gaze, seat-plane, baseline crown trajectory, reset and aftermath checks pass (29524 assertions). Seven progression samples pass. Two Compatibility/Jolt sessions, initial then one user-requested correction, each captured seven paired views plus 121 paired motion samples. Final repeated rim captures differ by zero pixels. Broad QA deferred."
+    "Lower-taper import/parser and focused profile/mesh/9-pose preservation gate pass (22567 checks); 35 other meshes exactly unchanged. Two short Compatibility/Jolt sessions: diagnostic then single candidate. Five matched gameplay pairs, identical repeated rest, zero-pixel socket diagnostic, actual reset/aftermath checks pass. No exhaustive QA or performance sweep."
   ],
   "accepted_R0_record": {
     "schema_version": 1,
@@ -88,18 +88,20 @@
       "Retired legacy packager exits 2 with RETIRED and performs no packaging."
     ]
   },
-  "revision_baseline": "94af7e8e3b499b414bb8db82c617b4536ec7fa9c",
+  "revision_baseline": "3a32d5d4a1dfa67833359b7745f6a6664ac335ec",
   "human_review": {
-    "checkpoint": "d8494cd3e3442bd7b161081043ef5ab5eba7245f",
+    "checkpoint": "3a32d5d4a1dfa67833359b7745f6a6664ac335ec",
     "approved": false,
-    "date": "2026-10-01",
+    "date": "2026-10-11",
+    "scope": "Partial directional acceptance; lower taper correction pending, not R1 PASS.",
     "direction_retained": [
-      "Sixth-pass colossal/megalophobic mass family and current general scale relationship",
-      "Broad masonry silhouette, rigid proportionate crown, no skinny neck, and no vein-like procedural deformation",
-      "Sinking/lowering/closing-in is the hero approach behavior; live crown/beam attention and current ritual timing/ownership remain preserved"
+      "Colossal mass and existing apparent scale",
+      "Upright dormant state and progressive awareness",
+      "Rigid crown and seat clearance",
+      "Sinking/closing-in and current player-motion-dependent approach"
     ],
-    "requested": "R1 seventh pass: begin substantially straighter through both distributed spine and crown-seat region; stage straight rest -> progressive bend -> sinking/lowering -> close climax; preserve crown proportions while preventing gallery/corbel self-clipping into the seat/chin region; modestly reduce final crown intrusion into the chasm if cleanly separable; shift the lighthouse somewhat farther right from the actual spawn gameplay camera by lateral placement only. Do not change distance, apparent scale, mass, materials, VFX, flood, environment, or ritual ownership."
+    "requested": "Smooth only the confirmed lower-body taper junction, preserving structural endpoints, all pose/timing, cameras, materials and gameplay. Stop for visual review."
   },
-  "implementation_commit": "69a1df490f01ca5e653cc8a7f1c80859236b471c",
-  "disposition": "R1 CANDIDATE - AWAITING USER VISUAL REVIEW"
+  "implementation_commit": "a91a26fb61297a69d20ea8e27d1635f2add70bfd",
+  "disposition": "R1 TAPER CANDIDATE — AWAITING USER VISUAL REVIEW"
 }

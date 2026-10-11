@@ -46,7 +46,10 @@ These implementation details are not acceptance of future R1/R2/R6 targets.
   attention through the existing chasm envelope. The user's additional seat repair
   keeps masonry below the gallery; crown trajectory, rigid proportions and body
   articulation are preserved. Persistent-red aftermath retains attentive behavior.
-  See `docs/R1_SEVENTH_PASS_A_2026_10_11.md`; visual approval remains pending.
+  The user accepts these directions at reviewed `3a32d5d`; R1 is not yet PASS.
+  The successor `codex/r1-lower-taper` changes only the upper foundation radius
+  profile to meet the first spine tangentially, retaining endpoints and all motion.
+  See `docs/R1_LOWER_TAPER_2026_10_11.md`; taper visual approval remains pending.
 - A distributed bow and translation of the entire connected structure bring the
   crown overhead, then partly below the chasm rim at climax as explicitly requested.
   Lower offshore masonry descends below sea level; the main shaft remains outside
@@ -168,7 +171,7 @@ Second refinement: `dive_relic_test.gd` covers real jump/dive/rise/E pickup,
 response-once and reset. `second_visual_test.gd` renders 14 views; see
 `docs/SECOND_REFINEMENT_QA_2026_09_29.md` for this patch, references and evidence.
 
-Earlier polish: `docs/POLISH_QA_2026_09_29.md`. F8 toggles 270p/360p; 2× MSAA
+Earlier polish: `docs/POLISH_QA_2026_09_29.md`. F8 toggles 270p/360p; 2Ã— MSAA
 supports foliage coverage. The icon shortcut targets the BAT. New mono motifs
 have an offline generator and provenance under `assets/audio/maritime/polish/`.
 `polish_contracts_test.gd` checks six real surface contacts, exposure rain and F8;

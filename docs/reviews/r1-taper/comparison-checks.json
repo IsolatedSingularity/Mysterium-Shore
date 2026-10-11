@@ -1,0 +1,45 @@
+{
+  "01-coast": {
+    "changed_pixels": 1415,
+    "difference_bbox": [
+      101,
+      0,
+      373,
+      135
+    ],
+    "matched_state": true
+  },
+  "02-coast-junction": {
+    "changed_pixels": 1991,
+    "difference_bbox": [
+      67,
+      69,
+      409,
+      270
+    ],
+    "matched_state": true
+  },
+  "03-road90-acquiring": {
+    "changed_pixels": 1857,
+    "difference_bbox": [
+      93,
+      106,
+      406,
+      270
+    ],
+    "matched_state": true
+  },
+  "04-road100-acquiring": {
+    "changed_pixels": 0,
+    "difference_bbox": null,
+    "matched_state": true
+  },
+  "03-rim": {
+    "changed_pixels": 0,
+    "difference_bbox": null,
+    "matched_state": true
+  },
+  "repeated_rest_identical": true,
+  "baseline_socket_ablation_identical": true,
+  "baseline_probe_repeat_identical": true
+}
