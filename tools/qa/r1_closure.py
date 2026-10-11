@@ -26,6 +26,8 @@ def run(name, script, graphical=False, args=(), performance=False):
         command += ['--headless']
     if not performance:
         command += ['--fixed-fps', '60']
+    else:
+        command += ['--fullscreen', '--resolution', '1920x1080']
     provenance = {}
     if script:
         original = (ROOT / script).read_bytes()

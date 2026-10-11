@@ -90,8 +90,8 @@
   },
   "revision_baseline": "caa10e0be8c306ff9ae781afbc6d9074b20f2a8c",
   "human_review": {
-    "checkpoint": "6cd7be2819d70d71cb41b259d3d5b328e9b539ab",
-    "approved": false,
+    "checkpoint": "caa10e0be8c306ff9ae781afbc6d9074b20f2a8c",
+    "approved": true,
     "date": "2026-10-11",
     "scope": "Heavy-taper geometry and 0.80 dithering accepted/frozen; motion provisionally accepted; technical closure remains separate.",
     "geometry_implementation": "97faddff5647f350398aff870b5f3d4be9647a22",
