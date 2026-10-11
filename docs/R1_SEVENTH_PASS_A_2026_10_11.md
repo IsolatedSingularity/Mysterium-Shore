@@ -146,3 +146,21 @@ canonical branch stays at `94af7e8`; R1 is not PASS and R2 remains unauthorized.
 
 Implementation references: Godot 4.7 [Basis rotation interpolation](https://docs.godotengine.org/en/4.7/classes/class_basis.html#class-basis-method-slerp)
 and [shader TIME/time-scale behavior](https://docs.godotengine.org/en/4.7/tutorials/shaders/shader_reference/spatial_shader.html#global-built-ins).
+
+## Local launcher handoff, 2026-10-11
+
+The review worktree now lives at
+`C:\Users\hunkb\OneDrive\Documents\Embryo\Shore-R1-Review`.
+Run `Launch_Mysterium_Shore.bat` from that folder, or paste its quoted absolute
+path into Win+R. The original `Shore` checkout remains the canonical baseline.
+
+The launcher now accepts both the versioned executable name and the portable
+`Godot.exe` name in `.tools\godot`, retaining the existing 4.7.1 stable version
+check. The review contained the portable name, which the old launcher missed.
+4.7.1 identifies the engine, not the lighthouse candidate revision.
+
+Verified the actual batch file through `cmd.exe` from an unrelated working
+folder, using `--audio-driver Dummy -- --smoke-test`: graphical Compatibility
+renderer on Radeon 860M, `SMOKE_PASS player=grounded systems=5 resource_cache=65`,
+exit 0. Runtime log: `.godot/launch.log`. This launcher-only repair does not change
+the reviewed game code or establish visual acceptance.

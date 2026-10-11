@@ -5,6 +5,8 @@ rem Launch the project with the bundled GUI Godot editor/runtime when present.
 set "PROJECT_ROOT=%~dp0"
 set "PROJECT_ROOT=%PROJECT_ROOT:~0,-1%"
 set "BUNDLED_GODOT=%PROJECT_ROOT%\.tools\godot\Godot_v4.7.1-stable_win64.exe"
+rem Review worktrees may carry the same verified runtime under its portable name.
+if not exist "%BUNDLED_GODOT%" set "BUNDLED_GODOT=%PROJECT_ROOT%\.tools\godot\Godot.exe"
 set "LAUNCH_LOG=%PROJECT_ROOT%\.godot\launch.log"
 
 cd /d "%PROJECT_ROOT%"
@@ -18,7 +20,8 @@ if not errorlevel 1 goto launch_system
 
 echo.
 echo Could not find Godot 4.7.1.
-echo Expected bundled runtime: %BUNDLED_GODOT%
+echo Expected bundled runtime in "%PROJECT_ROOT%\.tools\godot":
+echo   Godot_v4.7.1-stable_win64.exe or Godot.exe
 echo Install Godot 4.7.1 or restore the bundled .tools\godot folder, then run this file again.
 pause
 exit /b 1
