@@ -1,6 +1,7 @@
 extends SceneTree
 ## One frozen scene; only the postprocess shader's Bayer amplitude differs.
-const OUT := "res://artifacts/qa/r1-dither/"
+const ROOT := "res://artifacts/qa/r1-dither/"
+var OUT := ROOT+"candidate02/"
 var game: Node3D
 var eye: Camera3D
 var tower: ShoreLighthouse
@@ -10,7 +11,10 @@ func _initialize() -> void: call_deferred("run")
 
 func run() -> void:
 	if DisplayServer.get_name()=="headless": quit(2); return
-	if FileAccess.file_exists(OUT+"manifest.json"): push_error("Refusing evidence overwrite"); quit(2); return
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--run="): OUT=ROOT+arg.trim_prefix("--run=")+"/"
+	if DirAccess.dir_exists_absolute(OUT): push_error("Refusing evidence overwrite"); quit(2); return
+	DirAccess.make_dir_recursive_absolute(OUT)
 	seed(711)
 	game=(load("res://scenes/main.tscn") as PackedScene).instantiate(); root.add_child(game)
 	game._qa_daylight=0.12
@@ -24,7 +28,7 @@ func run() -> void:
 	Engine.time_scale=0.0
 	game.process_mode=Node.PROCESS_MODE_DISABLED
 	var current: Shader=game._post_material.shader
-	var before:=Shader.new(); before.code=FileAccess.get_file_as_string(OUT+"before.gdshader").replace("\r\n","\n")
+	var before:=Shader.new(); before.code=FileAccess.get_file_as_string(ROOT+"before.gdshader").replace("\r\n","\n")
 	if current.code.replace("\r\n","\n")!=before.code.replace("threshold*0.42","threshold*0.46"):
 		push_error("Shader differs beyond admitted amplitude"); Engine.time_scale=1.0; await game._quit_cleanly(2); return
 	var world:=game.get_node("ShoreWorld")
@@ -46,6 +50,8 @@ func run() -> void:
 		tower.update_abyss_watch(view[3],eye.global_position); tower._process(0)
 		game._process(0); game.get_node("WeatherDirector")._process(0)
 		game.get_node("ShoreWorld/Abyss/DescentRoute/RedTidalBasin")._physics_process(0)
+		# Allow deferred renderer updates after relocating the frozen camera.
+		for i in 30: await process_frame
 		var reference: Dictionary={}
 		# Interleaved repeats expose unfrozen simulation, shader TIME or draw history.
 		for variant in ["before","after","before-repeat","after-repeat"]:
@@ -61,7 +67,7 @@ func run() -> void:
 			records.append({"view":view[0],"variant":variant,"file":file,"state":state})
 		print("DITHER_PAIR ",view[0])
 	game._post_material.shader=current
-	var manifest:={"engine":Engine.get_version_info(),"renderer":RenderingServer.get_current_rendering_method(),"driver":RenderingServer.get_current_rendering_driver_name(),"gpu":RenderingServer.get_video_adapter_name(),"physics":game.get_world_3d().direct_space_state.get_class(),"seed":711,"warmup_frames":30,"clock_policy":"fixed-fps warmup, then Engine.time_scale=0 and disabled simulation; paired interleaved repeats","daylight_override":0.12,"amplitude_before":0.42,"amplitude_after":0.46,"viewport":[480,270],"human_approved":false,"matched_state":not failed,"frames":records}
+	var manifest:={"engine":Engine.get_version_info(),"renderer":RenderingServer.get_current_rendering_method(),"driver":RenderingServer.get_current_rendering_driver_name(),"gpu":RenderingServer.get_video_adapter_name(),"physics":game.get_world_3d().direct_space_state.get_class(),"seed":711,"warmup_frames":30,"view_settle_frames":30,"clock_policy":"fixed-fps warmup, then Engine.time_scale=0 and disabled simulation; paired interleaved repeats","daylight_override":0.12,"amplitude_before":0.42,"amplitude_after":0.46,"viewport":[480,270],"human_approved":false,"matched_state":not failed,"frames":records}
 	var f:=FileAccess.open(OUT+"manifest.json",FileAccess.WRITE); f.store_string(JSON.stringify(manifest,"  ")); f.close()
 	print("DITHER_CAPTURE_", "FAIL" if failed else "PASS")
 	Engine.time_scale=1.0
