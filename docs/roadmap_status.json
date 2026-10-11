@@ -12,7 +12,7 @@
     "Remaining R1 technical gate is not completed by this bounded presentation pass; beam attachment/aim correctness remains required. R1 NOT PASS; R2 NOT OPEN."
   ],
   "note": "Update this file only when a roadmap phase is explicitly opened, passed, revised or deferred. Do not advance phases implicitly.",
-  "reviewed_branch_head": "7ac7cb5cbd1ad8205541adb930c8584fb974777b",
+  "reviewed_branch_head": "c87dcd635ada342e01138eef4cc03fab0d9de827",
   "completed_phases": [
     "R0"
   ],
@@ -40,7 +40,11 @@
     "previous_effective_direct_space_class": "GodotPhysicsDirectSpaceState3D"
   },
   "fresh_checks": [
-    "Local/remote canonical 6cd7be2 and prior candidate 7ac7cb5 verified; no tracked starting changes and only one Shore worktree. New candidate branch begins at 7ac7cb5; canonical unchanged. Parser, runtime baseline and headless smoke passed. Capture pending."
+    "Local/remote canonical 6cd7be2 and prior candidate 7ac7cb5 verified; new codex/r1-dither-080 starts directly at 7ac7cb5 in the only Shore worktree. Original user files unchanged; canonical not advanced.",
+    "Focused parser, exact Godot 4.7.1/Jolt runtime and headless scene smoke passed. 347-file production boundary verifies only threshold amplitude 0.65 to 0.80 changed.",
+    "One actual Compatibility/OpenGL3/Jolt capture: four matched views and eight pixel-identical interleaved repeats. Fresh 0.65 baseline state and pixels exactly match the previous packet. Seed, camera recipes, uniforms and 30-frame settling unchanged.",
+    "Three-second/45-frame walking sample passed with 11.955 m displacement. Native comparisons, crops and all motion frames inspected as sequences; real-time shimmer/crawling acceptance remains user review. Only 0.80 attempted; no strength correction.",
+    "git diff --check passed; only existing restricted shader-cache and Pillow deprecation warnings. No import rerun, broad QA, R1 technical closure or R2 work."
   ],
   "accepted_R0_record": {
     "schema_version": 1,
@@ -107,5 +111,6 @@
     "requested": "One restrained amplitude-only refinement 0.65 to 0.80 in Shore, matched views and short motion sample; stop for user review.",
     "dither_080": "PROPOSED: awaiting user visual review"
   },
-  "disposition": "REVISE current phase: 0.80 PROPOSED; STOP at USER VISUAL REVIEW. R1 NOT PASS; R2 NOT OPEN."
+  "disposition": "REVISE current phase: 0.80 PROPOSED; STOP at USER VISUAL REVIEW. R1 NOT PASS; R2 NOT OPEN.",
+  "implementation_commit": "c87dcd635ada342e01138eef4cc03fab0d9de827"
 }

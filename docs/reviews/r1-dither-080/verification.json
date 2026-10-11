@@ -1,0 +1,43 @@
+{
+  "baseline": "7ac7cb5cbd1ad8205541adb930c8584fb974777b",
+  "capture_commit": "c87dcd635ada342e01138eef4cc03fab0d9de827",
+  "branch": "codex/r1-dither-080",
+  "amplitudes": [
+    0.65,
+    0.8
+  ],
+  "candidate_strength_attempts": [
+    0.8
+  ],
+  "correction": false,
+  "raw_directory": "artifacts/qa/r1-dither/root-080-20261011",
+  "matched_views": 4,
+  "identical_repeat_checks": 8,
+  "prior_065_state_and_pixel_identical_views": 4,
+  "motion_seconds": 3,
+  "motion_frames": 45,
+  "motion_displacement_metres": 11.9550552368164,
+  "visual_inspection": "Four native pairs and nearest-neighbor crops; all 45 motion frames inspected in order on native-scale contact sheets. Not real-time playback certification.",
+  "checks": [
+    "Focused Godot check-only parser PASS",
+    "Exact Godot 4.7.1 / configured and actual Jolt runtime PASS",
+    "Headless scene smoke PASS",
+    "Actual OpenGL3 Compatibility rendering and both shaders PASS",
+    "Matched camera, state, clocks and uniforms PASS",
+    "Eight exact interleaved repeats PASS",
+    "Prior 0.65 packet continuity PASS",
+    "347-file production boundary and exact shader replacement PASS",
+    "Original 12 user-file hashes PASS",
+    "git diff --check PASS"
+  ],
+  "warnings": [
+    "Existing restricted user:// shader-cache warning",
+    "Existing Pillow getdata deprecation warning"
+  ],
+  "limitations": [
+    "No R1 technical closure, broad QA, import rerun, audio or performance tests",
+    "Temporal shimmer/crawling and final artistic acceptance require user playback/gameplay review"
+  ],
+  "human_approved": false,
+  "canonical_unchanged": "6cd7be2819d70d71cb41b259d3d5b328e9b539ab"
+}
