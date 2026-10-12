@@ -82,17 +82,18 @@
     "comparison-1.png": "e5feecf3775e03a5555336c66f7a5185e7b0a1696d58198db63fa5dfc9ba8bb6",
     "comparison-2.png": "487df7cec623263b54ca6622678357ceafd325e4ff996009f15d6ea6a783847d",
     "descent-return.mp4": "27a58e5c7040bb8e3b0e8dfdb013a0b3043cabb1575fff2061745bd40ec88b3d",
-    "import.log": "4a397ad49c566a05e88a229bea747004907400e6f2367a980d2512fb29bfdaa7",
-    "motion-manifest.json": "a4b59565f3842852e7e5720d695a369063fa9afd228bc2c4a73b409bb92f39f9",
-    "motion.log": "f7ef88e5a24dc0bddf7dca8489422b37ccde6cfc9bf32673a0ecff7c2ac63882",
-    "safety.log": "ddde1f192c6d6d924a422dbd0df8df8614793831c461684ba5ae7c888882496c",
-    "static.log": "b0944a9ba9226489bb4f47f95d7a785e60517a1c8f4882b41be19a3a74c11483",
-    "stills.log": "f7ef88e5a24dc0bddf7dca8489422b37ccde6cfc9bf32673a0ecff7c2ac63882"
+    "import.log": "5fb5d4a42e3cfa487502ff777e904964db14040d3ccf409829d422b68e583297",
+    "motion-manifest.json": "b5d164d4901bf9acb5046bb334f3916ececfaa5bb3765ffdc7f7086d5a302e16",
+    "motion.log": "03b12b22c27663dfaa2f74381f667215dd642f7b45e021090345d5a312266f22",
+    "safety.log": "b87f6a02f78372a875a5c4add5ecb67fc1df0bfa67fa0875c8674083060e8938",
+    "static.log": "f67167dac4474cb13d364c9d7abaf093c80a95c05ae72539055007cd346a9fd5",
+    "stills.log": "03b12b22c27663dfaa2f74381f667215dd642f7b45e021090345d5a312266f22"
   },
   "source_sha256": {
-    "src/world/descent_route.gd": "b0406116fe2f1f3d657531c53508d906f3d3806d1d584677cd5313960a51732b",
+    "src/world/descent_route.gd": "e20b363778815a72f3260ccc8ea9688b2a35d58baca15040c00e407a12202a57",
     "tests/integration/r3_gallery_preview.gd": "492229c7bac5ede24bb567c9ee68617588e53afc03db409768ee56d8eb56a631",
     "tests/integration/r3_gallery_safety.gd": "d5c7ea2916e27393e8489a12ce3c412143eb7a311579b427855e32142f9bf9fa",
     "tools/qa/package_r3_review.py": "047a1517e544ea951b8e2f54b1f1a653c4852adad7365a0568e4ade3024e7673"
-  }
+  },
+  "hash_policy": "PNG/MP4: exact bytes. Text and source: CRLF normalized to LF before SHA256, stable across Git autocrlf checkouts."
 }
