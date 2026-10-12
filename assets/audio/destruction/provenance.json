@@ -1,0 +1,107 @@
+{
+  "retrieved": "2026-10-12",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "format_note": "Public HQ MP3 previews, not original lossless recordings.",
+  "subjective_audition": "Unavailable to agent. User listening required.",
+  "sources": [
+    {
+      "id": "347149",
+      "author": "Mediaman57",
+      "title": "Stone,Block,Drag,Wood,Grind.wav",
+      "page": "https://freesound.org/people/Mediaman57/sounds/347149/",
+      "preview": "https://cdn.freesound.org/previews/347/347149_5501146-hq.mp3",
+      "sha256": "d821352f154544053361712e64005248b12efd529caff51c7d7083fd42262e3c"
+    },
+    {
+      "id": "389303",
+      "author": "AlanCat",
+      "title": "rockfall2a.wav",
+      "page": "https://freesound.org/people/AlanCat/sounds/389303/",
+      "preview": "https://cdn.freesound.org/previews/389/389303_5486695-hq.mp3",
+      "sha256": "db15885029d027756ef2b90114c202f4837f10a128371f493904b4886818ffcd"
+    },
+    {
+      "id": "565110",
+      "author": "cabled_mess",
+      "title": "20180315_Rock grinding.wav",
+      "page": "https://freesound.org/people/cabled_mess/sounds/565110/",
+      "preview": "https://cdn.freesound.org/previews/565/565110_5450487-hq.mp3",
+      "sha256": "d00f0d692a42d12c0fc73e11410085679e1fad2a0ec301d571327583835a693b"
+    }
+  ],
+  "edits": [
+    {
+      "file": "strain.wav",
+      "source": "565110",
+      "start": 2.0,
+      "duration": 3.5,
+      "pitch": 0.86,
+      "filters": "asetrate=37926.0,aresample=44100,highpass=f=55,lowpass=f=3600,afade=t=in:d=0.012,afade=t=out:st=3.949767441860465:d=0.12",
+      "gain_db": 2.8876553498397755
+    },
+    {
+      "file": "fracture.wav",
+      "source": "347149",
+      "start": 0.07,
+      "duration": 0.68,
+      "pitch": 0.9,
+      "filters": "asetrate=39690.0,aresample=44100,highpass=f=100,afade=t=in:d=0.012,afade=t=out:st=0.6355555555555555:d=0.12",
+      "gain_db": -5.0
+    },
+    {
+      "file": "impact_a.wav",
+      "source": "389303",
+      "start": 0.55,
+      "duration": 1.15,
+      "pitch": 0.88,
+      "filters": "asetrate=38808.0,aresample=44100,highpass=f=45,afade=t=in:d=0.012,afade=t=out:st=1.1868181818181816:d=0.12",
+      "gain_db": -4.99973492363962
+    },
+    {
+      "file": "impact_b.wav",
+      "source": "389303",
+      "start": 1.85,
+      "duration": 1.6,
+      "pitch": 0.96,
+      "filters": "asetrate=42336.0,aresample=44100,highpass=f=45,afade=t=in:d=0.012,afade=t=out:st=1.5466666666666669:d=0.12",
+      "gain_db": -5.0
+    },
+    {
+      "file": "impact_c.wav",
+      "source": "389303",
+      "start": 6.85,
+      "duration": 1.6,
+      "pitch": 1.0,
+      "filters": "asetrate=44100.0,aresample=44100,highpass=f=45,afade=t=in:d=0.012,afade=t=out:st=1.48:d=0.12",
+      "gain_db": -5.0
+    },
+    {
+      "file": "mass.wav",
+      "source": "389303",
+      "start": 0.1,
+      "duration": 4.0,
+      "pitch": 0.82,
+      "filters": "asetrate=36162.0,aresample=44100,highpass=f=38,lowpass=f=260,afade=t=in:d=0.012,afade=t=out:st=4.758048780487805:d=0.12",
+      "gain_db": -4.817042173349826
+    },
+    {
+      "file": "secondary.wav",
+      "source": "389303",
+      "start": 4.85,
+      "duration": 1.55,
+      "pitch": 1.02,
+      "filters": "asetrate=44982.0,aresample=44100,highpass=f=180,afade=t=in:d=0.012,afade=t=out:st=1.3996078431372547:d=0.12",
+      "gain_db": -3.292825061484628
+    },
+    {
+      "file": "settle.wav",
+      "source": "389303",
+      "start": 10.8,
+      "duration": 5.6,
+      "pitch": 1.0,
+      "filters": "asetrate=44100.0,aresample=44100,highpass=f=240,afade=t=in:d=0.012,afade=t=out:st=5.4799999999999995:d=0.12",
+      "gain_db": -1.577274525496763
+    }
+  ]
+}

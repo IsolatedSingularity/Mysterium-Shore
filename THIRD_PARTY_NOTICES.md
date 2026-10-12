@@ -81,3 +81,23 @@ are original SuperCollider synthesis, released with this project under CC0.
 Editable synthesis and mastering tools plus output hashes accompany the assets.
 No new third-party model, texture, sample, instrument preset or runtime dependency
 was added in this refinement. Existing scanned rock and recording credits remain.
+
+## R2 destruction field recordings
+
+CC0 1.0, retrieved 2026-10-12. Commercial use and adaptation permitted under
+https://creativecommons.org/publicdomain/zero/1.0/ . Credits retained voluntarily:
+
+- AlanCat, **rockfall2a.wav**: https://freesound.org/people/AlanCat/sounds/389303/ .
+  Real cliff rockfall, Olympus LS-14; author removed background noise.
+- Mediaman57, **Stone,Block,Drag,Wood,Grind.wav**:
+  https://freesound.org/people/Mediaman57/sounds/347149/ . Granite scraped together,
+  Sony Mini-Disc recording, 2005.
+- cabled_mess, **20180315_Rock grinding.wav**:
+  https://freesound.org/people/cabled_mess/sounds/565110/ . Rode NT5/NT2000, Zoom H6,
+  author cutting and denoising in RX7.
+
+Public HQ MP3 previews retained in `assets/audio/destruction/sources/`.
+Project modifications: mono conversion, excerpts, bounded pitch changes, filtering,
+fades and per-asset peak gain. Exact source hashes and edits are in
+`assets/audio/destruction/provenance.json`; reproduction script is
+`tools/assets/prepare_destruction_audio.py`. No license claim on site artwork.

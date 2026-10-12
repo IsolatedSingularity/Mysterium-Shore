@@ -6,12 +6,19 @@ const COMPRESSION := 0.08
 # Three near masses interrupt the sky; middle silhouettes overlap; remote heads
 # establish depth. No twelve full rigs, uniform rescale, or camera/FOV changes.
 const COMPOSITION := [
-	Vector4(-2.80,18000,14500,1400), Vector4(-2.43,8200,18000,1900),
-	Vector4(-2.10,27000,23000,1550), Vector4(-1.83,3900,12500,1250),
-	Vector4(-1.51,14500,21500,2100), Vector4(-1.23,32000,27000,1900),
-	Vector4(-0.97,6900,17500,1700), Vector4(-0.68,22000,19500,1400),
-	Vector4(-0.38,4600,15000,1250), Vector4(-0.12,16000,22000,1900),
-	Vector4(0.14,31000,28500,1750), Vector4(0.40,11000,18500,1500)]
+	Vector4(-2.91,29700,23925,2310), Vector4(-2.73,18860,41400,4370),
+	Vector4(-2.67,37800,32200,2170), Vector4(-1.91,12480,40000,4000),
+	Vector4(-1.38,29000,43000,4200), Vector4(-1.73,51200,43200,3040),
+	Vector4(-0.87,16560,42000,4080), Vector4(0.86,39600,35100,2520),
+	Vector4(-0.67,17020,55500,4625), Vector4(0.18,35200,48400,4180),
+	Vector4(0.25,46500,42750,2625), Vector4(0.49,28600,48100,3900)]
+# Individually paced nuclei, then pointwise consolidation; no three repeating waves.
+const EMERGENCE := [Vector2(0.3,6.8),Vector2(2.1,9.2),Vector2(6.4,13.8),
+	Vector2(0.9,8.4),Vector2(4.6,12.7),Vector2(8.0,15.0),
+	Vector2(3.0,10.6),Vector2(7.2,14.4),Vector2(1.6,9.8),
+	Vector2(5.4,13.2),Vector2(9.1,16.0),Vector2(3.7,11.3)]
+# Preserve the liked optical ratios while range increases independently per tower.
+const BASELINE_RANGES := [18000.0,8200.0,27000.0,3900.0,14500.0,32000.0,6900.0,22000.0,4600.0,16000.0,31000.0,11000.0]
 var _anchors: Array[Vector3]=[]
 var _towers: Array[MeshInstance3D]=[]
 var revealed := false
@@ -29,7 +36,8 @@ func _ready() -> void:
 		material.shader=preload("res://shaders/environment/horizon_lighthouse.gdshader")
 		material.set_shader_parameter("phase",float(i)*0.67)
 		material.set_shader_parameter("height",height)
-		material.set_shader_parameter("distance_veil",smoothstep(4000.0,32000.0,spec.y)*0.40)
+		material.set_shader_parameter("distance_veil",smoothstep(4000.0,32000.0,BASELINE_RANGES[i])*0.40)
+		material.set_shader_parameter("blackening",0.78 if i==4 else 0.0)
 		_materials.append(material)
 		var st := SurfaceTool.new(); st.begin(Mesh.PRIMITIVE_TRIANGLES)
 		for shape in [[0.0,0.86,1.0,0.54],[0.86,0.89,0.64,0.64],[0.89,0.97,0.54,0.54],[0.97,1.0,0.58,0.05]]:
@@ -41,6 +49,7 @@ func _ready() -> void:
 		var tower := ShoreGeometry.add_static_mesh(self,"DistantTower",st.commit(),material,false)
 		tower.position=at*COMPRESSION
 		tower.scale=Vector3.ONE*COMPRESSION
+		if i==7: tower.rotation.z=deg_to_rad(3.2)
 		_towers.append(tower)
 		tower.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 func _process(delta: float) -> void:
@@ -50,4 +59,4 @@ func _process(delta: float) -> void:
 	for i in _towers.size():
 		_towers[i].position=camera.global_position+(_anchors[i]-camera.global_position)*COMPRESSION
 	for i in _materials.size():
-		_materials[i].set_shader_parameter("reveal",smoothstep(0.4+float(i%3)*0.7,5.0+float(i%3)*1.2,age))
+		_materials[i].set_shader_parameter("reveal",smoothstep(EMERGENCE[i].x,EMERGENCE[i].y,age))

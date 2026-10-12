@@ -96,7 +96,7 @@ func start_audio() -> void:
 		recorders.append(recorder)
 	# Float capture preserves transient headroom above 0 dB on the pre-limiter
 	# Ritual contribution; AudioEffectRecord's 16-bit export would truncate it.
-	ritual_capture=AudioEffectCapture.new(); ritual_capture.buffer_length=1.0
+	ritual_capture=AudioEffectCapture.new(); ritual_capture.buffer_length=8.0
 	AudioServer.add_bus_effect(AudioServer.get_bus_index("QAOutputRitual"),ritual_capture)
 	# Capture the actual Master before muting device playback during unattended QA.
 	var mute := AudioEffectAmplify.new(); mute.volume_db=-80
@@ -184,8 +184,11 @@ func interface_views() -> void:
 
 func finish() -> void:
 	active=false
+	var trace := FileAccess.open(out+"/timing.json",FileAccess.WRITE)
+	trace.store_string(JSON.stringify({"frames":timed_frames,"audio_driver":AudioServer.get_driver_name(),"samples":samples},"  ")); trace.close()
+	for recorder in recorders: recorder.set_recording_active(false)
+	await create_timer(0.1).timeout
 	for i in recorders.size():
-		recorders[i].set_recording_active(false)
 		recorders[i].get_recording().save_to_wav(out+"/"+audio_labels[i]+".wav")
 	if ritual_capture!=null:
 		ritual_pcm.append_array(ritual_capture.get_buffer(ritual_capture.get_frames_available()))

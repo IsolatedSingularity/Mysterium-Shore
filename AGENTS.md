@@ -17,6 +17,14 @@ uses `docs/ASSET_STRATEGY.md`. Baseline records live under `docs/visual_baseline
   such as terrain, sea state and chasm surfaces may remain procedural. Authored
   rooms, encounters, structures, secrets and reusable set pieces should usually be
   inspectable as focused builders/scenes/resources/data.
+- Before substantial player-facing work, inspect actual references and compare
+  established techniques; let that research determine suitable geometry, materials,
+  motion, sound, interaction and composition. A bounded objective still requires
+  a complete experienced result, not the smallest technically valid approximation.
+  Avoid convenient substitute assets/effects that do not fit. Judge completeness
+  in gameplay: destruction needs progressive physical failure and event-responsive
+  sound; a trigger, passing test or asset presence cannot prove artistic quality.
+  Develop unlocked features fully while preserving accepted art direction.
 - Do not guess at established engine, rendering, physics or audio techniques. For
   non-trivial work, check exact Godot 4.7 documentation first and use a credible
   implementation/reference when useful. Prototype an approximation only when no
