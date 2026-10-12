@@ -282,7 +282,7 @@ func _build_spatial_rain() -> void:
 
 
 func _apply_weather() -> void:
-	var red_immersion := smoothstep(0.0,0.3,float(_player.underwater_depth)) if _player.is_in_red_water else 0.0
+	var red_immersion: float=_player.camera_immersion
 	if _motes != null:
 		_motes.global_position=_player.global_position
 		_motes.amount_ratio=smoothstep(5.0,25.0,-_player.position.y)
@@ -309,11 +309,7 @@ func _apply_weather() -> void:
 		_environment.fog_height = -180.0
 		_environment.fog_height_density = 0.008
 	if _fog_material != null:
-		_fog_material.set_shader_parameter("red_immersion",red_immersion)
-		if red_immersion>0.0:
-			var eye := _player.get_node("FirstPersonCamera") as Camera3D
-			var ocean := _world.get_node("Ocean") as ShoreOcean
-			_fog_material.set_shader_parameter("red_waterline",ShoreRedSeaState.height(eye.global_position,ocean._clock))
+		sync_camera_immersion()
 		_fog_material.set_shader_parameter("fog_clock",_clock)
 		_fog_material.set_shader_parameter("density",(0.038+_current_rain*0.010)*0.75)
 		var color := Color("75868d").lerp(Color("b2bdba"),_daylight)
@@ -322,3 +318,12 @@ func _apply_weather() -> void:
 		_world.update_weather(_current_wind, _current_direction, _current_rain)
 	if _ambience != null and _ambience.has_method("update_weather"):
 		_ambience.update_weather(_current_wind, _current_rain)
+
+func sync_camera_immersion() -> void:
+	if _fog_material==null: return
+	var immersion: float=_player.camera_immersion
+	_fog_material.set_shader_parameter("red_immersion",immersion)
+	_fog_material.set_shader_parameter("red_waterline",_player.camera_waterline)
+	if _motes!=null:
+		var material := _motes.draw_pass_1.material as StandardMaterial3D
+		material.albedo_color=Color(0.55,0.48,0.34,0.24).lerp(Color(0.62,0.22,0.16,RED_SEDIMENT_OPACITY),immersion)

@@ -56,6 +56,12 @@ Evidence:
 
 ## R2 — Chasm flood as a real water volume
 
+**Water-response revision, 2026-10-12:** the user provisionally preserves the
+reconstructed chamber and unlocks ascent/carrier response, first-frame immersion,
+constant 69-degree FOV and camera-depth dithering. This successor stops at visual
+review. Authored finale break-off and aftermath megalophobia are explicitly
+reconfirmed OPEN/BLOCKING alongside the other R2 gates.
+
 **User-authorized scope expansion, 2026-10-12:** reconstruct the drowned chamber
 as deep sediment, submerged maintenance stairs, a buried monumental relic and
 playable underwater presentation with fading hints. This candidate stops at

@@ -24,6 +24,13 @@ var _abyss_influence: float = 0.0
 var _environment_clock: float = 0.0
 var _ocean: ShoreOcean
 var underwater_depth := 0.0
+# Optical classification belongs to the final rendered eye, not body contact.
+# The original filtered depth remains available to the existing ocean/audio path.
+var camera_water_depth := 0.0
+var camera_waterline := 0.0
+var camera_red_region := false
+var camera_in_red_water := false
+var camera_immersion := 0.0
 var attention_pulse := 0.0
 var _attention_armed := true
 var is_in_water := false
@@ -168,7 +175,9 @@ func _physics_process(delta: float) -> void:
 		# Hold to surface; releasing sinks slowly, even without horizontal input.
 		var rise := minf(2.6,(sea_y-0.12-global_position.y)*7.0) if stroke else -0.65
 		if in_red_region and forced_upflow>0.0:
-			rise=maxf(rise,minf(forced_upflow,(sea_y-0.1-global_position.y)*7.0))
+			# Feed forward the shared mean-surface velocity; clearance feedback
+			# still bounds transport near waves and collision remains authoritative.
+			rise=maxf(rise,minf(forced_upflow,ShoreRedSeaState.rise_velocity+(sea_y-0.1-global_position.y)*7.0))
 		# Water entry dissipates a long fall before applying swim acceleration.
 		var carrier := forced_upflow if in_red_region else 0.0
 		velocity.y = move_toward(clampf(velocity.y,-3.0,maxf(3.0,carrier)),rise,delta*(5.5+carrier*0.65))
@@ -240,13 +249,27 @@ func set_abyss_influence(influence: float) -> void:
 		attention_pulse=1.0
 		_attention_armed=false
 	if _camera != null:
-		_camera.fov = lerpf(69.0, 55.0, smoothstep(0.72, 1.0, _abyss_influence))
+		_camera.fov = 69.0
+
+func update_camera_water_state() -> void:
+	# Called at pre-draw after physics, head bob and all water clocks/state.
+	var at := _camera.global_position
+	camera_red_region=ShoreRedSeaState.contains(at)
+	var wet := camera_red_region or _ocean.contains_water(at)
+	camera_waterline=ShoreRedSeaState.height(at,_ocean._clock) if camera_red_region else _ocean.surface_height(at)
+	camera_water_depth=maxf(0.0,camera_waterline-at.y) if wet else 0.0
+	camera_in_red_water=camera_red_region and camera_water_depth>0.0
+	# A medium boundary is not a delayed whole-screen color blend. The spatial
+	# optical path still tends to zero toward the surface and preserves detail.
+	camera_immersion=1.0 if camera_in_red_water else 0.0
 
 func reset_to_spawn() -> void:
 	global_position = _spawn_position
 	rotation = Vector3(0,PI,0)
 	velocity = Vector3.ZERO
 	underwater_depth=0.0
+	camera_water_depth=0.0; camera_immersion=0.0
+	camera_red_region=false; camera_in_red_water=false
 	attention_pulse=0.0
 	ritual_shake=0.0
 	forced_upflow=0.0

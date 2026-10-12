@@ -130,7 +130,9 @@
       ],
       "checks": [
         "tests/integration/polish_sequence_test.gd",
-        "tests/integration/ritual_journey_test.gd"
+        "tests/integration/ritual_journey_test.gd",
+        "tests/integration/water_response_test.gd",
+        "tests/integration/water_response_preview.gd"
       ]
     },
     "audio": {
@@ -181,7 +183,9 @@
       "checks": [
         "tests/integration/coastal_walk_test.gd",
         "tests/integration/descent_walk_test.gd",
-        "tests/integration/dive_relic_test.gd"
+        "tests/integration/dive_relic_test.gd",
+        "tests/integration/water_response_test.gd",
+        "tests/integration/water_response_preview.gd"
       ]
     },
     "approach_progression": {

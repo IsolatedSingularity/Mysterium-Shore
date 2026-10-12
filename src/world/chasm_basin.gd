@@ -16,6 +16,7 @@ func build(abyss: ShoreAbyss,end: Vector3,tangent: Vector3,side: Vector3) -> voi
 	name="RedTidalBasin"
 	ShoreRedSeaState.disturbance_clock=-1000.0
 	ShoreRedSeaState.rise=0.0
+	ShoreRedSeaState.rise_velocity=0.0
 	ShoreRedSeaState.agitation=0.0
 	var center := Vector3(0,ShoreRedSeaState.LEVEL,196)
 	var boundary := preload("res://src/world/chasm_water_boundary.gd").new(abyss.get_node("ExcavatedThroat").mesh,ShoreAbyss.SEGMENTS)
@@ -31,6 +32,7 @@ func build(abyss: ShoreAbyss,end: Vector3,tangent: Vector3,side: Vector3) -> voi
 	surface.position=center
 	surface.custom_aabb=AABB(Vector3(-110,-8,-110),Vector3(220,ShoreExperience.FLOOD_RISE_METRES+18.0,220))
 	surface.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	RenderingServer.frame_pre_draw.connect(_sync_water_surface)
 	var socket := center+Vector3(6,0,3)
 	socket.y=ShoreBasinFloor.height(Vector2(socket.x,socket.z),Vector2(end.x,end.z),Vector2(socket.x,socket.z))
 	var sediment := StandardMaterial3D.new()
@@ -99,6 +101,7 @@ func reset_after_respawn() -> void:
 	response_age=-1.0
 	ShoreRedSeaState.disturbance_clock=-1000.0
 	ShoreRedSeaState.rise=0.0
+	ShoreRedSeaState.rise_velocity=0.0
 	ShoreRedSeaState.agitation=0.0
 	for i in _lamp_materials.size(): _lamp_materials[i].albedo_color=_lamp_colors[i]
 	for light in get_parent().get_children():
@@ -109,11 +112,7 @@ func _physics_process(delta: float) -> void:
 	# Tests instantiate the scene below their root, so use the ancestor world.
 	var sea := _ocean
 	if sea != null:
-		var surface := get_node("RedWater") as MeshInstance3D
-		(surface.material_override as ShaderMaterial).set_shader_parameter("sea_clock",sea._clock)
-		(surface.material_override as ShaderMaterial).set_shader_parameter("disturbance_age",response_age)
-		(surface.material_override as ShaderMaterial).set_shader_parameter("rise",ShoreRedSeaState.rise)
-		(surface.material_override as ShaderMaterial).set_shader_parameter("agitation",ShoreRedSeaState.agitation)
+		_sync_water_surface()
 		for light in _lights:
 			light.position.y=ShoreRedSeaState.LEVEL+ShoreRedSeaState.rise+2.0
 			light.light_energy=2.8+sin(sea._clock*1.1+light.position.x*0.14)*0.35+ShoreRedSeaState.agitation*3.0
@@ -123,3 +122,13 @@ func _physics_process(delta: float) -> void:
 		for i in _lamp_materials.size(): _lamp_materials[i].albedo_color=_lamp_colors[i]*dim
 		for light in get_parent().get_children():
 			if light is OmniLight3D: light.light_energy=2.4*dim
+
+func _sync_water_surface() -> void:
+	# Physics traversal visits the basin before ritual. Publish the final shared
+	# state again before drawing, so a faster surface cannot lag by a whole tick.
+	if _ocean==null: return
+	var material := get_node("RedWater").material_override as ShaderMaterial
+	material.set_shader_parameter("sea_clock",_ocean._clock)
+	material.set_shader_parameter("disturbance_age",_ocean._clock-ShoreRedSeaState.disturbance_clock if ShoreRedSeaState.disturbance_clock>=0 else -1.0)
+	material.set_shader_parameter("rise",ShoreRedSeaState.rise)
+	material.set_shader_parameter("agitation",ShoreRedSeaState.agitation)

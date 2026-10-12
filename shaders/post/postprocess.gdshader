@@ -4,11 +4,12 @@ uniform sampler2D screen_texture : hint_screen_texture,filter_nearest;
 uniform float abyss_influence = 0.0;
 uniform float underwater_depth = 0.0;
 uniform float red_water = 0.0;
+uniform float camera_immersion = 0.0;
 uniform float red_depth_absorption : hint_range(0.0, 0.3) = 0.018; // inverse metres; readable 8 m bed
 uniform float attention_pulse = 0.0;
-// Preserving control migration: defaults retain the existing 0.80 treatment.
+// Stationary ordered dither: coast remains exactly 0.80, depth preview peaks at 1.08.
 uniform float chasm_depth : hint_range(0.0, 1.0) = 0.0;
-uniform float deep_dither_amplitude : hint_range(0.8, 1.1) = 0.80;
+uniform float deep_dither_amplitude : hint_range(0.8, 1.1) = 1.08;
 uniform vec4 drops[16];
 void fragment() {
 	vec2 uv=SCREEN_UV;
@@ -27,7 +28,7 @@ void fragment() {
 		displacement+=bead*body*0.004+vec2(sin(q.y*190.0)*0.001,0.0)*tail;
 		glint+=(1.0-smoothstep(0.035,0.15,abs(d-0.82)))*max(0.0,-bead.y)*drop.w*0.055;
 	}
-	float submerged=smoothstep(0.0,0.3,underwater_depth);
+	float submerged=mix(smoothstep(0.0,0.3,underwater_depth),camera_immersion,red_water);
 	displacement+=vec2(sin(uv.y*19.0+TIME*1.7),cos(uv.x*17.0-TIME*1.3))*0.0025*submerged;
 	vec2 sample_uv=clamp(uv+displacement,vec2(0.004),vec2(0.996));
 	vec3 color=texture(screen_texture,sample_uv).rgb;

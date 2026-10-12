@@ -1,5 +1,11 @@
 # Master Context
 
+Current R2 direction (2026-10-12): `docs/R2_WATER_RESPONSE_2026_10_12.md` supersedes
+earlier FOV/dither/pacing preservation language. The user provisionally preserves
+the drowned-chamber geometry, requests stronger ascent, immediate camera immersion,
+constant 69-degree FOV and subtle actual-depth dithering. Candidate only, REVISE.
+Finale break-off, aftermath megalophobia and all remaining R2 gates stay blocking.
+
 Mysterium Shore is a small Godot 4.7.1 coastal horror walk using GL Compatibility.
 Read `AGENTS.md`, then `docs/ROADMAP.md` and this guide. `docs/WORLD_DESIGN.md`
 owns spatial/design intent, `docs/CONTRACTS.md` owns player-facing regression

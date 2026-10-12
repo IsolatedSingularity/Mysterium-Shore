@@ -63,6 +63,10 @@ A passing direction-dot test alone does not establish megalophobia or visual cor
 
 ## C5 — Flood and water
 
+- The water-response candidate preserves the 37 s ritual and 24 m rise while
+  previewing faster water-driven ascent. Camera optics agree with the shared
+  surface at render time, independently of body-contact/audio depth smoothing.
+
 - The resting red chamber is already deep enough to dive to its sediment bed.
   Stairs enter the water and provide a reachable dry return; no raised causeway,
   island or hidden shelf supplies access to the buried ritual relic.
@@ -80,6 +84,12 @@ A passing direction-dot test alone does not establish megalophobia or visual cor
 A scalar “water rose 24 m” test is necessary but not sufficient.
 
 ## C6 — Presentation
+
+- User direction on 2026-10-12 fixes gameplay FOV at 69 degrees through chasm,
+  ritual, recovery and aftermath, without compensating landmark geometry changes.
+- Bounded actual-camera-depth dithering in the chasm retains the coast's 0.80
+  amplitude, stationary Bayer matrix, tonal steps and 480x270 viewport. Depth
+  treatment cannot depend on walking time. This candidate requires visual review.
 
 Automated visual QA is a guard, not an art critic.
 

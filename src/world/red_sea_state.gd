@@ -8,6 +8,7 @@ const PHASE_SPEED := 1.05
 const CREST_SHARPNESS := 0.18
 static var disturbance_clock := -1000.0
 static var rise := 0.0
+static var rise_velocity := 0.0 # Analytic derivative supplied by the ritual owner.
 static var agitation := 0.0
 
 static func height(at: Vector3, clock: float) -> float:
