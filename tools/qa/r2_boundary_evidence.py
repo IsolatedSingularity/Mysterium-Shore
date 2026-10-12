@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import shutil
 from datetime import datetime, timezone
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -67,7 +68,7 @@ def package(name):
             repeat = Image.open(source / (variant+'-repeat-'+view+'.png')).convert('RGB')
             repeat_checks.append({'view': view, 'variant': variant,
                 'pixel_identical': ImageChops.difference(image, repeat).getbbox() is None})
-            image.save(dest / file)
+            shutil.copyfile(source / file,dest / file)
             sheet.paste(image, (col*480, row*294+24))
             draw.text((col*480+5,row*294+6), variant+' / '+view, fill='white')
         pair_counts[view] = sum(p != (0,0,0) for p in ImageChops.difference(

@@ -31,7 +31,8 @@ remains on `codex/r1-lower-taper`. Historical reports retain their original path
 ## Current direction
 
 - Follow `docs/ROADMAP.md`: one primary implementation phase per substantial agent
-  chat. R0 and R1 are PASS. R2 is authorized for a later architecture chat, not open.
+  chat. R0 and R1 are PASS. R2 has one chasm-water candidate in progress, awaiting
+  user visual review. See `docs/R2_CHASM_WATER_2026_10_11.md`; R3 is not open.
   See `docs/R1_FOCUSED_REPAIR_2026_10_11.md` for resolved precision/normal/bearing
   findings and explicit nonblocking road 144 fps stretch debt.
 - Heavy single-taper silhouette at `97faddf` / checkpoint `6cd7be2` is USER
@@ -39,7 +40,7 @@ remains on `codex/r1-lower-taper`. Historical reports retain their original path
   its intensity and algorithm are now frozen. Motion is
   provisionally accepted and unchanged. Beam appearance and bespoke lighthouse
   sound are deferred until after R2; beam attachment/aim remain technical
-  contracts. HRTF/spatial localization remains R8. R1 is PASS; R2 is NOT OPEN.
+  contracts. HRTF/spatial localization remains R8. R1 is PASS; R2 is IN PROGRESS.
   Current visual decision: `docs/R1_VISUAL_ACCEPTANCE_2026_10_11.md`.
 - The world remains one finite island. Future density may come from mines/tunnels,
   vertical/interior spaces, underwater routes and eventually the same lighthouse's

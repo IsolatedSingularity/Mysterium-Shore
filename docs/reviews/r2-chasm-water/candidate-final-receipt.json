@@ -1,0 +1,22 @@
+{
+  "command": [
+    "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\.tools\\godot\\Godot_v4.7.1-stable_win64_console.exe",
+    "--path",
+    "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore",
+    "--audio-driver",
+    "Dummy",
+    "--fixed-fps",
+    "60",
+    "--log-file",
+    "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\qa\\visual\\r2-boundary-20261011\\candidate-final.log",
+    "--script",
+    "tests/integration/chasm_water_preview.gd",
+    "--",
+    "--run=candidate-final"
+  ],
+  "source_commit": "624f5136079d668113e47f4d152a4fc6479addb1",
+  "started_utc": "2026-10-12T00:34:12.683137+00:00",
+  "finished_utc": "2026-10-12T00:34:43.741396+00:00",
+  "tracked_diff": "",
+  "exit": 0
+}

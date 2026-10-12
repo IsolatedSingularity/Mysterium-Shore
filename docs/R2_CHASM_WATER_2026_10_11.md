@@ -66,3 +66,84 @@ Final clean-source captures, minimum checks, preservation receipt and limitation
 are recorded in the evidence completion below. Early failures remain in the local
 `artifacts/qa/visual/r2-boundary-20261011/` diagnostic logs. Initial images with the
 undefined signed-power behavior are rejected evidence, not an approved baseline.
+
+## Completed preview packet
+
+Production implementation: `4031faa`; exact clean capture/check source:
+`624f5136079d668113e47f4d152a4fc6479addb1`. The subsequent evidence commit changes
+documentation/packaging only. Final branch HEAD and remote equality are recorded
+in the closing chat receipt after the normal push; canonical stays at `938ab18`.
+
+Tracked packet: [before/after contact sheet](reviews/r2-chasm-water/before-after.png),
+[lossless rising-water sequence](reviews/r2-chasm-water/rising-water.webp),
+[native motion keys](reviews/r2-chasm-water/motion-keys.png),
+[manifest](reviews/r2-chasm-water/manifest.json),
+[capture hashes](reviews/r2-chasm-water/hashes.json).
+All 16 original selected PNGs are byte-preserved beside the contact sheet.
+The WebP decodes to all 61 original RGB motion frames without loss. The manifest
+also retains hashes of every raw PNG, full numeric camera transforms/FOV/near/far,
+rise, ritual age, water uniforms, clocks, runtime and protected-source hashes.
+
+| Rise (m) | Max mean-slice error (mm) | Wave-solve residual (mm) | Sampled seal min–max (cm) |
+| ---: | ---: | ---: | ---: |
+| 0 | 0.039 | 0.043 | 0.81–13.31 |
+| 6 | 0.022 | 0.028 | 0.96–13.65 |
+| 12 | 0.022 | 0.025 | 0.57–13.20 |
+| 18 | 0.024 | 0.024 | 1.63–13.52 |
+| 24 | 0.024 | 0.036 | 2.05–14.16 |
+
+Independent triangle-plane slicing measures each mean section and displaced
+perimeter at clocks 0/6.3/19, with quarter-edge samples between all 640 vertices.
+Positive seal means hidden radial overlap into rock, not a dry gap. Its variation
+comes from straight water edges crossing the wall's diagonal kinks and interpolated
+wave heights. The 8 cm offset is small relative to the approximately 99 m radius;
+maximum sampled radius is 99.330 m, inside the unchanged 108 m gameplay region.
+The measured range is evidence for these states, not an all-time guarantee.
+
+Mechanical minimum:
+- Godot `4.7.1.stable.official.a13da4feb`, actual `gl_compatibility` / `opengl3`,
+  Radeon 860M, `JoltPhysicsDirectSpaceState3D`, 480x270 confirmed in the manifest.
+- Import/resource and focused script execution completed. Boundary PASS: 148,825
+  checks, 25,281 vertices, 49,920 triangles; manifold interior, 640-edge closed
+  perimeter, positive projected areas at all samples and exact mesh-row crossings.
+- Production vertex shader PASS: 9,600 readback probes, unchanged 1 mm tolerance
+  for both radius and world height. No duplicate rise. Immediate scalar/uniform
+  reset passes. Shader and CPU coefficients are unchanged.
+- Startup PASS: ordinary held swim, released-swim underwater entry and actual
+  interaction start; eye clearance 0.506 m, ritual age 4.517 s and carrier active.
+  This short relocated test does not substitute for the full ordinary-input route.
+- Static validator 8/8; Python 41 tests, 40 passed and one Windows symlink skip;
+  diff whitespace check passes. Initial schema spelling and restricted temporary
+  directory failures were corrected without changing validation criteria.
+- Eight matched before/after views; all 16 interleaved repeats pixel-identical.
+  Four-second staged motion uses ages 17–21 and one fixed accessible gallery
+  camera, explicitly driven clocks and frozen shader TIME. No ordinary-input
+  motion or performance claim is made from this capture harness.
+
+Visual inspection: original native stills and representative motion-sequence keys
+show a plausible continuous water surface at the wall through the sampled rise,
+with no obvious dry wedge or square water corner in the gameplay views. Red palette,
+waves and highlights remain recognizable. The major flood comparison includes the
+necessary signed-square repair: the old shader disappears after the ripple passes,
+revealing bedrock. This is not represented as a geometry-only visual difference.
+The exterior oblique diagnostic is largely occluded by the headland and shows the
+preserved square **floor**. It is retained but is not useful artistic proof of the
+water boundary. Underwater remains deliberately dark; human judgment is pending.
+
+Limitations: this is sampled containment, not a completed temporal/performance
+gate. No full 42-second journey, phase cancellation matrix, full ramp/shore traversal,
+aftermath campaign or representative performance benchmark was run. The 60 fps
+minimum remains binding, 144 fps remains a stretch target, and recorded road stretch
+debt is untouched. Nonfatal restricted `user://` cache warnings persist; graphical
+shaders nevertheless compile and GPU readback passes. No audio listening was claimed.
+
+Production changes are confined to `chasm_basin.gd`, new `chasm_water_boundary.gd`,
+`red_tide.gdshader` and its new boundary include, plus their UIDs. Existing wall,
+floor, route, player, ritual, red-state, lighthouse, postprocess and project settings
+are unchanged from baseline. All 12 user-owned files retain their admission SHA-256.
+Accepted R1 packets and ignored source/recovery assets were left intact. Import-only
+metadata changes were archived diagnostically and restored. Shore remains the only
+worktree/game root, with no `Test`, reset, force-push or canonical change.
+
+**Disposition: R2 IN PROGRESS / USER VISUAL REVIEW.** No R2 PASS or R3. After explicit
+approval: **Codex / Astra High requested / SAME CHAT**, bounded C5 technical close.

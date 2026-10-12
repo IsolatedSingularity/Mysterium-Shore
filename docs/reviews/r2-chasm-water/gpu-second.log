@@ -1,0 +1,46 @@
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+ERROR: Can't create shader cache folder, no shader caching will happen: user://
+   at: RasterizerGLES3 (drivers/gles3/rasterizer_gles3.cpp:345)
+OpenGL API 3.3.0 Core Profile Context 25.20.32.03.251128 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon(TM) 860M Graphics
+
+ERROR: R2_GPU_FAIL { "rise": 0.0, "clock": 6.3, "failed_vertices": 343, "tolerance_m": 0.001 }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/integration/chasm_water_gpu_test.gd:57)
+ERROR: R2_GPU_FAIL { "rise": 0.0, "clock": 19.0, "failed_vertices": 640, "tolerance_m": 0.001 }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/integration/chasm_water_gpu_test.gd:57)
+ERROR: R2_GPU_FAIL { "rise": 6.0, "clock": 6.3, "failed_vertices": 336, "tolerance_m": 0.001 }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/integration/chasm_water_gpu_test.gd:57)
+ERROR: R2_GPU_FAIL { "rise": 6.0, "clock": 19.0, "failed_vertices": 640, "tolerance_m": 0.001 }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/integration/chasm_water_gpu_test.gd:57)
+ERROR: R2_GPU_FAIL { "rise": 12.0, "clock": 6.3, "failed_vertices": 310, "tolerance_m": 0.001 }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/integration/chasm_water_gpu_test.gd:57)
+ERROR: R2_GPU_FAIL { "rise": 12.0, "clock": 19.0, "failed_vertices": 640, "tolerance_m": 0.001 }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/integration/chasm_water_gpu_test.gd:57)
+ERROR: R2_GPU_FAIL { "rise": 18.0, "clock": 6.3, "failed_vertices": 262, "tolerance_m": 0.001 }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/integration/chasm_water_gpu_test.gd:57)
+ERROR: R2_GPU_FAIL { "rise": 18.0, "clock": 19.0, "failed_vertices": 640, "tolerance_m": 0.001 }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/integration/chasm_water_gpu_test.gd:57)
+ERROR: R2_GPU_FAIL { "rise": 24.0, "clock": 6.3, "failed_vertices": 218, "tolerance_m": 0.001 }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/integration/chasm_water_gpu_test.gd:57)
+ERROR: R2_GPU_FAIL { "rise": 24.0, "clock": 19.0, "failed_vertices": 640, "tolerance_m": 0.001 }
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/integration/chasm_water_gpu_test.gd:57)
+R2_GPU_FAIL production_vertex_probes=9600 tolerance=0.001m

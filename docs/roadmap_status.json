@@ -40,7 +40,11 @@
     "previous_effective_direct_space_class": "GodotPhysicsDirectSpaceState3D"
   },
   "fresh_checks": [
-    "Initial triangle-derived boundary checks passed at rises 0/6/12/18/24 m; final renderer evidence and exact results are recorded in the R2 report."
+    "Clean-source 624f513: boundary PASS, 148825 checks, rise 0/6/12/18/24 m and exact row crossings. Mean-slice maximum error 0.039 mm; sampled wave perimeter overlap 0.57 to 14.16 cm with 8 cm radial seal.",
+    "Production shader GPU readback PASS: 9600 probes within 1 mm of CPU radius/height. Existing signed pow ripple square corrected without coefficient changes; no duplicate rise, reset uniforms restored.",
+    "Short startup PASS: ordinary held swim, released-swim underwater entry, actual ritual interaction and flood/carrier startup. Full journey, phase cancellations, aftermath, temporal sweeps and performance remain deferred until visual approval.",
+    "Actual 4.7.1 Compatibility/OpenGL3/Jolt, 480x270. Eight matched view pairs, 16 identical repeats, 61-frame lossless staged rise sequence. Native stills and motion keys inspected; USER VISUAL REVIEW PENDING.",
+    "Static 8/8; Python 41 tests with one Windows symlink skip; diff check. All 12 user-owned files hash-preserved, protected production paths and R1 packet unchanged, one Shore root and no Test."
   ],
   "accepted_R0_record": {
     "schema_version": 1,
