@@ -1,9 +1,12 @@
-# Current gate: R3 architectural candidate, USER VISUAL REVIEW
+# Current gate: R3 structure accepted, technical REVISE
 
-R3 is open on `codex/r3-gallery-architecture` from verified canonical `1133bcb`.
-`docs/R3_ARCHITECTURE_2026_10_12.md` records the bounded gallery candidate and
-minimum safety evidence. R2 remains accepted. Stop for user visual review;
-full R3 traversal/performance closure follows approval. No R3 PASS or R4 work.
+Jeff approved the first staircase structure, geometry and rails. The immutable
+`docs/visual_baselines/r3-gallery-approved-20261012/decision.json` adopts the
+existing packet. `docs/R3_TECHNICAL_CLOSURE_2026_10_12.md` records physical P
+through the existing reset coordinator and the remaining left entrance collision
+snag. Accepted visible geometry is unchanged. R4 and artistic successors remain
+NOT OPEN. `docs/ART_DIRECTION_ADDENDUM_2026_10_12.md` records the requested future
+water/UI, dense industrial chasm/audio, relic and principal aftermath direction.
 The earlier gate entries below are historical.
 
 # R2 closure gate

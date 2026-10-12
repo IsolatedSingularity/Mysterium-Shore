@@ -1,0 +1,14 @@
+{
+  "arrival": "(-5.000735, 0.814446, 140.0)",
+  "completed": false,
+  "discovered": true,
+  "events": 3,
+  "failures": [],
+  "free_look_checked": false,
+  "key": "P",
+  "passed": true,
+  "policy": "Staged state, live ritual from E; physical key events through input dispatch; 3 repeats plus ignored echo.",
+  "recoveries": 0,
+  "responses": 1,
+  "state": "17.5"
+}

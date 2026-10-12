@@ -1,0 +1,20 @@
+{
+  "record_type": "scoped_user_acceptance_of_existing_packet",
+  "id": "r3-gallery-approved-20261012",
+  "date": "2026-10-12",
+  "reviewer": "Jeff (user)",
+  "status": "accepted_structure_pending_movement_QA",
+  "reviewed_head": "3a50c9b538656b74ef059ffa033d33617406e27d",
+  "capture_source_head": "357aec307ab7e47ad59b12f5f34d9a3abc7f5773",
+  "decision": "The first staircase pass looks good. Freeze its structure, geometry and rails pending movement QA. Only a demonstrated later clash with Nihei-inspired wall architecture may justify a narrow adjustment. This does not approve completion of the requested industrial atmosphere, water, UI, audio or aftermath successors.",
+  "evidence_sha256": {
+    "docs/reviews/r3-gallery/provenance.json": "3fc0397dfbd5bfc23edc9a529396c7ee9adb28ec4eb779f2f449a8782c8ea2cb",
+    "docs/reviews/r3-gallery/candidate-overview.png": "7e40ee04a332b51c4b845494f94e6eaa58b3c133d3041eba979950f41af202f3",
+    "docs/reviews/r3-gallery/descent-return.mp4": "27a58e5c7040bb8e3b0e8dfdb013a0b3043cabb1575fff2061745bd40ec88b3d",
+    "docs/reviews/r3-gallery/comparison-1.png": "e5feecf3775e03a5555336c66f7a5185e7b0a1696d58198db63fa5dfc9ba8bb6",
+    "docs/reviews/r3-gallery/comparison-2.png": "487df7cec623263b54ca6622678357ceafd325e4ff996009f15d6ea6a783847d"
+  },
+  "provenance_scope": "Adopts the existing packet and its original provenance without modifying historical manifests. Its staged short motion is not full-route certification. New main/player code requires new technical checks; old media is reused only for unchanged geometry/art.",
+  "technical_closure": "docs/R3_TECHNICAL_CLOSURE_2026_10_12.md",
+  "agent_subjective_listening": false
+}
