@@ -3,10 +3,10 @@
   "source_runtime_baseline": "4f90f243607d10ecb6ddc440db85a9edf0fcb78d",
   "roadmap_contract_commit": "09612ad30cae7e1b989ffefad6fad7f9e2a09abd",
   "current_phase": "R2",
-  "state": "IN PROGRESS",
+  "state": "IN_PROGRESS",
   "phase_baseline": "938ab18311e022e41d515f27e45b22e002ea0081",
   "next_phase": "R3",
-  "next_phase_allowed_when": "R2 human visual approval and subsequent full C5 technical closure. Neither is complete.",
+  "next_phase_allowed_when": "R2 PASS requires human visual approval and subsequent full C5 technical closure. Neither is complete.",
   "blocking_issues": [
     "USER VISUAL REVIEW PENDING for first bounded water-boundary candidate. Full R2 technical gate follows approval."
   ],
