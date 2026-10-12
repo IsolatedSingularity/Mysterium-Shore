@@ -1,0 +1,3 @@
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+DROWNED_PASS floor_rays=333 wall_seams=320 min_floor_depth=6.42307281494141 min_normal_y=0.99249756336212 relic_world_bounds=[P: (1.196205, -126.9221, 188.8752), S: (10.61305, 33.5093, 16.1312)] bed=(6.0, -122.0264, 199.0) return=(-5.440029, 0.800938, -31.0)

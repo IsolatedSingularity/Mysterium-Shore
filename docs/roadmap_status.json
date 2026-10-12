@@ -225,5 +225,7 @@
     "implementation_commit": "f68800d16c2a9ae07200802d21348a33e5cec4b4"
   },
   "revision_baseline": "5db828ddd541a75d58ca419f7bfcef0cc90d92a1",
-  "scope_expansion": "User-authorized 2026-10-12: drowned chamber plus five blocking pre-closure deliveries. R3 onward retain roadmap identities."
+  "scope_expansion": "User-authorized 2026-10-12: drowned chamber plus five blocking pre-closure deliveries. R3 onward retain roadmap identities.",
+  "implementation_commit": "74e711afeb18b335134dbe568420ddca35b5498f",
+  "reviewed_branch_head": "74e711afeb18b335134dbe568420ddca35b5498f"
 }

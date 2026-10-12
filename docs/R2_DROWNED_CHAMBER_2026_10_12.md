@@ -15,7 +15,8 @@ preserved intact and published as `codex/r2-underwater-immersion` before branchi
 Its reports, source and evidence remain; its visuals were never presumed accepted.
 Canonical remains `938ab18311e022e41d515f27e45b22e002ea0081`.
 
-Implementation commit is recorded in the packet's `preservation.json`;
+Implementation commit: `74e711afeb18b335134dbe568420ddca35b5498f`, also
+recorded in the packet's `preservation.json`;
 the final publication HEAD and remote equality are recorded by the closing chat.
 
 Live review: `C:\Users\hunkb\OneDrive\Documents\Embryo\Shore\Launch_Drowned_Chamber_Review.bat`.
@@ -40,6 +41,8 @@ the ordinary road recovery. No duplicate game directory or frozen review camera.
   **4.064 m (12.79%)**, visible **27.719 m**. Its above-water portion projects to
   **34.51 by 43.95 pixels** from the recorded 480x270 last-landing view (natural
   FOV 69 at this early local entry). This is measured composition, not acceptance.
+  Dimensions use actual imported vertices; the component log's transformed AABB
+  is a looser enclosing box and must not substitute for those measurements.
   The low binding is reached by diving. No dry path or relic shelf remains.
 - Retained the local underwater spatial pass. Sole optical correction changes
   murk extinction 0.10 to 0.06/m and eye-depth absorption 0.07 to 0.018/m; local
