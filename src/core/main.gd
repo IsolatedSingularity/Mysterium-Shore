@@ -31,7 +31,6 @@ var _arguments: Array[String] = []
 var _test_quitting := false
 var _qa_daylight := -1.0
 
-
 func _ready() -> void:
 	_arguments = _collect_arguments()
 	if "--raster=360" in _arguments: get_window().content_scale_size=Vector2i(640,360)
@@ -46,6 +45,7 @@ func _ready() -> void:
 	_player.rotation.y = PI
 	add_child(_player)
 	_player.debug_respawn_requested.connect(_debug_respawn)
+	_player.debug_chasm_requested.connect(_debug_respawn.bind(true))
 	_ambience = AmbienceScript.new()
 	_ambience.name = "Ambience"
 	add_child(_ambience)
@@ -76,7 +76,6 @@ func _sync_camera_presentation() -> void:
 	_post_material.set_shader_parameter("camera_immersion",_player.camera_immersion)
 	_post_material.set_shader_parameter("chasm_depth",ShoreExperience.chasm_depth_at(_player.get_node("FirstPersonCamera").global_position))
 	_weather.sync_camera_immersion()
-
 
 func _process(delta: float) -> void:
 	if _player == null: return
@@ -113,11 +112,9 @@ func _process(delta: float) -> void:
 		_ambience.update_time_factor(darkness)
 	_update_performance_test(delta)
 
-
 static func opening_daylight(seconds: float) -> float:
 	var pulse := 0.10 + pow(0.5 + sin(seconds * 0.43) * 0.5, 2.0) * 0.12
 	return lerpf(0.85, pulse, smoothstep(1.5, 9.0, seconds))
-
 
 static func daylight_for_phase(phase: float) -> float:
 	var solar_height := sin((wrapf(phase, 0.0, 1.0) - 0.25) * TAU) * 0.5 + 0.5
@@ -258,7 +255,7 @@ func _on_abyss_fall(body: Node3D) -> void:
 	_respawn_tween.tween_property(_fade_rect, "color:a", 0.0, 1.45)
 	_respawn_tween.tween_callback(func(): _is_respawning = false)
 
-func _debug_respawn() -> void:
+func _debug_respawn(to_chasm := false) -> void:
 	if _respawn_tween != null and _respawn_tween.is_valid():
 		_respawn_tween.kill()
 	_is_respawning = false
@@ -271,6 +268,18 @@ func _debug_respawn() -> void:
 	var score := _ambience.get_node_or_null("ContextScore")
 	if score != null: score.reset()
 	_world.get_node("Abyss/DescentRoute/RedTidalBasin").reset_after_respawn()
+	if to_chasm:
+		# Use the gallery floor and capsule clearance; failure retains R spawn.
+		var route: PackedVector3Array = _world.get_node("Abyss/DescentRoute").route_points
+		var query := PhysicsRayQueryParameters3D.create(route[0]+Vector3.UP*2.0,route[0]-Vector3.UP*2.0,0xFFFFFFFF,[_player.get_rid()])
+		var floor_hit := get_world_3d().direct_space_state.intersect_ray(query)
+		if not floor_hit.is_empty() and floor_hit.normal.y>0.9:
+			var clearance: float = _player.get_node("PlayerCollider").shape.height*0.5+_player.safe_margin
+			_player.global_position = floor_hit.position+Vector3.UP*clearance
+			var heading := route[1]-route[0]
+			_player.rotation.y = atan2(-heading.x,-heading.z)
+		else:
+			push_warning("Chasm debug arrival has no safe floor; returned to spawn")
 
 
 func _configure_qa_modes() -> void:

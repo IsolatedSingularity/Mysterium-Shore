@@ -122,7 +122,9 @@
         "tests/integration/chasm_water_preview.gd",
         "tests/integration/drowned_chamber_test.gd",
         "tests/integration/drowned_chamber_preview.gd",
-        "tests/integration/drowned_relic_diagnostics.gd"
+        "tests/integration/drowned_relic_diagnostics.gd",
+        "tests/integration/r3_closure_route.gd",
+        "tests/integration/r3_closure_gallery.gd"
       ]
     },
     "ritual": {
@@ -140,7 +142,8 @@
         "tests/integration/climax_preview.gd",
         "tests/integration/r2_free_look_test.gd",
         "tests/integration/r2_closure_performance.gd",
-        "tools/qa/r2_closure_audit.py"
+        "tools/qa/r2_closure_audit.py",
+        "tests/integration/r3_shortcut_test.gd"
       ]
     },
     "audio": {

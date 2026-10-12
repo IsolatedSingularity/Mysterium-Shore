@@ -6,6 +6,7 @@ extends CharacterBody3D
 ## and unified InputMap actions with physical keycode fallback.
 
 signal debug_respawn_requested
+signal debug_chasm_requested
 
 const WALK_SPEED: float = 4.15
 const SPRINT_SPEED: float = 6.20
@@ -135,6 +136,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		_camera.rotation.x = _camera_pitch
 	elif event is InputEventKey and event.is_pressed() and not event.is_echo() and event.physical_keycode == KEY_R:
 		debug_respawn_requested.emit()
+	elif event is InputEventKey and event.is_pressed() and not event.is_echo() and event.physical_keycode == KEY_P:
+		debug_chasm_requested.emit()
 	elif event is InputEventKey and event.is_pressed() and not event.is_echo() and event.keycode == KEY_F11:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN else DisplayServer.WINDOW_MODE_FULLSCREEN)
 	elif event is InputEventKey and event.is_pressed() and not event.is_echo() and event.keycode == KEY_F8:
