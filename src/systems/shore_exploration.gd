@@ -61,7 +61,10 @@ func _physics_process(delta: float) -> void:
 			_target=id
 	if _notice_seconds<=0:
 		_prompt.modulate=Color("cadad5")
-		_prompt.text=("E  Release the embedded fork" if _target=="red" else "E  Take "+String(_ocean.signals[_target].label)) if not _target.is_empty() else ("The tide is lifting you" if _player.forced_upflow>0.0 and _player.is_swimming else ("Hold SPACE to rise   Release to dive" if _player.is_swimming else ""))
+		var water_hint := "Hold SPACE to rise   Release to dive" if _player.is_swimming else ""
+		if _player.forced_upflow>0.0 and _player.is_swimming:
+			water_hint="Blocked above. Swim clear." if _player.is_on_ceiling() else "The tide is lifting you"
+		_prompt.text=("E  Release the embedded fork" if _target=="red" else "E  Take "+String(_ocean.signals[_target].label)) if not _target.is_empty() else water_hint
 	if Input.is_action_just_pressed("interact") and not _target.is_empty():
 		if _ocean.collect_signal(_target):
 			_collected.append(_target)

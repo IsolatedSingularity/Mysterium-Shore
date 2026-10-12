@@ -27,6 +27,8 @@ func build(abyss: ShoreAbyss,end: Vector3,tangent: Vector3,side: Vector3) -> voi
 	blood.shader=load("res://shaders/environment/red_tide.gdshader")
 	blood.set_shader_parameter("waves",PackedVector4Array(ShoreSeaState.WAVES))
 	blood.set_shader_parameter("red_wave_gain",ShoreRedSeaState.GAIN)
+	blood.set_shader_parameter("red_phase_speed",ShoreRedSeaState.PHASE_SPEED)
+	blood.set_shader_parameter("red_crest_sharpness",ShoreRedSeaState.CREST_SHARPNESS)
 	boundary.bind(blood)
 	var surface := ShoreGeometry.add_static_mesh(self,"RedWater",water,blood,false)
 	surface.position=center

@@ -3,9 +3,17 @@ uniform sampler2D wall_vertices : filter_nearest, repeat_disable;
 uniform int wall_columns = 160;
 uniform float wall_row_height = 5.0;
 uniform float water_inner_radius = 80.0;
-uniform float water_seal = 0.08;
+uniform float water_seal = 0.09;
 uniform float water_base_level = -114.5;
 uniform float red_wave_gain = 1.02;
+uniform float red_phase_speed = 1.05;
+uniform float red_crest_sharpness = 0.18;
+
+float red_phase_clock() {
+	float age=max(disturbance_age,0.0);
+	float ramp=min(age,2.0);
+	return sea_clock*0.67+(red_phase_speed-0.67)*(ramp*ramp*ramp/4.0+max(age-2.0,0.0)-ramp*ramp*ramp*ramp/16.0);
+}
 
 float cross2(vec2 a, vec2 b) { return a.x*b.y-a.y*b.x; }
 float wall_radius(vec2 direction, float height) {
@@ -27,7 +35,8 @@ float boundary_wave_height(vec2 p) {
 	float value=water_base_level+rise;
 	for(int i=0;i<6;i++) {
 		vec4 w=waves[i];
-		value+=sin(dot(p,w.xy)-sea_clock*0.67*sqrt(9.81*length(w.xy))+w.w)*w.z*red_wave_gain*(1.0+agitation*1.3);
+		float phase=dot(p,w.xy)-red_phase_clock()*sqrt(9.81*length(w.xy))+w.w;
+		value+=(sin(phase)+red_crest_sharpness*agitation*sin(2.0*phase))*w.z*red_wave_gain*(1.0+agitation*1.3);
 	}
 	float radius=length(p-vec2(0.0,196.0));
 	value+=sin(radius*0.24-sea_clock*1.8)*0.35*agitation;

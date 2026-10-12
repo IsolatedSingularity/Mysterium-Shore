@@ -6,7 +6,7 @@ const INNER_RINGS := 55
 const INNER_SAMPLES := 320
 const OUTER_RINGS := 12
 const OUTER_SAMPLES := 640
-const SEAL := 0.08
+const SEAL := 0.09
 var columns: int
 var row_height: float
 var rows: int

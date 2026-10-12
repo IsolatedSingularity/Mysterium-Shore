@@ -18,17 +18,17 @@ def run(kind, name):
     if log.exists():
         raise SystemExit('Refusing overwrite')
     scripts = {'preview': 'flood_intensity_preview', 'finale': 'flood_intensity_preview', 'stills': 'flood_intensity_preview', 'boundary': 'chasm_water_boundary_test',
-               'gpu': 'chasm_water_gpu_test', 'startup': 'chasm_water_startup_test'}
+               'gpu': 'chasm_water_gpu_test', 'startup': 'chasm_water_startup_test', 'motion-revision': 'water_motion_revision_preview', 'contact': 'water_motion_contact_probe'}
     command = [str(ENGINE), '--path', str(ROOT), '--audio-driver', 'Dummy', '--fixed-fps', '60',
                '--log-file', str(log), '--script', 'tests/integration/' + scripts[kind] + '.gd']
-    if kind in ('boundary', 'startup'):
+    if kind in ('boundary', 'startup', 'contact'):
         command.append('--headless')
     env = os.environ.copy()
     env['SHORE_CAPTURE_COMMIT'] = os.environ.get('SHORE_REFERENCE_COMMIT') or subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
     if kind == 'finale': env['SHORE_FINALE_ONLY'] = '1'
     if kind == 'stills': env['SHORE_STILLS_ONLY'] = '1'
-    env['SHORE_FLOOD_OUT'] = 'res://artifacts/qa/visual/r2-intensity-20261011/' + name
-    env['SHORE_R2_RESULT'] = 'res://artifacts/qa/visual/r2-intensity-20261011/' + name + '-result.json'
+    env['SHORE_FLOOD_OUT'] = 'res://' + BASE.relative_to(ROOT).as_posix() + '/' + name
+    env['SHORE_R2_RESULT'] = env['SHORE_FLOOD_OUT'] + '-result.json'
     hashes = {str(p.relative_to(ROOT)).replace('\\', '/'): hashlib.sha256(p.read_bytes()).hexdigest()
               for folder in ('src', 'shaders') for p in (ROOT / folder).rglob('*') if p.is_file()}
     started = datetime.now(timezone.utc).isoformat()
