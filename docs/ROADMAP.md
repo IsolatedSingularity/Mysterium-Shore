@@ -118,6 +118,11 @@ Evidence:
 
 ## R3 — Descent traversal and stair architecture
 
+**Architectural candidate, 2026-10-12:** R3 opened from canonical `1133bcb`.
+`R3_ARCHITECTURE_2026_10_12.md` records the gallery framing, cable route and
+terminal connection candidate. REVISE pending USER VISUAL REVIEW; full technical
+closure follows approval. No R3 PASS or R4 work.
+
 **Transferred from R2 by user decision, 2026-10-12:** resolve remaining gallery
 and structural coherence of supports, landings, rails and cables as part of this
 stair architecture/traversal objective. Preserve the accepted R2 destruction and

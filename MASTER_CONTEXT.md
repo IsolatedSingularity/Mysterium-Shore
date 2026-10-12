@@ -1,4 +1,12 @@
-# Current gate: R2 PASS; R3 authorized, NOT OPEN
+# Current gate: R3 architectural candidate, USER VISUAL REVIEW
+
+R3 is open on `codex/r3-gallery-architecture` from verified canonical `1133bcb`.
+`docs/R3_ARCHITECTURE_2026_10_12.md` records the bounded gallery candidate and
+minimum safety evidence. R2 remains accepted. Stop for user visual review;
+full R3 traversal/performance closure follows approval. No R3 PASS or R4 work.
+The earlier gate entries below are historical.
+
+# R2 closure gate
 
 The explicit user acceptance covers the revised skyline and all R2 artistic presentation.
 `docs/R2_TECHNICAL_CLOSURE_2026_10_12.md` records integrated technical PASS,
