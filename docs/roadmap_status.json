@@ -223,8 +223,8 @@
   },
   "revision_baseline": "2f4a25af612a0df2ed44df11e7d9c490ad87e5f4",
   "scope_expansion": "User-authorized 2026-10-12: drowned chamber plus five blocking pre-closure deliveries. R3 onward retain roadmap identities.",
-  "implementation_commit": "74e711afeb18b335134dbe568420ddca35b5498f",
-  "reviewed_branch_head": "74e711afeb18b335134dbe568420ddca35b5498f",
+  "implementation_commit": "c67414ef1a7f7c5147c2355a22af42e48bf09876",
+  "reviewed_branch_head": "c67414ef1a7f7c5147c2355a22af42e48bf09876",
   "water_response_decision": {
     "source": "Explicit user request, 2026-10-12",
     "chamber_geometry": "PROVISIONALLY PRESERVED",

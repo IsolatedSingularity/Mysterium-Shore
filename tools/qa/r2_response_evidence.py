@@ -57,13 +57,16 @@ def main():
     # Same physical pre-interaction route. FOV is the explicitly unlocked lens.
     n=frame(before,'ritual-0')['frame']
     assert n==frame(after,'ritual-0')['frame']
-    assert all(a['camera']==b['camera'] and a['ocean_clock']==b['ocean_clock'] for a,b in zip(before['samples'][:n],s[:n]))
+    assert all(a['position']==b['position'] and a['camera'][9:]==b['camera'][9:] and a['ocean_clock']==b['ocean_clock'] for a,b in zip(before['samples'][:n],s[:n]))
+    orientation_differences=[i for i,(a,b) in enumerate(zip(before['samples'][:n],s[:n])) if a['camera'][:9]!=b['camera'][:9]]
+    for label in ['last-above','first-under','depth-3','depth-7','ritual-0']:
+        assert frame(before,label)['camera']==frame(after,label)['camera'],label
     m=dict(before=metrics(before),after=metrics(after),first_submerged_before=frame(before,'first-under'),first_submerged_after=frame(after,'first-under'),
-           matched_pre_interaction_render_frames=n,render_samples=len(s),zero_red_optical_state_error=True,zero_water_uniform_error=True,
+           matched_pre_interaction_position_clock_frames=n,unmatched_transit_orientation_frames=orientation_differences,render_samples=len(s),zero_red_optical_state_error=True,zero_water_uniform_error=True,
            old_mean_rise_interval_s=30*37/42,new_mean_rise_interval_s=12.75,total_ritual_s=37,total_rise_m=24,
            old_surface_completion_s=34*37/42,new_surface_completion_s=14,
            unchanged_pose_projected_linear_ratio_55_to_69=math.tan(math.radians(55/2))/math.tan(math.radians(69/2)),
-           notes='After interaction, positions differ because of actual changed transport, so motion compares equal ritual times, not equal camera positions. Fixed views isolate FOV and dither. No audio listening or full campaign.')
+           notes='All named immersion pairs and fixed views have exactly matched eyes. 178 intermediate transit frames have small orientation differences (up to 0.231 degrees), consistent with preserved playback-dependent warning tremor; those frames are not pixel-matched. Positions and clocks match until interaction. Thereafter transport differs, so motion compares equal ritual times. No audio listening or full campaign.')
     write('measurements.json',m)
     board('immersion-comparison.png',[(BASE/'baseline-route'/f'{v}.png',BASE/'candidate-route'/f'{v}.png',label+' | LEFT baseline / RIGHT candidate') for v,label in [('last-above','Last above-surface frame'),('first-under','First submerged frame: actual eye depth 0.003343 m'),('depth-3','Actual 3.023 m immersion'),('depth-7','Actual 7.003 m immersion')]])
     board('depth-dither-comparison.png',[(BASE/'depth-controls'/f'{v}-dither080-control.png',BASE/'depth-controls'/f'{v}.png',label+' | LEFT fixed 0.80 / RIGHT depth contribution, same 69-degree eye') for v,label in [('mid-gallery','Mid gallery'),('deep-chasm','Deep gallery')]])

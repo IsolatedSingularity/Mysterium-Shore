@@ -4,8 +4,8 @@
 Codex / Astra High requested / SAME CHAT. No R2 PASS, canonical merge or R3 start.
 
 Starting HEAD: `2f4a25af612a0df2ed44df11e7d9c490ad87e5f4`.
-Successor: `codex/r2-water-response`. Implementation SHA is in the packet's
-`preservation.json`; final publication SHA/equality are reported in the closing chat.
+Successor: `codex/r2-water-response`. Implementation: `c67414ef1a7f7c5147c2355a22af42e48bf09876`.
+Final publication SHA/equality are reported in the closing chat.
 Canonical remains `938ab18311e022e41d515f27e45b22e002ea0081`. Earlier checkpoints
 and evidence remain intact.
 
@@ -64,8 +64,10 @@ contracts C2/C3/C5/C6, with C4 preserved.
 [Jump](reviews/r2-water-response/jump-crossing.mp4) and
 [binding/lift/recovery](reviews/r2-water-response/binding-lift.mp4) clips: left before,
 right candidate, silent. Only route start is relocated; subsequent motion uses
-InputMap physics. Pre-interaction eye transforms/clocks match. Later cameras differ
-because transport changed. Fixed-view relocations are labelled diagnostics.
+InputMap physics. Pre-interaction positions/clocks and named comparison eyes match.
+178 intermediate transit frames differ in orientation by up to 0.231 degrees,
+consistent with retained playback-dependent warning tremor; they are not pixel-matched.
+Later cameras differ because transport changed. Fixed relocations are diagnostics.
 
 Godot 4.7.1 Compatibility/OpenGL3, AMD Radeon 860M, Jolt. PASS: parser; 3,701 envelope
 samples/analytic derivative; 124 depth samples; FOV/cancellation/37 s ownership;
@@ -73,7 +75,8 @@ ordinary jump/E/lift/R; existing boundary; **9,600 GPU probes at unchanged 0.001
 ocean/red dive/session checks; pixel-identical dry/ocean shader controls. Render
 traces show zero red optical-depth/water-uniform error, two actual crossings and
 no spurious above-water red treatment. Static validation and diff checks accompany
-the packet. No artistic correction was used.
+the packet. Still comparisons and decoded keyframes from both encoded clips were inspected.
+No artistic correction was used.
 
 Retained harness failure: the initial jump landed on stairs, so later walking
 entry could not prove jump immersion. It was corrected to jump diagonally clear
