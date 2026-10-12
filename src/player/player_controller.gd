@@ -170,7 +170,8 @@ func _physics_process(delta: float) -> void:
 		if in_red_region and forced_upflow>0.0:
 			rise=maxf(rise,minf(forced_upflow,(sea_y-0.1-global_position.y)*7.0))
 		# Water entry dissipates a long fall before applying swim acceleration.
-		velocity.y = move_toward(clampf(velocity.y,-3.0,3.0),rise,delta*5.5)
+		var carrier := forced_upflow if in_red_region else 0.0
+		velocity.y = move_toward(clampf(velocity.y,-3.0,maxf(3.0,carrier)),rise,delta*(5.5+carrier*0.65))
 	elif not is_on_floor():
 		velocity.y -= GRAVITY * delta
 	else:
@@ -209,6 +210,10 @@ func _update_head_bob(delta: float, input_magnitude: float, current_speed: float
 	# Bounded non-periodic tremor. Mouse control remains live throughout the rise.
 	_camera.rotation.x+=(sin(_environment_clock*19.3)+sin(_environment_clock*31.7)*0.4)*0.018*ritual_shake
 	_camera.rotation.z+=(sin(_environment_clock*17.1)+sin(_environment_clock*27.3)*0.3)*0.022*ritual_shake
+	# Low-frequency pressure follows actual vertical transport, not random shake.
+	if is_in_red_water and forced_upflow>0.0:
+		_camera.rotation.x-=clampf(velocity.y/6.2,-1.0,1.0)*0.026*ritual_shake
+		_camera.rotation.z+=sin(_environment_clock*1.8)*0.012*ritual_shake
 	var pressure_lift := sin(_environment_clock * 0.41) * 0.006 * _abyss_influence
 	
 	if input_magnitude > 0.1 and is_on_floor() and not is_swimming:

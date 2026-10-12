@@ -8,7 +8,8 @@
   "next_phase": "R3",
   "next_phase_allowed_when": "R2 PASS requires human visual approval and subsequent full C5 technical closure. Neither is complete.",
   "blocking_issues": [
-    "USER VISUAL REVIEW PENDING for first bounded water-boundary candidate. Full R2 technical gate follows approval."
+    "Final 1.50x gain fails unchanged sampled wall seal by 1.26 mm at 6 m rise; one allowed correction exhausted. Boundary remains frozen.",
+    "USER VISUAL REVIEW PENDING for flood intensity. No full technical closure or canonical promotion."
   ],
   "note": "Update this file only when a roadmap phase is explicitly opened, passed, revised or deferred. Do not advance phases implicitly.",
   "completed_phases": [
@@ -25,7 +26,7 @@
     "Historical generators/shaders and uncertain source media are retained. Re-audit export attribution/contents before distribution; the legacy grafting entry point is now fail-closed.",
     "Before R9 expansion, review the current z-based approach signal plus local shaft-depth boost; it is not general distance-to-chasm progression."
   ],
-  "review_report": "docs/R2_CHASM_WATER_2026_10_11.md",
+  "review_report": "docs/R2_FLOOD_INTENSITY_2026_10_11.md",
   "verified_runtime": {
     "version": "4.7.1.stable.official.a13da4feb",
     "engine_hash": "a13da4feb8d8aefc283c3763d33a2f170a18d541",
@@ -95,10 +96,11 @@
   },
   "human_review": {
     "approved": false,
-    "scope": "R2 water boundary only; R1 acceptance retained in accepted_R1_record",
-    "state": "VISUAL REVIEW PENDING"
+    "scope": "R2 flood-intensity candidate; boundary partially accepted and frozen",
+    "state": "USER VISUAL REVIEW; mechanical wall-seal blocker",
+    "boundary_decision": "docs/R2_BOUNDARY_ACCEPTANCE_2026_10_11.md"
   },
-  "disposition": "R2 IN PROGRESS / USER VISUAL REVIEW PENDING. R0 and R1 remain PASS. No R3.",
+  "disposition": "R2 FLOOD-INTENSITY CANDIDATE / USER VISUAL REVIEW. REVISE current phase: wall-seal blocker. No R3.",
   "accepted_R1_record": {
     "schema_version": 1,
     "source_runtime_baseline": "4f90f243607d10ecb6ddc440db85a9edf0fcb78d",

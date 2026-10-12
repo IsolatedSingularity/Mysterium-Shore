@@ -3,7 +3,7 @@ extends RefCounted
 
 const LEVEL := -114.5
 const CENTER := Vector2(0.0,196.0)
-const GAIN := 0.68
+const GAIN := 1.02
 static var disturbance_clock := -1000.0
 static var rise := 0.0
 static var agitation := 0.0

@@ -3,9 +3,13 @@ extends RefCounted
 
 ## Authored values with units. Runtime owners are indexed in PROJECT_MAP.json.
 ## Geometry/wave equations remain in their domain owners, never duplicated here.
-const RITUAL_SECONDS := 42.0
-const FLOOD_START_SECONDS := 4.0
-const FLOOD_END_SECONDS := 34.0
+const RITUAL_SECONDS := 37.0
+## Preserve the authored sequence at equivalent normalized ritual progress.
+const RITUAL_TIME_SCALE := RITUAL_SECONDS/42.0
+const FLOOD_START_SECONDS := 4.0*RITUAL_TIME_SCALE
+const LIFT_START_SECONDS := 12.0*RITUAL_TIME_SCALE
+const OVERWHELM_START_SECONDS := 31.0*RITUAL_TIME_SCALE
+const FLOOD_END_SECONDS := 34.0*RITUAL_TIME_SCALE
 const FLOOD_RISE_METRES := 24.0
 const AFTERMATH_TOWERS := 12
 const CROWN_STRETCH := 1.5

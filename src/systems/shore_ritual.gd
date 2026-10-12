@@ -58,15 +58,16 @@ func _physics_process(delta: float) -> void:
 		_player.ritual_shake=depth*0.11 if _horn.playing else 0.0
 	else:
 		age+=delta
-		phase="silence" if age<4.0 else ("flood" if age<12.0 else ("lift" if age<31.0 else "overwhelm"))
+		phase="silence" if age<ShoreExperience.FLOOD_START_SECONDS else ("flood" if age<ShoreExperience.LIFT_START_SECONDS else ("lift" if age<ShoreExperience.OVERWHELM_START_SECONDS else "overwhelm"))
 		var surge := smoothstep(ShoreExperience.FLOOD_START_SECONDS,ShoreExperience.FLOOD_END_SECONDS,age)
 		pressure=lerpf(0.3,1.0,surge)
 		ShoreRedSeaState.rise=surge*ShoreExperience.FLOOD_RISE_METRES
 		ShoreRedSeaState.agitation=surge
-		_player.ritual_shake=surge*(0.55+0.45*pow(0.5+0.5*sin(age*4.1),2))
-		# Once the flood touches the body, a carrier exceeding its rise speed
-		# keeps the player at the moving surface regardless of held swim input.
-		_player.forced_upflow=4.0 if age>=4.0 else 0.0
+		var authored_age := age/ShoreExperience.RITUAL_TIME_SCALE
+		_player.ritual_shake=surge*(0.55+0.45*pow(0.5+0.5*sin(authored_age*4.1),2))
+		# Accelerating carrier, only applied when the body actually meets water.
+		var onset := smoothstep(ShoreExperience.FLOOD_START_SECONDS,ShoreExperience.FLOOD_START_SECONDS+2.0*ShoreExperience.RITUAL_TIME_SCALE,age)
+		_player.forced_upflow=onset*lerpf(4.0,6.2,surge)
 		_ambience.set_ritual_mix(age)
 		if age>=ShoreExperience.RITUAL_SECONDS and recovery_count==0:
 			phase="recovery"

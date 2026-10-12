@@ -67,7 +67,7 @@ func run() -> void:
 		if frame%60==0:
 			samples.append({"frame":frame,"phase":ritual.phase,"age":ritual.age,"y":player.position.y,"water":ShoreRedSeaState.LEVEL+ShoreRedSeaState.rise,"underwater":player.underwater_depth})
 		greatest_rise=maxf(greatest_rise,ShoreRedSeaState.rise)
-		if ritual.age>8 and ritual.age<37:
+		if ritual.age>8*ShoreExperience.RITUAL_TIME_SCALE and ritual.age<37*ShoreExperience.RITUAL_TIME_SCALE:
 			max_y=maxf(max_y,player.position.y)
 		if frame in [120,720,1380,2040,2580]:
 			await capture("ritual-%04d"%frame,Vector3(0,20,196) if frame>700 else binding.global_position+Vector3.UP*15)

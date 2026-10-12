@@ -31,6 +31,14 @@ void fragment() {
 	color=mix(color,blur,submerged*0.32);
 	vec3 tint=mix(vec3(0.48,0.79,0.83),vec3(0.9,0.38,0.29),red_water);
 	color*=mix(vec3(1.0),tint*max(0.30,exp(-underwater_depth*0.10)),submerged);
+	// Additional red-volume absorption, preserving lit nearby contours instead
+	// of blending an opaque red overlay. The ordinary ocean path is unchanged.
+	float blood=submerged*red_water;
+	float depth_pressure=1.0-exp(-underwater_depth*0.24);
+	vec3 absorption=exp(-vec3(0.12,0.65,0.82)*min(underwater_depth,12.0));
+	color*=mix(vec3(1.0),vec3(0.95,0.48,0.44)*absorption,blood);
+	float suspension=sin(uv.y*113.0+sin(uv.x*67.0+TIME*0.31)*2.0-TIME*0.7);
+	color*=1.0-blood*(0.035+depth_pressure*0.025)*(0.5+0.5*suspension);
 	color*=1.0-attention_pulse*0.20;
 	color+=vec3(0.65,0.8,1.0)*glint;
 	// Stable tonal steps. Spatial pixels come from the real 480x270 viewport.

@@ -26,9 +26,9 @@ void vertex() {
 	for(int i=0;i<6;i++) {
 		vec4 w=waves[i];
 		float phase=dot(at.xz,w.xy)-sea_clock*0.67*sqrt(9.81*length(w.xy))+w.w;
-		VERTEX.y+=sin(phase)*w.z*0.68*(1.0+agitation*1.3);
-		crest+=sin(phase)*w.z*0.68*(1.0+agitation*1.3);
-		slope+=cos(phase)*w.z*0.68*(1.0+agitation*1.3)*w.xy;
+		VERTEX.y+=sin(phase)*w.z*red_wave_gain*(1.0+agitation*1.3);
+		crest+=sin(phase)*w.z*red_wave_gain*(1.0+agitation*1.3);
+		slope+=cos(phase)*w.z*red_wave_gain*(1.0+agitation*1.3)*w.xy;
 	}
 	float radius=length(at.xz-vec2(0.0,196.0));
 	VERTEX.y+=sin(radius*0.24-sea_clock*1.8)*0.35*agitation;
@@ -51,7 +51,7 @@ void fragment() {
 	NORMAL=normalize((VIEW_MATRIX*vec4(surface_normal*(FRONT_FACING?1.0:-1.0),0.0)).xyz);
 	float reflection=pow(max(0.0,sin(p.y*0.38+warp.x*2.0)),18.0)*exp(-abs(p.x-2.0)*0.22);
 	float ripple=n(p*2.4+warp*4.0-vec2(sea_clock*0.26,sea_clock*0.13));
-	float sheen=pow(max(0.0,crest*0.8+ripple*0.7),5.0);
+	float sheen=pow(clamp(crest*0.8+ripple*0.7,0.0,1.1),5.0);
 	float ripple_distance=(length(p)-disturbance_age*15.0)/4.0;
 	float front=exp(-ripple_distance*ripple_distance)*step(0.0,disturbance_age);
 	liquid+=vec3(0.20,0.035,0.022)*(sheen+front*0.8);

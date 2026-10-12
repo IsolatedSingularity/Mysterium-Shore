@@ -77,10 +77,10 @@ func run() -> void:
 
 func age_for_rise(rise: float) -> float:
 	if rise==0: return -1.0
-	var low := 4.0; var high := 34.0
+	var low := ShoreExperience.FLOOD_START_SECONDS; var high := ShoreExperience.FLOOD_END_SECONDS
 	for iteration in 40:
 		var mid := (low+high)*0.5
-		if smoothstep(4.0,34.0,mid)*24.0<rise: low=mid
+		if smoothstep(ShoreExperience.FLOOD_START_SECONDS,ShoreExperience.FLOOD_END_SECONDS,mid)*ShoreExperience.FLOOD_RISE_METRES<rise: low=mid
 		else: high=mid
 	return (low+high)*0.5
 

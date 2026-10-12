@@ -26,6 +26,7 @@ func build(abyss: ShoreAbyss,end: Vector3,tangent: Vector3,side: Vector3) -> voi
 	var blood := ShaderMaterial.new()
 	blood.shader=load("res://shaders/environment/red_tide.gdshader")
 	blood.set_shader_parameter("waves",PackedVector4Array(ShoreSeaState.WAVES))
+	blood.set_shader_parameter("red_wave_gain",ShoreRedSeaState.GAIN)
 	boundary.bind(blood)
 	var surface := ShoreGeometry.add_static_mesh(self,"RedWater",water,blood,false)
 	surface.position=center
@@ -92,6 +93,7 @@ func build(abyss: ShoreAbyss,end: Vector3,tangent: Vector3,side: Vector3) -> voi
 	_response.attenuation_filter_cutoff_hz=12000
 	_response.volume_db=3.5
 	_response.panning_strength=0.15
+	_response.pitch_scale=1.0/ShoreExperience.RITUAL_TIME_SCALE
 	add_child(_response)
 	for i in 6:
 		var angle := float(i)*TAU/6.0
@@ -139,7 +141,8 @@ func _physics_process(delta: float) -> void:
 			light.position.y=ShoreRedSeaState.LEVEL+ShoreRedSeaState.rise+2.0
 			light.light_energy=2.8+sin(sea._clock*1.1+light.position.x*0.14)*0.35+ShoreRedSeaState.agitation*3.0
 	if response_age>=0.0:
-		var dim := 0.16+0.24*smoothstep(3.0,8.0,response_age)+0.30*ShoreRedSeaState.agitation*pow(0.5+0.5*sin(response_age*11.3),4.0)
+		var authored_age := response_age/ShoreExperience.RITUAL_TIME_SCALE
+		var dim := 0.16+0.24*smoothstep(3.0,8.0,authored_age)+0.30*ShoreRedSeaState.agitation*pow(0.5+0.5*sin(authored_age*11.3),4.0)
 		for i in _lamp_materials.size(): _lamp_materials[i].albedo_color=_lamp_colors[i]*dim
 		for light in get_parent().get_children():
 			if light is OmniLight3D: light.light_energy=2.4*dim

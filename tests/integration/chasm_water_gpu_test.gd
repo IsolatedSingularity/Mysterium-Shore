@@ -24,6 +24,7 @@ func run() -> void:
 	var shader := Shader.new(); shader.code=code
 	var material := ShaderMaterial.new(); material.shader=shader
 	boundary.bind(material); material.set_shader_parameter("waves",PackedVector4Array(ShoreSeaState.WAVES))
+	material.set_shader_parameter("red_wave_gain",ShoreRedSeaState.GAIN)
 	instance.material_override=material
 	var records := []
 	for rise in [0.0,6.0,12.0,18.0,24.0]:

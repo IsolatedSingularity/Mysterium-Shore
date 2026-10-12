@@ -36,6 +36,6 @@ func run() -> void:
 	Input.action_release("interact")
 	for i in 270: await physics_frame
 	check(ocean.signals.red.collected and basin.response_count==1 and ritual.age>4.0,"ritual input/startup did not reach flood")
-	check(ShoreRedSeaState.rise>0 and player.forced_upflow==4.0,"flood owner/carrier inactive")
+	check(ShoreRedSeaState.rise>0 and player.forced_upflow>0 and player.forced_upflow<=6.2,"flood owner/carrier inactive or unbounded")
 	print("R2_STARTUP_","FAIL" if failed else "PASS"," float_clearance=",clearance," ritual_age=",ritual.age," rise=",ShoreRedSeaState.rise)
 	await game._quit_cleanly(2 if failed else 0)

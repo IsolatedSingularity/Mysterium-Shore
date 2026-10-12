@@ -63,7 +63,7 @@ func _process(delta: float) -> void:
 	var environment_db := 0.0
 	var score_db := -3.0
 	if _ritual_age>=0.0:
-		environment_db=lerpf(-25.0,-4.0,smoothstep(3.5,7.0,_ritual_age))
+		environment_db=lerpf(-25.0,-4.0,smoothstep(3.5,7.0,_ritual_age/ShoreExperience.RITUAL_TIME_SCALE))
 		score_db=-24.0
 	elif _hill_hush>=0.0:
 		_hill_hush+=delta
