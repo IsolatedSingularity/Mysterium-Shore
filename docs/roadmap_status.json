@@ -3,24 +3,22 @@
   "source_runtime_baseline": "4f90f243607d10ecb6ddc440db85a9edf0fcb78d",
   "roadmap_contract_commit": "09612ad30cae7e1b989ffefad6fad7f9e2a09abd",
   "current_phase": "R2",
-  "state": "IN_PROGRESS",
+  "state": "PASS",
   "phase_baseline": "938ab18311e022e41d515f27e45b22e002ea0081",
   "next_phase": "R3",
-  "next_phase_allowed_when": "R2 PASS requires revised skyline acceptance, the smallest remaining integrated C5/C2/C9 technical closure evidence, and coordinator review. R3 implementation is not authorized by this pass.",
-  "blocking_issues": [
-    "Revised aftermath skyline awaits USER VISUAL REVIEW. User explicitly accepts main R2 structure, destruction and climax as good enough to proceed; no further artistic iteration on those components is required now.",
-    "Integrated R2 technical closure remains: reuse retained evidence where applicable, close ordinary journey/cancellation/return gaps and verify targeted temporal/performance coverage after skyline acceptance. No R2 technical PASS yet."
-  ],
+  "next_phase_allowed_when": "R2 PASS. Browser coordinator independently verifies the closure branch and coordinates normal canonical fast-forward. R3 is next-authorized, NOT OPEN; start a NEW Codex chat with Astra Medium after coordination.",
+  "blocking_issues": [],
   "note": "Update this file only when a roadmap phase is explicitly opened, passed, revised or deferred. Do not advance phases implicitly.",
   "completed_phases": [
     "R0",
-    "R1"
+    "R1",
+    "R2"
   ],
-  "next_phase_authorized": false,
+  "next_phase_authorized": true,
   "nonblocking_debt": [
     "C9: road 144 fps stretch debt explicitly nonblocking under 2026-10-11 focused-repair authorization. Normal repeat p95 7.15 ms; diagnostic matrix 7.51/9.18/11.48 ms. All meet 60 fps minimum; no shipping setting changes or claimed performance fix.",
     "Beam appearance and bespoke lighthouse sound explicitly deferred until after R2; current motion provisionally accepted and unchanged. Attachment/aim correctness remains a technical contract. HRTF/spatial localization remains R8.",
-    "Historical R1 containment concern was addressed by the wall-derived R2 boundary. Current water realism and expanded R2 deliveries are blocking_issues above, not deferred debt.",
+    "R2 wall containment and accepted water presentation are closed; retained GPU and optics evidence has exact producing-source correspondence.",
     "R3/R4: retain smooth gallery collision until measured and distinguish 60-fps minimum from 144-fps target. Compatibility depth reconstruction is now exercised by the R2 underwater candidate; broader renderer experiments remain separate.",
     "R6-R8: humanoid admission, constrained motion and spatial-audio listening acceptance remain future gates; no new assets, rig or DSP backend admitted.",
     "Historical generators/shaders and uncertain source media are retained. Re-audit export attribution/contents before distribution; the legacy grafting entry point is now fail-closed.",
@@ -28,7 +26,7 @@
     "User direction 2026-10-12: transfer remaining gallery/structural/architectural coherence of supports, landings, rails and cables into R3 stair architecture/traversal. Not an R2 artistic blocker.",
     "Optional R2 polish retained: early fracture/secondary-event legibility, blackened/leaning proxy identity, ritual sound refinement and relic refinement. Main structure/destruction/climax accepted good enough; subjective audition was not performed by the agent and is not retroactively claimed."
   ],
-  "review_report": "docs/R2_AFTERMATH_COMPOSITION_2026_10_12.md",
+  "review_report": "docs/R2_TECHNICAL_CLOSURE_2026_10_12.md",
   "verified_runtime": {
     "version": "4.7.1.stable.official.a13da4feb",
     "engine_hash": "a13da4feb8d8aefc283c3763d33a2f170a18d541",
@@ -43,7 +41,11 @@
     "previous_effective_direct_space_class": "GodotPhysicsDirectSpaceState3D"
   },
   "fresh_checks": [
-    "Skyline pass: static validation 8/8; Godot 4.7.1 import and targeted water-response preservation pass; real Compatibility fixed source/candidate views and same-path 360-degree capture. Exact run details and limits in review_report."
+    "Ordinary controller/Jolt route, swimming, dry stair return, reachable E, complete 18.5 s ritual, recovery and walk: headless and Compatibility PASS.",
+    "Physical R cancellation near 0.5/3.5/10/17.5 s: all PASS, including water, fragments/particles, voices/buses, HUD/optics and recovery.",
+    "Focused real-renderer mouse input at four ritual windows PASS; polish completion/cancellation PASS.",
+    "Exact producing-source audit reuses 9600 GPU probes per water face at unchanged 0.001 m tolerance, dry optical controls, audio event ledger and accepted skyline masks. Published Master WAV finite, no clipping, peak -3.710 dBFS.",
+    "Serial real-clock Compatibility performance PASS: climax p95 8.058 ms, slowest phase 8.935 ms; aftermath p95 5.16 ms. 60 fps requirement met; 144 fps stretch remains nonblocking."
   ],
   "accepted_R0_record": {
     "schema_version": 1,
@@ -93,11 +95,13 @@
     ]
   },
   "human_review": {
-    "approved": false,
-    "required": "USER VISUAL REVIEW of the revised skyline only; prior partial acceptance does not imply skyline acceptance or technical PASS.",
-    "recorded_user_direction": "Main R2 structure, destruction and climax GOOD ENOUGH to proceed. Preserve monumental proxy dimensions and pointwise emergence; unlock angular occupancy, ranges, bearings and count. Transfer architectural coherence to R3; retain other R2 artistic refinements as nonblocking debt."
+    "approved": true,
+    "date": "2026-10-12",
+    "scope": "Revised skyline and complete R2 chamber, water, climax, destruction, audio presentation and aftermath GOOD ENOUGH; no further artistic iterations.",
+    "decision_ref": "docs/visual_baselines/r2-integrated-approved-20261012/decision.json",
+    "agent_subjective_listening": false
   },
-  "disposition": "REVISE current phase / USER VISUAL REVIEW of skyline; DEFER nonblocking architecture to R3 and optional R2 artistic polish. No canonical merge, R2 technical PASS or R3 implementation.",
+  "disposition": "PASS to next phase. R2 closed with accepted visuals preserved; R3 authorized but NOT OPEN. No canonical push or R3 implementation in this closure.",
   "accepted_R1_record": {
     "schema_version": 1,
     "source_runtime_baseline": "4f90f243607d10ecb6ddc440db85a9edf0fcb78d",
@@ -216,16 +220,17 @@
     "disposition": "R1 PASS with user-approved visuals preserved. R2 authorized, NOT OPEN. Canonical eligible for verified normal fast-forward to this closure commit.",
     "implementation_commit": "f68800d16c2a9ae07200802d21348a33e5cec4b4"
   },
-  "revision_baseline": "2f4a25af612a0df2ed44df11e7d9c490ad87e5f4",
-  "scope_expansion": "User-authorized 2026-10-12: drowned chamber plus five blocking pre-closure deliveries. R3 onward retain roadmap identities.",
-  "implementation_commit": "c67414ef1a7f7c5147c2355a22af42e48bf09876",
-  "reviewed_branch_head": "c67414ef1a7f7c5147c2355a22af42e48bf09876",
+  "revision_baseline": "c9f9ad2b01a884e456ce13c523fce2cce4453a78",
+  "scope_expansion": "Historical 2026-10-12 expansion is complete and user accepted. R3 onward retain roadmap identities.",
+  "implementation_commit": "9df28eb096932b8dae91e595d79ae633db4bbb34",
+  "reviewed_branch_head": "43d8af7fbfc4f6b2445e80627b515a2a6763309d",
   "water_response_decision": {
     "source": "Explicit user request, 2026-10-12",
-    "chamber_geometry": "PROVISIONALLY PRESERVED",
-    "candidate_status": "USER VISUAL REVIEW",
+    "chamber_geometry": "USER ACCEPTED/FROZEN",
+    "candidate_status": "USER ACCEPTED; technical R2 PASS",
     "fov_degrees": 69,
     "deep_dither_preview_max": 1.08,
-    "remaining_deliveries": "All five remain OPEN/BLOCKING; R3 unchanged."
-  }
+    "remaining_deliveries": "R2 deliveries closed; gallery structural/coherence work explicitly transferred to R3, NOT OPEN."
+  },
+  "next_phase_state": "NOT OPEN"
 }

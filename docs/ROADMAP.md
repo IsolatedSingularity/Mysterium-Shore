@@ -56,14 +56,14 @@ Evidence:
 
 ## R2 — Chasm flood as a real water volume
 
-**Latest user decision, 2026-10-12:** main R2 structure, destruction and climax
-are GOOD ENOUGH to proceed without further artistic iteration now.
-`R2_AFTERMATH_COMPOSITION_2026_10_12.md` records the final skyline correction.
-Its angular occupancy is explicitly unlocked while physical dimensions remain
-frozen. Remaining architecture/coherence transfers to R3; other optional artistic
-refinements are nonblocking debt. Historical blocking statements below are
-superseded by this decision. Skyline visual review and integrated technical
-closure remain required; no R2 PASS or R3 implementation here.
+**Closure, 2026-10-12: R2 PASS.** The user explicitly accepts the revised skyline
+and complete R2 artistic presentation. `R2_TECHNICAL_CLOSURE_2026_10_12.md`
+records fresh integrated journey, cancellation, input and performance checks,
+plus exact-source reuse of water/optical/audio/skyline evidence. Runtime unchanged.
+R3 is next-authorized, **NOT OPEN**, pending Browser coordinator verification
+and safe canonical fast-forward. Gallery architecture, supports, rails and cables
+belong to R3; minor artistic refinements and 144-fps stretch are nonblocking.
+All prior candidate/blocking statements below are historical and superseded.
 
 **Destruction/aftermath revision, 2026-10-12:** `R2_DESTRUCTION_AFTERMATH_2026_10_12.md`
 records the successor candidate, new stone recordings and irregular skyline.

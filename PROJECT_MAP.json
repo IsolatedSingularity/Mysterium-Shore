@@ -135,7 +135,10 @@
         "tests/integration/ritual_journey_test.gd",
         "tests/integration/water_response_test.gd",
         "tests/integration/water_response_preview.gd",
-        "tests/integration/climax_preview.gd"
+        "tests/integration/climax_preview.gd",
+        "tests/integration/r2_free_look_test.gd",
+        "tests/integration/r2_closure_performance.gd",
+        "tools/qa/r2_closure_audit.py"
       ]
     },
     "audio": {

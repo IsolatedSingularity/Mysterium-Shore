@@ -241,3 +241,13 @@ Ordinary moving-player attention checks measure actual camera rays and crown
 translation as well as orientation. `mouse_focus_test.gd` uses native windows to
 verify focus, minimization, close and no background recapture; scripted launches
 otherwise leave the pointer visible. Benchmark runs remain serial, without fixed FPS.
+
+## R2 technical closure
+
+`r2_free_look_test.gd` requires a real focused Compatibility window and an absolute
+`SHORE_R2_RESULT` JSON path. It dispatches real mouse input at four staged ritual
+ages and checks viewport-scaled yaw/pitch response, including angle wrapping.
+It is a focused input test, not ordinary journey evidence.
+`tools/qa/r2_closure_audit.py` uses the bundled QA NumPy to verify exact producing
+Git blobs and retained GPU/optical/audio/skyline records. No production dependency.
+The dated closure report records actual commands, outcomes and evidence limitations.

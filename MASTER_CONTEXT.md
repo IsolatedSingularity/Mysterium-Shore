@@ -1,3 +1,14 @@
+# Current gate: R2 PASS; R3 authorized, NOT OPEN
+
+The explicit user acceptance covers the revised skyline and all R2 artistic presentation.
+`docs/R2_TECHNICAL_CLOSURE_2026_10_12.md` records integrated technical PASS,
+retained-source correspondence, fresh journey/reset/input tests and real-renderer
+performance. Accepted runtime is unchanged. Gallery architecture, supports, rails
+and cables transfer to R3; optional artistic polish and 144-fps stretch are nonblocking.
+Browser coordinator verification and canonical fast-forward must precede a NEW
+Codex / Astra Medium R3 chat. This closure does not open R3 or push canonical.
+All earlier R2 review/blocking statements below are historical and superseded.
+
 # Current R2 skyline review and partial acceptance
 
 The user accepts the main R2 structure, destruction and climax as good enough
