@@ -14,6 +14,7 @@ var _noticed := false
 var _clock := 0.0
 var _ambience: MysteriumAmbience
 var _depth_warned := false
+var _breakoff: Node3D
 
 func configure(game: Node3D) -> void:
 	name="ShoreRitual"
@@ -23,6 +24,7 @@ func configure(game: Node3D) -> void:
 	_lighthouse=game.get_node("ShoreWorld/LighthouseLandmark")
 	_basin=game.get_node("ShoreWorld/Abyss/DescentRoute/RedTidalBasin")
 	_basin.awakened.connect(_begin)
+	_breakoff=game.get_node("ShoreWorld/Abyss/RitualBreakoff")
 	_horn=AudioStreamPlayer3D.new()
 	_horn.name="LighthouseWarning"
 	_horn.stream=ShoreResourceCatalog.get_resource("res://assets/audio/maritime/ritual/watch_horn.wav")
@@ -70,6 +72,7 @@ func _physics_process(delta: float) -> void:
 		var onset := smoothstep(ShoreExperience.WATER_RISE_START_SECONDS,ShoreExperience.WATER_RISE_START_SECONDS+ShoreExperience.WATER_CARRIER_RESPONSE_SECONDS,age)
 		_player.forced_upflow=onset*minf(6.2,ShoreRedSeaState.rise_velocity+2.4)
 		_ambience.set_ritual_mix(age)
+		_breakoff.update_contact(age,_lighthouse,delta)
 		if age>=ShoreExperience.RITUAL_SECONDS and recovery_count==0:
 			phase="recovery"
 			recovery_count+=1
@@ -91,5 +94,6 @@ func reset_effects() -> void:
 	ShoreRedSeaState.rise_velocity=0.0
 	ShoreRedSeaState.agitation=0.0
 	_basin.reset_after_respawn()
+	_breakoff.reset()
 	_ambience.set_ritual_mix(-1.0)
 	_depth_warned=completed

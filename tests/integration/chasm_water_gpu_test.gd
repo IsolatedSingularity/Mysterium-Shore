@@ -18,7 +18,10 @@ func run() -> void:
 	var code := FileAccess.get_file_as_string("res://shaders/environment/red_tide.gdshader").split("void fragment()")[0]
 	# Execute the PRODUCTION vertex body, then compare its displaced XYZ before
 	# sending each tested vertex to an isolated raster cell for green/red readback.
-	code=code.replace("render_mode cull_disabled, fog_disabled;","render_mode unshaded, cull_disabled, fog_disabled;\nvarying float qa_ok;")
+	code=code.replace("shader_type spatial;","shader_type spatial;\nvarying float qa_ok;")
+	code=code.replace("render_mode cull_back, fog_disabled;","render_mode unshaded, cull_disabled, fog_disabled;")
+	code=code.replace("render_mode depth_draw_never, cull_front, fog_disabled;","render_mode unshaded, cull_disabled, fog_disabled;")
+	if OS.get_environment("SHORE_TEST_UNDERSIDE")=="1": code="#define WATER_UNDERSIDE\n"+code
 	var end := code.rfind("}")
 	code=code.left(end)+"\nqa_ok=(abs(length(VERTEX.xz)-UV2.x)<0.001 && abs(at.y-UV2.y)<0.001)?1.0:0.0;\nPOSITION=vec4(UV.y,COLOR.g*2.0-1.0,0.0,1.0);\n}\nvoid fragment(){ALBEDO=vec3(1.0-qa_ok,qa_ok,0.0);}\n"
 	var shader := Shader.new(); shader.code=code

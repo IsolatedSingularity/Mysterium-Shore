@@ -63,8 +63,8 @@ A passing direction-dot test alone does not establish megalophobia or visual cor
 
 ## C5 — Flood and water
 
-- The water-response candidate preserves the 37 s ritual and 24 m rise while
-  previewing faster water-driven ascent. Camera optics agree with the shared
+- The integrated climax candidate uses an authorized 18.5 s ritual and preserves
+  the 24 m rise completed at 14 s. Camera optics agree with the shared
   surface at render time, independently of body-contact/audio depth smoothing.
 
 - The resting red chamber is already deep enough to dive to its sediment bed.

@@ -56,6 +56,13 @@ Evidence:
 
 ## R2 — Chasm flood as a real water volume
 
+**Integrated climax candidate, 2026-10-12:** the user explicitly unlocks ritual
+mix/timing, both water undersides, authored masonry release and twelve aftermath
+proxies. `R2_CLIMAX_2026_10_12.md` records the single candidate and review gate.
+Principal R1 geometry, 69-degree FOV, chamber and wave/boundary equations remain
+frozen. No R2 PASS or R3; gallery coherence and full integrated closure remain blocking.
+
+
 **Water-response revision, 2026-10-12:** the user provisionally preserves the
 reconstructed chamber and unlocks ascent/carrier response, first-frame immersion,
 constant 69-degree FOV and camera-depth dithering. This successor stops at visual

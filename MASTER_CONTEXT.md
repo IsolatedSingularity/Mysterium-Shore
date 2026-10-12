@@ -1,3 +1,10 @@
+# Current R2 integrated climax review
+
+`docs/R2_CLIMAX_2026_10_12.md` supersedes the earlier 37-second timing and deferred
+break-off/aftermath scope. Successor `codex/r2-climax` delivers one integrated
+candidate, not R2 acceptance. User visual AND audio review is required.
+Upstream gallery coherence and full integrated R2 QA remain blocking; no R3.
+
 # Master Context
 
 Current R2 direction (2026-10-12): `docs/R2_WATER_RESPONSE_2026_10_12.md` supersedes

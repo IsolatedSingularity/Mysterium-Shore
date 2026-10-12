@@ -1,0 +1,23 @@
+{
+  "video_clock": "wall-clock timestamps, 30 fps presentation; no speed-up",
+  "audio": "actual post-limiter Master, AAC in clips; unnormalized 16-bit WAV also supplied",
+  "postfader_bus_excerpts": "22 seconds from ritual onset through recovery, unity recording taps",
+  "clips": {
+    "ascent-impact-recovery.mp4": [
+      41.86343033333333,
+      23
+    ],
+    "masonry-breakoff.mp4": [
+      54.36343033333333,
+      7
+    ],
+    "aftermath-reveal.mp4": [
+      63.48280200000001,
+      18.365979999999993
+    ]
+  },
+  "source_onset_seconds": 42.86343033333333,
+  "source_final_frame_seconds": 82.590959,
+  "master_recorded_seconds": 82.63466666666666,
+  "subjective_listening": "NOT performed by agent; user review required"
+}

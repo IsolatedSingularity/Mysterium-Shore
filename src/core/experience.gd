@@ -3,15 +3,15 @@ extends RefCounted
 
 ## Authored values with units. Runtime owners are indexed in PROJECT_MAP.json.
 ## Geometry/wave equations remain in their domain owners, never duplicated here.
-const RITUAL_SECONDS := 37.0
-## Preserve the authored sequence at equivalent normalized ritual progress.
+const RITUAL_SECONDS := 18.5
+## Normalized shake/light modulation; flood and audio now have explicit beat timing.
 const RITUAL_TIME_SCALE := RITUAL_SECONDS/42.0
-const FLOOD_START_SECONDS := 4.0*RITUAL_TIME_SCALE
-const LIFT_START_SECONDS := 12.0*RITUAL_TIME_SCALE
-const OVERWHELM_START_SECONDS := 31.0*RITUAL_TIME_SCALE
-const FLOOD_END_SECONDS := 34.0*RITUAL_TIME_SCALE
+const FLOOD_START_SECONDS := 1.25
+const LIFT_START_SECONDS := 4.0
+const OVERWHELM_START_SECONDS := 16.0
+const FLOOD_END_SECONDS := 17.0
 const FLOOD_RISE_METRES := 24.0
-# Water timing is separate from the preserved dramatic/lighthouse schedule above.
+# Water retains the accepted early response; crown contact resolves its short tail.
 const WATER_RISE_START_SECONDS := 1.25
 const WATER_RISE_END_SECONDS := 14.0
 const WATER_CARRIER_RESPONSE_SECONDS := 0.9

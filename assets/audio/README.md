@@ -44,3 +44,20 @@ For the bundled Windows SuperCollider, use an explicit library config with
 Set APPDATA and LOCALAPPDATA to workspace QA directories for offline runs. This
 avoids scanning unrelated extensions and writing a personal archive on shutdown.
 No audio device is opened by recordNRT. See the synthesis source and QA report.
+
+## R2 integrated climax candidate (2026-10-12)
+
+The 18.5-second candidate retains a brief hush, then restores Environment and
+Score through separate envelopes. The existing CC0/project-authored
+`abyss/water_belches.wav` supplies a continuous WaterBody pressure layer through
+ascent and crown contact, including natural Score repeat gaps. A single ritual
+siren starts at 6 s. Shelter/filtering remains, with a 1.8 kHz submerged ritual
+cutoff and the original 850 Hz outside the event.
+
+The existing 42-second ritual recording starts at source time 2 s, pitch 1.65;
+its late impact reaches 16.36 s, with recovery during its strong body rather than
+its fade. Authored facing pieces combine original `anchor_pickup.wav` with the
+already admitted gravel recordings at reduced playback speed. No source WAVs,
+licenses, score tracks or Master limiter parameters change. Review recordings
+and measured post-fader buses live in `docs/reviews/r2-climax-final/`. Listening remains
+an explicit human gate; measurements do not establish frightening sound quality.

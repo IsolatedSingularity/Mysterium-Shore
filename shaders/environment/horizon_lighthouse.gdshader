@@ -2,6 +2,7 @@ shader_type spatial;
 render_mode unshaded, fog_disabled;
 uniform float height=500.0;
 uniform float phase=0.0;
+uniform float distance_veil=0.0;
 uniform float reveal=0.0;
 varying vec3 local;
 void vertex() { local=VERTEX; }
@@ -14,5 +15,5 @@ void fragment() {
 	color*=0.55+facet*0.45;
 	float lantern=step(height*0.89,local.y)*(1.0-step(height*0.97,local.y));
 	float pulse=0.28+0.72*pow(0.5+0.5*sin(TIME*0.48-phase),6.0);
-	ALBEDO=mix(color,vec3(0.65,0.017,0.008)*pulse,lantern);
+	ALBEDO=mix(mix(color,vec3(0.42,0.017,0.008)*pulse,lantern),vec3(0.13,0.18,0.20),distance_veil);
 }

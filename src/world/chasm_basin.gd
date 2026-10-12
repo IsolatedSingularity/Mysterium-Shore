@@ -28,6 +28,7 @@ func build(abyss: ShoreAbyss,end: Vector3,tangent: Vector3,side: Vector3) -> voi
 	blood.set_shader_parameter("red_phase_speed",ShoreRedSeaState.PHASE_SPEED)
 	blood.set_shader_parameter("red_crest_sharpness",ShoreRedSeaState.CREST_SHARPNESS)
 	boundary.bind(blood)
+	preload("res://src/world/water_interface.gd").attach(blood)
 	var surface := ShoreGeometry.add_static_mesh(self,"RedWater",water,blood,false)
 	surface.position=center
 	surface.custom_aabb=AABB(Vector3(-110,-8,-110),Vector3(220,ShoreExperience.FLOOD_RISE_METRES+18.0,220))
@@ -72,7 +73,9 @@ func build(abyss: ShoreAbyss,end: Vector3,tangent: Vector3,side: Vector3) -> voi
 	_response.attenuation_filter_cutoff_hz=12000
 	_response.volume_db=3.5
 	_response.panning_strength=0.15
-	_response.pitch_scale=1.0/ShoreExperience.RITUAL_TIME_SCALE
+	# Start just before the original pressure onset; the 29 s authored impact
+	# arrives at 16.36 s. Recovery interrupts the strong body, not its long fade.
+	_response.pitch_scale=1.65
 	add_child(_response)
 	for i in 6:
 		var angle := float(i)*TAU/6.0
@@ -93,7 +96,7 @@ func awaken() -> void:
 		if node is MeshInstance3D and node.name.begins_with("GalleryLamp_"):
 			_lamp_materials.append(node.material_override)
 			_lamp_colors.append(node.material_override.albedo_color)
-	_response.play()
+	_response.play(2.0)
 	awakened.emit()
 
 func reset_after_respawn() -> void:
@@ -132,3 +135,5 @@ func _sync_water_surface() -> void:
 	material.set_shader_parameter("disturbance_age",_ocean._clock-ShoreRedSeaState.disturbance_clock if ShoreRedSeaState.disturbance_clock>=0 else -1.0)
 	material.set_shader_parameter("rise",ShoreRedSeaState.rise)
 	material.set_shader_parameter("agitation",ShoreRedSeaState.agitation)
+
+	preload("res://src/world/water_interface.gd").sync(material,["sea_clock","disturbance_age","rise","agitation"])

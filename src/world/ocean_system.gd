@@ -46,6 +46,7 @@ func _build_ocean() -> void:
 	_water_material.set_shader_parameter("foam_tint", Vector3(0.72, 0.84, 0.87))
 	_water_material.set_shader_parameter("foam_texture", ShoreResourceCatalog.get_resource(FOAM_TEXTURE_PATH))
 	_water_material.set_shader_parameter("waves",PackedVector4Array(ShoreSeaState.WAVES))
+	preload("res://src/world/water_interface.gd").attach(_water_material)
 	water.material_override = _water_material
 	add_child(water)
 
@@ -99,6 +100,7 @@ func _physics_process(delta: float) -> void:
 	_clock += delta
 	if _water_material != null:
 		_water_material.set_shader_parameter("sea_clock",_clock)
+		preload("res://src/world/water_interface.gd").sync(_water_material,["sea_clock","wind_strength","wind_direction","storm_factor","lure_active"])
 	if signals.has("green") and not signals.green.collected:
 		var signal_node := signals.green.node as Node3D
 		signal_node.position.y=surface_height(signal_node.position)+0.18

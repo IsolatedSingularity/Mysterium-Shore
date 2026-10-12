@@ -1,5 +1,13 @@
 shader_type spatial;
-render_mode cull_disabled, fog_disabled;
+#ifdef WATER_UNDERSIDE
+render_mode depth_draw_never, cull_front, fog_disabled;
+#else
+render_mode cull_back, fog_disabled;
+#endif
+#ifdef WATER_UNDERSIDE
+uniform sampler2D interface_scene : hint_screen_texture, repeat_disable, filter_linear;
+uniform sampler2D interface_depth : hint_depth_texture, repeat_disable, filter_nearest;
+#endif
 varying vec3 at;
 uniform vec4 waves[6];
 uniform float sea_clock = 0.0;
@@ -74,6 +82,27 @@ void fragment() {
 	ROUGHNESS=0.18+sediment*0.14;
 	SPECULAR=0.65;
 	METALLIC=0.0;
+	#ifdef WATER_UNDERSIDE
+	// Only the submerged face transmits. Opaque objects are in the screen copy;
+	// transparent beam/fog are composited later. No surface discard underwater.
+	if (!FRONT_FACING) {
+		float cosine=clamp(abs(dot(NORMAL,VIEW)),0.0,1.0);
+		float sine=sqrt(max(0.0,1.0-cosine*cosine));
+		float boundary=0.035+0.965*pow(1.0-cosine,5.0);
+		boundary=mix(boundary,0.96,smoothstep(0.68,0.79,sine));
+		vec2 offset=water_slope*0.0025*(1.0-boundary);
+		vec2 uv=clamp(SCREEN_UV+offset,vec2(0.003),vec2(0.997));
+		float d=texture(interface_depth,uv).r;
+		vec4 behind=INV_PROJECTION_MATRIX*vec4(vec3(uv,d)*2.0-1.0,1.0);
+		behind.xyz/=behind.w;
+		// Reject refraction samples crossing a foreground opaque edge.
+		if (length(behind.xyz)<length(VERTEX)) uv=SCREEN_UV;
+		vec3 transmitted=texture(interface_scene,uv).rgb*vec3(0.94,0.70,0.62);
+		EMISSION=mix(transmitted,ALBEDO*0.30+EMISSION*0.25,boundary);
+		ALBEDO=vec3(0.0); SPECULAR=0.0;
+	}
+	#endif
+
 }
 
 // The shaft aperture admits a small moon contribution; the surrounding roof

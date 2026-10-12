@@ -89,7 +89,8 @@
         "shaders/environment/water.gdshader",
         "shaders/environment/red_tide.gdshader",
         "src/world/chasm_basin.gd",
-        "src/player/player_controller.gd"
+        "src/player/player_controller.gd",
+        "src/world/water_interface.gd"
       ],
       "checks": [
         "tests/integration/swim_exploration_test.gd",
@@ -108,7 +109,8 @@
         "src/world/drowned_stairs.gd",
         "src/world/maritime_relics.gd",
         "tools/assets/author_drowned_relic.py",
-        "shaders/environment/drowned_iron.gdshader"
+        "shaders/environment/drowned_iron.gdshader",
+        "src/world/ritual_breakoff.gd"
       ],
       "checks": [
         "tests/integration/descent_walk_test.gd",
@@ -132,7 +134,8 @@
         "tests/integration/polish_sequence_test.gd",
         "tests/integration/ritual_journey_test.gd",
         "tests/integration/water_response_test.gd",
-        "tests/integration/water_response_preview.gd"
+        "tests/integration/water_response_preview.gd",
+        "tests/integration/climax_preview.gd"
       ]
     },
     "audio": {

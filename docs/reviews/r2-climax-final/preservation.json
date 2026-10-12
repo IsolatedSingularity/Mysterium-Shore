@@ -1,0 +1,79 @@
+{
+  "src/world/lighthouse_system.gd": {
+    "git_blob_unchanged": true,
+    "baseline_blob": "4399da051c717f9562003a0a23a6f570bd328025",
+    "current_blob": "4399da051c717f9562003a0a23a6f570bd328025"
+  },
+  "shaders/environment/lighthouse_monolith.gdshader": {
+    "git_blob_unchanged": true,
+    "baseline_blob": "c960e7a6c93fa6a74ea21db988ee56ed45cdebca",
+    "current_blob": "c960e7a6c93fa6a74ea21db988ee56ed45cdebca"
+  },
+  "src/world/red_sea_state.gd": {
+    "git_blob_unchanged": true,
+    "baseline_blob": "8002a3db4b32e210d32b9ab2d6c1bae88c8f746d",
+    "current_blob": "8002a3db4b32e210d32b9ab2d6c1bae88c8f746d"
+  },
+  "src/world/sea_state.gd": {
+    "git_blob_unchanged": true,
+    "baseline_blob": "0736d1c4ffaa377cce0892e3655ffff9a9b09c85",
+    "current_blob": "0736d1c4ffaa377cce0892e3655ffff9a9b09c85"
+  },
+  "src/world/chasm_water_boundary.gd": {
+    "git_blob_unchanged": true,
+    "baseline_blob": "3fd1f2e6b79bc25200aac2621bc073d99b34919c",
+    "current_blob": "3fd1f2e6b79bc25200aac2621bc073d99b34919c"
+  },
+  "shaders/environment/chasm_water_boundary.gdshaderinc": {
+    "git_blob_unchanged": true,
+    "baseline_blob": "da423d2b40323a0815d612222a51129c28482eea",
+    "current_blob": "da423d2b40323a0815d612222a51129c28482eea"
+  },
+  "src/world/drowned_stairs.gd": {
+    "git_blob_unchanged": true,
+    "baseline_blob": "be9e44406e1a8bd575c976858629a1015ed6af64",
+    "current_blob": "be9e44406e1a8bd575c976858629a1015ed6af64"
+  },
+  "src/world/basin_floor.gd": {
+    "git_blob_unchanged": true,
+    "baseline_blob": "301191c3259adbc2e93c00788f291706ecbb3f20",
+    "current_blob": "301191c3259adbc2e93c00788f291706ecbb3f20"
+  },
+  "shaders/post/postprocess.gdshader": {
+    "git_blob_unchanged": true,
+    "baseline_blob": "9b88863b0e41ecbfe8303ace6fba98161c83a781",
+    "current_blob": "9b88863b0e41ecbfe8303ace6fba98161c83a781"
+  },
+  "shaders/effects/coastal_fog.gdshader": {
+    "git_blob_unchanged": true,
+    "baseline_blob": "abd9a197de77b9672cb6eb586af5773f462ade7c",
+    "current_blob": "abd9a197de77b9672cb6eb586af5773f462ade7c"
+  },
+  "src/player/player_controller.gd": {
+    "git_blob_unchanged": true,
+    "baseline_blob": "9c46c2cf4a1a62ee4fc3e3f5fed9748fa4abc62c",
+    "current_blob": "9c46c2cf4a1a62ee4fc3e3f5fed9748fa4abc62c"
+  },
+  "project.godot": {
+    "git_blob_unchanged": true,
+    "baseline_blob": "84a3c367319187b4f776e45454b9ac4a8bf9b1a8",
+    "current_blob": "84a3c367319187b4f776e45454b9ac4a8bf9b1a8"
+  },
+  "shaders/environment/water.gdshader:vertex_unchanged": true,
+  "shaders/environment/red_tide.gdshader:vertex_unchanged": true,
+  "user_files": {
+    "docs/ASTRA_LIGHTHOUSE_HANDOFF_2026_10_11.txt": true,
+    "docs/LOCAL_RECOVERY_2026_10_11.md": true,
+    "tests/integration/lighthouse_beam_test.gd.uid": true,
+    "tests/integration/lighthouse_joint_probe.gd.uid": true,
+    "tests/integration/lighthouse_motion_test.gd.uid": true,
+    "tests/integration/lighthouse_presentation_test.gd.uid": true,
+    "tests/integration/lighthouse_r1_render_test.gd.uid": true,
+    "tests/integration/lighthouse_recovery_test.gd.uid": true,
+    "tests/integration/lighthouse_scale_comparison.gd.uid": true,
+    "tests/integration/lighthouse_temporal_test.gd.uid": true,
+    "tests/integration/lighthouse_visual_loop.gd.uid": true,
+    "tests/integration/mouse_focus_test.gd.uid": true
+  },
+  "comparison_policy": "Git clean-filtered blobs; Windows checkout CRLF differs from stored LF. Original user files use raw SHA256."
+}

@@ -90,6 +90,8 @@ func excavated_point(angle: float,depth: float) -> Vector3:
 func _build_throat() -> void:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var facing := SurfaceTool.new(); facing.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var breakoff_script = preload("res://src/world/ritual_breakoff.gd")
 	for row in 62:
 		var d0 := float(row)*5.0
 		var d1 := float(row+1)*5.0
@@ -97,8 +99,14 @@ func _build_throat() -> void:
 			var a0 := TAU*float(i)/SEGMENTS
 			var a1 := TAU*float(i+1)/SEGMENTS
 			_quad(st,excavated_point(a0,d0),excavated_point(a1,d0),excavated_point(a0,d1),excavated_point(a1,d1))
+			var recess := Vector3(sin((a0+a1)*0.5),0,-cos((a0+a1)*0.5))*4.0 if breakoff_script.section_for(row,i)>=0 else Vector3.ZERO
+			_quad(facing,excavated_point(a0,d0)+recess,excavated_point(a1,d0)+recess,excavated_point(a0,d1)+recess,excavated_point(a1,d1)+recess)
 	st.generate_normals()
-	ShoreGeometry.add_static_mesh(self,"ExcavatedThroat",st.commit(),_material,true)
+	ShoreGeometry.add_static_mesh(self,"ExcavatedThroat",st.commit(),_material,true).visible=false
+	facing.generate_normals()
+	ShoreGeometry.add_static_mesh(self,"ExcavatedFacing",facing.commit(),_material,false)
+	var breakoff := breakoff_script.new()
+	add_child(breakoff); breakoff.build(self,_material)
 	# A closed floor below the explorable galleries; falls recover before impact.
 	var bottom := CylinderMesh.new()
 	bottom.top_radius = 120

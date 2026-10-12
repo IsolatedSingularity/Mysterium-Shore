@@ -32,11 +32,14 @@ var _hill_hush := -1.0
 var _hill_noticed := false
 var _aftermath_age := 0.0
 var _aftermath_answered := false
+var _ritual_siren_started := false
+var _flood_flow: AudioStreamPlayer
 
 func _ready() -> void:
 	_build_buses()
 	_rain = _global("ForegroundRain", RAIN_PATH, -10.0, "Rain")
 	_underwater = _global("SubmergedBubbles","res://assets/audio/maritime/ritual/underwater.wav",-70.0,"WaterBody")
+	_flood_flow = _global("FloodPressure","res://assets/audio/abyss/water_belches.wav",-80.0,"WaterBody")
 	_wind = _global("CoastalWind", "res://assets/audio/ambience/wind.ogg", -24.0, "Wind")
 	_surf = _spatial("ShoreWash", "res://assets/audio/ambience/shore.mp3", Vector3(-30,-3,25), -13.0, 70.0, "Shore", true)
 	# Preserve spatial falloff without amplifying a swimmer's nearby wash above
@@ -63,8 +66,13 @@ func _process(delta: float) -> void:
 	var environment_db := 0.0
 	var score_db := -3.0
 	if _ritual_age>=0.0:
-		environment_db=lerpf(-25.0,-4.0,smoothstep(3.5,7.0,_ritual_age/ShoreExperience.RITUAL_TIME_SCALE))
-		score_db=-24.0
+		environment_db=lerpf(-18.0,-1.0,smoothstep(0.8,3.5,_ritual_age))
+		score_db=lerpf(-22.0,-7.0,smoothstep(1.25,6.0,_ritual_age))
+		_flood_flow.volume_db=lerpf(-65.0,-10.0,smoothstep(1.0,7.0,_ritual_age))
+		_flood_flow.pitch_scale=lerpf(0.85,1.2,ShoreRedSeaState.agitation)
+		if _ritual_age>6.0 and not _ritual_siren_started:
+			_ritual_siren_started=true
+			_siren.play(4.0); _siren_age=0.0; _siren_count+=1
 	elif _hill_hush>=0.0:
 		_hill_hush+=delta
 		environment_db=-12.0*sin(clampf(_hill_hush/2.4,0.0,1.0)*PI)
@@ -81,7 +89,7 @@ func _process(delta: float) -> void:
 	if _siren_age >= 0.0:
 		_siren_age += delta
 		var envelope := smoothstep(0.0, 3.5, _siren_age) * (1.0 - smoothstep(12.0, 18.0, _siren_age))
-		_siren.volume_db = linear_to_db(maxf(0.0001, envelope)) - 17.0 - _score.presence*3.0 - _shelter*18.0
+		_siren.volume_db = linear_to_db(maxf(0.0001, envelope)) - 17.0 - _score.presence*3.0 - _shelter*(5.0 if _ritual_age>=0.0 else 18.0)
 		_siren.pitch_scale = 1.08 + sin(_clock*0.7)*0.024 + sin(_clock*4.7)*0.006
 		if _siren_age >= 18.0:
 			_siren.stop()
@@ -121,7 +129,7 @@ func _process(delta: float) -> void:
 				_siren.play(4.0); _siren_age=0.0; _siren_count+=1
 		_shelter = smoothstep(0.0,35.0,-player.position.y)
 		_underwater.volume_db=lerpf(-70.0,-13.0,smoothstep(0.02,0.55,player.underwater_depth))
-		_water_filter.cutoff_hz=lerpf(14000.0,850.0,smoothstep(0.0,1.2,player.underwater_depth))
+		_water_filter.cutoff_hz=lerpf(14000.0,1800.0 if _ritual_age>=0.0 else 850.0,smoothstep(0.0,1.2,player.underwater_depth))
 		_rain.volume_db = lerpf(-16.0,-10.0,_rain_intensity)-_shelter*15.0-_score.presence*3.0
 
 func update_weather(wind_strength: float, rain_intensity: float) -> void:
@@ -243,7 +251,12 @@ func request_warning(_kind: String) -> bool:
 	return true
 
 func set_ritual_mix(age: float) -> void:
+	var beginning := age>=0.0 and _ritual_age<0.0
 	_ritual_age=age
-	if age>=0.0:
+	if age<0.0:
+		_flood_flow.volume_db=-80.0
+		_ritual_siren_started=false
+		_siren.stop(); _siren_age=-1.0
+	if beginning:
 		_siren.stop(); _siren_age=-1.0
 		_alarm.stop(); _alarm_age=-1.0
