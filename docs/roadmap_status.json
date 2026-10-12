@@ -8,7 +8,7 @@
   "next_phase": "R3",
   "next_phase_allowed_when": "R2 PASS requires all expanded R2 visual deliveries approved and integrated C5 technical closure passed. Neither is complete.",
   "blocking_issues": [
-    "R2 INTEGRATED CLIMAX CANDIDATE awaits explicit USER VISUAL AND AUDIO REVIEW: underwater sightlines, escalating mix, intrusion/break-off, 18.5-second timing and aftermath megalophobia.",
+    "R2 DESTRUCTION + AFTERMATH CANDIDATE awaits USER VISUAL AND AUDIO REVIEW. Blackened tower identity remains visually obscured; sound quality is not subjectively auditioned. Preserve accepted main lighthouse and aftermath scale.",
     "OPEN/BLOCKING: upstream gallery architectural coherence of supports, landings, rails and cables. R3 safety gate remains separate.",
     "OPEN/BLOCKING: full integrated R2 technical closure after human acceptance, including temporal/performance and complete journey/cancellation/return coverage."
   ],
@@ -27,7 +27,7 @@
     "Historical generators/shaders and uncertain source media are retained. Re-audit export attribution/contents before distribution; the legacy grafting entry point is now fail-closed.",
     "Before R9 expansion, review the current z-based approach signal plus local shaft-depth boost; it is not general distance-to-chasm progression."
   ],
-  "review_report": "docs/R2_CLIMAX_2026_10_12.md",
+  "review_report": "docs/R2_DESTRUCTION_AFTERMATH_2026_10_12.md",
   "verified_runtime": {
     "version": "4.7.1.stable.official.a13da4feb",
     "engine_hash": "a13da4feb8d8aefc283c3763d33a2f170a18d541",
@@ -42,10 +42,10 @@
     "previous_effective_direct_space_class": "GodotPhysicsDirectSpaceState3D"
   },
   "fresh_checks": [
-    "Actual quick-jump/swim/E/ascent/18.5-second recovery/R route PASS, WASAPI Master and post-fader bus recordings. No listening acceptance claimed.",
-    "Water-response/contact/reset tests PASS: 3701 envelope samples, 124 depth samples, exact authored piece restoration, shared water passes, constant FOV and single completion.",
-    "Boundary containment PASS; 9600 production GPU probes for EACH face pass PASS at original 0.001 m; startup PASS.",
-    "Opaque above-water shader controls pixel-identical; final exact 0.5/3/7 m underside views inspected; decoded video frames inspected. No full temporal/performance campaign."
+    "Godot 4.7.1 import/parser and OpenGL3/WASAPI route recording completed; final delivery status and measurements in the new review report.",
+    "Water-response/contact/resistance/impact-trigger/reset checks PASS: 3701 envelope and 124 depth samples, constant FOV and single 18.5 s recovery.",
+    "Boundary containment PASS; physical water/shader owners and original 0.001 m GPU tolerance unchanged. GPU agreement campaign not repeated in this scoped pass.",
+    "Matched skyline frames and progressive reveal captured. No broad temporal/performance QA or subjective audio acceptance."
   ],
   "accepted_R0_record": {
     "schema_version": 1,

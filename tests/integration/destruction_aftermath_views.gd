@@ -15,11 +15,11 @@ func run() -> void:
 	tower.persistent_red=true
 	var candidate: Node3D=tower._aftermath
 	var old_script := GDScript.new()
-	old_script.source_code=FileAccess.get_file_as_string("res://artifacts/qa/r2-destruction/baseline-horizon.txt")
+	old_script.source_code=FileAccess.get_file_as_string("res://docs/reviews/r2-destruction-aftermath/baseline-horizon.txt")
 	check(old_script.reload()==OK,"baseline source compiles")
 	var baseline: Node3D=old_script.new(); tower.add_child(baseline)
 	var old_shader := Shader.new()
-	old_shader.code=FileAccess.get_file_as_string("res://artifacts/qa/r2-destruction/baseline-horizon-shader.txt")
+	old_shader.code=FileAccess.get_file_as_string("res://docs/reviews/r2-destruction-aftermath/baseline-horizon-shader.txt")
 	for mat in baseline._materials: mat.shader=old_shader
 	game.process_mode=Node.PROCESS_MODE_DISABLED; Engine.time_scale=0
 	var respawn := player.position

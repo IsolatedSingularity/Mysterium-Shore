@@ -1,3 +1,11 @@
+# Current R2 destruction and aftermath review
+
+`docs/R2_DESTRUCTION_AFTERMATH_2026_10_12.md` supersedes the destruction/skyline
+implementation in the prior climax packet. Successor `codex/r2-destruction-aftermath`
+is a review candidate; R2 remains REVISE. Main lighthouse and accepted aftermath
+apparent scale stay frozen. Blackened identity remains obscured; audio needs user
+listening. No R2 PASS, canonical integration or R3.
+
 # Current R2 integrated climax review
 
 `docs/R2_CLIMAX_2026_10_12.md` supersedes the earlier 37-second timing and deferred

@@ -56,6 +56,13 @@ Evidence:
 
 ## R2 — Chasm flood as a real water volume
 
+**Destruction/aftermath revision, 2026-10-12:** `R2_DESTRUCTION_AFTERMATH_2026_10_12.md`
+records the successor candidate, new stone recordings and irregular skyline.
+The principal lighthouse and liked aftermath scale stay frozen. User visual/audio
+review, the obscured blackened identity and integrated closure remain open.
+No R2 PASS or R3.
+
+
 **Integrated climax candidate, 2026-10-12:** the user explicitly unlocks ritual
 mix/timing, both water undersides, authored masonry release and twelve aftermath
 proxies. `R2_CLIMAX_2026_10_12.md` records the single candidate and review gate.
