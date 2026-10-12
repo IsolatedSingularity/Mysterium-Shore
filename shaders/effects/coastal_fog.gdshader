@@ -9,7 +9,7 @@ uniform float fog_clock = 0.0;
 // unlike the canvas pass. No screen-color copy, so transparent water is retained.
 uniform float red_immersion = 0.0;
 uniform float red_waterline = -114.5;
-uniform float red_murk_density : hint_range(0.0, 0.5) = 0.10; // inverse metres
+uniform float red_murk_density : hint_range(0.0, 0.5) = 0.06; // inverse metres; distance separation at actual bed depth
 uniform vec3 red_scatter_color = vec3(0.20,0.032,0.038);
 float hash3(vec3 p) { return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453); }
 float cloud(vec3 p) {

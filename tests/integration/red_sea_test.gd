@@ -7,9 +7,9 @@ func check(ok: bool,message: String) -> void:
 	if not ok:
 		failed = true
 		push_error("RED_SEA_FAIL "+message)
-func walk(target: Vector3) -> void:
+func walk(target: Vector3, hold: bool = false) -> void:
 	Input.action_press("move_forward")
-	Input.action_press("swim")
+	if hold: Input.action_press("swim")
 	for i in 1000:
 		var offset := target-player.position
 		if Vector2(offset.x,offset.z).length()<0.25: break
@@ -28,17 +28,17 @@ func _run() -> void:
 	var side := Vector3(-tangent.z,0,tangent.x)
 	player.position=end+Vector3.UP*0.84
 	for i in 30: await physics_frame
-	await walk(end+tangent*3.8)
-	await walk(end+tangent*3.8+side*7.0)
-	await walk(end+tangent*3.8+side*19.0)
-	# Approved stone causeway now occupies the old straight-ahead swim point.
-	# Step off its side into the actual pool, then verify the same flotation.
-	await walk(end+tangent*13.8+side*19.0)
-	check(player.is_swimming and player.is_in_red_water,"stepping off causeway did not enter red water")
+	var basin := abyss.get_node("DescentRoute/RedTidalBasin")
+	for i in range(1,6): await walk(basin.approach[i])
+	await walk(basin.approach[5]+side*4.0)
+	check(player.is_swimming and player.is_in_red_water,"submerged stair did not enter red water")
 	for i in 30: await physics_frame
 	Input.action_press("swim")
-	# Resurface from the deliberate release above before checking held flotation.
-	for i in 120: await physics_frame
+	# Wait for the actual surface crossing from the new deep bed, bounded by
+	# depth / unchanged 2.6 m/s rise speed plus acceleration/settling time.
+	var ascent_seconds := int(ceil(player.underwater_depth/2.6+2.0)*60.0)
+	for i in ascent_seconds: await physics_frame
+	check(player.underwater_depth<0.05,"held Space failed to resurface from deep bed")
 	var start := player.position
 	for i in 600:
 		await physics_frame
@@ -46,12 +46,10 @@ func _run() -> void:
 		var eye := player.get_node("FirstPersonCamera") as Camera3D
 		check(eye.global_position.y-water_y>0.2 and eye.global_position.y-water_y<1.1,"red sea eye clearance")
 	check(Vector2(player.position.x-start.x,player.position.z-start.z).length()<0.1,"ocean current leaked into red sea")
-	# Return to the causeway before ascending the narrow ramp, not its raised side.
-	await walk(end+tangent*3.8+side*19.0)
-	await walk(end+tangent*3.8+side*14.0)
-	await walk(end+tangent*3.8+side*7.0)
-	await walk(end+tangent*3.8)
-	check(player.is_on_floor() and not player.is_in_water,"cannot climb back onto pier")
+	# Swim to the foot of the same submerged stairs, then ascend and exit dry.
+	for i in range(5,0,-1): await walk(basin.approach[i],true)
+	await walk(end)
+	check(player.is_on_floor() and not player.is_in_water,"cannot return to dry landing")
 	# A fall into the chamber is caught by the red sea, without respawning.
 	player.position=Vector3(0,-5,196)
 	player.velocity=Vector3.ZERO

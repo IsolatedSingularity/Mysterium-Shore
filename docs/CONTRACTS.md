@@ -63,6 +63,13 @@ A passing direction-dot test alone does not establish megalophobia or visual cor
 
 ## C5 — Flood and water
 
+- The resting red chamber is already deep enough to dive to its sediment bed.
+  Stairs enter the water and provide a reachable dry return; no raised causeway,
+  island or hidden shelf supplies access to the buried ritual relic.
+- The relic binding remains reachable using normal swimming/diving and E.
+  Swimming and lift tutorial hints appear once briefly and fade; actual ceiling
+  obstruction and interaction feedback remain truthful and distinct.
+
 - The red flood visually fills the **actual chasm volume wall-to-wall**, not merely a rectangular plane.
 - At sampled flood heights, the visible perimeter meets the intended chamber wall without obvious dry wedges, square corners outside the chamber or external spill.
 - Physical water height and rendered major displacement remain synchronized.

@@ -6,10 +6,14 @@
   "state": "IN_PROGRESS",
   "phase_baseline": "938ab18311e022e41d515f27e45b22e002ea0081",
   "next_phase": "R3",
-  "next_phase_allowed_when": "R2 PASS requires human visual approval and subsequent full C5 technical closure. Neither is complete.",
+  "next_phase_allowed_when": "R2 PASS requires all expanded R2 visual deliveries approved and integrated C5 technical closure passed. Neither is complete.",
   "blocking_issues": [
-    "USER VISUAL REVIEW PENDING for bounded underwater immersion successor. Wave appearance, boundary and transport at 17271f6 are now explicitly accepted/frozen.",
-    "Full C5 technical closure remains deferred until underwater visual approval; R3 remains closed."
+    "Drowned-chamber candidate awaits USER VISUAL REVIEW; mechanically checked, not visually accepted.",
+    "OPEN/BLOCKING: water realism and decisive flood pacing, including existing mix suppression investigation.",
+    "OPEN/BLOCKING: chasm architectural coherence of upstream supports, landings, rails and cables; R3 safety gate remains separate.",
+    "OPEN/BLOCKING: authored finale wall break-off and reset, reviewed in motion.",
+    "OPEN/BLOCKING: megalophobic aftermath tower scale/composition preview.",
+    "OPEN/BLOCKING: integrated R2 closure after visual gates, including full journey/cancellation/return/reset, temporal, audio-state and performance QA."
   ],
   "note": "Update this file only when a roadmap phase is explicitly opened, passed, revised or deferred. Do not advance phases implicitly.",
   "completed_phases": [
@@ -20,13 +24,13 @@
   "nonblocking_debt": [
     "C9: road 144 fps stretch debt explicitly nonblocking under 2026-10-11 focused-repair authorization. Normal repeat p95 7.15 ms; diagnostic matrix 7.51/9.18/11.48 ms. All meet 60 fps minimum; no shipping setting changes or claimed performance fix.",
     "Beam appearance and bespoke lighthouse sound explicitly deferred until after R2; current motion provisionally accepted and unchanged. Attachment/aim correctness remains a technical contract. HRTF/spatial localization remains R8.",
-    "R2: observed floating chasm/flood visual issue; derive containment from actual excavated walls. No flood geometry work is authorized in R1.",
-    "R3/R4: retain smooth gallery collision until measured; handle Compatibility-specific depth reconstruction in the later renderer experiment and distinguish 60-fps minimum from 144-fps target.",
+    "Historical R1 containment concern was addressed by the wall-derived R2 boundary. Current water realism and expanded R2 deliveries are blocking_issues above, not deferred debt.",
+    "R3/R4: retain smooth gallery collision until measured and distinguish 60-fps minimum from 144-fps target. Compatibility depth reconstruction is now exercised by the R2 underwater candidate; broader renderer experiments remain separate.",
     "R6-R8: humanoid admission, constrained motion and spatial-audio listening acceptance remain future gates; no new assets, rig or DSP backend admitted.",
     "Historical generators/shaders and uncertain source media are retained. Re-audit export attribution/contents before distribution; the legacy grafting entry point is now fail-closed.",
     "Before R9 expansion, review the current z-based approach signal plus local shaft-depth boost; it is not general distance-to-chasm progression."
   ],
-  "review_report": "docs/R2_UNDERWATER_IMMERSION_2026_10_11.md",
+  "review_report": "docs/R2_DROWNED_CHAMBER_2026_10_12.md",
   "verified_runtime": {
     "version": "4.7.1.stable.official.a13da4feb",
     "engine_hash": "a13da4feb8d8aefc283c3763d33a2f170a18d541",
@@ -41,12 +45,11 @@
     "previous_effective_direct_space_class": "GodotPhysicsDirectSpaceState3D"
   },
   "fresh_checks": [
-    "Underwater production InputMap preview PASS in actual Godot 4.7.1 Compatibility/OpenGL3: 597 matched baseline/final camera and state samples. Rendered postprocess depth/red flags match player state exactly; fog transition matches smoothed depth.",
-    "Held Space/release diving and resurfacing: actual depth reaches 2.501 m; supplemental rising-water relocation reaches 9.900 m, with a settled 6.364 m review view. Repeated reset clears effects.",
-    "Unchanged swim test PASS: 1831 swimming frames, eye clearance 0.34..0.89 m, both signals and dry return. Unchanged ritual startup PASS: 0.505 m held-swim clearance and actual interaction/rise.",
-    "350/416 inactive-effect control frames pixel-identical across independent runs; localized particle differences retained. Same-state shader A/B dry and submerged-ocean controls pixel-identical.",
-    "Only three runtime files changed. All other tracked src/shaders and complete ordered-dither block identical to 17271f6; all 12 original user files retain recorded hashes. No fresh boundary/GPU waveform regression needed because owners unchanged.",
-    "Full technical closure, performance/route/cancellation matrices and audio listening not run. Visual approval remains pending."
+    "Drowned component PASS: 333 floor collision rays, 320 wall-sector seam checks, upward normals, one GLB mesh, ordinary-input deep stair entry and dry return, hint expiration and reset.",
+    "Real 4.7.1 Compatibility/OpenGL3/Jolt input route PASS: 7.853 m camera depth, E binding release, initial lift, physical R recovery. No altered swimming forces or injected immersion.",
+    "Unchanged water boundary PASS; unchanged production GPU test PASS, 9600 probes at original 0.001 m tolerance.",
+    "Local startup, red-sea flotation/fall/return and dive/relic/session-reset checks PASS. Flotation tolerance unchanged; wait now accounts for actual 8 m depth.",
+    "One bounded optical correction captured after first dark candidate. Both retained. No full journey, cancellation matrix, performance/temporal campaign or audio listening."
   ],
   "accepted_R0_record": {
     "schema_version": 1,
@@ -97,12 +100,12 @@
   },
   "human_review": {
     "approved": false,
-    "scope": "Underwater immersion only; previously accepted wave/boundary/transport frozen",
-    "state": "USER VISUAL REVIEW",
-    "wave_decision": "docs/R2_WATER_ACCEPTANCE_2026_10_11.md",
-    "baseline_source": "17271f6a4b5b3f9b4347c1ac11bb4ba57df7ef99"
+    "scope": "Drowned chamber candidate: floor, submerged stairs, buried relic, depth presentation and fading hints. Latest user request reopens water realism/pacing; old accepted motion is rollback reference, not permanent closure.",
+    "state": "R2 DROWNED-CHAMBER CANDIDATE / USER VISUAL REVIEW",
+    "baseline_source": "5db828ddd541a75d58ca419f7bfcef0cc90d92a1",
+    "previous_decision": "docs/R2_WATER_ACCEPTANCE_2026_10_11.md"
   },
-  "disposition": "REVISE current phase / USER VISUAL REVIEW. One underwater candidate and one correction captured; no further tuning, R2 PASS, canonical promotion or R3.",
+  "disposition": "REVISE current phase / R2 DROWNED-CHAMBER CANDIDATE / USER VISUAL REVIEW. No R2 PASS, canonical integration or remaining-backlog execution.",
   "accepted_R1_record": {
     "schema_version": 1,
     "source_runtime_baseline": "4f90f243607d10ecb6ddc440db85a9edf0fcb78d",
@@ -221,6 +224,6 @@
     "disposition": "R1 PASS with user-approved visuals preserved. R2 authorized, NOT OPEN. Canonical eligible for verified normal fast-forward to this closure commit.",
     "implementation_commit": "f68800d16c2a9ae07200802d21348a33e5cec4b4"
   },
-  "reviewed_branch_head": "9fd2125ab28b71d3f56721c8e7e848815b19dbb1",
-  "implementation_commit": "9fd2125ab28b71d3f56721c8e7e848815b19dbb1"
+  "revision_baseline": "5db828ddd541a75d58ca419f7bfcef0cc90d92a1",
+  "scope_expansion": "User-authorized 2026-10-12: drowned chamber plus five blocking pre-closure deliveries. R3 onward retain roadmap identities."
 }

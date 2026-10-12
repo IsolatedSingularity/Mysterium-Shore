@@ -47,8 +47,11 @@ func run() -> void:
 	var end: Vector3=basin.approach[0]
 	var tangent := (route[-1]-route[-2]).normalized()
 	await walk(end+tangent*3.8)
-	for i in range(1,basin.approach.size()): await walk(basin.approach[i])
+	for i in range(1,basin.approach.size()-1): await walk(basin.approach[i])
 	var binding: Node3D=ocean.signals.red.interaction
+	var outward: Vector3=basin.approach[2]-binding.global_position
+	outward.y=0; outward=outward.normalized()
+	await walk(binding.global_position+outward*1.65)
 	await capture("relic-binding",binding.global_position)
 	for i in 10: await physics_frame
 	Input.action_press("interact"); await physics_frame; await physics_frame

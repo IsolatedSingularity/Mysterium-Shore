@@ -11,15 +11,12 @@ var _lights: Array[OmniLight3D] = []
 var _lamp_materials: Array[StandardMaterial3D] = []
 var _lamp_colors: Array[Color] = []
 
-## A red sea spans the chamber below the final gallery, with a swim-return ramp.
+## A deep flooded excavation, sediment bed, submerged stairs and buried relic.
 func build(abyss: ShoreAbyss,end: Vector3,tangent: Vector3,side: Vector3) -> void:
 	name="RedTidalBasin"
 	ShoreRedSeaState.disturbance_clock=-1000.0
 	ShoreRedSeaState.rise=0.0
 	ShoreRedSeaState.agitation=0.0
-	var material := ShaderMaterial.new()
-	material.shader=load("res://shaders/environment/abyss_ground.gdshader")
-	material.set_shader_parameter("industrial",1.0)
 	var center := Vector3(0,ShoreRedSeaState.LEVEL,196)
 	var boundary := preload("res://src/world/chasm_water_boundary.gd").new(abyss.get_node("ExcavatedThroat").mesh,ShoreAbyss.SEGMENTS)
 	var water := boundary.make_mesh()
@@ -34,57 +31,35 @@ func build(abyss: ShoreAbyss,end: Vector3,tangent: Vector3,side: Vector3) -> voi
 	surface.position=center
 	surface.custom_aabb=AABB(Vector3(-110,-8,-110),Vector3(220,ShoreExperience.FLOOD_RISE_METRES+18.0,220))
 	surface.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	# A cantilevered observation pier gives the basin a deliberate endpoint.
-	var pier := BoxMesh.new()
-	pier.size=Vector3(2.8,0.5,9.5)
-	var pier_node := ShoreGeometry.add_static_mesh(self,"ObservationPier",pier,material,true)
-	pier_node.position=end+tangent*3.8+side*3.4+Vector3.DOWN*0.22
-	pier_node.basis=Basis(Vector3.UP,atan2(side.x,side.z))
-	for x in [-1.32,1.32]:
-		var bar := BoxMesh.new()
-		bar.size=Vector3(0.10,0.10,4.75)
-		var rail := ShoreGeometry.add_static_mesh(pier_node,"PierRail",bar,material,false)
-		rail.position=Vector3(x,1.2,2.375)
-		ShoreGeometry.add_box_collider(pier_node,"PierEdgeSupport",Vector3(x,0.65,2.375),Vector3(0.12,1.25,4.75))
-		for z in [0.1,2.3,4.5]:
-			var post := BoxMesh.new()
-			post.size=Vector3(0.07,1.2,0.07)
-			var p := ShoreGeometry.add_static_mesh(pier_node,"PierPost",post,material,false)
-			p.position=Vector3(x,0.6,z)
-	# Open end and submerged ramp: a swimmer can return to the existing pier.
-	var ramp := SurfaceTool.new()
-	ramp.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var start := end+tangent*3.8+side*8.15
-	var finish := start+side*7.0
-	finish.y=ShoreRedSeaState.LEVEL+0.65
-	var a := start-tangent*1.4
-	var b := start+tangent*1.4
-	var c := finish-tangent*1.4
-	var d := finish+tangent*1.4
-	ShoreGeometry.add_triangle(ramp,a,c,b)
-	ShoreGeometry.add_triangle(ramp,b,c,d)
-	ramp.generate_normals()
-	ShoreGeometry.add_static_mesh(self,"SwimAccessRamp",ramp.commit(),material,true)
-	var lamp := OmniLight3D.new()
-	lamp.position=end+side*8.0+Vector3.UP*4.0
-	lamp.light_color=Color("b17963")
-	lamp.light_energy=2.1
-	lamp.omni_range=38.0
-	add_child(lamp)
-	var rock := abyss._material.duplicate() as ShaderMaterial
 	var socket := center+Vector3(6,0,3)
-	ShoreBasinFloor.build(self,rock,finish,socket)
-	approach=PackedVector3Array([end,start,finish,socket])
+	socket.y=ShoreBasinFloor.height(Vector2(socket.x,socket.z),Vector2(end.x,end.z),Vector2(socket.x,socket.z))
+	var sediment := StandardMaterial3D.new()
+	sediment.albedo_texture=load("res://assets/textures/environment/sediment/damp_sand_diff_1k.jpg")
+	sediment.normal_enabled=true
+	sediment.normal_texture=load("res://assets/textures/environment/sediment/damp_sand_nor_gl_1k.jpg")
+	sediment.normal_scale=0.6; sediment.roughness=0.96
+	ShoreBasinFloor.build(self,sediment,end,socket)
+	approach=preload("res://src/world/drowned_stairs.gd").build(self,end,tangent,side,socket)
+	approach.append(socket)
 	_ocean=abyss.get_parent().get_node("Ocean") as ShoreOcean
-	_ocean._build_signal("red","Embedded ritual fork",self,socket+Vector3.UP*8.5,Color("f29165"))
+	_ocean._build_signal("red","Embedded ritual fork",self,socket-Vector3.UP*4.0,Color("c0a17e"))
 	var relic := _ocean.signals.red.node as Node3D
-	(relic.get_node("DrownedRitualFork") as Node3D).scale=Vector3.ONE*ShoreExperience.RELIC_SCALE
+	# Face the last landing; shallow lean is around the buried tang, not a rescale.
+	relic.rotation=Vector3(deg_to_rad(-3),atan2(end.x-socket.x,end.z-socket.z),deg_to_rad(-7))
 	var binding := Node3D.new(); binding.name="ReachableBinding"
-	relic.add_child(binding); binding.position=Vector3(-1.4,-7.0,-0.5)
+	relic.add_child(binding); binding.position=Vector3(0.2,6.4,0.75)
 	_ocean.signals.red["interaction"]=binding
 	relic.get_node("SignalHalo").position=binding.position
-	var seal_light := OmniLight3D.new(); seal_light.position=socket+Vector3(0,3,0)
-	seal_light.light_color=Color("b68c64"); seal_light.light_energy=2.0; seal_light.omni_range=18
+	for child in relic.get_children():
+		if child is OmniLight3D: child.position=binding.position; child.light_energy=1.3
+	# A single excavation work light rakes the iron. Limited warm bed light
+	# makes burial visible; no emissive relic or extra soundtrack.
+	var work := SpotLight3D.new(); add_child(work)
+	work.position=socket+(end-socket).normalized()*15.0+Vector3.UP*11.0
+	work.look_at(socket+Vector3.UP*12.0,Vector3.UP)
+	work.light_color=Color("d1b49b"); work.light_energy=7.0; work.spot_range=48; work.spot_angle=42
+	var seal_light := OmniLight3D.new(); seal_light.position=socket+Vector3(2.5,3,3)
+	seal_light.light_color=Color("bda383"); seal_light.light_energy=4.5; seal_light.omni_range=16
 	add_child(seal_light)
 	_response=AudioStreamPlayer3D.new()
 	_response.name="AnswerFromBelow"

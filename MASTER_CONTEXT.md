@@ -30,6 +30,15 @@ remains on `codex/r1-lower-taper`. Historical reports retain their original path
 
 ## Current direction
 
+Current R2 successor, 2026-10-12: `codex/r2-drowned-chamber` builds on preserved
+and published underwater checkpoint `5db828d`. The rejected causeway/pier/fork
+assembly is replaced by deep sediment, submerged stairs and an authored GLB relic.
+`docs/R2_DROWNED_CHAMBER_2026_10_12.md` owns current candidate evidence and limits.
+Use `Launch_Drowned_Chamber_Review.bat` for live last-landing entry, or the ordinary
+launcher for the road start. Both use this one Shore root. R2 remains REVISE,
+with the expanded pre-closure backlog OPEN/BLOCKING; no canonical integration.
+Historical implementation descriptions below are not the current chamber contract.
+
 - Follow `docs/ROADMAP.md`: one primary implementation phase per substantial agent
   chat. R0 and R1 are PASS. R2 has one chasm-water candidate in progress, awaiting
   user visual review. See `docs/R2_CHASM_WATER_2026_10_11.md`; R3 is not open.

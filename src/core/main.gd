@@ -242,6 +242,7 @@ func _on_abyss_fall(body: Node3D) -> void:
 		_ambience.get_node("ContextScore").reset()
 		_progression.force_influence_for_qa(0.0)
 		_player.reset_to_spawn()
+		get_node("ShoreExploration").reset_presentation()
 		_player.set_physics_process(true)
 	)
 	_respawn_tween.tween_property(_fade_rect, "color:a", 0.0, 1.45)
@@ -254,6 +255,7 @@ func _debug_respawn() -> void:
 	_fade_rect.color.a = 0.0
 	get_node("ShoreRitual").reset_effects()
 	_player.reset_to_spawn()
+	get_node("ShoreExploration").reset_presentation()
 	_player.set_physics_process(true)
 	_progression.force_influence_for_qa(0.0)
 	var score := _ambience.get_node_or_null("ContextScore")
@@ -264,6 +266,14 @@ func _debug_respawn() -> void:
 func _configure_qa_modes() -> void:
 	var forced_influence := -1.0
 	var reframe_watching_lighthouse := false
+	if "--review-drowned-chamber" in _arguments:
+		# Live local review entry. Normal mouse, controller, clocks and original
+		# road recovery remain active; this is not a frozen capture camera.
+		var basin := _world.get_node("Abyss/DescentRoute/RedTidalBasin")
+		_player.position=basin.approach[0]+Vector3.UP*0.84
+		var offset: Vector3=basin.approach[-1]+Vector3.UP*15-_player.get_node("FirstPersonCamera").global_position
+		_player.rotation.y=atan2(-offset.x,-offset.z)
+		_player._camera_pitch=atan2(offset.y,Vector2(offset.x,offset.z).length())
 	if "--performance-test" in _arguments:
 		_performance_enabled = true
 		_performance_warmup = PERFORMANCE_WARMUP_FRAMES

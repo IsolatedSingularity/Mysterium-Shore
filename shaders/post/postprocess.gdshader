@@ -4,7 +4,7 @@ uniform sampler2D screen_texture : hint_screen_texture,filter_nearest;
 uniform float abyss_influence = 0.0;
 uniform float underwater_depth = 0.0;
 uniform float red_water = 0.0;
-uniform float red_depth_absorption : hint_range(0.0, 0.3) = 0.07; // inverse metres
+uniform float red_depth_absorption : hint_range(0.0, 0.3) = 0.018; // inverse metres; readable 8 m bed
 uniform float attention_pulse = 0.0;
 uniform vec4 drops[16];
 void fragment() {

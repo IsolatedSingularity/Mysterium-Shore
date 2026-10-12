@@ -1,0 +1,16 @@
+[
+  {
+    "file": "damp_sand_diff_1k.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/damp_sand/damp_sand_diff_1k.jpg",
+    "api_md5": "fd55de6d79f938dbf5cc0f5e1f473c6c",
+    "bytes": 900798,
+    "sha256": "3b26e6033205d4c774bb8c48bda8081b5a369e01ac701a0dcaa7ddc1f484f1de"
+  },
+  {
+    "file": "damp_sand_nor_gl_1k.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/damp_sand/damp_sand_nor_gl_1k.jpg",
+    "api_md5": "34ebe3c750a0cc4324db74e597872522",
+    "bytes": 1223062,
+    "sha256": "1bda846d2361eeba2938700e68771711a29880299da61733bd2bcdd7af83c1f4"
+  }
+]

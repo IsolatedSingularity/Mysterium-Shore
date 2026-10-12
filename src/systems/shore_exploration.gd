@@ -9,6 +9,10 @@ var _flash: ColorRect
 var _notice_seconds := 0.0
 var _target := ""
 var _collected: Array[String] = []
+var _swim_hint_seen := false
+var _lift_hint_seen := false
+var _hint_age := -1.0
+var _hint_text := ""
 
 func configure(player: ShorePlayer,ocean: ShoreOcean) -> void:
 	name = "ShoreExploration"
@@ -48,6 +52,13 @@ func _build_hud() -> void:
 func _physics_process(delta: float) -> void:
 	if _player==null: return
 	_notice_seconds=maxf(0,_notice_seconds-delta)
+	if _hint_age>=0.0:
+		_hint_age+=delta
+		if _hint_age>=3.0: _hint_age=-1.0; _hint_text=""
+	if _player.is_swimming and not _swim_hint_seen:
+		_swim_hint_seen=true; _hint_age=0.0; _hint_text="Hold SPACE to rise"
+	if _player.is_swimming and _player.forced_upflow>0.1 and not _lift_hint_seen:
+		_lift_hint_seen=true; _hint_age=0.0; _hint_text="The tide is lifting you"
 	_target=""
 	var nearest := 2.5
 	var eye := _player.get_node("FirstPersonCamera") as Camera3D
@@ -61,10 +72,12 @@ func _physics_process(delta: float) -> void:
 			_target=id
 	if _notice_seconds<=0:
 		_prompt.modulate=Color("cadad5")
-		var water_hint := "Hold SPACE to rise   Release to dive" if _player.is_swimming else ""
-		if _player.forced_upflow>0.0 and _player.is_swimming:
-			water_hint="Blocked above. Swim clear." if _player.is_on_ceiling() else "The tide is lifting you"
+		var water_hint := _hint_text if _hint_age>=0.0 and _player.is_swimming else ""
+		var blocked := _player.forced_upflow>0.0 and _player.is_swimming and _player.is_on_ceiling()
+		if blocked: water_hint="Blocked above. Swim clear."
 		_prompt.text=("E  Release the embedded fork" if _target=="red" else "E  Take "+String(_ocean.signals[_target].label)) if not _target.is_empty() else water_hint
+		if _target.is_empty() and not blocked and _hint_age>=0.0:
+			_prompt.modulate.a=1.0-clampf(_hint_age-2.0,0.0,1.0)
 	if Input.is_action_just_pressed("interact") and not _target.is_empty():
 		if _ocean.collect_signal(_target):
 			_collected.append(_target)
@@ -78,3 +91,9 @@ func _physics_process(delta: float) -> void:
 			_notice_seconds=2.2
 			_flash.color=Color(_ocean.signals[_target].color,0.12)
 			create_tween().tween_property(_flash,"color:a",0.0,0.55)
+
+func reset_presentation() -> void:
+	# Tutorial discovery is session-local; reset clears pending presentation,
+	# without rearming on the next wave bob, entry, or debug return.
+	_hint_age=-1.0; _hint_text=""; _notice_seconds=0.0; _target=""
+	_prompt.text=""; _prompt.modulate.a=1.0; _flash.color.a=0.0

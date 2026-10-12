@@ -104,14 +104,21 @@
         "shaders/environment/abyss_ground.gdshader",
         "src/world/basin_floor.gd",
         "src/world/chasm_water_boundary.gd",
-        "shaders/environment/chasm_water_boundary.gdshaderinc"
+        "shaders/environment/chasm_water_boundary.gdshaderinc",
+        "src/world/drowned_stairs.gd",
+        "src/world/maritime_relics.gd",
+        "tools/assets/author_drowned_relic.py",
+        "shaders/environment/drowned_iron.gdshader"
       ],
       "checks": [
         "tests/integration/descent_walk_test.gd",
         "tests/integration/chasm_water_boundary_test.gd",
         "tests/integration/chasm_water_gpu_test.gd",
         "tests/integration/chasm_water_startup_test.gd",
-        "tests/integration/chasm_water_preview.gd"
+        "tests/integration/chasm_water_preview.gd",
+        "tests/integration/drowned_chamber_test.gd",
+        "tests/integration/drowned_chamber_preview.gd",
+        "tests/integration/drowned_relic_diagnostics.gd"
       ]
     },
     "ritual": {

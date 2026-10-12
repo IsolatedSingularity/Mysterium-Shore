@@ -56,6 +56,16 @@ Evidence:
 
 ## R2 — Chasm flood as a real water volume
 
+**User-authorized scope expansion, 2026-10-12:** reconstruct the drowned chamber
+as deep sediment, submerged maintenance stairs, a buried monumental relic and
+playable underwater presentation with fading hints. This candidate stops at
+visual review. Water realism/flood pacing and existing mix suppression, upstream
+architectural coherence, authored finale wall break-off, aftermath-tower scale,
+and subsequent integrated closure remain **OPEN/BLOCKING before R2 PASS**.
+See `R2_DROWNED_CHAMBER_DESIGN_2026_10_12.md`. Earlier water approval is a rollback
+reference; the latest user direction reopens realism/pacing. R3 retains its separate
+traversal/safety identity; no later phase is opened by this expansion.
+
 **Primary objective:** replace the visual impression of a rising square tarp with wall-to-wall water filling the actual chasm chamber.
 
 **Suggested effort:** Astra High for design/first implementation, Medium for follow-through.

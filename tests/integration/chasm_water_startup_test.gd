@@ -24,7 +24,7 @@ func run() -> void:
 	check(player.underwater_depth>0.1,"released swim did not enter underwater state")
 	# Production interaction at its reachable binding, without a long approach.
 	var binding: Node3D=ocean.signals.red.interaction
-	player.position=basin.approach[-1]+Vector3(0,1.49,-1.5)
+	player.position=binding.global_position+Vector3(0,-0.64,-1.7)
 	player.velocity=Vector3.ZERO
 	for i in 30: await physics_frame
 	var offset := binding.global_position-eye.global_position

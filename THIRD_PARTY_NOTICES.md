@@ -12,6 +12,11 @@ Third-party assets use the licenses recorded below. The surface footsteps includ
 
 ## Sky and typography
 
+- **Damp Sand** by **eye-candy.xyz**, Poly Haven: https://polyhaven.com/a/damp_sand
+  (CC0 1.0). Unmodified 1K diffuse/OpenGL normal maps; license and provenance in
+  `assets/textures/environment/sediment/`. The drowned relic GLB is original project
+  authorship, with source/export in `tools/assets/author_drowned_relic.py`.
+
 - **Cannon HDRI** by Greg Zaal, Poly Haven: https://polyhaven.com/a/cannon (CC0).
 - **Space Grotesk** by Florian Karsten: https://github.com/floriankarsten/space-grotesk (SIL Open Font License 1.1).
 
