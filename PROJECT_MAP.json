@@ -102,10 +102,16 @@
         "src/world/descent_route.gd",
         "src/world/chasm_basin.gd",
         "shaders/environment/abyss_ground.gdshader",
-        "src/world/basin_floor.gd"
+        "src/world/basin_floor.gd",
+        "src/world/chasm_water_boundary.gd",
+        "shaders/environment/chasm_water_boundary.gdshaderinc"
       ],
       "checks": [
-        "tests/integration/descent_walk_test.gd"
+        "tests/integration/descent_walk_test.gd",
+        "tests/integration/chasm_water_boundary_test.gd",
+        "tests/integration/chasm_water_gpu_test.gd",
+        "tests/integration/chasm_water_startup_test.gd",
+        "tests/integration/chasm_water_preview.gd"
       ]
     },
     "ritual": {
@@ -199,7 +205,7 @@
     "Water clocks and wave coefficients are shared with GPU displacement.",
     "Ritual owns phase progression; main coordinates recovery/debug return through idempotent subsystem resets; ambience owns bus-gain arbitration.",
     "R1 target, not current acceptance: articulated lighthouse with rigid lantern/head, optical WatchOrigin and human-approved megalophobic reference frames.",
-    "R2 target, not current acceptance: flood surface and containment follow the actual chasm wall-to-wall; the current 216x216 plane is not sufficient.",
+    "R2 target, not current acceptance: flood surface and containment follow the actual chasm wall-to-wall; R2 candidate uses actual wall triangles, pending human and technical gates.",
     "Preserve smooth descent support and the return route; R3 separately improves industrial stair readability and safety.",
     "Far lighthouse representations do not add per-tower physics or shadow lights.",
     "Rendering and recorded audio are separate acceptance layers from headless checks."

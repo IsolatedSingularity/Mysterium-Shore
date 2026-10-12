@@ -21,13 +21,12 @@ func build(abyss: ShoreAbyss,end: Vector3,tangent: Vector3,side: Vector3) -> voi
 	material.shader=load("res://shaders/environment/abyss_ground.gdshader")
 	material.set_shader_parameter("industrial",1.0)
 	var center := Vector3(0,ShoreRedSeaState.LEVEL,196)
-	var water := PlaneMesh.new()
-	water.size=Vector2(216,216)
-	water.subdivide_width=144
-	water.subdivide_depth=144
+	var boundary := preload("res://src/world/chasm_water_boundary.gd").new(abyss.get_node("ExcavatedThroat").mesh,ShoreAbyss.SEGMENTS)
+	var water := boundary.make_mesh()
 	var blood := ShaderMaterial.new()
 	blood.shader=load("res://shaders/environment/red_tide.gdshader")
 	blood.set_shader_parameter("waves",PackedVector4Array(ShoreSeaState.WAVES))
+	boundary.bind(blood)
 	var surface := ShoreGeometry.add_static_mesh(self,"RedWater",water,blood,false)
 	surface.position=center
 	surface.custom_aabb=AABB(Vector3(-110,-8,-110),Vector3(220,ShoreExperience.FLOOD_RISE_METRES+18.0,220))

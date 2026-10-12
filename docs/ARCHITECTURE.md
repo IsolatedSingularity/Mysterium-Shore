@@ -126,14 +126,14 @@ for the new bracket, measurements and pending human gate. R1 is not accepted.
 
 ## Flood representation
 
-`red_sea_state.gd` owns physical flood height. R2 may replace the current rectangular
-render surface with a procedural water-volume surface derived from the existing chasm
-cross-section. The current basin surface is a 216x216 plane; the red-state radial
-`contains` query is a coarse gameplay region, not a sealed volume. The excavated wall
-is a triangulated height/angle mesh, with gallery/collar intrusions. R2 should derive
-its section from that actual boundary, not merely sample `rim_radius`. Do not introduce
-an unrelated second shaft equation. Physical height,
-major GPU displacement, player transport, underwater state and reset remain coherent.
+`red_sea_state.gd` owns physical flood height. The R2 candidate reads emitted
+`ExcavatedThroat` triangles through `chasm_water_boundary.gd` and an immutable float
+vertex texture. A fixed water annulus follows triangle-plane intersections at the
+wave-displaced height in `chasm_water_boundary.gdshaderinc`; the existing red shader
+still owns the single rise displacement and world-space material mapping. No wall,
+collision, ritual or player owner changes. The radial `contains` query remains a
+coarse gameplay region. See `R2_CHASM_WATER_2026_10_11.md` for seal measurements,
+the signed-square synchronization repair and pending visual/technical gates.
 
 ## Rendering and verification
 

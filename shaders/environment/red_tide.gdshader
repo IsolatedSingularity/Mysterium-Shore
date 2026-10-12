@@ -8,12 +8,17 @@ uniform float rise = 0.0;
 uniform float agitation = 0.0;
 varying float crest;
 varying vec2 water_slope;
+#include "res://shaders/environment/chasm_water_boundary.gdshaderinc"
 float h(vec2 p) { return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
 float n(vec2 p) {
 	vec2 i=floor(p),f=fract(p); f=f*f*(3.0-2.0*f);
 	return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);
 }
 void vertex() {
+	if (UV.x>0.0) {
+		vec2 direction=normalize(VERTEX.xz);
+		VERTEX.xz=mix(direction*water_inner_radius,sealed_boundary(direction),UV.x);
+	}
 	at=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz;
 	vec2 slope=vec2(0.0);
 	crest=0.0;
@@ -28,7 +33,8 @@ void vertex() {
 	float radius=length(at.xz-vec2(0.0,196.0));
 	VERTEX.y+=sin(radius*0.24-sea_clock*1.8)*0.35*agitation;
 	slope+=normalize(at.xz-vec2(0.0,196.0)+vec2(0.001))*cos(radius*0.24-sea_clock*1.8)*0.084*agitation;
-	VERTEX.y+=0.3*exp(-pow((radius-disturbance_age*15.0)/4.0,2.0))*sin(radius*0.65-disturbance_age*5.0)*step(0.0,disturbance_age);
+	float ripple_distance=(radius-disturbance_age*15.0)/4.0;
+	VERTEX.y+=0.3*exp(-ripple_distance*ripple_distance)*sin(radius*0.65-disturbance_age*5.0)*step(0.0,disturbance_age);
 	NORMAL=normalize(vec3(-slope.x,1.0,-slope.y));
 	water_slope=slope;
 	at=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz;
@@ -46,7 +52,8 @@ void fragment() {
 	float reflection=pow(max(0.0,sin(p.y*0.38+warp.x*2.0)),18.0)*exp(-abs(p.x-2.0)*0.22);
 	float ripple=n(p*2.4+warp*4.0-vec2(sea_clock*0.26,sea_clock*0.13));
 	float sheen=pow(max(0.0,crest*0.8+ripple*0.7),5.0);
-	float front=exp(-pow((length(p)-disturbance_age*15.0)/4.0,2.0))*step(0.0,disturbance_age);
+	float ripple_distance=(length(p)-disturbance_age*15.0)/4.0;
+	float front=exp(-ripple_distance*ripple_distance)*step(0.0,disturbance_age);
 	liquid+=vec3(0.20,0.035,0.022)*(sheen+front*0.8);
 	vec3 eye=normalize(CAMERA_POSITION_WORLD-at);
 	float fresnel=0.025+0.975*pow(1.0-abs(dot(surface_normal,eye)),5.0);

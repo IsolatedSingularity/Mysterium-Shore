@@ -2,19 +2,20 @@
   "schema_version": 1,
   "source_runtime_baseline": "4f90f243607d10ecb6ddc440db85a9edf0fcb78d",
   "roadmap_contract_commit": "09612ad30cae7e1b989ffefad6fad7f9e2a09abd",
-  "current_phase": "R1",
-  "state": "PASS",
-  "phase_baseline": "3060f9c80760e6a89598d75085f6d91b3a2bec87",
-  "next_phase": "R2",
-  "next_phase_allowed_when": "R1 PASS. R2 architecture is authorized in a NEW Codex chat with Astra High; R2 is not opened or implemented by this closure.",
-  "blocking_issues": [],
+  "current_phase": "R2",
+  "state": "IN PROGRESS",
+  "phase_baseline": "938ab18311e022e41d515f27e45b22e002ea0081",
+  "next_phase": "R3",
+  "next_phase_allowed_when": "R2 human visual approval and subsequent full C5 technical closure. Neither is complete.",
+  "blocking_issues": [
+    "USER VISUAL REVIEW PENDING for first bounded water-boundary candidate. Full R2 technical gate follows approval."
+  ],
   "note": "Update this file only when a roadmap phase is explicitly opened, passed, revised or deferred. Do not advance phases implicitly.",
-  "reviewed_branch_head": "f68800d16c2a9ae07200802d21348a33e5cec4b4",
   "completed_phases": [
     "R0",
     "R1"
   ],
-  "next_phase_authorized": true,
+  "next_phase_authorized": false,
   "nonblocking_debt": [
     "C9: road 144 fps stretch debt explicitly nonblocking under 2026-10-11 focused-repair authorization. Normal repeat p95 7.15 ms; diagnostic matrix 7.51/9.18/11.48 ms. All meet 60 fps minimum; no shipping setting changes or claimed performance fix.",
     "Beam appearance and bespoke lighthouse sound explicitly deferred until after R2; current motion provisionally accepted and unchanged. Attachment/aim correctness remains a technical contract. HRTF/spatial localization remains R8.",
@@ -24,7 +25,7 @@
     "Historical generators/shaders and uncertain source media are retained. Re-audit export attribution/contents before distribution; the legacy grafting entry point is now fail-closed.",
     "Before R9 expansion, review the current z-based approach signal plus local shaft-depth boost; it is not general distance-to-chasm progression."
   ],
-  "review_report": "docs/R1_FOCUSED_REPAIR_2026_10_11.md",
+  "review_report": "docs/R2_CHASM_WATER_2026_10_11.md",
   "verified_runtime": {
     "version": "4.7.1.stable.official.a13da4feb",
     "engine_hash": "a13da4feb8d8aefc283c3763d33a2f170a18d541",
@@ -39,12 +40,7 @@
     "previous_effective_direct_space_class": "GodotPhysicsDirectSpaceState3D"
   },
   "fresh_checks": [
-    "Broader rig PASS across all 2525 poses, strict optical maximum 0.00293286470696 m < 0.003 m. Independent awareness/live-bearing checks preserve continuity and moving-player coverage.",
-    "Precision regression PASS: 23 default mesh surface arrays byte-identical to 5e5f032; all 2525 authored head/neck/spine poses and approach offsets identical. Seven independent-control variants build, including body radius 1.05.",
-    "Beam pivot error zero; actual beam-source error <=0.00102313561365 m; acquired alignment dot >=0.99999988079071. Rest-awareness 29524 and heavy-taper 23830 checks pass.",
-    "Fresh real Compatibility render PASS, 12 frames and 24 CPU/GPU projection probes. Matched approved baseline states: three images identical; red chamber differs by one pixel (19,0,0) to (13,0,0). Native inspection found no material change. Eight interleaved repeats identical.",
-    "Four serial night-road runs, 240 warmup/1440 samples, no fixed FPS, 480x270 internal/1920x1200 fullscreen: p95 7.15 normal, 7.51 instrumented, 9.18 no-shadows diagnostic, 11.48 low-rain diagnostic ms. All pass 60 fps, all miss 144 stretch. GPU/CPU indicators retained; no conclusive component optimization justified.",
-    "Focused parser, static 8/8, Python 77 tests (two skips), accepted baseline metadata validation and diff checks pass. Existing ritual/cancellation/temporal/beam-volume evidence retained without unnecessary reruns. Single root and 12 user files preserved."
+    "Initial triangle-derived boundary checks passed at rises 0/6/12/18/24 m; final renderer evidence and exact results are recorded in the R2 report."
   ],
   "accepted_R0_record": {
     "schema_version": 1,
@@ -93,26 +89,128 @@
       "Retired legacy packager exits 2 with RETIRED and performs no packaging."
     ]
   },
-  "revision_baseline": "5e5f0321607de8f5b916a0463115c2ae336e2f70",
   "human_review": {
-    "checkpoint": "caa10e0be8c306ff9ae781afbc6d9074b20f2a8c",
-    "approved": true,
-    "date": "2026-10-11",
-    "scope": "Heavy-taper geometry and 0.80 dithering accepted/frozen; motion provisionally accepted; technical closure remains separate.",
-    "geometry_implementation": "97faddff5647f350398aff870b5f3d4be9647a22",
-    "silhouette": "USER ACCEPTED/FROZEN",
-    "dither_046": "NOT ACCEPTED: user found it barely noticeable in play",
-    "dither_065": "PARTIAL USER ACCEPTANCE: played, overall appearance good, slightly too subtle; preserve everything except intensity",
-    "motion": "Provisionally accepted; acquisition, approach and sinking unchanged",
-    "beam_appearance": "DEFER until after R2",
-    "bespoke_lighthouse_sound": "DEFER until after R2",
-    "beam_attachment_and_aim": "Technical contract remains; not deferred cosmetics",
-    "spatial_localization": "R8",
-    "requested": "R1 technical closure only; no artistic adjustments and no R2 implementation.",
-    "dither_080": "USER APPROVED/FROZEN after gameplay review: yes looks good",
-    "decision_ref": "docs/R1_VISUAL_ACCEPTANCE_2026_10_11.md",
-    "accepted_baseline": "docs/visual_baselines/r1-heavy-080-approved-20261011/record.json"
+    "approved": false,
+    "scope": "R2 water boundary only; R1 acceptance retained in accepted_R1_record",
+    "state": "VISUAL REVIEW PENDING"
   },
-  "disposition": "R1 PASS with user-approved visuals preserved. R2 authorized, NOT OPEN. Canonical eligible for verified normal fast-forward to this closure commit.",
-  "implementation_commit": "f68800d16c2a9ae07200802d21348a33e5cec4b4"
+  "disposition": "R2 IN PROGRESS / USER VISUAL REVIEW PENDING. R0 and R1 remain PASS. No R3.",
+  "accepted_R1_record": {
+    "schema_version": 1,
+    "source_runtime_baseline": "4f90f243607d10ecb6ddc440db85a9edf0fcb78d",
+    "roadmap_contract_commit": "09612ad30cae7e1b989ffefad6fad7f9e2a09abd",
+    "current_phase": "R1",
+    "state": "PASS",
+    "phase_baseline": "3060f9c80760e6a89598d75085f6d91b3a2bec87",
+    "next_phase": "R2",
+    "next_phase_allowed_when": "R1 PASS. R2 architecture is authorized in a NEW Codex chat with Astra High; R2 is not opened or implemented by this closure.",
+    "blocking_issues": [],
+    "note": "Update this file only when a roadmap phase is explicitly opened, passed, revised or deferred. Do not advance phases implicitly.",
+    "reviewed_branch_head": "f68800d16c2a9ae07200802d21348a33e5cec4b4",
+    "completed_phases": [
+      "R0",
+      "R1"
+    ],
+    "next_phase_authorized": true,
+    "nonblocking_debt": [
+      "C9: road 144 fps stretch debt explicitly nonblocking under 2026-10-11 focused-repair authorization. Normal repeat p95 7.15 ms; diagnostic matrix 7.51/9.18/11.48 ms. All meet 60 fps minimum; no shipping setting changes or claimed performance fix.",
+      "Beam appearance and bespoke lighthouse sound explicitly deferred until after R2; current motion provisionally accepted and unchanged. Attachment/aim correctness remains a technical contract. HRTF/spatial localization remains R8.",
+      "R2: observed floating chasm/flood visual issue; derive containment from actual excavated walls. No flood geometry work is authorized in R1.",
+      "R3/R4: retain smooth gallery collision until measured; handle Compatibility-specific depth reconstruction in the later renderer experiment and distinguish 60-fps minimum from 144-fps target.",
+      "R6-R8: humanoid admission, constrained motion and spatial-audio listening acceptance remain future gates; no new assets, rig or DSP backend admitted.",
+      "Historical generators/shaders and uncertain source media are retained. Re-audit export attribution/contents before distribution; the legacy grafting entry point is now fail-closed.",
+      "Before R9 expansion, review the current z-based approach signal plus local shaft-depth boost; it is not general distance-to-chasm progression."
+    ],
+    "review_report": "docs/R1_FOCUSED_REPAIR_2026_10_11.md",
+    "verified_runtime": {
+      "version": "4.7.1.stable.official.a13da4feb",
+      "engine_hash": "a13da4feb8d8aefc283c3763d33a2f170a18d541",
+      "renderer": "gl_compatibility",
+      "rendering_driver": "opengl3",
+      "configured_physics": "Jolt Physics",
+      "effective_direct_space_class": "JoltPhysicsDirectSpaceState3D",
+      "physics_ticks_per_second": 60,
+      "physics_interpolation": false,
+      "physics_separate_thread": false,
+      "previous_configured_physics": "DEFAULT",
+      "previous_effective_direct_space_class": "GodotPhysicsDirectSpaceState3D"
+    },
+    "fresh_checks": [
+      "Broader rig PASS across all 2525 poses, strict optical maximum 0.00293286470696 m < 0.003 m. Independent awareness/live-bearing checks preserve continuity and moving-player coverage.",
+      "Precision regression PASS: 23 default mesh surface arrays byte-identical to 5e5f032; all 2525 authored head/neck/spine poses and approach offsets identical. Seven independent-control variants build, including body radius 1.05.",
+      "Beam pivot error zero; actual beam-source error <=0.00102313561365 m; acquired alignment dot >=0.99999988079071. Rest-awareness 29524 and heavy-taper 23830 checks pass.",
+      "Fresh real Compatibility render PASS, 12 frames and 24 CPU/GPU projection probes. Matched approved baseline states: three images identical; red chamber differs by one pixel (19,0,0) to (13,0,0). Native inspection found no material change. Eight interleaved repeats identical.",
+      "Four serial night-road runs, 240 warmup/1440 samples, no fixed FPS, 480x270 internal/1920x1200 fullscreen: p95 7.15 normal, 7.51 instrumented, 9.18 no-shadows diagnostic, 11.48 low-rain diagnostic ms. All pass 60 fps, all miss 144 stretch. GPU/CPU indicators retained; no conclusive component optimization justified.",
+      "Focused parser, static 8/8, Python 77 tests (two skips), accepted baseline metadata validation and diff checks pass. Existing ritual/cancellation/temporal/beam-volume evidence retained without unnecessary reruns. Single root and 12 user files preserved."
+    ],
+    "accepted_R0_record": {
+      "schema_version": 1,
+      "source_runtime_baseline": "4f90f243607d10ecb6ddc440db85a9edf0fcb78d",
+      "roadmap_contract_commit": "09612ad30cae7e1b989ffefad6fad7f9e2a09abd",
+      "current_phase": "R0",
+      "state": "PASS",
+      "next_phase": "R1",
+      "next_phase_allowed_when": "R0 has received PASS; R1 is authorized for a later coordination chat. This closing commit keeps current_phase R0 and does not begin R1.",
+      "blocking_issues": [],
+      "note": "Update this file only when a roadmap phase is explicitly opened, passed, revised or deferred. Do not advance phases implicitly.",
+      "reviewed_branch_head": "9c8c5f8db1271d048a1fcd605b213ab943929fc6",
+      "completed_phases": [
+        "R0"
+      ],
+      "next_phase_authorized": true,
+      "nonblocking_debt": [
+        "R1: replace the single-arc lighthouse and brittle arc/scale assertions; explicitly reconcile the tower shader that bypasses MODEL_MATRIX with rigid articulation, optical attachment, culling and render compression.",
+        "R2: derive the flood perimeter/containment from actual excavated wall triangles and collars, not a circular radius or the present square surface.",
+        "R3/R4: retain smooth gallery collision until measured; handle Compatibility-specific depth reconstruction in the later renderer experiment and distinguish 60-fps minimum from 144-fps target.",
+        "R6-R8: humanoid admission, constrained motion and spatial-audio listening acceptance remain future gates; no new assets, rig or DSP backend admitted.",
+        "Historical generators/shaders and uncertain source media are retained. Re-audit export attribution/contents before distribution; the legacy grafting entry point is now fail-closed.",
+        "Before R9 expansion, review the current z-based approach signal plus local shaft-depth boost; it is not general distance-to-chasm progression."
+      ],
+      "review_report": "docs/R0_EXECUTION_2026_09_30.md",
+      "verified_runtime": {
+        "version": "4.7.1.stable.official.a13da4feb",
+        "engine_hash": "a13da4feb8d8aefc283c3763d33a2f170a18d541",
+        "renderer": "gl_compatibility",
+        "rendering_driver": "opengl3",
+        "configured_physics": "Jolt Physics",
+        "effective_direct_space_class": "JoltPhysicsDirectSpaceState3D",
+        "physics_ticks_per_second": 60,
+        "physics_interpolation": false,
+        "physics_separate_thread": false,
+        "previous_configured_physics": "DEFAULT",
+        "previous_effective_direct_space_class": "GodotPhysicsDirectSpaceState3D"
+      },
+      "fresh_checks": [
+        "Complete clean-checkout static validator: 8/8 checks, including JSON schemas, file references and route adjacency.",
+        "Python stdlib regressions: 41 tests, 40 passed, 1 Windows symlink privilege skip.",
+        "Exact 4.7.1 cold import/parser sanity and real OpenGL Compatibility smoke: passed; environmental warnings documented in execution report.",
+        "Four existing units plus new runtime identity test and headless smoke: passed.",
+        "Controlled DEFAULT/Godot Physics versus explicit Jolt: all nine required collision/traversal cases passed with unchanged tests and physics tuning.",
+        "Final candidate verified again in a second cold clone; git diff --check passed.",
+        "Retired legacy packager exits 2 with RETIRED and performs no packaging."
+      ]
+    },
+    "revision_baseline": "5e5f0321607de8f5b916a0463115c2ae336e2f70",
+    "human_review": {
+      "checkpoint": "caa10e0be8c306ff9ae781afbc6d9074b20f2a8c",
+      "approved": true,
+      "date": "2026-10-11",
+      "scope": "Heavy-taper geometry and 0.80 dithering accepted/frozen; motion provisionally accepted; technical closure remains separate.",
+      "geometry_implementation": "97faddff5647f350398aff870b5f3d4be9647a22",
+      "silhouette": "USER ACCEPTED/FROZEN",
+      "dither_046": "NOT ACCEPTED: user found it barely noticeable in play",
+      "dither_065": "PARTIAL USER ACCEPTANCE: played, overall appearance good, slightly too subtle; preserve everything except intensity",
+      "motion": "Provisionally accepted; acquisition, approach and sinking unchanged",
+      "beam_appearance": "DEFER until after R2",
+      "bespoke_lighthouse_sound": "DEFER until after R2",
+      "beam_attachment_and_aim": "Technical contract remains; not deferred cosmetics",
+      "spatial_localization": "R8",
+      "requested": "R1 technical closure only; no artistic adjustments and no R2 implementation.",
+      "dither_080": "USER APPROVED/FROZEN after gameplay review: yes looks good",
+      "decision_ref": "docs/R1_VISUAL_ACCEPTANCE_2026_10_11.md",
+      "accepted_baseline": "docs/visual_baselines/r1-heavy-080-approved-20261011/record.json"
+    },
+    "disposition": "R1 PASS with user-approved visuals preserved. R2 authorized, NOT OPEN. Canonical eligible for verified normal fast-forward to this closure commit.",
+    "implementation_commit": "f68800d16c2a9ae07200802d21348a33e5cec4b4"
+  }
 }
