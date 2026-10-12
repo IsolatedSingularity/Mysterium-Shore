@@ -136,9 +136,14 @@ For the current ritual use `tools/qa/verify_refinement_audio.py` as below.
 
 - `hill_route_test.gd`: actual spawn-to-lookout-and-return input, no jump required,
   witness discovery/withdrawal and graphical route captures.
-- `ritual_journey_test.gd`: actual spawn-to-gallery-to-causeway movement, reachable
-  binding, repeated E, 24 m flood, at least 18 m player lift, recovery and aftermath.
-  `-- --cancel-at=1`, `10`, `24`, `37` exercise phase cancellation.
+- `ritual_journey_test.gd`: actual spawn-to-gallery-to-submerged-stairs movement, swimming,
+  dry stair return, reachable relic binding, repeated E, 24 m flood, at least
+  18 m player lift, rendered crown intrusion, destruction, recovery and aftermath.
+  Set `SHORE_R2_OUT` to a fresh output directory. `-- --cancel-at=0.5`, `3.5`,
+  `10`, `17.5` exercise the current 18.5-second ritual; physical R must clean
+  fragments, particles, voices/buses, HUD/optics and temporary forces.
+  `r2_closure_performance.gd` separately benchmarks the live staged climax with
+  240 render warmup frames and no fixed FPS; set the same fresh-output variable.
 - `refinement_geometry_test.gd`: jump-spam against visible rear rockfall, inland
   face collision, offshore return current and exact grounding of 819 pine roots.
   Root instance readback requires a graphical renderer.

@@ -44,6 +44,7 @@ func run() -> void:
 	var starting_y := player.position.y
 	var greatest_rise := 0.0
 	var maximum_shake := 0.0
+	var lift_checked := false
 	var cancel := "--cancel" in OS.get_cmdline_user_args()
 	for frame in int((ShoreExperience.RITUAL_SECONDS+5)*60):
 		await physics_frame
@@ -63,13 +64,15 @@ func run() -> void:
 			key.physical_keycode=KEY_R; key.pressed=true
 			Input.parse_input_event(key)
 		if cancel and frame==620: break
-		if frame==1200 and not cancel:
+		if ritual.age>=ShoreExperience.WATER_RISE_END_SECONDS and not cancel and not lift_checked:
 			check(player.position.y>starting_y+5.0,"water failed to carry the player upward")
+			lift_checked=true
 	check(ritual.age<0.0 and ShoreRedSeaState.rise==0.0,"water/reset remained active")
 	check(not basin._response.playing and player.ritual_shake==0.0,"audio/shake remained active")
 	check(player.position.distance_to(player._spawn_position)<2.0,"did not return to spawn")
 	check(ocean.signals.red.collected,"session pickup lost")
 	if not cancel:
+		check(lift_checked,"active-rise lift assertion was not exercised")
 		check(ritual.recovery_count==1 and lighthouse.persistent_red,"climax did not leave red aftermath exactly once")
 		check(greatest_rise>23.5 and maximum_shake>0.8,"climax escalation missing")
 	else: check(ritual.recovery_count==0,"cancel incorrectly completed ritual")
