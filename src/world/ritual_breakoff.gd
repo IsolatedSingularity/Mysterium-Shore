@@ -58,7 +58,7 @@ func build(abyss: ShoreAbyss, material: Material) -> void:
 		_shelves.append(abyss.excavated_point(TAU*float(spec.x+spec.y)*0.5/ShoreAbyss.SEGMENTS,20.0))
 		_dust.append(_particles(group,true,fresh))
 		_chips.append(_particles(group,false,fresh))
-	for i in 18:
+	for i in 32:
 		var voice := AudioStreamPlayer3D.new()
 		voice.bus="ChasmFoley" # existing cavern reverb -> Environment submersion filter
 		voice.attenuation_model=AudioStreamPlayer3D.ATTENUATION_INVERSE_DISTANCE
