@@ -96,4 +96,3 @@ func project_triangles(mesh: MeshInstance3D) -> Dictionary:
 			if points.size()==3: triangles.append(points)
 			else: clipped+=1
 	return {"name":str(mesh.get_path()),"triangles":triangles,"near_clipped_triangles":clipped}
-

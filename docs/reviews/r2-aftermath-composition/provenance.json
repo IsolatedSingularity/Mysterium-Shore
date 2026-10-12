@@ -30,5 +30,7 @@
   "subjective_audio_listening": false,
   "artistic_attempts": 2,
   "visual_status": "USER VISUAL REVIEW",
-  "partial_user_acceptance": "Main R2 structure, destruction and climax good enough. Architecture transfers to R3; optional R2 refinements nonblocking."
+  "partial_user_acceptance": "Main R2 structure, destruction and climax good enough. Architecture transfers to R3; optional R2 refinements nonblocking.",
+  "post_capture_changes": "Trailing blank lines removed from the archived baseline and capture harness only; no runtime or recorder behavior changed.",
+  "published_recorder_sha256": "b13b51b4162acfbadccfa908c4be85a7a9a84ffb1e3d2b43db5cd1bb2164aa09"
 }

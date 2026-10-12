@@ -60,4 +60,3 @@ func _process(delta: float) -> void:
 		_towers[i].position=camera.global_position+(_anchors[i]-camera.global_position)*COMPRESSION
 	for i in _materials.size():
 		_materials[i].set_shader_parameter("reveal",smoothstep(EMERGENCE[i].x,EMERGENCE[i].y,age))
-
