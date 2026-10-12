@@ -100,7 +100,6 @@ def main():
         for variant in ['before-route','baseline-route','baseline-stills','candidate-route','candidate-stills','depth-controls','ocean-controls']:
             z.write(BASE/variant/'manifest.json',variant+'/manifest.json')
         for p in BASE.glob('*.log'): z.write(p,'logs/'+p.name)
-    for p in BASE.glob('*.log'): shutil.copy2(p,DEST/p.name)
     for name in ['boundary.json','gpu.json']: shutil.copy2(BASE/name,DEST/name)
     preserved=['src/world/basin_floor.gd','src/world/drowned_stairs.gd','src/world/maritime_relics.gd',
         'assets/models/drowned_relic/drowned_relic.glb','src/world/lighthouse_system.gd','src/world/descent_route.gd',
