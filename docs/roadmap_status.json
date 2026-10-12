@@ -8,8 +8,8 @@
   "next_phase": "R3",
   "next_phase_allowed_when": "R2 PASS requires human visual approval and subsequent full C5 technical closure. Neither is complete.",
   "blocking_issues": [
-    "USER VISUAL REVIEW PENDING for the bounded water-motion successor; prior intensity result rejected.",
-    "Full C5 technical closure remains deferred until visual approval. Sampled seal blocker resolved without test relaxation."
+    "USER VISUAL REVIEW PENDING for bounded underwater immersion successor. Wave appearance, boundary and transport at 17271f6 are now explicitly accepted/frozen.",
+    "Full C5 technical closure remains deferred until underwater visual approval; R3 remains closed."
   ],
   "note": "Update this file only when a roadmap phase is explicitly opened, passed, revised or deferred. Do not advance phases implicitly.",
   "completed_phases": [
@@ -26,7 +26,7 @@
     "Historical generators/shaders and uncertain source media are retained. Re-audit export attribution/contents before distribution; the legacy grafting entry point is now fail-closed.",
     "Before R9 expansion, review the current z-based approach signal plus local shaft-depth boost; it is not general distance-to-chasm progression."
   ],
-  "review_report": "docs/R2_WATER_MOTION_REVISION_2026_10_11.md",
+  "review_report": "docs/R2_UNDERWATER_IMMERSION_2026_10_11.md",
   "verified_runtime": {
     "version": "4.7.1.stable.official.a13da4feb",
     "engine_hash": "a13da4feb8d8aefc283c3763d33a2f170a18d541",
@@ -41,11 +41,12 @@
     "previous_effective_direct_space_class": "GodotPhysicsDirectSpaceState3D"
   },
   "fresh_checks": [
-    "Unchanged seal test PASS: 148825 checks, sampled overlap 18.080 to 150.876 mm, 6 m minimum 25.141 mm. Fixed mesh and wall-triangle method retained; seal padding increased 1 cm.",
-    "Production GPU vertex readback PASS: 9600 probes, radius/height tolerance 1 mm. Unchanged startup PASS, held-swim clearance 0.505 m. Actual interaction lifted player 15.822 m in 21 s; repeated resets pass.",
-    "Five matched real-renderer screenshot pairs and actual 6.07 s wave / 10.07 s player-rise clips. Stills inspected before geometry/GPU testing. USER VISUAL REVIEW PENDING.",
-    "Exact launcher runtime identity verified at 87a3b5f: Shore source root, bundled 4.7.1 GUI executable, 37 s ritual, gain 1.02, accepted boundary and actual upward transport. Source hashes matched Git.",
-    "Single corrective iteration preserved idle displacement after startup regression. No route/physics/camera changes. Ceiling-contact prompt verified in runtime; 12 user files and previous evidence preserved."
+    "Underwater production InputMap preview PASS in actual Godot 4.7.1 Compatibility/OpenGL3: 597 matched baseline/final camera and state samples. Rendered postprocess depth/red flags match player state exactly; fog transition matches smoothed depth.",
+    "Held Space/release diving and resurfacing: actual depth reaches 2.501 m; supplemental rising-water relocation reaches 9.900 m, with a settled 6.364 m review view. Repeated reset clears effects.",
+    "Unchanged swim test PASS: 1831 swimming frames, eye clearance 0.34..0.89 m, both signals and dry return. Unchanged ritual startup PASS: 0.505 m held-swim clearance and actual interaction/rise.",
+    "350/416 inactive-effect control frames pixel-identical across independent runs; localized particle differences retained. Same-state shader A/B dry and submerged-ocean controls pixel-identical.",
+    "Only three runtime files changed. All other tracked src/shaders and complete ordered-dither block identical to 17271f6; all 12 original user files retain recorded hashes. No fresh boundary/GPU waveform regression needed because owners unchanged.",
+    "Full technical closure, performance/route/cancellation matrices and audio listening not run. Visual approval remains pending."
   ],
   "accepted_R0_record": {
     "schema_version": 1,
@@ -96,11 +97,12 @@
   },
   "human_review": {
     "approved": false,
-    "scope": "R2 water-motion successor; accepted wall geometry and contour preserved",
-    "state": "USER VISUAL REVIEW; sampled seal passes",
-    "boundary_decision": "docs/R2_BOUNDARY_ACCEPTANCE_2026_10_11.md"
+    "scope": "Underwater immersion only; previously accepted wave/boundary/transport frozen",
+    "state": "USER VISUAL REVIEW",
+    "wave_decision": "docs/R2_WATER_ACCEPTANCE_2026_10_11.md",
+    "baseline_source": "17271f6a4b5b3f9b4347c1ac11bb4ba57df7ef99"
   },
-  "disposition": "REVISE current phase / USER VISUAL REVIEW. One candidate and one correction complete; no R2 PASS or R3.",
+  "disposition": "REVISE current phase / USER VISUAL REVIEW. One underwater candidate and one correction captured; no further tuning, R2 PASS, canonical promotion or R3.",
   "accepted_R1_record": {
     "schema_version": 1,
     "source_runtime_baseline": "4f90f243607d10ecb6ddc440db85a9edf0fcb78d",
@@ -219,5 +221,6 @@
     "disposition": "R1 PASS with user-approved visuals preserved. R2 authorized, NOT OPEN. Canonical eligible for verified normal fast-forward to this closure commit.",
     "implementation_commit": "f68800d16c2a9ae07200802d21348a33e5cec4b4"
   },
-  "reviewed_branch_head": "598049a1fc42bca4cc93432f0e71a597f404dd4c"
+  "reviewed_branch_head": "9fd2125ab28b71d3f56721c8e7e848815b19dbb1",
+  "implementation_commit": "9fd2125ab28b71d3f56721c8e7e848815b19dbb1"
 }

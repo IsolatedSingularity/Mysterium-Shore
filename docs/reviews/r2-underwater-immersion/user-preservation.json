@@ -1,0 +1,14 @@
+{
+  "tests/integration/lighthouse_presentation_test.gd.uid": true,
+  "tests/integration/lighthouse_temporal_test.gd.uid": true,
+  "tests/integration/lighthouse_recovery_test.gd.uid": true,
+  "tests/integration/lighthouse_beam_test.gd.uid": true,
+  "docs/ASTRA_LIGHTHOUSE_HANDOFF_2026_10_11.txt": true,
+  "tests/integration/lighthouse_visual_loop.gd.uid": true,
+  "tests/integration/lighthouse_motion_test.gd.uid": true,
+  "tests/integration/lighthouse_joint_probe.gd.uid": true,
+  "tests/integration/mouse_focus_test.gd.uid": true,
+  "tests/integration/lighthouse_scale_comparison.gd.uid": true,
+  "docs/LOCAL_RECOVERY_2026_10_11.md": true,
+  "tests/integration/lighthouse_r1_render_test.gd.uid": true
+}
