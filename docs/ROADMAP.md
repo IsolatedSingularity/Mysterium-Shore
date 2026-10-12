@@ -56,6 +56,15 @@ Evidence:
 
 ## R2 — Chasm flood as a real water volume
 
+**Latest user decision, 2026-10-12:** main R2 structure, destruction and climax
+are GOOD ENOUGH to proceed without further artistic iteration now.
+`R2_AFTERMATH_COMPOSITION_2026_10_12.md` records the final skyline correction.
+Its angular occupancy is explicitly unlocked while physical dimensions remain
+frozen. Remaining architecture/coherence transfers to R3; other optional artistic
+refinements are nonblocking debt. Historical blocking statements below are
+superseded by this decision. Skyline visual review and integrated technical
+closure remain required; no R2 PASS or R3 implementation here.
+
 **Destruction/aftermath revision, 2026-10-12:** `R2_DESTRUCTION_AFTERMATH_2026_10_12.md`
 records the successor candidate, new stone recordings and irregular skyline.
 The principal lighthouse and liked aftermath scale stay frozen. User visual/audio
@@ -108,6 +117,11 @@ Evidence:
 **Exit gate:** the chamber visibly fills; player is carried as intended; perimeter/materials remain coherent through the rise; reset is exact.
 
 ## R3 — Descent traversal and stair architecture
+
+**Transferred from R2 by user decision, 2026-10-12:** resolve remaining gallery
+and structural coherence of supports, landings, rails and cables as part of this
+stair architecture/traversal objective. Preserve the accepted R2 destruction and
+climax while doing so. This transfer does not open R3 before the R2 closure gate.
 
 **Primary objective:** make the 112 m descent feel like credible, safe industrial architecture while retaining smooth horror pacing.
 

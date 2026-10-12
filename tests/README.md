@@ -149,7 +149,7 @@ For the current ritual use `tools/qa/verify_refinement_audio.py` as below.
   production signal is unchanged. They cap rendering at 60 fps.
   `tools/qa/verify_refinement_audio.py` checks the recorded low-frequency bands,
   hush contrast, headroom and listener-relative passenger panning.
-- `--capture-aftermath` benchmarks the twelve revealed horizon towers. Run
+- `--capture-aftermath` benchmarks the authored revealed horizon ensemble. Run
   benchmarks separately from other renderer or audio tests.
 
 Approved contract changes are explicit: the shaft now has a visible chamber

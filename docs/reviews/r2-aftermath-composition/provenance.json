@@ -1,0 +1,34 @@
+{
+  "starting_head": "8a5668f09f97778b83df9916d9aa3c88ca1cac54",
+  "runtime_head": "9df28eb096932b8dae91e595d79ae633db4bbb34",
+  "canonical": "938ab18311e022e41d515f27e45b22e002ea0081",
+  "branch": "codex/r2-aftermath-composition",
+  "runtime_and_recorder_sha256": {
+    "src/world/horizon_lighthouses.gd": "0ba5b0e32696273a33b6a96233ca647005305804829de9176ef1e9aff2fbf4df",
+    "src/core/experience.gd": "0f1ef0a049773542b47bbd6105c3374b938e1f25f3418775b73db6e226139853",
+    "shaders/environment/horizon_lighthouse.gdshader": "880ecc89f4d03e7c6c1994c10f4551c8f8f211c59ebd54db6b4f6de699e58759",
+    "tests/integration/aftermath_composition_views.gd": "f132433f3002d0dbe5ce3d79b48717599f6dc8d10eb035fb770df87c184f88bf",
+    "tests/integration/aftermath_composition_pan.gd": "c18b9621207898261ebd7001b7c074cbfeb55f428205bacf34bab13d703be21b"
+  },
+  "checks": {
+    "retained_dimensions": "PASS in packaging",
+    "retained_reveal_intervals": "PASS exact original ID mapping",
+    "baseline_source": "PASS except explicit archived count pin",
+    "preserved_owners": [
+      "src/world/lighthouse_system.gd",
+      "src/world/ritual_breakoff.gd",
+      "src/systems/shore_ritual.gd",
+      "src/player/player_controller.gd",
+      "shaders/environment/horizon_lighthouse.gdshader"
+    ],
+    "final_logs_error_scan": "PASS"
+  },
+  "fixed_views": "views-04",
+  "panorama": "pan-02",
+  "source_reference": "docs/reviews/r2-destruction-aftermath/aftermath-reveal-panorama.mp4",
+  "clock_policy": "Fixed pairs frozen together; panorama same production camera path with live clocks, not pixel deterministic. 69-degree FOV and 480x270 viewport.",
+  "subjective_audio_listening": false,
+  "artistic_attempts": 2,
+  "visual_status": "USER VISUAL REVIEW",
+  "partial_user_acceptance": "Main R2 structure, destruction and climax good enough. Architecture transfers to R3; optional R2 refinements nonblocking."
+}

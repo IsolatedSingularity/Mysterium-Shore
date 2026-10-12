@@ -1,3 +1,13 @@
+# Current R2 skyline review and partial acceptance
+
+The user accepts the main R2 structure, destruction and climax as good enough
+to proceed without further artistic iteration now. The current bounded skyline
+correction is recorded in `docs/R2_AFTERMATH_COMPOSITION_2026_10_12.md`.
+Earlier blocking prose below is historical: remaining architectural coherence
+is transferred to R3; optional R2 refinements remain nonblocking polish debt.
+The revised skyline still needs user visual review and R2 still needs technical
+closure. No canonical merge or R3 implementation in this pass.
+
 # Current R2 destruction and aftermath review
 
 `docs/R2_DESTRUCTION_AFTERMATH_2026_10_12.md` supersedes the destruction/skyline
