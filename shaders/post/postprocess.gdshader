@@ -4,6 +4,7 @@ uniform sampler2D screen_texture : hint_screen_texture,filter_nearest;
 uniform float abyss_influence = 0.0;
 uniform float underwater_depth = 0.0;
 uniform float red_water = 0.0;
+uniform float red_depth_absorption : hint_range(0.0, 0.3) = 0.07; // inverse metres
 uniform float attention_pulse = 0.0;
 uniform vec4 drops[16];
 void fragment() {
@@ -29,16 +30,11 @@ void fragment() {
 	vec3 color=texture(screen_texture,sample_uv).rgb;
 	vec3 blur=(texture(screen_texture,sample_uv+vec2(0.002,0.0)).rgb+texture(screen_texture,sample_uv-vec2(0.002,0.0)).rgb)*0.5;
 	color=mix(color,blur,submerged*0.32);
-	vec3 tint=mix(vec3(0.48,0.79,0.83),vec3(0.9,0.38,0.29),red_water);
-	color*=mix(vec3(1.0),tint*max(0.30,exp(-underwater_depth*0.10)),submerged);
-	// Additional red-volume absorption, preserving lit nearby contours instead
-	// of blending an opaque red overlay. The ordinary ocean path is unchanged.
-	float blood=submerged*red_water;
-	float depth_pressure=1.0-exp(-underwater_depth*0.24);
-	vec3 absorption=exp(-vec3(0.12,0.65,0.82)*min(underwater_depth,12.0));
-	color*=mix(vec3(1.0),vec3(0.95,0.48,0.44)*absorption,blood);
-	float suspension=sin(uv.y*113.0+sin(uv.x*67.0+TIME*0.31)*2.0-TIME*0.7);
-	color*=1.0-blood*(0.035+depth_pressure*0.025)*(0.5+0.5*suspension);
+	// Spatial murk lives in coastal_fog; this pass models light lost with eye
+	// depth. Avoid the old double absorption crushing nearby route silhouettes.
+	vec3 ocean_tint=vec3(0.48,0.79,0.83)*max(0.30,exp(-underwater_depth*0.10));
+	vec3 red_tint=vec3(0.92,0.52,0.45)*exp(-red_depth_absorption*vec3(1.0,3.6,4.3)*min(underwater_depth,12.0));
+	color*=mix(vec3(1.0),mix(ocean_tint,red_tint,red_water),submerged);
 	color*=1.0-attention_pulse*0.20;
 	color+=vec3(0.65,0.8,1.0)*glint;
 	// Stable tonal steps. Spatial pixels come from the real 480x270 viewport.

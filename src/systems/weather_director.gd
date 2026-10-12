@@ -3,6 +3,7 @@ extends Node3D
 
 const RAIN_DROP_SHADER_PATH := "res://shaders/effects/rain_drop.gdshader"
 const WEATHER_CYCLE_SECONDS := 18.0
+const RED_SEDIMENT_OPACITY := 0.42
 
 var _player: Node3D
 var _world: Node3D
@@ -281,10 +282,15 @@ func _build_spatial_rain() -> void:
 
 
 func _apply_weather() -> void:
+	var red_immersion := smoothstep(0.0,0.3,float(_player.underwater_depth)) if _player.is_in_red_water else 0.0
 	if _motes != null:
 		_motes.global_position=_player.global_position
 		_motes.amount_ratio=smoothstep(5.0,25.0,-_player.position.y)
 		(_motes.process_material as ParticleProcessMaterial).direction=Vector3(_current_direction.x,0.12,_current_direction.y)
+		# Reuse the sparse world-space motes: parallax and depth occlusion survive
+		# camera movement. The original dry/ocean material is restored exactly.
+		var mote_material := _motes.draw_pass_1.material as StandardMaterial3D
+		mote_material.albedo_color=Color(0.55,0.48,0.34,0.24).lerp(Color(0.62,0.22,0.16,RED_SEDIMENT_OPACITY),red_immersion)
 	if _rain_particles != null:
 		_rain_particles.global_position = _player.global_position + Vector3(-_current_direction.x * 6.0, 9.0, -_current_direction.y * 6.0)
 		_rain_particles.amount_ratio = lerpf(0.08, 0.88, _current_rain)*(1.0-smoothstep(4.0,24.0,-_player.position.y))
@@ -303,6 +309,11 @@ func _apply_weather() -> void:
 		_environment.fog_height = -180.0
 		_environment.fog_height_density = 0.008
 	if _fog_material != null:
+		_fog_material.set_shader_parameter("red_immersion",red_immersion)
+		if red_immersion>0.0:
+			var eye := _player.get_node("FirstPersonCamera") as Camera3D
+			var ocean := _world.get_node("Ocean") as ShoreOcean
+			_fog_material.set_shader_parameter("red_waterline",ShoreRedSeaState.height(eye.global_position,ocean._clock))
 		_fog_material.set_shader_parameter("fog_clock",_clock)
 		_fog_material.set_shader_parameter("density",(0.038+_current_rain*0.010)*0.75)
 		var color := Color("75868d").lerp(Color("b2bdba"),_daylight)
