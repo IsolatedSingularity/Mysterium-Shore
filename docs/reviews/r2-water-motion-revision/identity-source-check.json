@@ -1,0 +1,12 @@
+{
+  "Launch_Mysterium_Shore.bat": true,
+  "project.godot": true,
+  "shaders/environment/chasm_water_boundary.gdshaderinc": true,
+  "shaders/environment/red_tide.gdshader": true,
+  "src/core/experience.gd": true,
+  "src/player/player_controller.gd": true,
+  "src/systems/shore_ritual.gd": true,
+  "src/world/chasm_basin.gd": true,
+  "src/world/chasm_water_boundary.gd": true,
+  "src/world/red_sea_state.gd": true
+}

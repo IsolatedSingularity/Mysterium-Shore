@@ -1,0 +1,121 @@
+{
+  "matched_views": [
+    {
+      "view": "01-rest-chamber.png",
+      "camera_max_error": 0.0,
+      "state_matched": true,
+      "baseline_underwater_depth": 0.0,
+      "candidate_underwater_depth": 0.0
+    },
+    {
+      "view": "02-route-rise-06.png",
+      "camera_max_error": 0.0,
+      "state_matched": true,
+      "baseline_underwater_depth": 0.0,
+      "candidate_underwater_depth": 0.0
+    },
+    {
+      "view": "02-route-rise-12.png",
+      "camera_max_error": 0.0,
+      "state_matched": true,
+      "baseline_underwater_depth": 0.0,
+      "candidate_underwater_depth": 0.0
+    },
+    {
+      "view": "07-near-surge.png",
+      "camera_max_error": 0.0,
+      "state_matched": true,
+      "baseline_underwater_depth": 0.0,
+      "candidate_underwater_depth": 0.0
+    },
+    {
+      "view": "05-shallow.png",
+      "camera_max_error": 0.0,
+      "state_matched": true,
+      "baseline_underwater_depth": 0.131243108910908,
+      "candidate_underwater_depth": 0.33019837792375
+    }
+  ],
+  "motion": [
+    {
+      "file": "waves-paired.mp4",
+      "frames": 91,
+      "fps": 15,
+      "left": "baseline",
+      "right": "candidate",
+      "physics_tick_stride": 4,
+      "command": [
+        "C:\\Users\\hunkb\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-9.0.1-full_build\\bin\\ffmpeg.EXE",
+        "-hide_banner",
+        "-loglevel",
+        "error",
+        "-n",
+        "-framerate",
+        "15",
+        "-i",
+        "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\qa\\visual\\r2-motion-revision-20261011\\baseline\\wave-%03d.png",
+        "-framerate",
+        "15",
+        "-i",
+        "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\qa\\visual\\r2-motion-revision-20261011\\final-render\\wave-%03d.png",
+        "-filter_complex",
+        "[0:v][1:v]hstack=inputs=2[v]",
+        "-map",
+        "[v]",
+        "-frames:v",
+        "91",
+        "-c:v",
+        "libx264",
+        "-crf",
+        "16",
+        "-pix_fmt",
+        "yuv420p",
+        "-movflags",
+        "+faststart",
+        "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\docs\\reviews\\r2-water-motion-revision\\waves-paired.mp4"
+      ]
+    },
+    {
+      "file": "player-rise-paired.mp4",
+      "frames": 151,
+      "fps": 15,
+      "left": "baseline",
+      "right": "candidate",
+      "physics_tick_stride": 4,
+      "command": [
+        "C:\\Users\\hunkb\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-9.0.1-full_build\\bin\\ffmpeg.EXE",
+        "-hide_banner",
+        "-loglevel",
+        "error",
+        "-n",
+        "-framerate",
+        "15",
+        "-i",
+        "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\qa\\visual\\r2-motion-revision-20261011\\baseline\\lift-%03d.png",
+        "-framerate",
+        "15",
+        "-i",
+        "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\qa\\visual\\r2-motion-revision-20261011\\final-render\\lift-%03d.png",
+        "-filter_complex",
+        "[0:v][1:v]hstack=inputs=2[v]",
+        "-map",
+        "[v]",
+        "-frames:v",
+        "151",
+        "-c:v",
+        "libx264",
+        "-crf",
+        "16",
+        "-pix_fmt",
+        "yuv420p",
+        "-movflags",
+        "+faststart",
+        "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\docs\\reviews\\r2-water-motion-revision\\player-rise-paired.mp4"
+      ]
+    }
+  ],
+  "raw_hashes_verified": true,
+  "wall_seal_passed": true,
+  "human_approved": false,
+  "source_note": "Capture receipts identify parent HEAD plus actual source SHA256. preservation.json binds them to the implementation commit."
+}

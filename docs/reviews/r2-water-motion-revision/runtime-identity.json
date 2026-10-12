@@ -1,0 +1,154 @@
+{
+  "actual_lift": 2.81405639648438,
+  "actual_peak_upward_velocity": 5.21829462051392,
+  "arguments": [
+    "--script",
+    "tests/integration/flood_runtime_identity.gd"
+  ],
+  "boundary_seal": 0.08,
+  "boundary_vertices": 25281,
+  "driver": "opengl3",
+  "engine": {
+    "build": "official",
+    "hash": "a13da4feb8d8aefc283c3763d33a2f170a18d541",
+    "hex": 263937,
+    "major": 4,
+    "minor": 7,
+    "patch": 1,
+    "status": "stable",
+    "string": "4.7.1-stable (official)",
+    "timestamp": 0
+  },
+  "executable": "C:/Users/hunkb/OneDrive/Documents/Embryo/Shore/.tools/godot/Godot_v4.7.1-stable_win64.exe",
+  "gpu_wave_gain": 1.02,
+  "midritual_upflow": 5.3186962962963,
+  "passed": true,
+  "physics": "JoltPhysicsDirectSpaceState3D",
+  "process_id": 127368,
+  "project_root": "C:/Users/hunkb/OneDrive/Documents/Embryo/Shore/",
+  "renderer": "gl_compatibility",
+  "reported_source_commit": "87a3b5f6e3a049a093ee155541df20c1b8e2147b",
+  "reset_ok": true,
+  "runtime_ritual_seconds": 37.0,
+  "runtime_wave_gain": 1.02,
+  "source_sha256": {
+    "Launch_Mysterium_Shore.bat": "2cc27a7e43fd913cf521e221912a6a1363ff758f0d6fe187151397a34438c888",
+    "project.godot": "749baf16047c7b0553d1a10f8d32b69a0440338905bb03f2e5826bd115e8e8aa",
+    "shaders/environment/chasm_water_boundary.gdshaderinc": "ee7a40bf4e6e81135e944ed9f267baa734faea27e62ba381893661584d485a7c",
+    "shaders/environment/red_tide.gdshader": "f93fb12caeca7cc338d7ff2aa40908df0fca83d61408d08bf47d3be502c37452",
+    "src/core/experience.gd": "927188a37f04025559322fba25ec4c20f8441ce993dd910557ca7a2b9836a48c",
+    "src/player/player_controller.gd": "73e9dbde7126e567efafae290058d6349685da0230718457079e5d9487980154",
+    "src/systems/shore_ritual.gd": "99f112b8bb4fdbf7a8f5db092ab45b0b1ab49c8b9080751d357712bdd7b7277d",
+    "src/world/chasm_basin.gd": "4d46594f81e93024b356a70c449472a96a71f373f6c3f2970cf4b28ca812a16b",
+    "src/world/chasm_water_boundary.gd": "547b10aeb4aca32e0429c341a10b4b6f6746fb351cf3dccd2e14d7f8611aa817",
+    "src/world/red_sea_state.gd": "c142cafb89af11a7a1207db710f15f8710bc23bda9b8706916c0e5f3ba5b9802"
+  },
+  "transport_samples": [
+    {
+      "position": "(30.0, -103.1117, 190.0)",
+      "tick": 0,
+      "underwater": 0.245533369111393,
+      "upflow": 5.3186962962963,
+      "vy": 0.149285882711411
+    },
+    {
+      "position": "(30.0, -103.062, 190.0)",
+      "tick": 5,
+      "underwater": 0.946739890289718,
+      "upflow": 5.3186962962963,
+      "vy": 0.895715236663818
+    },
+    {
+      "position": "(30.0, -102.95, 190.0)",
+      "tick": 10,
+      "underwater": 1.17459474614754,
+      "upflow": 5.3186962962963,
+      "vy": 1.64214479923248
+    },
+    {
+      "position": "(30.0, -102.7758, 190.0)",
+      "tick": 15,
+      "underwater": 1.18972731954188,
+      "upflow": 5.3186962962963,
+      "vy": 2.38857412338257
+    },
+    {
+      "position": "(30.0, -102.5395, 190.0)",
+      "tick": 20,
+      "underwater": 1.08827578443498,
+      "upflow": 5.3186962962963,
+      "vy": 3.13500308990479
+    },
+    {
+      "position": "(30.0, -102.2409, 190.0)",
+      "tick": 25,
+      "underwater": 0.905882943632187,
+      "upflow": 5.3186962962963,
+      "vy": 3.881432056427
+    },
+    {
+      "position": "(30.0, -101.8801, 190.0)",
+      "tick": 30,
+      "underwater": 0.655966170939088,
+      "upflow": 5.3186962962963,
+      "vy": 4.62786102294922
+    },
+    {
+      "position": "(30.0, -101.4623, 190.0)",
+      "tick": 35,
+      "underwater": 0.344700823524401,
+      "upflow": 5.3186962962963,
+      "vy": 5.06900882720947
+    },
+    {
+      "position": "(30.0, -101.0773, 190.0)",
+      "tick": 40,
+      "underwater": 0.126808346329493,
+      "upflow": 5.3186962962963,
+      "vy": 4.32257986068726
+    },
+    {
+      "position": "(30.0, -100.7544, 190.0)",
+      "tick": 45,
+      "underwater": 0.0466501835835684,
+      "upflow": 5.3186962962963,
+      "vy": 3.57615089416504
+    },
+    {
+      "position": "(30.0, -100.4937, 190.0)",
+      "tick": 50,
+      "underwater": 0.0171616434672683,
+      "upflow": 5.3186962962963,
+      "vy": 2.82972192764282
+    },
+    {
+      "position": "(30.0, -100.2952, 190.0)",
+      "tick": 55,
+      "underwater": 0.00631341580832221,
+      "upflow": 5.3186962962963,
+      "vy": 2.08329296112061
+    },
+    {
+      "position": "(30.0, -100.1681, 190.0)",
+      "tick": 60,
+      "underwater": 0.0,
+      "upflow": 5.3186962962963,
+      "vy": 0.968768537044525
+    },
+    {
+      "position": "(30.0, -100.1707, 190.0)",
+      "tick": 65,
+      "underwater": 0.0,
+      "upflow": 5.3186962962963,
+      "vy": -0.697898089885712
+    },
+    {
+      "position": "(30.0, -100.2639, 190.0)",
+      "tick": 70,
+      "underwater": 0.0,
+      "upflow": 5.3186962962963,
+      "vy": -0.916707098484039
+    }
+  ],
+  "wall_texture_size": "(161.0, 63.0)"
+}

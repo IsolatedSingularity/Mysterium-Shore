@@ -8,8 +8,8 @@
   "next_phase": "R3",
   "next_phase_allowed_when": "R2 PASS requires human visual approval and subsequent full C5 technical closure. Neither is complete.",
   "blocking_issues": [
-    "Final 1.50x gain fails unchanged sampled wall seal by 1.26 mm at 6 m rise; one allowed correction exhausted. Boundary remains frozen.",
-    "USER VISUAL REVIEW PENDING for flood intensity. No full technical closure or canonical promotion."
+    "USER VISUAL REVIEW PENDING for the bounded water-motion successor; prior intensity result rejected.",
+    "Full C5 technical closure remains deferred until visual approval. Sampled seal blocker resolved without test relaxation."
   ],
   "note": "Update this file only when a roadmap phase is explicitly opened, passed, revised or deferred. Do not advance phases implicitly.",
   "completed_phases": [
@@ -26,7 +26,7 @@
     "Historical generators/shaders and uncertain source media are retained. Re-audit export attribution/contents before distribution; the legacy grafting entry point is now fail-closed.",
     "Before R9 expansion, review the current z-based approach signal plus local shaft-depth boost; it is not general distance-to-chasm progression."
   ],
-  "review_report": "docs/R2_FLOOD_INTENSITY_2026_10_11.md",
+  "review_report": "docs/R2_WATER_MOTION_REVISION_2026_10_11.md",
   "verified_runtime": {
     "version": "4.7.1.stable.official.a13da4feb",
     "engine_hash": "a13da4feb8d8aefc283c3763d33a2f170a18d541",
@@ -41,11 +41,11 @@
     "previous_effective_direct_space_class": "GodotPhysicsDirectSpaceState3D"
   },
   "fresh_checks": [
-    "Clean-source 624f513: boundary PASS, 148825 checks, rise 0/6/12/18/24 m and exact row crossings. Mean-slice maximum error 0.039 mm; sampled wave perimeter overlap 0.57 to 14.16 cm with 8 cm radial seal.",
-    "Production shader GPU readback PASS: 9600 probes within 1 mm of CPU radius/height. Existing signed pow ripple square corrected without coefficient changes; no duplicate rise, reset uniforms restored.",
-    "Short startup PASS: ordinary held swim, released-swim underwater entry, actual ritual interaction and flood/carrier startup. Full journey, phase cancellations, aftermath, temporal sweeps and performance remain deferred until visual approval.",
-    "Actual 4.7.1 Compatibility/OpenGL3/Jolt, 480x270. Eight matched view pairs, 16 identical repeats, 61-frame lossless staged rise sequence. Native stills and motion keys inspected; USER VISUAL REVIEW PENDING.",
-    "Static 8/8; Python 41 tests with one Windows symlink skip; diff check. All 12 user-owned files hash-preserved, protected production paths and R1 packet unchanged, one Shore root and no Test."
+    "Unchanged seal test PASS: 148825 checks, sampled overlap 18.080 to 150.876 mm, 6 m minimum 25.141 mm. Fixed mesh and wall-triangle method retained; seal padding increased 1 cm.",
+    "Production GPU vertex readback PASS: 9600 probes, radius/height tolerance 1 mm. Unchanged startup PASS, held-swim clearance 0.505 m. Actual interaction lifted player 15.822 m in 21 s; repeated resets pass.",
+    "Five matched real-renderer screenshot pairs and actual 6.07 s wave / 10.07 s player-rise clips. Stills inspected before geometry/GPU testing. USER VISUAL REVIEW PENDING.",
+    "Exact launcher runtime identity verified at 87a3b5f: Shore source root, bundled 4.7.1 GUI executable, 37 s ritual, gain 1.02, accepted boundary and actual upward transport. Source hashes matched Git.",
+    "Single corrective iteration preserved idle displacement after startup regression. No route/physics/camera changes. Ceiling-contact prompt verified in runtime; 12 user files and previous evidence preserved."
   ],
   "accepted_R0_record": {
     "schema_version": 1,
@@ -96,11 +96,11 @@
   },
   "human_review": {
     "approved": false,
-    "scope": "R2 flood-intensity candidate; boundary partially accepted and frozen",
-    "state": "USER VISUAL REVIEW; mechanical wall-seal blocker",
+    "scope": "R2 water-motion successor; accepted wall geometry and contour preserved",
+    "state": "USER VISUAL REVIEW; sampled seal passes",
     "boundary_decision": "docs/R2_BOUNDARY_ACCEPTANCE_2026_10_11.md"
   },
-  "disposition": "R2 FLOOD-INTENSITY CANDIDATE / USER VISUAL REVIEW. REVISE current phase: wall-seal blocker. No R3.",
+  "disposition": "REVISE current phase / USER VISUAL REVIEW. One candidate and one correction complete; no R2 PASS or R3.",
   "accepted_R1_record": {
     "schema_version": 1,
     "source_runtime_baseline": "4f90f243607d10ecb6ddc440db85a9edf0fcb78d",
@@ -218,5 +218,6 @@
     },
     "disposition": "R1 PASS with user-approved visuals preserved. R2 authorized, NOT OPEN. Canonical eligible for verified normal fast-forward to this closure commit.",
     "implementation_commit": "f68800d16c2a9ae07200802d21348a33e5cec4b4"
-  }
+  },
+  "reviewed_branch_head": "598049a1fc42bca4cc93432f0e71a597f404dd4c"
 }
