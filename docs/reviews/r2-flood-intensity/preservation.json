@@ -1,0 +1,30 @@
+{
+  "user_files": {
+    "tests/integration/lighthouse_presentation_test.gd.uid": true,
+    "tests/integration/lighthouse_temporal_test.gd.uid": true,
+    "tests/integration/lighthouse_recovery_test.gd.uid": true,
+    "tests/integration/lighthouse_beam_test.gd.uid": true,
+    "docs/ASTRA_LIGHTHOUSE_HANDOFF_2026_10_11.txt": true,
+    "tests/integration/lighthouse_visual_loop.gd.uid": true,
+    "tests/integration/lighthouse_motion_test.gd.uid": true,
+    "tests/integration/lighthouse_joint_probe.gd.uid": true,
+    "tests/integration/mouse_focus_test.gd.uid": true,
+    "tests/integration/lighthouse_scale_comparison.gd.uid": true,
+    "docs/LOCAL_RECOVERY_2026_10_11.md": true,
+    "tests/integration/lighthouse_r1_render_test.gd.uid": true
+  },
+  "protected_sources": {
+    "src/world/chasm_water_boundary.gd": true,
+    "src/world/abyss_system.gd": true,
+    "src/world/descent_route.gd": true,
+    "src/world/lighthouse_system.gd": true,
+    "src/world/horizon_lighthouses.gd": true,
+    "src/world/sea_state.gd": true,
+    "src/world/ocean_system.gd": true,
+    "shaders/environment/water.gdshader": true,
+    "project.godot": true
+  },
+  "dither_block_identical": true,
+  "prior_packets_unchanged": true,
+  "worktrees": "C:/Users/hunkb/OneDrive/Documents/Embryo/Shore 3c32a24 [codex/r2-flood-intensity]\n"
+}

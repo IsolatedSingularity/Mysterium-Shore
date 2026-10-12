@@ -1,0 +1,82 @@
+{
+  "camera_source": "docs/reviews/r1-seventh/manifest.json:after-05-finale.png",
+  "driver": "opengl3",
+  "frames": [
+    {
+      "file": "r1-finale.png",
+      "sha256": "86eec4627cf197689fe72b3ac38298a6737b673655d2b83c6ace5a643ffb4f63",
+      "state": {
+        "agitation": 1.0,
+        "camera": [
+          0.632534921169281,
+          0.0,
+          -0.774531900882721,
+          0.573576867580414,
+          0.672005236148834,
+          0.46842148900032,
+          0.520489454269409,
+          -0.740546464920044,
+          0.425066739320755,
+          60.0,
+          -85.3600006103516,
+          245.0
+        ],
+        "disturbance_clock": 15.4047619047619,
+        "environment_bus_db": 0.0,
+        "far": 240000.0,
+        "fov": 55.0,
+        "near": 0.159999996423721,
+        "normalized_progress": 0.880952380952381,
+        "ocean_clock": 48.0,
+        "phase": "overwhelm",
+        "physics_tick": 60,
+        "response_pitch": 1.13513517379761,
+        "response_playback": 0.0,
+        "rise": 24.0,
+        "ritual_age": 32.5952380952381,
+        "underwater_depth": 0.0,
+        "upflow": 6.2,
+        "velocity": "(0.0, 0.0, 0.0)"
+      }
+    },
+    {
+      "file": "r1-finale-repeat.png",
+      "sha256": "86eec4627cf197689fe72b3ac38298a6737b673655d2b83c6ace5a643ffb4f63",
+      "state": {
+        "agitation": 1.0,
+        "camera": [
+          0.632534921169281,
+          0.0,
+          -0.774531900882721,
+          0.573576867580414,
+          0.672005236148834,
+          0.46842148900032,
+          0.520489454269409,
+          -0.740546464920044,
+          0.425066739320755,
+          60.0,
+          -85.3600006103516,
+          245.0
+        ],
+        "disturbance_clock": 15.4047619047619,
+        "environment_bus_db": 0.0,
+        "far": 240000.0,
+        "fov": 55.0,
+        "near": 0.159999996423721,
+        "normalized_progress": 0.880952380952381,
+        "ocean_clock": 48.0,
+        "phase": "overwhelm",
+        "physics_tick": 90,
+        "response_pitch": 1.13513517379761,
+        "response_playback": 0.0,
+        "rise": 24.0,
+        "ritual_age": 32.5952380952381,
+        "underwater_depth": 0.0,
+        "upflow": 6.2,
+        "velocity": "(0.0, 0.0, 0.0)"
+      }
+    }
+  ],
+  "renderer": "gl_compatibility",
+  "source_commit": "3c32a24485f26f57eb1c0a8de56fbe29c0aa96ab"
+}

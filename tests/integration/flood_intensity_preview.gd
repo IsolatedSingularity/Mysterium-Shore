@@ -29,6 +29,14 @@ func run() -> void:
 	game.get_node("HUDLayer/ControlHint").hide()
 	for i in 30: await process_frame
 	Engine.time_scale=0; game.process_mode=Node.PROCESS_MODE_DISABLED
+	if OS.get_environment("SHORE_FINALE_ONLY")=="1":
+		var reference: Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://docs/reviews/r1-seventh/manifest.json"))
+		var frame: Dictionary=reference.frames.filter(func(f): return f.file=="after-05-finale.png")[0]
+		set_state(37.0*ShoreExperience.RITUAL_SECONDS/42.0,frame.camera,48.0)
+		await capture("r1-finale"); await capture("r1-finale-repeat")
+		var file := FileAccess.open(out+"/manifest.json",FileAccess.WRITE)
+		file.store_string(JSON.stringify({"source_commit":OS.get_environment("SHORE_CAPTURE_COMMIT"),"camera_source":"docs/reviews/r1-seventh/manifest.json:after-05-finale.png","renderer":RenderingServer.get_current_rendering_method(),"driver":RenderingServer.get_current_rendering_driver_name(),"frames":records},"  ")); file.close()
+		Engine.time_scale=1; await game._quit_cleanly(2 if failed else 0); return
 	# Exact transforms from the previous R2 packet, with normalized ritual age.
 	var old: Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://docs/reviews/r2-chasm-water/manifest.json"))
 	for frame in old.frames:
@@ -50,6 +58,10 @@ func run() -> void:
 	# Absolute-time comparison in the same mid-rise camera as the normalized pair.
 	var mid: Dictionary=old.frames.filter(func(f): return f.file=="after-02-route-rise-12.png")[0].state
 	set_state(19.0,mid.camera,30.0); await capture("09-absolute-19s")
+	if OS.get_environment("SHORE_STILLS_ONLY")=="1":
+		var file := FileAccess.open(out+"/manifest.json",FileAccess.WRITE)
+		file.store_string(JSON.stringify({"source_commit":OS.get_environment("SHORE_CAPTURE_COMMIT"),"renderer":RenderingServer.get_current_rendering_method(),"driver":RenderingServer.get_current_rendering_driver_name(),"frames":records},"  ")); file.close()
+		Engine.time_scale=1; await game._quit_cleanly(2 if failed else 0); return
 	# Real-time wave simulation, fixed gallery camera; no camera movement.
 	set_state(17.0*ShoreExperience.RITUAL_SECONDS/42.0,mid.camera,28.0)
 	game.process_mode=Node.PROCESS_MODE_INHERIT; Engine.time_scale=1

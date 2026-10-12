@@ -1,0 +1,62 @@
+{
+  "checks": 148825,
+  "engine": {
+    "build": "official",
+    "hash": "a13da4feb8d8aefc283c3763d33a2f170a18d541",
+    "hex": 263937,
+    "major": 4,
+    "minor": 7,
+    "patch": 1,
+    "status": "stable",
+    "string": "4.7.1-stable (official)",
+    "timestamp": 0
+  },
+  "maximum_radius_m": 99.3663147579213,
+  "open_edges": 640,
+  "passed": false,
+  "physics": "JoltPhysicsDirectSpaceState3D",
+  "samples": [
+    {
+      "max_seal_m": 0.127622817034691,
+      "mean_slice_error_m": 0.0000388053477706762,
+      "min_double_triangle_area": 0.0415389202535152,
+      "min_seal_m": 0.0098574632165338,
+      "rise": 0.0,
+      "wave_solve_error_m": 0.0000413939886368536
+    },
+    {
+      "max_seal_m": 0.134223362044921,
+      "mean_slice_error_m": 0.0000217546861449591,
+      "min_double_triangle_area": 0.0415389202535152,
+      "min_seal_m": 0.0101606242391767,
+      "rise": 6.0,
+      "wave_solve_error_m": 0.0000286225176165528
+    },
+    {
+      "max_seal_m": 0.137965665788485,
+      "mean_slice_error_m": 0.0000218166592418356,
+      "min_double_triangle_area": 0.0415389202535152,
+      "min_seal_m": 0.00293582948017956,
+      "rise": 12.0,
+      "wave_solve_error_m": 0.0000294363970442663
+    },
+    {
+      "max_seal_m": 0.13195119527623,
+      "mean_slice_error_m": 0.0000243353404556501,
+      "min_double_triangle_area": 0.0415389202535152,
+      "min_seal_m": 0.0103032272927521,
+      "rise": 18.0,
+      "wave_solve_error_m": 0.0000249612575106556
+    },
+    {
+      "max_seal_m": 0.137778330538367,
+      "mean_slice_error_m": 0.0000240067200678595,
+      "min_double_triangle_area": 0.0415389202535152,
+      "min_seal_m": -0.00268820252402691,
+      "rise": 24.0,
+      "wave_solve_error_m": 0.0000705434862436488
+    }
+  ],
+  "triangles": 49920,
+  "vertices": 25281
+}
