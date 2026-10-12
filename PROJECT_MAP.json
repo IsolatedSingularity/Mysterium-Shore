@@ -114,6 +114,8 @@
       ],
       "checks": [
         "tests/integration/descent_walk_test.gd",
+        "tests/integration/r3_gallery_safety.gd",
+        "tests/integration/r3_gallery_preview.gd",
         "tests/integration/chasm_water_boundary_test.gd",
         "tests/integration/chasm_water_gpu_test.gd",
         "tests/integration/chasm_water_startup_test.gd",

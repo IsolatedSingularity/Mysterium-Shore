@@ -326,5 +326,18 @@
       },
       "next_phase_state": "NOT OPEN"
     }
+  },
+  "implementation_commit": "357aec307ab7e47ad59b12f5f34d9a3abc7f5773",
+  "fresh_checks": [
+    "Static 8/8 and exact Godot 4.7.1 import/parser PASS.",
+    "1,920 floor probes and 484 actual-triangle bearing contacts PASS; all requested frames accounted for.",
+    "Baseline hashes match route, smooth support, original guards, collars, throat/facing, water mesh and drowned-stair support.",
+    "Twelve matched fixed views and pixel-identical repeated upper view; user visual approval pending.",
+    "Short ordinary-input descent/return samples and dry basin connection PASS; 701 recorded samples grounded; 44.48 s silent renderer clip. Full route/performance gate deliberately pending."
+  ],
+  "human_review": {
+    "approved": false,
+    "status": "PENDING USER VISUAL REVIEW",
+    "packet": "docs/reviews/r3-gallery/provenance.json"
   }
 }

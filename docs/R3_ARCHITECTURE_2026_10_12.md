@@ -89,6 +89,16 @@ The final review packet and machine-readable results are under
 `reviews/r3-gallery/`. Source checkpoint and all evidence hashes are recorded
 in its provenance file. Final publication HEAD is given in the chat handoff.
 
+Final capture source: `357aec307ab7e47ad59b12f5f34d9a3abc7f5773`.
+Final results: static validator 8/8; unrestricted import clean; safety PASS
+(1,920 coverage rays, 484 bearing contacts, full station accounting); matched
+camera/FOV checks across 12 stills; identical repeated upper view. All 701
+recorded motion samples report grounded contact. The 44.48 s silent H.264 clip
+decodes successfully. Only `src/world/descent_route.gd` differs among runtime
+sources, shaders, assets and project configuration compared with baseline.
+Nearby lighting pixels can change with the authorized gallery fixture relocation;
+source preservation is not a claim of universal pixel identity.
+
 Cheap gate: import/parser sanity; 1,920 vertical floor probes across center and
 both edge lanes; 484 independent plane/barycentric bearing-contact checks;
 complete frame-station accounting. Baseline/candidate hashes compare route,
@@ -102,6 +112,16 @@ identical. Supplemental side/upward/entry-return views were added to both runs;
 the original views were retained without reframing. Motion uses production
 InputMap/controller/Jolt with staged starts per segment; no teleport within a
 segment. The clip is silent (Dummy audio); no subjective listening claim.
+
+Reproduce with the approved `.tools/godot/Godot_v4.7.1-stable_win64_console.exe`
+and `--path . --rendering-method gl_compatibility --audio-driver Dummy --fixed-fps 60
+--script res://tests/integration/r3_gallery_preview.gd`; set `SHORE_R3_OUT` to a
+fresh absolute directory and `SHORE_CAPTURE_COMMIT` to the source SHA. Append
+`-- --motion` for the short route recording. Safety uses `--headless --path .
+--script res://tests/integration/r3_gallery_safety.gd`, with absolute output
+`SHORE_R3_RESULT` and `SHORE_R3_BASELINE` pointing to the retained baseline JSON.
+The packaging script takes `--baseline`, `--candidate`, `--motion`, and a fresh
+`--out` directory; it uses the already available QA Pillow/FFmpeg tools.
 
 Initial sandboxed runtime launches crashed before engine startup. Authorized
 unsandboxed launches succeed. Two inferred GDScript types and an unavailable
