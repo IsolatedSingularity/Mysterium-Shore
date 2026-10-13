@@ -87,6 +87,15 @@ func build(abyss: ShoreAbyss) -> void:
 		guard.rotation.y=atan2((b-a).x,(b-a).z)
 		var inner_guard := ShoreGeometry.add_box_collider(self,"InnerGalleryGuard",(a+b)*0.5+side*2.17+Vector3.UP*0.43,Vector3(0.16,0.86,a.distance_to(b)+0.12))
 		inner_guard.rotation.y=guard.rotation.y
+		# At the tight entrance turn, straight offset boxes overshoot the welded
+		# rail miters and intrude into the intended edge lane. Match those joints.
+		if i<2:
+			for pair in [[guard,-1.0],[inner_guard,1.0]]:
+				var p: Vector3=a+side_a*2.17*pair[1]
+				var q: Vector3=b+side_b*2.17*pair[1]
+				pair[0].position=(p+q)*0.5+Vector3.UP*0.43
+				pair[0].rotation.y=atan2((q-p).x,(q-p).z)
+				pair[0].get_child(0).shape.size=Vector3(0.16,0.86,p.distance_to(q)+0.12)
 		var length := a.distance_to(b)
 		post_distance += length
 		brace_distance += length

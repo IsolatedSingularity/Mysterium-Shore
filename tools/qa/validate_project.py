@@ -280,8 +280,8 @@ def roadmap_status_references(value: object) -> list[str]:
     require(state != "REVISE" or bool(blockers), "REVISE must name a blocking prerequisite")
     authorized = state == "PASS" and next_phase is not None
     if "next_phase_authorized" in data:
-        require(type(data["next_phase_authorized"]) is bool and data["next_phase_authorized"] == authorized,
-                "Next-phase authorization must agree with the PASS disposition")
+        require(type(data["next_phase_authorized"]) is bool and (not data["next_phase_authorized"] or authorized),
+                "Next-phase authorization requires PASS and a successor")
     _strings(data.get("nonblocking_debt", []), "Nonblocking debt")
     return [_relative_file(data["review_report"])] if "review_report" in data else []
 

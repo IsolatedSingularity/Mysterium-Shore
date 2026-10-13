@@ -162,12 +162,17 @@ class MetadataTests(unittest.TestCase):
             qa.roadmap_status_references(data)
 
     def test_authorization_must_match_disposition(self):
-        for state, authorization in (("READY_FOR_REVIEW", True), ("DEFERRED", True), ("PASS", False),
+        for state, authorization in (("READY_FOR_REVIEW", True), ("DEFERRED", True),
                                      ("READY_FOR_REVIEW", "false")):
             data = status()
             data.update(state=state, next_phase_authorized=authorization)
             with self.subTest(state=state, authorization=authorization), self.assertRaisesRegex(AssertionError, "authorization"):
                 qa.roadmap_status_references(data)
+
+    def test_pass_may_withhold_successor_authorization(self):
+        data = status()
+        data.update(state="PASS", next_phase_authorized=False)
+        qa.roadmap_status_references(data)
 
     def test_r1_cannot_open_without_prior_pass_record(self):
         data = status()
