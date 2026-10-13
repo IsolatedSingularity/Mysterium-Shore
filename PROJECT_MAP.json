@@ -65,7 +65,11 @@
         "shaders/effects/lighthouse_beam.gdshader",
         "src/world/horizon_lighthouses.gd",
         "shaders/environment/horizon_lighthouse.gdshader",
-        "src/world/lighthouse_aftermath.gd"
+        "src/world/lighthouse_aftermath.gd",
+        "src/world/lighthouse_hydra.gd",
+        "src/world/lighthouse_lantern.gd",
+        "shaders/environment/lighthouse_glass.gdshader",
+        "shaders/effects/lighthouse_inner_light.gdshader"
       ],
       "checks": [
         "tests/unit/test_horror_direction.gd",
@@ -82,7 +86,10 @@
         "tests/integration/lighthouse_recovery_test.gd",
         "tests/integration/aftermath_lighthouse_test.gd",
         "tests/integration/aftermath_lighthouse_views.gd",
-        "tests/integration/aftermath_lighthouse_motion.gd"
+        "tests/integration/aftermath_lighthouse_motion.gd",
+        "tests/integration/hydra_safety.gd",
+        "tests/integration/hydra_views.gd",
+        "tests/integration/hydra_motion.gd"
       ]
     },
     "water": {

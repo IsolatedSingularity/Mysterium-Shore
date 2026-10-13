@@ -1,0 +1,72 @@
+{
+  "preclimax": {
+    "road-fork": {
+      "preclimax_pixel_identical": false,
+      "changed_pixels": 4
+    },
+    "coast-fork": {
+      "preclimax_pixel_identical": true,
+      "changed_pixels": 0
+    },
+    "rim-fork": {
+      "preclimax_pixel_identical": true,
+      "changed_pixels": 0
+    },
+    "preserved-principal": {
+      "preclimax_pixel_identical": false,
+      "changed_pixels": 20
+    }
+  },
+  "safety": {
+    "checks": 2135,
+    "failures": [],
+    "max_attachment_gap": 0.0,
+    "max_optical_error": 0.00195318460464478,
+    "max_primary_joint_degrees": 16.4927672888233,
+    "max_secondary_beam_degrees": 10.2897098667018,
+    "minimum_sampled_cross_body_clearance": 28339.23671875,
+    "passed": true,
+    "primary_mesh_buffers_exact": true,
+    "scope": "Bounded safety only; no artistic acceptance or exhaustive collision certification.",
+    "trigger_position": "(3.317892, 0.819562, 75.01979)"
+  },
+  "capture": {
+    "frames": 2190,
+    "distinct_pngs": 2190,
+    "actual_fps": 29.99955336434713,
+    "median_interval_ms": 33.33999999999904,
+    "p95_interval_ms": 38.71940000000363,
+    "max_interval_ms": 72.25700000000046,
+    "requested_fps": 30,
+    "packaged_fps": 30,
+    "clip_wall_interval": [
+      18,
+      73
+    ]
+  },
+  "audio": {
+    "rate": 48000,
+    "channels": 2,
+    "full_seconds": 72.992,
+    "pre_limiter_peak_dbfs": -9.2289265800211,
+    "post_limiter_peak_dbfs": -11.729821881577763,
+    "rms_dbfs": -31.42115992488302,
+    "clipped_samples": 0,
+    "finite": true,
+    "dropped_frames": 0,
+    "all_eight_playing_after_growth": true,
+    "gain_normalization": false,
+    "agent_subjective_listening": false,
+    "user_listening": "PENDING"
+  },
+  "crossing": {
+    "elapsed": 28.163677,
+    "forward_metres": 33.0579833984375,
+    "player": [
+      3.31774830818176,
+      0.819498240947723,
+      75.0567474365234
+    ]
+  },
+  "recovered_elapsed": 2.311854
+}

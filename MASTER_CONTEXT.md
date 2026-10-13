@@ -1,3 +1,11 @@
+# Hydra aftermath successor, 2026-10-12
+
+The explicit two-headed revision is isolated on `codex/aftermath-hydra-revision`,
+from preserved candidate `3c163b7`. See `docs/AFTERMATH_HYDRA_CANDIDATE.md` for
+rigid rear-branch growth, Dancer-informed timing, spatial lantern assemblies,
+eight original murmurs and actual-renderer evidence. User visual/audio review
+is pending. R0-R3 remain PASS; R4 remains NOT OPEN. Earlier entries are historical.
+
 # Principal lighthouse aftermath candidate, 2026-10-12
 
 Explicit successor authorization is limited to the principal lighthouse after
