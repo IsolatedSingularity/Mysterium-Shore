@@ -18,6 +18,10 @@ var _last_load := Vector2.ZERO
 var clamp_hits := Vector2i.ZERO
 var _optics_before := Vector2i(3,0)
 var minds := preload("res://src/world/lighthouse_personas.gd").new()
+var crown_origins := [Vector3.ZERO,Vector3.ZERO] # Previous rendered nominal pose.
+var looking_at_other := Vector2.ZERO
+var audible_serial := Vector2i.ZERO # Audio owner acknowledges real source onsets.
+var audible_strength := Vector2.ZERO
 var active := false
 var age := 0.0
 var event_id := -1
@@ -158,6 +162,16 @@ func _tick(delta: float) -> void:
 		var pair: Array={"disturbance":["panic","avert"],"suppressed_pressure":["pressure","pressure"],"breakout":["recoil","surge"],"struggle":["snap","recoil"],"failed_separation":["pull","pull"],"heavy_recovery":["recovery","withdraw"],"living":["stare","search"]}[next_stage]
 		for h in 2: minds.enter(h,pair[h],7.0 if h==0 else 4.3)
 		if next_stage=="living": _next_event=age+7.0
+	# Snapshot both realized bodies BEFORE either mind advances. No intention,
+	# state name, RNG or mutable controller crosses this sensory boundary.
+	for h in 2:
+		var other := 1-h
+		minds.heads[h].senses={} if minds.locked or growth<0.98 else {
+			"motion":angular_speed[other]/deg_to_rad(5.5),"strain":held_tension[other],
+			"looking":looking_at_other[other],"arrest":minds.optics[other]==minds.BLACK,
+			"distress":effort[other] if minds.optics[other]==minds.STATIC else 0.0,
+			"release":release_effort[other],"voice":audible_serial[other],
+			"voice_strength":audible_strength[other]}
 	minds.tick(delta,growth,Vector2(absf(shared_load)*2.0,absf(shared_load)*2.0))
 	for h in 2:
 		var count := 8 if h==0 else 5

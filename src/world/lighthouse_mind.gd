@@ -1,5 +1,5 @@
 extends RefCounted
-## One intention owner. No reference to another mind, global roles or pair timer.
+## One intention owner; reads a previous-step physical observation, never a mind.
 const STATIC := 0
 const BLACK := 2
 const WHITE := 3
@@ -42,6 +42,29 @@ var _held_crown := Vector2.ZERO
 var _held_turn := 0.0
 var _held_drive := 0.0
 var _rng := RandomNumberGenerator.new()
+var senses := {} # motion, strain, looking, arrest, distress, release, voice
+var threat := 0.0
+var resentment := 0.0
+var curiosity := 0.0
+var refractory := 0.0
+var burst_rest := 0.0
+var reaction_delay := 0.0
+var reaction_cause := ""
+var decision_cause := "initial"
+var reaction_count := 0
+var ignored_events := 0
+var vocal_intent := "silent"
+var vocal_serial := 0
+var vocal_age := 100.0
+var vocal_duration := 0.0
+var vocal_strength := 0.0
+var _last_sensed_motion := 0.0
+var _last_sensed_release := 0.0
+var _last_sensed_voice := 0
+var _has_memory := false
+var sparse := false
+const MEMORY_SECONDS := 18.0
+const REACTION_SECONDS := Vector2(0.65,1.8)
 
 func configure(is_hunter: bool, sequence_seed: int) -> void:
 	hunter=is_hunter; _rng.seed=sequence_seed
@@ -62,6 +85,19 @@ func enter(action: String, duration: float) -> void:
 		_held_crown=crown_angles; crown_goal=_held_crown
 		_held_turn=body_yaw; _held_drive=drive
 	attention_kind="player" if action in ["stare","stalk","approach","pull","snap","surge"] else "elsewhere"
+	if action=="regard": attention_kind="other"
+	if action=="search" and _has_memory and hunter: attention_kind="remembered"
+	if not hunter and action=="stare": attention_kind="player"
+	if mode==STATIC: burst_rest=maxf(burst_rest,18.0+fatigue*12.0)
+	# Breath/effort plans are deterministic events; the audio owner realizes them.
+	vocal_intent="silent"
+	if action in ["pull","brace","pressure"]: vocal_intent="strain"
+	elif action in ["snap","surge","rebound"]: vocal_intent="threat" if hunter else "protest"
+	elif action in ["distress","escape","recoil","panic"]: vocal_intent="groan" if hunter else "cry"
+	if vocal_intent!="silent":
+		vocal_serial+=1; vocal_age=0.0
+		vocal_duration=minf(duration,3.2 if hunter else 2.4)
+		if vocal_intent=="strain": vocal_duration=minf(duration,5.6)
 	if action=="search":
 		attention_angles=Vector2(_rng.randf_range(0.65,1.15)*(1.0 if hunter else -1.0),_rng.randf_range(-0.12,0.22))
 	elif attention_kind=="elsewhere":
@@ -69,8 +105,8 @@ func enter(action: String, duration: float) -> void:
 
 func _choose(speed: float) -> void:
 	# Weighted choices depend only on this head's observations and experience.
-	var choices := ["stare","approach","search","avert","pull","brace","distress","escape","arrest"]
-	var weights: Array=[4.8,2.8,0.7,0.5,1.8,0.35,0.5,0.3,0.8] if hunter else [0.65,0.3,3.2,2.4,0.3,2.8,1.6,1.5,2.3]
+	var choices := ["stare","approach","search","avert","pull","brace","distress","escape","arrest","regard"]
+	var weights: Array=[6.8,2.8,0.7,0.5,1.8,0.15,0.5,0.1,1.8,0.6] if hunter else [0.65,0.1,3.2,2.4,0.1,2.8,1.0,0.8,3.3,1.4]
 	weights[1]+=minf(stationary/5.0,2.0) if hunter else 0.0
 	weights[4]+=load_memory*4.0 if hunter else 0.0
 	weights[5]+=load_memory*7.0 if not hunter else 0.0
@@ -78,6 +114,10 @@ func _choose(speed: float) -> void:
 	weights[7]+=load_memory*fatigue*8.0
 	weights[8]+=fatigue*4.0
 	weights[0]+=speed*0.7 if hunter else observed*1.2
+	weights[9]+=resentment*2.0+curiosity*3.0
+	weights[4]+=resentment*3.0 if hunter else 0.0
+	if burst_rest>0 or sparse: weights[6]*=0.04; weights[7]*=0.04
+	if sparse: weights[9]=0.0
 	for i in choices.size():
 		if choices[i]==state: weights[i]*=0.12
 		if choices[i]==previous: weights[i]*=0.55
@@ -91,24 +131,73 @@ func _choose(speed: float) -> void:
 	var duration := _rng.randf_range(5.5,10.5)
 	if selected in ["distress","escape"]: duration=_rng.randf_range(5.2,8.4)
 	if selected=="arrest": duration=_rng.randf_range(4.8,8.5)
+	if selected=="stare": duration=_rng.randf_range(13.0,22.0) if hunter else _rng.randf_range(3.0,6.0)
+	if selected=="arrest": duration=_rng.randf_range(8.0,15.0)
+	if selected=="regard": duration=_rng.randf_range(3.5,6.5)
+	if sparse: duration*=1.7
+	decision_cause="considered_memory"
 	enter(selected,duration)
+
+func _perceive(dt: float, locked: bool) -> void:
+	if senses.is_empty() or locked: return
+	var motion: float=senses.get("motion",0.0)
+	var distress: float=senses.get("distress",0.0)
+	var release: float=senses.get("release",0.0)
+	var voice: int=senses.get("voice",0)
+	var strain: float=senses.get("strain",0.0)
+	threat=lerpf(threat,clampf(distress+motion*0.55,0,1),1-exp(-dt/(1.1 if distress>threat else MEMORY_SECONDS)))
+	resentment=clampf(resentment+dt*(strain*0.11+threat*0.045-0.018),0,1)
+	curiosity=clampf(curiosity+dt*(0.04 if senses.get("arrest",false) else -0.025),0,1)
+	var stimulus := ""
+	if motion>0.36 and _last_sensed_motion<=0.36: stimulus="other_acceleration"
+	elif voice!=_last_sensed_voice and senses.get("voice_strength",0.0)>0.04: stimulus="other_distress_voice"
+	elif release>0.10 and _last_sensed_release<=0.10: stimulus="other_release"
+	elif not hunter and senses.get("looking",0.0)>0.85 and threat>0.25 and state=="regard": stimulus="other_scrutiny"
+	elif strain>0.22 and age>4.0 and state in ["stare","approach","search","regard"]: stimulus="other_resistance"
+	_last_sensed_motion=motion; _last_sensed_release=release; _last_sensed_voice=voice
+	if reaction_cause.is_empty() and not stimulus.is_empty() and refractory<=0 and optical!=BLACK:
+		# Some observations receive no response. This choice belongs to this mind.
+		if _rng.randf()<(0.80 if not hunter else 0.68):
+			reaction_cause=stimulus; reaction_delay=_rng.randf_range(REACTION_SECONDS.x,REACTION_SECONDS.y)
+		else: ignored_events+=1; refractory=4.0
+	if reaction_cause.is_empty(): return
+	reaction_delay-=dt
+	if reaction_delay>0 or age<2.5 or optical==BLACK: return
+	var cause := reaction_cause
+	reaction_cause=""; refractory=9.0+fatigue*8.0
+	decision_cause=cause; reaction_count+=1
+	if hunter:
+		if cause=="other_resistance": enter("pull" if resentment<0.55 or burst_rest>0 else "snap",7.5)
+		elif cause=="other_release": enter("regard",5.5)
+		elif fatigue>0.55: enter("arrest",11.0)
+		else: enter("regard" if burst_rest>0 else "snap",5.8)
+	else:
+		if cause=="other_release" and resentment>0.20 and burst_rest<=0: enter("rebound",6.5)
+		elif threat>0.28 and fatigue>0.30: enter("arrest",10.0)
+		elif cause=="other_resistance": enter("brace",8.5)
+		elif burst_rest<=0: enter("recoil",6.3)
+		else: enter("arrest" if threat>0.2 else "avert",9.5)
 
 func tick(dt: float, speed: float, player: Vector3, load: float, locked: bool) -> void:
 	age+=dt; optical_age+=dt; static_release+=dt
+	refractory=maxf(0,refractory-dt); burst_rest=maxf(0,burst_rest-dt); vocal_age+=dt
 	if speed<0.25: stationary+=dt
 	else:
 		if stationary>0: last_stationary=stationary
 		stationary=0
-	remembered_player=player if attention_kind=="player" else remembered_player
+	if attention_kind=="player": remembered_player=player; _has_memory=true
 	load_memory=lerpf(load_memory,absf(load),1-exp(-dt/1.3))
 	agitation=clampf(agitation+dt*(load_memory*0.19+observed*0.025-(0.08 if optical==BLACK else 0.035)),0,1)
 	fatigue=clampf(fatigue+dt*((0.055 if optical==STATIC or state=="pull" else 0.0)-(0.1 if optical==BLACK else 0.015)),0,1)
 	if not locked:
+		_perceive(dt,locked)
 		# Independent causal interrupts, each with dwell/hysteresis.
-		if hunter and speed>1.8 and age>3.0 and attention_kind!="player" and optical!=BLACK: enter("snap",4.4)
+		if hunter and speed>1.8 and age>3.0 and attention_kind!="player" and optical!=BLACK and burst_rest<=0 and not sparse:
+			decision_cause="player_motion"; enter("snap",5.8)
 		elif not hunter and load_memory>0.36 and age>3.5 and state=="search": enter("brace",6.2+_rng.randf()*2)
 		elif load_memory>0.44 and fatigue>0.42 and age>4.0 and state in ["brace","pull"]: enter("escape",6.1)
 		elif age>=dwell: _choose(speed)
+	vocal_strength=0.0 if optical==BLACK else Phrases.envelope(vocal_age,0.35,vocal_duration*0.65,vocal_duration)*clampf(0.3+load_memory+agitation*0.3,0,1)
 	if optical!=BLACK: breath_clock+=dt
 	if hunter and optical==WHITE and attention_kind=="player":
 		steer_pitch=clampf(steer_pitch-pitch_residual*dt*0.75,-0.25,0.52)
@@ -129,19 +218,28 @@ func tick(dt: float, speed: float, player: Vector3, load: float, locked: bool) -
 func trajectory(joint: int, tip: int) -> Vector2:
 	if optical==BLACK: return Vector2.ZERO
 	var weight := float(joint+1)/float(tip+1)
-	var t := maxf(0,age-absf(float(joint)-(float(tip-1) if hunter else 1.0))*0.19)
+	var origin := float(tip-1) if state in ["snap","stare","regard"] else 1.0
+	var t := maxf(0,age-absf(float(joint)-origin)*0.24)
 	if optical==STATIC:
-		# Broad contractions throughout the episode, not high-frequency shaking.
 		var q := t/(1.0+gesture_phase*0.3)
-		var first := Phrases.envelope(q,0.35,1.15,2.1)
-		var second := Phrases.envelope(q-2.25,0.18,0.9,1.8)
-		var third := Phrases.envelope(q-4.35,0.65,1.5,2.5)
-		if hunter: return Vector2((0.8*first-0.62*second+0.72*third)*weight,(-0.4*first+0.48*second-0.25*third)*weight)*phrase_scale
-		return Vector2((-0.4*first+0.52*second-0.35*third)*weight,(0.6*first-0.38*second+0.65*third)*weight)*phrase_scale
+		var phrase := Vector2.ZERO
+		match state:
+			"snap","surge": # hesitation, committed extension, caught recovery
+				phrase=Vector2(0.85,-0.38)*Phrases.envelope(q-0.65,0.22,1.4,3.8)+Vector2(-0.24,0.18)*Phrases.envelope(q-3.0,0.7,1.2,2.8)
+			"recoil": # brief upper refusal followed by a long root-led brace
+				phrase=Vector2(-0.36,0.63)*Phrases.envelope(q,0.25,1.1,3.7)+Vector2(0.30,-0.20)*Phrases.envelope(q-3.5,1.2,2.0,3.4)
+			"rebound","escape": # load gathers slowly, slips, then remains extended
+				phrase=Vector2(-0.30,0.38)*Phrases.envelope(q,1.6,2.0,2.6)+Vector2(0.56,-0.46)*Phrases.envelope(q-2.2,0.3,3.0,4.6)
+			_: # sustained struggle with an interrupted arc, not three equal pulses
+				var contract := Phrases.envelope(q,0.85,2.5,4.1)
+				var release := Phrases.envelope(q-3.4,0.4,1.6,3.7)
+				phrase=Vector2(0.72*contract-0.60*release,-0.30*contract+0.44*release) if hunter else Vector2(-0.34*contract+0.53*release,0.60*contract-0.42*release)
+		return phrase*weight*phrase_scale
 	match state:
 		"stare","stalk": return Vector2(0.08*weight,0)
-		"approach","pull": return Vector2((0.62 if state=="approach" else 0.84)*smoothstep(0,3.0,t)*weight,-0.35*weight)
-		"brace": return Vector2(-0.38*weight,0.58*weight)
+		"approach","pull": return Vector2((0.55 if state=="approach" else 0.72)*smoothstep(0,3.6,t)*weight,-0.32*weight)
+		"brace": return Vector2(-0.30*weight,0.52*smoothstep(0,1.6,t)*weight)
+		"regard": return Vector2(-0.1*weight,(0.28 if hunter else -0.32)*smoothstep(0,2.6,t)*weight)
 		"search": return Vector2(-0.16*weight,(-0.52 if not hunter else 0.38)*sin(minf(PI*0.8,t*0.25))*weight)
 		"avert": return Vector2(-0.26*weight,(0.5 if not hunter else -0.45)*smoothstep(0,2.4,t)*weight)
 	return Vector2.ZERO
@@ -156,6 +254,8 @@ static func spring(x: float, v: float, target: float, omega: float, dt: float) -
 
 func telemetry() -> Dictionary:
 	return {"personality":"hunter" if hunter else "withdrawn","state":state,"previous":previous,"age":age,"dwell":dwell,"optical":optical,
+		"senses":senses.duplicate(),"threat":threat,"resentment":resentment,"curiosity":curiosity,"refractory":refractory,"burst_rest":burst_rest,"reaction_cause":reaction_cause,"reaction_delay":reaction_delay,"decision_cause":decision_cause,"reaction_count":reaction_count,"ignored_events":ignored_events,
+		"remembered_player":[remembered_player.x,remembered_player.y,remembered_player.z],"vocal_intent":vocal_intent,"vocal_serial":vocal_serial,"vocal_age":vocal_age,"vocal_strength":vocal_strength,
 		"attention_kind":attention_kind,"attention_angles":[attention_angles.x,attention_angles.y],"agitation":agitation,"fatigue":fatigue,
 		"steer_pitch":steer_pitch,"unclamped_crown":[unclamped_crown.x,unclamped_crown.y],"load_memory":load_memory,"transitions":transitions,"rng_state":str(_rng.state),"crown_requested":[crown_goal.x,crown_goal.y],"crown_achieved":[crown_angles.x,crown_angles.y]}
 

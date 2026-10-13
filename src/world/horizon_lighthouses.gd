@@ -39,7 +39,7 @@ func _ready() -> void:
 		var at := Vector3(sin(spec.x)*spec.y,-80.0,cos(spec.x)*spec.y)
 		_anchors.append(at)
 		var mind=preload("res://src/world/lighthouse_mind.gd").new()
-		mind.configure(i%3==0,711+i*12037)
+		mind.sparse=true; mind.configure(i%3==0,711+i*12037)
 		_minds.append(mind); _held_targets.append(Vector2.ZERO); _modes.append(3)
 		var material := ShaderMaterial.new()
 		material.shader=preload("res://shaders/environment/horizon_lighthouse.gdshader")

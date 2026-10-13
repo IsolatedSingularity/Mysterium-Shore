@@ -6,9 +6,12 @@ static func solve(motion: RefCounted, head: int, seat: Basis, origin: Vector3, t
 	var ray := (target-origin).normalized()
 	var player_ray := ray
 	var controller= mind.heads[head]
+	motion.crown_origins[head]=origin
 	# Rotate a real nominal-space bearing by an authored angular sector. This
 	# selects a different direction, not a tiny offset beside a distant player.
-	if controller.attention_kind!="player" and not mind.locked:
+	if controller.attention_kind=="other" and not mind.locked:
+		ray=(motion.crown_origins[1-head]-origin).normalized()
+	elif controller.attention_kind=="elsewhere" and not mind.locked:
 		ray=Basis(Vector3.UP,controller.attention_angles.x)*ray
 		var right := ray.cross(Vector3.UP).normalized()
 		ray=Basis(right,controller.attention_angles.y)*ray
@@ -25,6 +28,7 @@ static func solve(motion: RefCounted, head: int, seat: Basis, origin: Vector3, t
 	angles.x=clampf(angles.x,-yaw_limit,yaw_limit); angles.y=clampf(angles.y,deg_to_rad(-12),deg_to_rad(12))
 	var result := (seat*Basis(Vector3.UP,angles.x)*Basis(Vector3.RIGHT,angles.y)).orthonormalized()
 	mind.gaze_error[head]=(-result.z).angle_to(ray)
+	motion.looking_at_other[head]=maxf(0,(-result.z).dot((motion.crown_origins[1-head]-origin).normalized()))
 	mind.observed[head]=mind.player_forward.dot(-player_ray)
 	return result
 

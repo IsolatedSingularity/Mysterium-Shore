@@ -52,7 +52,7 @@ func tick(dt: float, _growth: float, loads: Vector2, _opening_age: float=-1.0) -
 		mind.tick(dt,speed,player_position,loads[h],locked)
 		states[h]=mind.state; previous[h]=mind.previous; state_age[h]=mind.age
 		optics[h]=mind.optical; optical_age[h]=mind.optical_age; static_release[h]=mind.static_release; static_edges[h]=mind.static_edges
-		attention[h]=player_position # Non-player directions are solved in the nominal rig frame.
+		attention[h]=mind.remembered_player if mind.attention_kind=="remembered" else player_position
 		turn[h]=mind.turn; drive[h]=mind.drive; body_yaw[h]=mind.body_yaw; body_velocity[h]=mind.body_velocity
 		crown_angles[h]=mind.crown_angles
 	stationary=heads[0].stationary; last_stationary=heads[0].last_stationary

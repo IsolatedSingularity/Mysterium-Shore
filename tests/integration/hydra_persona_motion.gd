@@ -21,6 +21,9 @@ func _initialize() -> void:
 func vec(v: Vector3) -> Array: return [v.x,v.y,v.z]
 func run() -> void:
 	var out := OS.get_environment("SHORE_HYDRA_OUT")
+	var duration := 137.0 if OS.get_environment("SHORE_HYDRA_SECONDS").is_empty() else float(OS.get_environment("SHORE_HYDRA_SECONDS"))
+	var sequence_seed := 711 if OS.get_environment("SHORE_HYDRA_SEED").is_empty() else int(OS.get_environment("SHORE_HYDRA_SEED"))
+	var coast := OS.get_environment("SHORE_HYDRA_VIEW")=="coast"
 	if out.is_empty() or DirAccess.dir_exists_absolute(out) or DisplayServer.get_name()=="headless": quit(2); return
 	DirAccess.make_dir_recursive_absolute(out); seed(711)
 	_writer.start(_write_frames)
@@ -41,6 +44,7 @@ func run() -> void:
 	var player: ShorePlayer=game.get_node("Player")
 	var eye: Camera3D=player.get_node("FirstPersonCamera")
 	var tower: ShoreLighthouse=game.get_node("ShoreWorld/LighthouseLandmark")
+	tower.aftermath_seed=sequence_seed
 	var ritual=game.get_node("ShoreRitual")
 	var ambience=game.get_node("Ambience")
 	for i in 30: await physics_frame
@@ -69,10 +73,14 @@ func run() -> void:
 		for v in pcm:
 			finite=finite and v.is_finite()
 			peak=maxf(peak,maxf(absf(v.x),absf(v.y))); squares+=v.length_squared(); samples+=2
-		if elapsed>=137.0: break
+		if elapsed>=duration: break
 		for action in ACTIONS: Input.action_release(action)
 		if ritual._hydra_recovered and not game._is_respawning:
-			if recovered<0: recovered=elapsed
+			if recovered<0:
+				recovered=elapsed
+				# Explicit supplemental setup: same fixed coast feet and bearing as
+				# V4/V5 views. No actor posing, tracking, FOV change or selected seed.
+				if coast: player.position=Vector3(-20,1,28); player.velocity=Vector3.ZERO
 			var age: float=tower.aftermath_motion.age
 			var up := smoothstep(0.0,1.2,age)
 			var glance := smoothstep(94.0,96.0,age)*(1.0-smoothstep(101.0,104.0,age))
@@ -83,7 +91,8 @@ func run() -> void:
 				var index := mini(2,int((age-108)/7.0))
 				player.rotation.y=[-2.28,-1.83,0.70][index]
 				player._camera_pitch=deg_to_rad([30.0,16.0,34.0][index])
-			if (age>=32 and player.position.z<84.0) or (age>=78 and age<82) or (age>=85 and age<94 and player.position.z<137):
+			if coast: player.rotation.y=1.35; player._camera_pitch=deg_to_rad(68)
+			if not coast and ((age>=32 and player.position.z<84.0) or (age>=78 and age<82) or (age>=85 and age<94 and player.position.z<137)):
 				var direction := Vector3(game._world.road_center(player.position.z+2.0)-player.position.x,0,2.0).normalized()
 				var local := player.basis.inverse()*direction
 				for pair in [["move_right",local.x],["move_left",-local.x],["move_back",local.z],["move_forward",-local.z]]:
@@ -117,7 +126,7 @@ func run() -> void:
 		"pre_limiter_peak":peak,"pre_limiter_rms":sqrt(squares/maxi(1,samples)),"dropped_audio_frames":capture.get_discarded_frames(),
 		"recovered_elapsed":recovered,"crossing":crossing,"growth_complete":tower.aftermath_motion.growth==1.0,
 		"audio_driver":AudioServer.get_driver_name(),"engine":Engine.get_version_info(),"renderer":RenderingServer.get_current_rendering_method(),
-		"seed":711,"source_commit":OS.get_environment("SHORE_HYDRA_SOURCE"),"viewport":[480,270],"fov":69,
+		"seed":sequence_seed,"view":"coast" if coast else "original-road-rim-itinerary","duration":duration,"source_commit":OS.get_environment("SHORE_HYDRA_SOURCE"),"viewport":[480,270],"fov":69,
 		"setup":"Final ritual tick staged at 18.48 s. Production visible recovery, no movement through age32, automatic birth after 3.8 visible seconds with 5.2-second growth. Ordinary InputMap walk to z84 then stationary through age78, walk age78..82, stop82..85, walk85..94, fixed horizon glance94..104. Supplemental fixed distant bearings -2.28/-1.83/0.70 after age108, seven seconds each, no forced actor states. No actor tracking or FOV changes. Prescribed independent free-look itinerary. Real wall/render/audio clocks; 30Hz requested captures with measured timestamps. Master muted downstream of recording; no gain normalization."},"  ")); file.close()
 	print("HYDRA_MOTION_CAPTURED frames=",frames.size()," crossing=",crossing," peak=",peak," dropped=",capture.get_discarded_frames())
 	await game._quit_cleanly(0 if saved and finite and peak<1.0 and not crossing.is_empty() and tower.aftermath_motion.growth==1.0 else 2)
