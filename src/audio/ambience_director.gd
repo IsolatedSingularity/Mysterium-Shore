@@ -4,6 +4,12 @@ extends Node3D
 ## Field recordings establish place; authored SuperCollider cues follow context.
 const RAIN_PATH := "res://assets/audio/weather/rain_field.ogg"
 const SIREN_PATH := "res://assets/audio/maritime/civil_defense_siren.ogg"
+const HYDRA_VOICE_PATHS := [
+	"res://assets/audio/aftermath/murmur_0.wav", "res://assets/audio/aftermath/murmur_1.wav",
+	"res://assets/audio/aftermath/murmur_2.wav", "res://assets/audio/aftermath/murmur_3.wav",
+	"res://assets/audio/aftermath/murmur_4.wav", "res://assets/audio/aftermath/murmur_5.wav",
+	"res://assets/audio/aftermath/murmur_6.wav", "res://assets/audio/aftermath/murmur_7.wav",
+]
 var _rain: AudioStreamPlayer
 var _wind: AudioStreamPlayer
 var _surf: AudioStreamPlayer3D
@@ -53,7 +59,7 @@ func _ready() -> void:
 		source.attenuation_filter_cutoff_hz=12000
 		source.stop()
 	for voice in 8:
-		var source := _spatial("HydraMurmur%d"%voice,"res://assets/audio/aftermath/murmur_%d.wav"%voice,Vector3.ZERO,-80,1,"Hollow",true)
+		var source := _spatial("HydraMurmur%d"%voice,HYDRA_VOICE_PATHS[voice],Vector3.ZERO,-80,1,"Hollow",true)
 		source.stream.loop_end=roundi(source.stream.get_length()*source.stream.mix_rate)
 		source.attenuation_model=AudioStreamPlayer3D.ATTENUATION_DISABLED
 		source.max_distance=0; source.max_db=0
