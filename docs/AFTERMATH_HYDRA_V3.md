@@ -74,7 +74,8 @@ lower junction below.
 
 ## Verification and evidence
 
-Final evidence/build receipt is added after source-locked recording and export.
+The original upper-junction evidence is preserved in docs/reviews/aftermath-hydra-v3.
+The current automatic-birth receipt is recorded below; intermediate results are historical.
 Initial unmodified v2 safety: 2569 assertions, one failure retained in safety.json:
 secondary beam no longer stays within 12 degrees of the player. This expectation
 conflicts with explicitly authorized partial gaze; it was not relabeled PASS.
@@ -138,3 +139,77 @@ independent idle/breath/state policies and optical/audio coupling remain.
 This supersedes the preceding walking-trigger runtime and its recordings.
 The automatic-birth packet is the current delivery. Earlier packets remain
 historical, including their original source identities and limitations.
+
+Final automatic-birth mechanical gate:3423 assertions PASS. Primary buffers
+remain exact, maximum primary joint16.58002deg under22deg, zero link gaps,
+maximum sampled optical error0.000694 render units, and sampled cross-body
+clearance26793.434 nominal units. New checks prove stationary birth at spawn
+(z=-31), unchanged once-only R/P behavior, and continuous bending and twisting
+reaction in both directions without queued event pulses. Fresh static7/8;
+main526 and lighthouse575 still exceed the unchanged520line limit.
+
+Fixed-camera and gameplay evidence does not resolve the lower secondary crown
+leaving the frame. No camera/FOV/scale compensation was made. The original
+reference translation is visible as held/released primary movement and held
+lantern states, but the current framing cannot demonstrate both personalities
+together or prove the intended horror. REVISE current phase; no artistic PASS.
+Subjective listening remains explicitly pending user playback.
+
+## Current recording and executable
+
+Runtime source:39b47c778ede1a58e0bc8bcd7a72a39993a792e5.
+Current packet:docs/reviews/aftermath-hydra-v3-automatic-birth.
+The source-clock live capture is110s,3217 distinct saved frames. Automatic birth
+starts at wall7.837633s, visible timer3.816667s, player(-5.440029,0.800938,-31),
+zero forward metres. Complete emergence occurs at wall13.037964s.
+
+stationary-conflict.mp4:20s,600 decoded distinct frames; zero player displacement,
+both branches fully grown, pull/rebound and role reversal in telemetry.
+walking-free-look.mp4:30s,900 decoded distinct frames; actual movement, stopping,
+resumption and a fixed horizon glance. recovery-growth.mp4 retains real startup
+stalls (533 decoded frames/511 distinct); it is supplemental, not30-distinct-fps
+proof. Cameras are prescribed free look, never actor tracking; FOV69/480x270.
+
+110s Master capture:48kHz stereo, pre-limiter peak-7.698dBFS, output peak-10.198dBFS,
+RMS-26.263dBFS, zero clipped samples or dropped audio frames, eight voices playing
+once grown. No normalization. Full mix exported as Master-review.flac; video
+tracks are synchronized to measured source timestamps. No subjective listening
+is claimed. The distant fixed comparison shows red-to-blue and independent lean;
+the selected horizon view does not display all eight towers at once.
+
+New installed root EXE matches worktree export byte for byte:
+SHA256 3A84E0D3D719B37183537DE12C8F4953A5D10E74BE8AC67737F5CE0815AE4DAF.
+The root BAT's pre-existing release preference is untouched. v2 and the earlier
+upper-junction v3 EXEs are preserved in separate release backup directories.
+The intermediate lower-junction walking build is retained in this worktree's
+artifacts/releases/hydra-v3-low-walking-preserved directory.
+
+Primary vertex/normal/index/UV buffers pass exact comparison; project settings,
+main/player/water/weather/lantern resource code and original voice files are
+byte-exact versus v2 as recorded in preserved-source.json. Ritual source is now
+intentionally changed only for post-recovery automatic progression. Pre-climax
+images use the same numeric cameras but differ in some pixels: world/shader
+startup phases are not proven identical, so no pixel-exact claim is made.
+
+Actual main BAT smoke: normal full-screen launch exits0; explicit playable
+--review-hydra exits0 after announcing automatic birth; packaged --verify-hydra
+exits0 and reports junction2,5.2s birth, complete growth and8voices. Logs and
+installed screenshot are in the current review packet. Only the known sandbox
+user:// shader-cache warning occurred, with no parser/shader/runtime failures.
+The export command succeeded. The executable was tested through the root BAT,
+not only launched directly from the successor checkout.
+
+Starting v2 HEAD:d6898538fc37648cf75aca3dd02112dfa26f6672. Runtime commits on the
+successor:cc144791edbf1bf20a7ada2d0eae8afc7fcd4b2a (distinct minds),
+2da96125b7f169a78ab63947235089f8bb8342ec (lower fork), and
+39b47c778ede1a58e0bc8bcd7a72a39993a792e5 (automatic birth/shared inertia).
+The final evidence commit adds only records and the source-clock packager.
+No canonical integration and no R4. Root/v2 worktrees retain their pre-existing
+local modifications; this successor owns all new runtime/evidence changes.
+Task-generated untracked sidecars were removed only in this successor and
+121 import entries were verified byte-equivalent before Git metadata refresh.
+
+Handoff: Codex / requested Astra High / SAME CHAT. Disposition: REVISE current
+phase, user visual/audio review pending. The lower fork, automatic birth and
+mechanical coupling are implemented; joint safety and installation are verified.
+The remaining artistic problem is simultaneous readability of the two heads.

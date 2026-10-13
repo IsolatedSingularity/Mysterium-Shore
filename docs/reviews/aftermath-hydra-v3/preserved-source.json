@@ -1,0 +1,42 @@
+{
+  "unchanged_bytes": {
+    "project.godot": "5973456ce5d0377dc265e19b8572cc7ad9311b51c1ec00e35d3960d9d372fb67",
+    "src/core/main.gd": "4e5dde29194a48a78e28214f9526acda4e35b9c75b16e4568863fdda651b67eb",
+    "src/systems/shore_ritual.gd": "c21ef07cc0f13c5f30783516297b6fd7c4d4ecd11b070086ea0eebdda93a9e8f",
+    "src/player/player_controller.gd": "cad0f05f07f3a5f5270ec6e70496c6d7efa6a70cb4f66a7cc381eff06bb926be",
+    "src/world/red_sea_state.gd": "8d3bedd1e7c60e0facabb91562361cf1a17dc010396f4ec99258e2b556fd9336",
+    "src/world/ritual_breakoff.gd": "b3da5329945b934826e01378a810c0889221f8a3e3e846cae68667cc8a4cbb7f",
+    "src/world/lighthouse_lantern.gd": "7fd3e27e2967809b00c2a4287ba72a1846258360bf4fcc042288ee1d149b98c2",
+    "src/systems/weather_director.gd": "6efe1c9fbba4a0c2e4f9ef3804826cddda84f47f90464fbb448ab0e0ceb7026f"
+  },
+  "audio_assets_exact": {
+    "murmur_0.wav": "e66a4297bc14a3ee1a7aaa421332fd74979b9b9c5229df1f5a3cd3f123702b70",
+    "murmur_1.wav": "f1dd58cebd2ae0d4176d0c64c00aa0010c480344824f1b5aaf1b4b87bda1b3ad",
+    "murmur_2.wav": "7212ce800c50fb59db1c79e785c19719aa3aea085bbd99af34a0fcdbe153ff36",
+    "murmur_3.wav": "1127de4ab95e8f5ba9b90d3b27419860b7c04e56e9dbb00a75dda71a88c141ca",
+    "murmur_4.wav": "452f2006f090b34d0215ba6fc015751f9de19346a3ade501bbe20ae1ffbffe58",
+    "murmur_5.wav": "d878654909c1e0a60af71e409ed8da5a9c503b9709c3c6c7464b31cadb30e872",
+    "murmur_6.wav": "0d86c489202481f3cd369a3c8afd65112d93647f91d0ea7f2dd8c2ee2e009e54",
+    "murmur_7.wav": "cadd5411db8b6af6189dfc8bde5deb4a018ddd786b84c377e9b678987cc4d284",
+    "structural_hum.wav": "0d7dc0d76fff217ac65f5ccf4945fd236c3d20c3eec6e9effc4e6ae4e5ea5170",
+    "structural_stress.wav": "c3e5452d501665f9dafd1bf707490b6026199bbb4962c04374ee69d970a64b3d"
+  },
+  "changed_since_v2": [
+    "docs/AFTERMATH_HYDRA_V3.md",
+    "shaders/environment/horizon_lighthouse.gdshader",
+    "shaders/environment/lighthouse_monolith.gdshader",
+    "src/audio/ambience_director.gd",
+    "src/systems/hydra_playtest.gd",
+    "src/world/horizon_lighthouses.gd",
+    "src/world/lighthouse_aftermath.gd",
+    "src/world/lighthouse_attention.gd",
+    "src/world/lighthouse_attention.gd.uid",
+    "src/world/lighthouse_hydra.gd",
+    "src/world/lighthouse_personas.gd",
+    "src/world/lighthouse_personas.gd.uid",
+    "src/world/lighthouse_system.gd",
+    "tests/integration/hydra_persona_motion.gd",
+    "tests/integration/hydra_persona_safety.gd",
+    "tests/integration/hydra_persona_views.gd"
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "source_commit": "2da96125b7f169a78ab63947235089f8bb8342ec",
+  "capture": {
+    "frames": 3220,
+    "distinct": 3220,
+    "actual_fps": 29.33952491188162,
+    "median_ms": 33.331999999999695,
+    "p95_ms": 34.00910000000046,
+    "max_ms": 799.126,
+    "saved_failures": 0,
+    "clips": [
+      [
+        "stationary-conflict",
+        56,
+        24
+      ],
+      [
+        "walking-free-look",
+        80,
+        30
+      ],
+      [
+        "recovery-growth",
+        18,
+        40
+      ]
+    ],
+    "distinct_source_fps_by_clip": {
+      "stationary-conflict": 30.001952421910744,
+      "walking-free-look": 30.000770542593806,
+      "recovery-growth": 29.503690125870655
+    }
+  },
+  "stationary": {
+    "seconds": 23.965106999999996,
+    "max_player_displacement": 0.0,
+    "both_heads_complete": true,
+    "role_reversal": true,
+    "pull_and_rebound": true
+  },
+  "audio": {
+    "rate": 48000,
+    "channels": 2,
+    "seconds": 110.00533333333334,
+    "peak_dbfs": -11.813078783236115,
+    "pre_limiter_peak_dbfs": -9.312668258207427,
+    "rms_dbfs": -27.501954778951117,
+    "clipped_samples": 0,
+    "finite": true,
+    "dropped_frames": 0,
+    "eight_playing": true,
+    "normalization": false,
+    "subjective_listening": "PENDING user; no agent listening claimed"
+  },
+  "crossing": {
+    "elapsed": 29.576143,
+    "forward_metres": 33.1271095275879,
+    "player": [
+      3.31774234771729,
+      0.819528520107269,
+      75.0580596923828
+    ]
+  },
+  "safety": {
+    "checks": 3418,
+    "failures": [],
+    "longest_quiet_window_seconds": 0.0,
+    "max_attachment_gap": 0.0,
+    "max_optical_error": 0.000742524745874107,
+    "max_primary_joint_degrees": 17.5713600267004,
+    "max_secondary_beam_degrees": 9.54547948867531e-06,
+    "minimum_sampled_cross_body_clearance": 24709.59765625,
+    "passed": true,
+    "primary_mesh_buffers_exact": true,
+    "scope": "Bounded safety only; no artistic acceptance or exhaustive collision certification.",
+    "trigger_position": "(3.317892, 0.819562, 75.01979)"
+  },
+  "static": {
+    "structure": "PASS",
+    "project_map": "PASS",
+    "roadmap_status": "PASS",
+    "world_layout": "PASS",
+    "source_architecture": "FAIL: Source module is too large (526 lines): src\\core\\main.gd",
+    "resource_references": "PASS",
+    "models": "PASS",
+    "project_configuration": "PASS",
+    "oversized": {
+      "src\\core\\main.gd": 526,
+      "src\\world\\lighthouse_system.gd": 575
+    }
+  },
+  "preclimax_pixels": {
+    "road": {
+      "identical": false,
+      "changed_pixels": 303
+    },
+    "coast": {
+      "identical": false,
+      "changed_pixels": 255
+    },
+    "rim": {
+      "identical": false,
+      "changed_pixels": 157
+    },
+    "principal": {
+      "identical": false,
+      "changed_pixels": 1606
+    },
+    "distant": {
+      "identical": false,
+      "changed_pixels": 735
+    },
+    "limitation": "Same numeric cameras; initial world/shader phases are not proven identical. Not a pixel-equivalent preservation comparison."
+  }
+}

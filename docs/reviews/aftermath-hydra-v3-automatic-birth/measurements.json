@@ -1,0 +1,141 @@
+{
+  "source_commit": "39b47c778ede1a58e0bc8bcd7a72a39993a792e5",
+  "capture": {
+    "frames": 3217,
+    "distinct": 3217,
+    "actual_fps": 29.30789728631836,
+    "median_ms": 33.337000000000394,
+    "p95_ms": 33.959999999995105,
+    "max_ms": 788.451,
+    "saved_failures": 0,
+    "clips": [
+      [
+        "stationary-conflict",
+        14,
+        20
+      ],
+      [
+        "walking-free-look",
+        80,
+        30
+      ],
+      [
+        "recovery-growth",
+        0,
+        18
+      ]
+    ],
+    "distinct_source_fps_by_clip": {
+      "stationary-conflict": 30.001291708369212,
+      "walking-free-look": 30.001100930277747,
+      "recovery-growth": 25.7263490508162
+    },
+    "birth_clip_limitation": "Startup/recovery stalls are retained; recovery-growth is supplemental and is not 30-distinct-fps evidence."
+  },
+  "stationary": {
+    "seconds": 19.965807,
+    "max_player_displacement": 0.0,
+    "both_heads_complete": true,
+    "role_reversal": true,
+    "pull_and_rebound": true
+  },
+  "audio": {
+    "rate": 48000,
+    "channels": 2,
+    "seconds": 110.00533333333334,
+    "peak_dbfs": -10.197667276528472,
+    "pre_limiter_peak_dbfs": -7.697666844762323,
+    "rms_dbfs": -26.26306405413052,
+    "clipped_samples": 0,
+    "finite": true,
+    "dropped_frames": 0,
+    "eight_playing": true,
+    "normalization": false,
+    "subjective_listening": "PENDING user; no agent listening claimed"
+  },
+  "crossing": {
+    "automatic": true,
+    "elapsed": 7.837633,
+    "forward_metres": 0.0,
+    "player": [
+      -5.44002866744995,
+      0.800937533378601,
+      -31.0
+    ],
+    "visible_seconds": 3.81666666666666
+  },
+  "safety": {
+    "checks": 3423,
+    "failures": [],
+    "longest_quiet_window_seconds": 0.0,
+    "max_attachment_gap": 0.0,
+    "max_optical_error": 0.000693226116709411,
+    "max_primary_joint_degrees": 16.580016125281,
+    "max_secondary_beam_degrees": 1.08667647504436e-05,
+    "minimum_sampled_cross_body_clearance": 26793.43359375,
+    "passed": true,
+    "primary_mesh_buffers_exact": true,
+    "scope": "Bounded safety only; no artistic acceptance or exhaustive collision certification.",
+    "trigger_position": "(-5.440029, 0.800938, -31.0)"
+  },
+  "static": {
+    "structure": "PASS",
+    "project_map": "PASS",
+    "roadmap_status": "PASS",
+    "world_layout": "PASS",
+    "source_architecture": "FAIL: Source module is too large (526 lines): src\\core\\main.gd",
+    "resource_references": "PASS",
+    "models": "PASS",
+    "project_configuration": "PASS",
+    "oversized": {
+      "src\\core\\main.gd": 526,
+      "src\\world\\lighthouse_system.gd": 575
+    }
+  },
+  "preclimax_pixels": {
+    "road": {
+      "identical": false,
+      "changed_pixels": 170
+    },
+    "coast": {
+      "identical": false,
+      "changed_pixels": 84
+    },
+    "rim": {
+      "identical": false,
+      "changed_pixels": 49
+    },
+    "principal": {
+      "identical": false,
+      "changed_pixels": 688
+    },
+    "distant": {
+      "identical": false,
+      "changed_pixels": 347
+    },
+    "limitation": "Same numeric cameras; initial world/shader phases not proven identical. Not pixel-equivalent evidence."
+  },
+  "decoded_video": {
+    "stationary-conflict": {
+      "decoded_frames": 600,
+      "distinct_decoded_frames": 600
+    },
+    "walking-free-look": {
+      "decoded_frames": 900,
+      "distinct_decoded_frames": 900
+    },
+    "recovery-growth": {
+      "decoded_frames": 533,
+      "distinct_decoded_frames": 511
+    }
+  },
+  "birth": {
+    "no_walking_required": true,
+    "spawn_z": -31.0,
+    "visible_seconds": 3.81666666666666,
+    "growth_seconds": 5.2,
+    "lower_junction": 2,
+    "secondary_length": 202000
+  },
+  "visual_disposition": "REVISE: secondary crown outside fixed gameplay views; personalities cannot be judged together. No artistic acceptance."
+}
