@@ -5,10 +5,10 @@ extends Node3D
 const RAIN_PATH := "res://assets/audio/weather/rain_field.ogg"
 const SIREN_PATH := "res://assets/audio/maritime/civil_defense_siren.ogg"
 const HYDRA_VOICE_PATHS := [
-	"res://assets/audio/aftermath/v5_voice_0.wav", "res://assets/audio/aftermath/v5_voice_1.wav",
-	"res://assets/audio/aftermath/v5_voice_2.wav", "res://assets/audio/aftermath/v5_voice_3.wav",
-	"res://assets/audio/aftermath/v5_voice_4.wav", "res://assets/audio/aftermath/v5_voice_5.wav",
-	"res://assets/audio/aftermath/v5_voice_6.wav", "res://assets/audio/aftermath/v5_voice_7.wav",
+	"res://assets/audio/aftermath/performance_voice_0.wav", "res://assets/audio/aftermath/performance_voice_1.wav",
+	"res://assets/audio/aftermath/performance_voice_2.wav", "res://assets/audio/aftermath/performance_voice_3.wav",
+	"res://assets/audio/aftermath/performance_voice_4.wav", "res://assets/audio/aftermath/performance_voice_5.wav",
+	"res://assets/audio/aftermath/performance_voice_6.wav", "res://assets/audio/aftermath/performance_voice_7.wav",
 ]
 var _rain: AudioStreamPlayer
 var _wind: AudioStreamPlayer

@@ -355,7 +355,12 @@ func _sync_pose() -> void:
 		if aftermath_motion.active and i>0:
 			var local_pitch := tip_angle/float(SPINE_SECTIONS-1)+deg_to_rad(clampf(aftermath_impulse_degrees,0,6))*aftermath_motion.joints[i]
 			var local_roll := deg_to_rad(clampf(aftermath_impulse_degrees,0,6))*aftermath_motion.lateral_joints[i]
-			frame=(last_frame*Basis(Vector3.RIGHT,-local_pitch)*Basis(Vector3.FORWARD,local_roll)).orthonormalized()
+			var aim: Vector2=aftermath_motion.minds.heads[0].body_aim/7.0
+			var joint := Basis(Vector3.UP,aim.x)*Basis(Vector3.RIGHT,-local_pitch+aim.y)*Basis(Vector3.FORWARD,local_roll)
+			var rotation := joint.get_rotation_quaternion()
+			if rotation.get_angle()>MAX_SPINE_JOINT:
+				joint=Basis(Quaternion.IDENTITY.slerp(rotation,MAX_SPINE_JOINT/rotation.get_angle()))
+			frame=(last_frame*joint).orthonormalized()
 		last_frame=frame
 		_spine_poses.append(Transform3D(frame,neck))
 		_spine_angles.append(angle)

@@ -34,6 +34,10 @@ var body_yaw := 0.0
 var steer_pitch := 0.0
 var pitch_residual := 0.0
 var unclamped_crown := Vector2.ZERO
+var aim_residual := Vector2.ZERO
+var body_aim := Vector2.ZERO
+var body_aim_velocity := Vector2.ZERO
+var body_aim_goal := Vector2.ZERO
 var body_velocity := 0.0
 var crown_angles := Vector2.ZERO
 var crown_velocity := Vector2.ZERO
@@ -199,9 +203,16 @@ func tick(dt: float, speed: float, player: Vector3, load: float, locked: bool) -
 		elif age>=dwell: _choose(speed)
 	vocal_strength=0.0 if optical==BLACK else Phrases.envelope(vocal_age,0.35,vocal_duration*0.65,vocal_duration)*clampf(0.3+load_memory+agitation*0.3,0,1)
 	if optical!=BLACK: breath_clock+=dt
-	if hunter and optical==WHITE and attention_kind=="player":
-		steer_pitch=clampf(steer_pitch-pitch_residual*dt*0.75,-0.25,0.52)
-	elif optical!=BLACK: steer_pitch=move_toward(steer_pitch,0,dt*0.2)
+	# The pose owner reports actual seat-space aim error for BOTH minds.
+	# Slow integral steering moves the low/mid/upper chain; crowns finish the aim.
+	# BLACK retains its physical pose while the shared load can still carry it.
+	if not locked and optical!=BLACK and not sparse:
+		body_aim_goal+=aim_residual*dt*0.65
+		body_aim_goal.x=clampf(body_aim_goal.x,deg_to_rad(-65),deg_to_rad(65))
+		body_aim_goal.y=clampf(body_aim_goal.y,deg_to_rad(-23),deg_to_rad(23))
+		for axis in 2:
+			var response := spring(body_aim[axis],body_aim_velocity[axis],body_aim_goal[axis],1.3 if hunter else 1.7,dt)
+			body_aim[axis]=response.x; body_aim_velocity[axis]=response.y
 	var motor := trajectory(4,7 if hunter else 4)
 	var target := motor.x
 	var yaw := motor.y*deg_to_rad(12)
@@ -217,9 +228,12 @@ func tick(dt: float, speed: float, player: Vector3, load: float, locked: bool) -
 
 func trajectory(joint: int, tip: int) -> Vector2:
 	if optical==BLACK: return Vector2.ZERO
-	var weight := float(joint+1)/float(tip+1)
-	var origin := float(tip-1) if state in ["snap","stare","regard"] else 1.0
-	var t := maxf(0,age-absf(float(joint)-origin)*0.24)
+	var along := float(joint)/float(tip)
+	# Low/middle members carry intention as well as the tip. Different actions
+	# originate at the crown, middle or rooted lower articulation.
+	var weight := 0.55+0.45*sin(along*PI*0.65)
+	var origin := float(tip-1) if state in ["snap","stare","regard"] else (float(tip)*0.5 if state in ["distress","recoil"] else 1.0)
+	var t := maxf(0,age-absf(float(joint)-origin)*(0.38 if hunter else 0.27))
 	if optical==STATIC:
 		var q := t/(1.0+gesture_phase*0.3)
 		var phrase := Vector2.ZERO
@@ -234,14 +248,18 @@ func trajectory(joint: int, tip: int) -> Vector2:
 				var contract := Phrases.envelope(q,0.85,2.5,4.1)
 				var release := Phrases.envelope(q-3.4,0.4,1.6,3.7)
 				phrase=Vector2(0.72*contract-0.60*release,-0.30*contract+0.44*release) if hunter else Vector2(-0.34*contract+0.53*release,0.60*contract-0.42*release)
-		return phrase*weight*phrase_scale
+		return phrase*weight*phrase_scale*1.35
 	match state:
-		"stare","stalk": return Vector2(0.08*weight,0)
-		"approach","pull": return Vector2((0.55 if state=="approach" else 0.72)*smoothstep(0,3.6,t)*weight,-0.32*weight)
-		"brace": return Vector2(-0.30*weight,0.52*smoothstep(0,1.6,t)*weight)
+		"stare","stalk":
+			var study := Phrases.envelope(t,3.2,6.0,10.0)
+			return Vector2((0.12+0.52*study)*weight,(0.22 if hunter else -0.42)*study*(0.65-along))
+		"approach","pull":
+			var reach := smoothstep(0,3.6,t)-0.4*smoothstep(5.8,8.8,t)
+			return Vector2((0.8 if state=="approach" else 1.0)*reach*weight,-0.56*weight*reach)
+		"brace": return Vector2(-0.62*weight,0.72*smoothstep(0,2.4,t)*weight)
 		"regard": return Vector2(-0.1*weight,(0.28 if hunter else -0.32)*smoothstep(0,2.6,t)*weight)
-		"search": return Vector2(-0.16*weight,(-0.52 if not hunter else 0.38)*sin(minf(PI*0.8,t*0.25))*weight)
-		"avert": return Vector2(-0.26*weight,(0.5 if not hunter else -0.45)*smoothstep(0,2.4,t)*weight)
+		"search": return Vector2(-0.32*weight,(-0.75 if not hunter else 0.6)*(smoothstep(0,3.5,t)-1.5*smoothstep(5.5,9.5,t))*weight)
+		"avert": return Vector2(-0.48*weight,(0.85 if not hunter else -0.65)*smoothstep(0,2.4,t)*weight)
 	return Vector2.ZERO
 
 func breathing(delay: float) -> float:
@@ -257,5 +275,5 @@ func telemetry() -> Dictionary:
 		"senses":senses.duplicate(),"threat":threat,"resentment":resentment,"curiosity":curiosity,"refractory":refractory,"burst_rest":burst_rest,"reaction_cause":reaction_cause,"reaction_delay":reaction_delay,"decision_cause":decision_cause,"reaction_count":reaction_count,"ignored_events":ignored_events,
 		"remembered_player":[remembered_player.x,remembered_player.y,remembered_player.z],"vocal_intent":vocal_intent,"vocal_serial":vocal_serial,"vocal_age":vocal_age,"vocal_strength":vocal_strength,
 		"attention_kind":attention_kind,"attention_angles":[attention_angles.x,attention_angles.y],"agitation":agitation,"fatigue":fatigue,
-		"steer_pitch":steer_pitch,"unclamped_crown":[unclamped_crown.x,unclamped_crown.y],"load_memory":load_memory,"transitions":transitions,"rng_state":str(_rng.state),"crown_requested":[crown_goal.x,crown_goal.y],"crown_achieved":[crown_angles.x,crown_angles.y]}
+		"body_aim":[body_aim.x,body_aim.y],"aim_residual":[aim_residual.x,aim_residual.y],"steer_pitch":steer_pitch,"unclamped_crown":[unclamped_crown.x,unclamped_crown.y],"load_memory":load_memory,"transitions":transitions,"rng_state":str(_rng.state),"crown_requested":[crown_goal.x,crown_goal.y],"crown_achieved":[crown_angles.x,crown_angles.y]}
 

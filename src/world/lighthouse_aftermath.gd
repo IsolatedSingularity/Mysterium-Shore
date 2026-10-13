@@ -1,6 +1,6 @@
 extends RefCounted
 ## Shared analytic contractions; delayed responses cross the junction both ways.
-const JUNCTION_SECTION := 2
+const JUNCTION_SECTION := 1
 const Phrases = preload("res://src/world/hydra_performance.gd")
 var performance_stage := "dormant"
 var secondary_lateral := PackedFloat32Array([0,0,0,0,0])
@@ -241,10 +241,9 @@ func _motor(head: int, joint: int) -> Vector2:
 	if minds.optics[head]==minds.BLACK: return held[head][joint]
 	var result: Vector2=minds.heads[head].trajectory(joint,7 if head==0 else 4)
 	result.x+=_breathing(head,joint)*0.12
-	if head==0: result.x+=minds.heads[head].steer_pitch*smoothstep(1.0,3.0,float(joint))
 	result.y+=_breathing(head,joint+2)*0.06
-	# Feasible regions preserve the V4 rig and keep objectives off safety limits.
-	if head==1: result.x=clampf(result.x,-0.38,0.65)
+	# Whole-chain phrases remain bounded before the inertial response.
+	result.x=clampf(result.x,-0.85,1.0)
 	return result
 
 func _update_effort(dt: float) -> void:

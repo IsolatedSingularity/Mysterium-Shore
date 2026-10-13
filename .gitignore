@@ -14,3 +14,4 @@ dist/
 
 # Historical prototypes are retained locally but excluded from the active game.
 legacy/
+build_identity.json

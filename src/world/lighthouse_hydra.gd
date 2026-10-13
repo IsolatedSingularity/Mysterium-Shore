@@ -1,7 +1,7 @@
 extends Node3D
 ## Authored rear branch in the primary's nominal frame. Rigid members emerge
 ## through local reveal planes with moving stone closure faces. No actor scaling.
-const ATTACH_SECTION := 2
+const ATTACH_SECTION := 1
 const REAR_SPLAY := 0.25 # Radians about the stable spine frame, not camera/gaze.
 const LENGTHS := [42000.0,42000.0,41000.0,40000.0,37000.0]
 const RADII := [18500.0,17300.0,15800.0,14200.0,12800.0,12000.0]
@@ -97,10 +97,12 @@ func update_pose(delta: float) -> void:
 		var reveal := smoothstep(float(i)*0.15+0.06,float(i)*0.15+0.38,motion.growth)
 		exposed[i]=LENGTHS[i]*reveal
 		accumulated+=deg_to_rad(5.5)*motion.secondary_joints[i]
-		# Distal rest articulation only; lower fork, lengths and bend plane frozen.
+		# Lower fork retains the five complete members, with distributed steering.
 		var angle: float=deg_to_rad([-42.0,-52.0,-63.0,-70.0,-78.0][i])+accumulated
 		var splay: float=[0.90,0.85,0.80,0.56,0.40][i]+deg_to_rad(14.0)*motion.opposition*float(i)/4.0+motion.minds.body_yaw.y*float(i)/4.0+motion.junction_twist
-		var basis := spine.basis*Basis(Vector3.UP,splay)*Basis(Vector3.RIGHT,angle)*Basis(Vector3.FORWARD,deg_to_rad(10.0)*motion.secondary_lateral[i])
+		var reach: float=float(i+1)/5.0
+		var steering: Vector2=motion.minds.heads[1].body_aim*reach
+		var basis := spine.basis*Basis(Vector3.UP,splay)*Basis(Vector3.RIGHT,angle)*Basis(Vector3.UP,steering.x)*Basis(Vector3.RIGHT,steering.y)*Basis(Vector3.FORWARD,deg_to_rad(10.0)*motion.secondary_lateral[i])
 		var pose := Transform3D(basis,cursor)
 		poses.append(pose); members[i].transform=pose
 		members[i].visible=reveal>0.0001

@@ -1,0 +1,92 @@
+{
+  "author": "Mysterium Shore original synthesis",
+  "external_sources": [],
+  "license": "Repository-owned generated media",
+  "sample_rate": 22050,
+  "generator": "tools/assets/author_hydra_performance.py",
+  "generator_sha256": "464e0e7a38e96e14c9836a5a49a8978d7f2cb7071f0b0df0427a9c0157e8c95f",
+  "technique": "Unequal glottal cycles, moving formants, subharmonics, constriction noise and asymmetric vocal phrases",
+  "subjective_listening": "Pending user acceptance",
+  "outputs": {
+    "performance_voice_0.wav": {
+      "personality": "Hunter",
+      "role": "strained breath",
+      "seed": 131026,
+      "seconds": 12.0,
+      "sha256": "fad7cfaacfbcd3d0f69dbb7275de3187a17b358a66c412d7043e6f0c880da1f0",
+      "peak_dbfs": -12.39577516576788,
+      "rms_dbfs": -19.229762195314613,
+      "finite": true
+    },
+    "performance_voice_1.wav": {
+      "personality": "Hunter",
+      "role": "loaded throat",
+      "seed": 131529,
+      "seconds": 8.2,
+      "sha256": "f5af96866c6f6d8f2bb21e5f12e427eefaf3989fd0f2f8ccddd2eb37b5c7069b",
+      "peak_dbfs": -9.370421659154896,
+      "rms_dbfs": -15.942115087462575,
+      "finite": true
+    },
+    "performance_voice_2.wav": {
+      "personality": "Hunter",
+      "role": "groan",
+      "seed": 132032,
+      "seconds": 6.1,
+      "sha256": "6cf0709b8d861c397a1365de564b32cfc98e477e6c11e17dbc15775ecf3f72df",
+      "peak_dbfs": -4.152166210034923,
+      "rms_dbfs": -10.168550010316103,
+      "finite": true
+    },
+    "performance_voice_3.wav": {
+      "personality": "Hunter",
+      "role": "involuntary cry",
+      "seed": 132535,
+      "seconds": 4.7,
+      "sha256": "af32fa45c672583d9f39e6aef745b94b4e871088027b1305a8f4cbb7e92dcc36",
+      "peak_dbfs": -3.0980391997148637,
+      "rms_dbfs": -8.667917235910505,
+      "finite": true
+    },
+    "performance_voice_4.wav": {
+      "personality": "Withdrawn",
+      "role": "strained breath",
+      "seed": 131163,
+      "seconds": 12.0,
+      "sha256": "095c8800d98dccc6584d44bb73b8a52b4467cfe30b34aa39f881f9139a26a93f",
+      "peak_dbfs": -12.39577516576788,
+      "rms_dbfs": -19.31462942449338,
+      "finite": true
+    },
+    "performance_voice_5.wav": {
+      "personality": "Withdrawn",
+      "role": "loaded throat",
+      "seed": 131666,
+      "seconds": 8.2,
+      "sha256": "17c71715794fb1c88b4f0a02bc4cf1def2e6f72217ffe19fd38844417be51f46",
+      "peak_dbfs": -9.370421659154896,
+      "rms_dbfs": -16.049479943362282,
+      "finite": true
+    },
+    "performance_voice_6.wav": {
+      "personality": "Withdrawn",
+      "role": "groan",
+      "seed": 132169,
+      "seconds": 6.1,
+      "sha256": "f8c4c9c9a07df6b183dfa4f678df11d82f351c992cc28ae4c7c502f3fa464f1a",
+      "peak_dbfs": -4.152166210034923,
+      "rms_dbfs": -10.756794018656473,
+      "finite": true
+    },
+    "performance_voice_7.wav": {
+      "personality": "Withdrawn",
+      "role": "involuntary cry",
+      "seed": 132672,
+      "seconds": 4.7,
+      "sha256": "0d0dce05b820cd54c84a5a75eb27b3248c5c70a1a65992f0dd26d4acb6a897b5",
+      "peak_dbfs": -3.0980391997148637,
+      "rms_dbfs": -9.443522531089117,
+      "finite": true
+    }
+  }
+}

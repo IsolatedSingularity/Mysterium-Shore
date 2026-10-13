@@ -32,6 +32,8 @@ var _test_quitting := false
 var _qa_daylight := -1.0
 
 func _ready() -> void:
+	if FileAccess.file_exists("res://build_identity.json"):
+		print("BUILD_IDENTITY ",FileAccess.get_file_as_string("res://build_identity.json"))
 	_arguments = _collect_arguments()
 	if "--raster=360" in _arguments: get_window().content_scale_size=Vector2i(640,360)
 	_setup_lighting_and_environment()

@@ -21,6 +21,9 @@ static func solve(motion: RefCounted, head: int, seat: Basis, origin: Vector3, t
 	controller.unclamped_crown=Vector2(yaw,pitch)
 	controller.pitch_residual=pitch-clampf(pitch,deg_to_rad(-12),deg_to_rad(12))
 	var yaw_limit := deg_to_rad(42.0 if head==0 else 50.0)
+	# Residual is fed back into the connected body, not hidden in the beam.
+	# Leave margin inside the crown stops so fixation can settle without saturation.
+	controller.aim_residual=Vector2(yaw-clampf(yaw,deg_to_rad(-28),deg_to_rad(28)),pitch-clampf(pitch,deg_to_rad(-8),deg_to_rad(8)))
 	if mind.optics[head]!=mind.BLACK or mind.locked:
 		mind.crown_goal[head]=Vector2(clampf(yaw,-yaw_limit,yaw_limit),clampf(pitch,deg_to_rad(-12),deg_to_rad(12)))
 	var angles: Vector2=mind.crown_angles[head]

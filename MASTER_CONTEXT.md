@@ -37,6 +37,14 @@ rigid rear-branch growth, Dancer-informed timing, spatial lantern assemblies,
 eight original murmurs and actual-renderer evidence. User visual/audio review
 is pending. R0-R3 remain PASS; R4 remains NOT OPEN. Earlier entries are historical.
 
+# Active development in the root, 2026-10-13
+
+Continue on `codex/aftermath-hydra-v6-duet` in the actual Shore root. Do not
+create per-revision branches/worktrees. `docs/HYDRA_ROOT_PERFORMANCE_2026_10_13.md`
+owns the current bounded candidate and installed-review evidence. The normal
+BAT verifies runtime source/EXE identity before launching. Artistic REVISE;
+R0-R3 PASS, R4 NOT OPEN. Historical workflow statements below are superseded.
+
 # Principal lighthouse aftermath candidate, 2026-10-12
 
 Explicit successor authorization is limited to the principal lighthouse after

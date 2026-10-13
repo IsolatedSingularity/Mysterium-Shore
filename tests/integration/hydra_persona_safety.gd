@@ -68,17 +68,17 @@ func run() -> void:
 		if source_chain==0: impulse.joints[7]=0.6; impulse.joint_velocity[7]=0.5
 		else: impulse.secondary_joints[4]=0.6; impulse.secondary_velocity[4]=0.5
 		control.advance(1.0/120.0); impulse.advance(1.0/120.0)
-		var received: float=absf(impulse.secondary_joints[0]-control.secondary_joints[0]) if source_chain==0 else absf(impulse.joints[2]-control.joints[2])
+		var received: float=absf(impulse.secondary_joints[0]-control.secondary_joints[0]) if source_chain==0 else absf(impulse.joints[impulse.JUNCTION_SECTION]-control.joints[control.JUNCTION_SECTION])
 		check(received>0.000001,"continuous member-to-other-branch reaction chain "+str(source_chain))
 	for source_chain in 2:
 		var control=load("res://src/world/lighthouse_aftermath.gd").new()
 		var impulse=load("res://src/world/lighthouse_aftermath.gd").new()
 		for rig in [control,impulse]:
 			rig.begin(711,false); rig.growth=1; rig.growth_age=10; rig._next_event=1000
-		if source_chain==0: impulse.lateral_joints[2]=0.6
+		if source_chain==0: impulse.lateral_joints[impulse.JUNCTION_SECTION]=0.6
 		else: impulse.minds.heads[1].body_yaw=deg_to_rad(8)
 		control.advance(1.0/120.0); impulse.advance(1.0/120.0)
-		var received: float=absf(impulse.junction_twist-control.junction_twist) if source_chain==0 else absf(impulse.lateral_joints[2]-control.lateral_joints[2])
+		var received: float=absf(impulse.junction_twist-control.junction_twist) if source_chain==0 else absf(impulse.lateral_joints[impulse.JUNCTION_SECTION]-control.lateral_joints[control.JUNCTION_SECTION])
 		check(received>0.0000001,"continuous twisting reaction chain "+str(source_chain))
 	var max_joint := 0.0
 	var max_gap := 0.0
@@ -125,7 +125,7 @@ func run() -> void:
 	check(min_clearance>0,"sampled non-junction cross-body clearance")
 	check(tower.aftermath_motion.growth==1.0,"growth completes")
 	check(tower.hydra.exposed==PackedFloat32Array(tower.hydra.LENGTHS),"complete rigid member lengths")
-	check(tower.hydra.ATTACH_SECTION==2 and tower.aftermath_motion.JUNCTION_SECTION==2,"lower branch and physical load share section two")
+	check(tower.hydra.ATTACH_SECTION==1 and tower.aftermath_motion.JUNCTION_SECTION==1,"lower branch and physical load share newly authorized section one")
 	check(tower.hydra.LENGTHS.reduce(func(total,value): return total+value,0.0)==202000.0,"authorized longer secondary chain")
 	var ambience=game.get_node("Ambience")
 	ambience._process(0.1)
@@ -180,4 +180,3 @@ func v4_checks() -> void:
 	var audio=game.get_node("Ambience")._interference
 	check(audio.sources.size()==2,"dedicated head-local interference sources")
 	for source in audio.sources: check(source.bus=="Hollow" and source.max_db<=-10,"static preserves existing routing and bounded source gain")
-

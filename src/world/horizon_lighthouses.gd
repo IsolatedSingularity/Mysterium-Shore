@@ -7,7 +7,7 @@ const COMPRESSION := 0.08
 # the principal lighthouse. Dimensions are retained, never compensated for range.
 const COMPOSITION := [
 	Vector4(-2.97,52000,23925,2310), Vector4(2.80,100000,41400,4370),
-	Vector4(-2.28,50000,40000,4000), Vector4(-1.83,150000,43000,4200),
+	Vector4(-2.95,50000,40000,4000), Vector4(-1.83,150000,43000,4200),
 	Vector4(1.78,100000,42000,4080), Vector4(0.15,75000,35100,2520),
 	Vector4(2.35,115000,42750,2625), Vector4(0.70,65000,48100,3900)]
 # Original identities retain grain phase, blackening, lean and reveal intervals.
@@ -24,6 +24,10 @@ var _motion_clock := 0.0
 var _minds: Array=[]
 var _held_targets: Array[Vector2]=[]
 var _modes: Array[int]=[]
+var _segments: Array=[]
+var _segment_angles: Array=[]
+var _segment_velocities: Array=[]
+var _segment_holds: Array=[]
 var _last_eye := Vector3.ZERO
 var _player_speed := 0.0
 var _remainder := 0.0
@@ -49,7 +53,9 @@ func _ready() -> void:
 		material.set_shader_parameter("blackening",0.78 if AUTHORED_IDS[i]==4 else 0.0)
 		_materials.append(material)
 		var st := SurfaceTool.new(); st.begin(Mesh.PRIMITIVE_TRIANGLES)
-		for shape in [[0.0,0.86,1.0,0.54],[0.86,0.89,0.64,0.64],[0.89,0.97,0.54,0.54],[0.97,1.0,0.58,0.05]]:
+		# Rooted first quarter; three rigid masonry drums and a rigid lantern.
+		# Paint/reveal coordinates remain in the original authored tower space.
+		for shape in [[0.0,0.215,1.0,0.885]]:
 			var mesh := CylinderMesh.new()
 			mesh.height=(shape[1]-shape[0])*height
 			mesh.bottom_radius=shape[2]*spec.w; mesh.top_radius=shape[3]*spec.w
@@ -62,6 +68,37 @@ func _ready() -> void:
 		_angles.append(Vector2.ZERO); _velocities.append(Vector2.ZERO)
 		_towers.append(tower)
 		tower.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var sections: Array=[]
+		var cursor: Node3D=tower
+		for j in 4:
+			var part := MeshInstance3D.new()
+			var surface := SurfaceTool.new(); surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+			var start: float=(j+1)*0.215
+			var shapes: Array=[[start,start+0.215,1.0-0.115*(j+1),1.0-0.115*(j+2)]] if j<3 else [[0.86,0.89,0.64,0.64],[0.89,0.97,0.54,0.54],[0.97,1.0,0.58,0.05]]
+			for shape in shapes:
+				var mesh := CylinderMesh.new()
+				mesh.height=(shape[1]-shape[0])*height
+				mesh.bottom_radius=shape[2]*spec.w; mesh.top_radius=shape[3]*spec.w
+				mesh.radial_segments=24; mesh.rings=1
+				surface.append_from(mesh,0,Transform3D(Basis.IDENTITY,Vector3(0,((shape[0]+shape[1])*0.5-start)*height,0)))
+			part.mesh=surface.commit(); part.name="RigidSection%d"%j
+			var section_material: ShaderMaterial=material.duplicate()
+			section_material.set_shader_parameter("section_origin",start*height)
+			part.material_override=section_material
+			cursor.add_child(part); part.position.y=0.215*height
+			part.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			# Rounded masonry housing covers the moving cut without stretching it.
+			if j<3:
+				var socket := MeshInstance3D.new(); var sphere := SphereMesh.new()
+				sphere.radius=(1.0-0.115*(j+1))*spec.w; sphere.height=sphere.radius*1.35
+				sphere.radial_segments=24; sphere.rings=8
+				socket.mesh=sphere; socket.material_override=section_material
+				part.add_child(socket)
+			sections.append(part); cursor=part
+		_segments.append(sections)
+		_segment_angles.append([Vector2.ZERO,Vector2.ZERO,Vector2.ZERO,Vector2.ZERO])
+		_segment_velocities.append([Vector2.ZERO,Vector2.ZERO,Vector2.ZERO,Vector2.ZERO])
+		_segment_holds.append([Vector2.ZERO,Vector2.ZERO,Vector2.ZERO,Vector2.ZERO])
 func _process(delta: float) -> void:
 	if not revealed: return
 	visible=true; age+=delta
@@ -77,22 +114,32 @@ func _process(delta: float) -> void:
 			var mind=_minds[i]
 			mind.observed=(-camera.global_basis.z).dot((_towers[i].global_position-camera.global_position).normalized())
 			mind.tick(1.0/120.0,_player_speed,camera.global_position,0.0,false)
-			var motor: Vector2=mind.trajectory(2,3)
-			var target := Vector2(motor.x*2.8,motor.y*2.3)*deg_to_rad(1)
-			if mind.optical==mind.BLACK:
-				if _modes[i]!=mind.BLACK: _held_targets[i]=_angles[i]
-				target=_held_targets[i]
+			var total := Vector2.ZERO
+			for j in 4:
+				var motor: Vector2=mind.trajectory(j,3)
+				var target := motor*deg_to_rad(12.0 if j<3 else 7.0)
+				if i%2==1: target.y=-target.y
+				if mind.optical==mind.BLACK:
+					if _modes[i]!=mind.BLACK: _segment_holds[i][j]=_segment_angles[i][j]
+					target=_segment_holds[i][j]
+				for axis in 2:
+					var v= mind.spring(_segment_angles[i][j][axis],_segment_velocities[i][j][axis],target[axis],1.1+i*0.09+j*0.25,1.0/120.0)
+					_segment_angles[i][j][axis]=v.x; _segment_velocities[i][j][axis]=v.y
+				var angle: Vector2=_segment_angles[i][j]
+				_segments[i][j].basis=Basis(Vector3.UP,angle.y*0.45)*Basis(Vector3.RIGHT,angle.x)*Basis(Vector3.FORWARD,angle.y)
+				total+=angle
+			_angles[i]=total
 			_modes[i]=mind.optical
-			for axis in 2:
-				var v := preload("res://src/world/lighthouse_mind.gd").spring(_angles[i][axis],_velocities[i][axis],target[axis],1.0+i*0.11,1.0/120.0)
-				_angles[i][axis]=v.x; _velocities[i][axis]=v.y
-			_towers[i].rotation=Vector3(_angles[i].x,0,_angles[i].y+(deg_to_rad(3.2) if AUTHORED_IDS[i]==7 else 0.0))
 			_materials[i].set_shader_parameter("head_mode",mind.optical)
 			_materials[i].set_shader_parameter("head_clock",mind.age)
+			for segment in _segments[i]:
+				segment.material_override.set_shader_parameter("head_mode",mind.optical)
+				segment.material_override.set_shader_parameter("head_clock",mind.age)
 	for i in _towers.size():
 		_towers[i].position=camera.global_position+(_anchors[i]-camera.global_position)*COMPRESSION
 	for i in _materials.size():
 		_materials[i].set_shader_parameter("reveal",smoothstep(EMERGENCE[i].x,EMERGENCE[i].y,age))
+		for segment in _segments[i]: segment.material_override.set_shader_parameter("reveal",smoothstep(EMERGENCE[i].x,EMERGENCE[i].y,age))
 
 func telemetry() -> Array:
 	return _minds.map(func(m): return m.telemetry())

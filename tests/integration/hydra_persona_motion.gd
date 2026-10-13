@@ -24,6 +24,7 @@ func run() -> void:
 	var duration := 137.0 if OS.get_environment("SHORE_HYDRA_SECONDS").is_empty() else float(OS.get_environment("SHORE_HYDRA_SECONDS"))
 	var sequence_seed := 711 if OS.get_environment("SHORE_HYDRA_SEED").is_empty() else int(OS.get_environment("SHORE_HYDRA_SEED"))
 	var coast := OS.get_environment("SHORE_HYDRA_VIEW")=="coast"
+	var hill := OS.get_environment("SHORE_HYDRA_VIEW")=="hill"
 	if out.is_empty() or DirAccess.dir_exists_absolute(out) or DisplayServer.get_name()=="headless": quit(2); return
 	DirAccess.make_dir_recursive_absolute(out); seed(711)
 	_writer.start(_write_frames)
@@ -49,6 +50,17 @@ func run() -> void:
 	var ambience=game.get_node("Ambience")
 	for i in 30: await physics_frame
 	if AudioServer.get_driver_name()=="Dummy": await game._quit_cleanly(2); return
+	# Unity-gain analysis sub-bus only in this harness. Preserve the production
+	# Hollow parent and its effects; no gain/normalization or musical remix.
+	AudioServer.add_bus(); var audit_bus := AudioServer.bus_count-1
+	AudioServer.set_bus_name(audit_bus,"HydraAudit"); AudioServer.set_bus_send(audit_bus,"Hollow")
+	for source in ambience._hydra_voices: source.bus="HydraAudit"
+	var taps := {}
+	for bus_name in ["HydraAudit","Rain","Wind","Hollow"]:
+		var bus := AudioServer.get_bus_index(bus_name)
+		if bus<0: continue
+		var tap := AudioEffectCapture.new(); tap.buffer_length=2.0
+		AudioServer.add_bus_effect(bus,tap); taps[bus_name]=tap
 	var capture := AudioEffectCapture.new(); capture.buffer_length=2.0
 	AudioServer.add_bus_effect(0,capture,0)
 	var recorder := AudioEffectRecord.new(); recorder.format=AudioStreamWAV.FORMAT_16_BITS
@@ -70,6 +82,13 @@ func run() -> void:
 		await RenderingServer.frame_post_draw
 		var elapsed := float(Time.get_ticks_usec()-started)/1000000.0
 		var pcm := capture.get_buffer(capture.get_frames_available())
+		var bus_levels := {}
+		for bus_name in taps:
+			var block: PackedVector2Array=taps[bus_name].get_buffer(taps[bus_name].get_frames_available())
+			var power := 0.0; var bus_peak := 0.0
+			for sample in block:
+				power+=sample.length_squared(); bus_peak=maxf(bus_peak,maxf(absf(sample.x),absf(sample.y)))
+			bus_levels[bus_name]={"rms":sqrt(power/maxi(1,block.size()*2)),"peak":bus_peak,"samples":block.size(),"discarded":taps[bus_name].get_discarded_frames()}
 		for v in pcm:
 			finite=finite and v.is_finite()
 			peak=maxf(peak,maxf(absf(v.x),absf(v.y))); squares+=v.length_squared(); samples+=2
@@ -81,6 +100,9 @@ func run() -> void:
 				# Explicit supplemental setup: same fixed coast feet and bearing as
 				# V4/V5 views. No actor posing, tracking, FOV change or selected seed.
 				if coast: player.position=Vector3(-20,1,28); player.velocity=Vector3.ZERO
+				if hill:
+					var route=game._world.find_child("HillMaintenanceSteps",true,false)
+					player.position=route.route[-1]+Vector3.UP*0.8; player.velocity=Vector3.ZERO
 			var age: float=tower.aftermath_motion.age
 			var up := smoothstep(0.0,1.2,age)
 			var glance := smoothstep(94.0,96.0,age)*(1.0-smoothstep(101.0,104.0,age))
@@ -92,7 +114,11 @@ func run() -> void:
 				player.rotation.y=[-2.28,-1.83,0.70][index]
 				player._camera_pitch=deg_to_rad([30.0,16.0,34.0][index])
 			if coast: player.rotation.y=1.35; player._camera_pitch=deg_to_rad(68)
-			if not coast and ((age>=32 and player.position.z<84.0) or (age>=78 and age<82) or (age>=85 and age<94 and player.position.z<137)):
+			if hill:
+				# Compass-sector free look, independent of all tower motion/state.
+				var sector := floorf(maxf(0,age-12)/9.0)
+				player.rotation.y=sector*TAU/8.0; player._camera_pitch=deg_to_rad(24)
+			if not coast and not hill and ((age>=32 and player.position.z<84.0) or (age>=78 and age<82) or (age>=85 and age<94 and player.position.z<137)):
 				var direction := Vector3(game._world.road_center(player.position.z+2.0)-player.position.x,0,2.0).normalized()
 				var local := player.basis.inverse()*direction
 				for pair in [["move_right",local.x],["move_left",-local.x],["move_back",local.z],["move_forward",-local.z]]:
@@ -110,7 +136,18 @@ func run() -> void:
 		for source in ambience._hydra_voices:
 			voices.append({"db":source.volume_db,"pitch":source.pitch_scale,"position":vec(source.global_position),"playing":source.playing})
 		var origins := tower.head_render_origins()
+		var projection := []
+		for origin in origins:
+			var pixel := eye.unproject_position(origin)
+			projection.append({"xy":[pixel.x,pixel.y],"behind":eye.is_position_behind(origin)})
+		var horizon := []
+		for i in 8:
+			var distant= tower._aftermath._segments[i][-1]
+			var point: Vector3=distant.to_global(Vector3(0,tower._aftermath.COMPOSITION[i].z*0.08,0))
+			var pixel := eye.unproject_position(point)
+			horizon.append({"identity":tower._aftermath.AUTHORED_IDS[i],"xy":[pixel.x,pixel.y],"behind":eye.is_position_behind(point),"joints":tower._aftermath._segment_angles[i].map(func(v): return [v.x,v.y])})
 		frames.append({"file":name,"elapsed":elapsed,"motion":tower.aftermath_motion.telemetry(),
+			"head_pixels":projection,"horizon_projection":horizon,"bus_levels":bus_levels,
 			"camera":[vec(eye.global_basis.x),vec(eye.global_basis.y),vec(eye.global_basis.z),vec(eye.global_position)],
 			"player":vec(player.position),"fov":eye.fov,"fade":game._fade_rect.color.a,
 			"optical_origins":[vec(origins[0]),vec(origins[1])],"hydra":tower.hydra.metrics(),"voices":voices,"horizon_angles":tower._aftermath._angles.map(func(v): return [v.x,v.y]),
@@ -126,7 +163,8 @@ func run() -> void:
 		"pre_limiter_peak":peak,"pre_limiter_rms":sqrt(squares/maxi(1,samples)),"dropped_audio_frames":capture.get_discarded_frames(),
 		"recovered_elapsed":recovered,"crossing":crossing,"growth_complete":tower.aftermath_motion.growth==1.0,
 		"audio_driver":AudioServer.get_driver_name(),"engine":Engine.get_version_info(),"renderer":RenderingServer.get_current_rendering_method(),
-		"seed":sequence_seed,"view":"coast" if coast else "original-road-rim-itinerary","duration":duration,"source_commit":OS.get_environment("SHORE_HYDRA_SOURCE"),"viewport":[480,270],"fov":69,
+		"seed":sequence_seed,"view":"hill-compass" if hill else ("coast" if coast else "original-road-rim-itinerary"),"duration":duration,"source_commit":OS.get_environment("SHORE_HYDRA_SOURCE"),"viewport":[480,270],"fov":69,
+		"audio_analysis":"Unity HydraAudit sub-bus sends to unchanged Hollow parent. Other bus taps do not change signal. No normalization. Hill setup uses existing final landing and fixed compass sectors at pitch24; unmatched supplemental evidence.",
 		"setup":"Final ritual tick staged at 18.48 s. Production visible recovery, no movement through age32, automatic birth after 3.8 visible seconds with 5.2-second growth. Ordinary InputMap walk to z84 then stationary through age78, walk age78..82, stop82..85, walk85..94, fixed horizon glance94..104. Supplemental fixed distant bearings -2.28/-1.83/0.70 after age108, seven seconds each, no forced actor states. No actor tracking or FOV changes. Prescribed independent free-look itinerary. Real wall/render/audio clocks; 30Hz requested captures with measured timestamps. Master muted downstream of recording; no gain normalization."},"  ")); file.close()
 	print("HYDRA_MOTION_CAPTURED frames=",frames.size()," crossing=",crossing," peak=",peak," dropped=",capture.get_discarded_frames())
 	await game._quit_cleanly(0 if saved and finite and peak<1.0 and not crossing.is_empty() and tower.aftermath_motion.growth==1.0 else 2)

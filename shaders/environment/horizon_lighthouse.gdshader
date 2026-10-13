@@ -7,8 +7,9 @@ uniform float reveal=0.0;
 uniform float blackening=0.0;
 uniform int head_mode=3;
 uniform float head_clock=0.0;
+uniform float section_origin=0.0;
 varying vec3 local;
-void vertex() { local=VERTEX; }
+void vertex() { local=VERTEX+vec3(0.0,section_origin,0.0); }
 void fragment() {
 	float grain=fract(sin(dot(floor(local.xz/height*1800.0)+floor(local.yy/height*1800.0)+vec2(phase*17.0),vec2(12.9898,78.233)))*43758.5453);
 	if(grain>reveal) discard;

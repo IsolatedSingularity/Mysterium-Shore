@@ -43,17 +43,17 @@ func update(dt: float, motion: RefCounted, eye: Vector3, origins: Array[Vector3]
 			var target := 0.0
 			if motion.active and emerged>0 and not interrupted:
 				match role:
-					0: target=(0.10 if h==0 else 0.07)*maxf(0,mind.breathing(0)*2.0)+effort*0.12
-					1: target=maxf(0,motion.held_tension[h]-0.10)*0.65+effort*0.32
+					0: target=(0.07 if h==0 else 0.05)*maxf(0,mind.breathing(0)*2.0)+effort*0.08
+					1: target=maxf(0,motion.held_tension[h]-0.10)*0.55+effort*0.28
 					2,3:
 						if active_role[h]==index and source.playing:
 							var end: float=mind.vocal_duration
 							var envelope := 1.0-smoothstep(end*0.65,end,active_age[h])
-							target=envelope*(0.15+effort*0.65+motion.braking[h]*0.15)
+							target=envelope*(0.28+effort*0.65+motion.braking[h]*0.15)
 				target*=emerged
 			gain[index]=lerpf(gain[index],target,1-exp(-dt*(4.5 if target>gain[index] else 5.5)))
 			if role<2 and gain[index]>0.008 and not source.playing: source.play()
-			source.volume_db=linear_to_db(maxf(0.0001,gain[index]))+[-2.0,-1.0,-3.0,-7.0][role]
+			source.volume_db=linear_to_db(maxf(0.0001,gain[index]))+[-2.0,-1.0,-1.0,-2.0][role]
 			# Distinct registers, with effort opening the throat and strain dragging it.
 			var pitch: float=(0.83 if h==0 else 1.04)+effort*0.16-motion.held_tension[h]*0.08
 			source.pitch_scale=lerpf(source.pitch_scale,pitch,1-exp(-dt*2.0))
