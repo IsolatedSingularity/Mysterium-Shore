@@ -1,0 +1,614 @@
+{
+  "source_commit": "d5828059c7300c34f902e27a69b655b1a44a54c4",
+  "disposition": "REVISE",
+  "frames": 3217,
+  "distinct": 3217,
+  "windows": {
+    "recovery_birth": {
+      "frames": 667,
+      "distinct": 667,
+      "source_fps": 26.92289609997595,
+      "max_gap_ms": 812.311
+    },
+    "stationary": {
+      "frames": 270,
+      "distinct": 270,
+      "source_fps": 30.000617856590814,
+      "max_gap_ms": 34.63999999999956
+    },
+    "walking_stopping_turning": {
+      "frames": 900,
+      "distinct": 900,
+      "source_fps": 30.001577502300925,
+      "max_gap_ms": 35.142000000007556
+    }
+  },
+  "max_gap_ms": 812.311,
+  "capture_save_failures": 0,
+  "audio": {
+    "peak_dbfs": -10.320297701667762,
+    "pre_limiter_peak_dbfs": -7.81982425219717,
+    "rms_dbfs": -26.676690211218094,
+    "clipped_samples": 0,
+    "finite": true,
+    "dropped_frames": 0,
+    "rate": 48000,
+    "channels": 2,
+    "normalization": false,
+    "subjective_listening": "Pending user"
+  },
+  "static_edges": [
+    {
+      "head": 0,
+      "elapsed": 13.021899,
+      "kind": "on",
+      "audio": {
+        "active": true,
+        "bus": "Hollow",
+        "db": -10.7557706832886,
+        "events": 5,
+        "playing": true
+      },
+      "optical_age": 0.0
+    },
+    {
+      "head": 0,
+      "elapsed": 15.92138,
+      "kind": "off",
+      "audio": {
+        "active": false,
+        "bus": "Hollow",
+        "db": -16.9355907440186,
+        "events": 6,
+        "playing": true
+      },
+      "optical_age": 0.0
+    },
+    {
+      "head": 0,
+      "elapsed": 22.721065,
+      "kind": "on",
+      "audio": {
+        "active": true,
+        "bus": "Hollow",
+        "db": -10.7569875717163,
+        "events": 7,
+        "playing": true
+      },
+      "optical_age": 0.00833333376795053
+    },
+    {
+      "head": 0,
+      "elapsed": 30.221008,
+      "kind": "off",
+      "audio": {
+        "active": false,
+        "bus": "Hollow",
+        "db": -22.0412006378174,
+        "events": 8,
+        "playing": true
+      },
+      "optical_age": 0.0166666675359011
+    },
+    {
+      "head": 0,
+      "elapsed": 33.721005,
+      "kind": "on",
+      "audio": {
+        "active": true,
+        "bus": "Hollow",
+        "db": -10.3647699356079,
+        "events": 9,
+        "playing": true
+      },
+      "optical_age": 0.025000000372529
+    },
+    {
+      "head": 0,
+      "elapsed": 34.920579,
+      "kind": "off",
+      "audio": {
+        "active": false,
+        "bus": "Hollow",
+        "db": -22.0087242126465,
+        "events": 10,
+        "playing": true
+      },
+      "optical_age": 0.0166666675359011
+    },
+    {
+      "head": 0,
+      "elapsed": 38.354497,
+      "kind": "on",
+      "audio": {
+        "active": true,
+        "bus": "Hollow",
+        "db": -10.2465353012085,
+        "events": 11,
+        "playing": true
+      },
+      "optical_age": 0.0166666675359011
+    },
+    {
+      "head": 0,
+      "elapsed": 39.554376,
+      "kind": "off",
+      "audio": {
+        "active": false,
+        "bus": "Hollow",
+        "db": -16.9190196990967,
+        "events": 12,
+        "playing": true
+      },
+      "optical_age": 0.00833333376795053
+    },
+    {
+      "head": 0,
+      "elapsed": 45.120071,
+      "kind": "on",
+      "audio": {
+        "active": true,
+        "bus": "Hollow",
+        "db": -10.7561187744141,
+        "events": 13,
+        "playing": true
+      },
+      "optical_age": 0.0
+    },
+    {
+      "head": 0,
+      "elapsed": 46.356672,
+      "kind": "off",
+      "audio": {
+        "active": false,
+        "bus": "Hollow",
+        "db": -16.9190196990967,
+        "events": 14,
+        "playing": true
+      },
+      "optical_age": 0.00833333376795053
+    },
+    {
+      "head": 0,
+      "elapsed": 47.756396,
+      "kind": "on",
+      "audio": {
+        "active": true,
+        "bus": "Hollow",
+        "db": -10.2465353012085,
+        "events": 15,
+        "playing": true
+      },
+      "optical_age": 0.0166666675359011
+    },
+    {
+      "head": 0,
+      "elapsed": 58.655678,
+      "kind": "off",
+      "audio": {
+        "active": false,
+        "bus": "Hollow",
+        "db": -16.9357490539551,
+        "events": 16,
+        "playing": true
+      },
+      "optical_age": 0.0
+    },
+    {
+      "head": 0,
+      "elapsed": 62.156136,
+      "kind": "on",
+      "audio": {
+        "active": true,
+        "bus": "Hollow",
+        "db": -10.7557706832886,
+        "events": 17,
+        "playing": true
+      },
+      "optical_age": 0.00833333376795053
+    },
+    {
+      "head": 0,
+      "elapsed": 63.355328,
+      "kind": "off",
+      "audio": {
+        "active": false,
+        "bus": "Hollow",
+        "db": -16.9183082580566,
+        "events": 18,
+        "playing": true
+      },
+      "optical_age": 0.0
+    },
+    {
+      "head": 0,
+      "elapsed": 68.888393,
+      "kind": "on",
+      "audio": {
+        "active": true,
+        "bus": "Hollow",
+        "db": -10.3647699356079,
+        "events": 19,
+        "playing": true
+      },
+      "optical_age": 0.025000000372529
+    },
+    {
+      "head": 0,
+      "elapsed": 75.687944,
+      "kind": "off",
+      "audio": {
+        "active": false,
+        "bus": "Hollow",
+        "db": -22.0412006378174,
+        "events": 20,
+        "playing": true
+      },
+      "optical_age": 0.025000000372529
+    },
+    {
+      "head": 0,
+      "elapsed": 79.154736,
+      "kind": "on",
+      "audio": {
+        "active": true,
+        "bus": "Hollow",
+        "db": -10.7557706832886,
+        "events": 21,
+        "playing": true
+      },
+      "optical_age": 0.0
+    },
+    {
+      "head": 0,
+      "elapsed": 80.388768,
+      "kind": "off",
+      "audio": {
+        "active": false,
+        "bus": "Hollow",
+        "db": -22.0111083984375,
+        "events": 22,
+        "playing": true
+      },
+      "optical_age": 0.025000000372529
+    },
+    {
+      "head": 0,
+      "elapsed": 83.821579,
+      "kind": "on",
+      "audio": {
+        "active": true,
+        "bus": "Hollow",
+        "db": -10.3647699356079,
+        "events": 23,
+        "playing": true
+      },
+      "optical_age": 0.025000000372529
+    },
+    {
+      "head": 0,
+      "elapsed": 85.021991,
+      "kind": "off",
+      "audio": {
+        "active": false,
+        "bus": "Hollow",
+        "db": -22.0098304748535,
+        "events": 24,
+        "playing": true
+      },
+      "optical_age": 0.0166666675359011
+    },
+    {
+      "head": 0,
+      "elapsed": 90.588197,
+      "kind": "on",
+      "audio": {
+        "active": true,
+        "bus": "Hollow",
+        "db": -10.7557706832886,
+        "events": 25,
+        "playing": true
+      },
+      "optical_age": 0.00833333376795053
+    },
+    {
+      "head": 0,
+      "elapsed": 91.788185,
+      "kind": "off",
+      "audio": {
+        "active": false,
+        "bus": "Hollow",
+        "db": -16.9183082580566,
+        "events": 26,
+        "playing": true
+      },
+      "optical_age": 0.0
+    },
+    {
+      "head": 0,
+      "elapsed": 97.321073,
+      "kind": "on",
+      "audio": {
+        "active": true,
+        "bus": "Hollow",
+        "db": -10.3647699356079,
+        "events": 27,
+        "playing": true
+      },
+      "optical_age": 0.025000000372529
+    },
+    {
+      "head": 0,
+      "elapsed": 104.120431,
+      "kind": "off",
+      "audio": {
+        "active": false,
+        "bus": "Hollow",
+        "db": -22.0412006378174,
+        "events": 28,
+        "playing": true
+      },
+      "optical_age": 0.025000000372529
+    },
+    {
+      "head": 0,
+      "elapsed": 107.587439,
+      "kind": "on",
+      "audio": {
+        "active": true,
+        "bus": "Hollow",
+        "db": -10.7557706832886,
+        "events": 29,
+        "playing": true
+      },
+      "optical_age": 0.0
+    },
+    {
+      "head": 0,
+      "elapsed": 108.820226,
+      "kind": "off",
+      "audio": {
+        "active": false,
+        "bus": "Hollow",
+        "db": -22.0111083984375,
+        "events": 30,
+        "playing": true
+      },
+      "optical_age": 0.025000000372529
+    },
+    {
+      "head": 1,
+      "elapsed": 13.021899,
+      "kind": "on",
+      "audio": {
+        "active": true,
+        "bus": "Hollow",
+        "db": -10.7557706832886,
+        "events": 1,
+        "playing": true
+      },
+      "optical_age": 0.0
+    },
+    {
+      "head": 1,
+      "elapsed": 15.92138,
+      "kind": "off",
+      "audio": {
+        "active": false,
+        "bus": "Hollow",
+        "db": -16.9355907440186,
+        "events": 2,
+        "playing": true
+      },
+      "optical_age": 0.0
+    },
+    {
+      "head": 1,
+      "elapsed": 20.35443,
+      "kind": "on",
+      "audio": {
+        "active": true,
+        "bus": "Hollow",
+        "db": -10.3647699356079,
+        "events": 3,
+        "playing": true
+      },
+      "optical_age": 0.025000000372529
+    },
+    {
+      "head": 1,
+      "elapsed": 22.721065,
+      "kind": "off",
+      "audio": {
+        "active": false,
+        "bus": "Hollow",
+        "db": -16.9351634979248,
+        "events": 4,
+        "playing": true
+      },
+      "optical_age": 0.00833333376795053
+    },
+    {
+      "head": 1,
+      "elapsed": 26.920822,
+      "kind": "on",
+      "audio": {
+        "active": true,
+        "bus": "Hollow",
+        "db": -10.7566394805908,
+        "events": 5,
+        "playing": true
+      },
+      "optical_age": 0.00833333376795053
+    },
+    {
+      "head": 1,
+      "elapsed": 28.121427,
+      "kind": "off",
+      "audio": {
+        "active": false,
+        "bus": "Hollow",
+        "db": -16.9183082580566,
+        "events": 6,
+        "playing": true
+      },
+      "optical_age": 0.0
+    },
+    {
+      "head": 1,
+      "elapsed": 38.354497,
+      "kind": "on",
+      "audio": {
+        "active": true,
+        "bus": "Hollow",
+        "db": -10.2465353012085,
+        "events": 7,
+        "playing": true
+      },
+      "optical_age": 0.0166666675359011
+    },
+    {
+      "head": 1,
+      "elapsed": 41.653979,
+      "kind": "off",
+      "audio": {
+        "active": false,
+        "bus": "Hollow",
+        "db": -22.0409202575684,
+        "events": 8,
+        "playing": true
+      },
+      "optical_age": 0.025000000372529
+    },
+    {
+      "head": 1,
+      "elapsed": 55.389352,
+      "kind": "on",
+      "audio": {
+        "active": true,
+        "bus": "Hollow",
+        "db": -10.3647699356079,
+        "events": 9,
+        "playing": true
+      },
+      "optical_age": 0.025000000372529
+    },
+    {
+      "head": 1,
+      "elapsed": 56.588993,
+      "kind": "off",
+      "audio": {
+        "active": false,
+        "bus": "Hollow",
+        "db": -22.0098304748535,
+        "events": 10,
+        "playing": true
+      },
+      "optical_age": 0.0166666675359011
+    },
+    {
+      "head": 1,
+      "elapsed": 72.388804,
+      "kind": "on",
+      "audio": {
+        "active": true,
+        "bus": "Hollow",
+        "db": -10.2465353012085,
+        "events": 11,
+        "playing": true
+      },
+      "optical_age": 0.0166666675359011
+    },
+    {
+      "head": 1,
+      "elapsed": 73.588128,
+      "kind": "off",
+      "audio": {
+        "active": false,
+        "bus": "Hollow",
+        "db": -16.9190196990967,
+        "events": 12,
+        "playing": true
+      },
+      "optical_age": 0.00833333376795053
+    },
+    {
+      "head": 1,
+      "elapsed": 83.821579,
+      "kind": "on",
+      "audio": {
+        "active": true,
+        "bus": "Hollow",
+        "db": -10.3647699356079,
+        "events": 13,
+        "playing": true
+      },
+      "optical_age": 0.025000000372529
+    },
+    {
+      "head": 1,
+      "elapsed": 87.088165,
+      "kind": "off",
+      "audio": {
+        "active": false,
+        "bus": "Hollow",
+        "db": -16.9357490539551,
+        "events": 14,
+        "playing": true
+      },
+      "optical_age": 0.0
+    },
+    {
+      "head": 1,
+      "elapsed": 100.82101,
+      "kind": "on",
+      "audio": {
+        "active": true,
+        "bus": "Hollow",
+        "db": -10.2465353012085,
+        "events": 15,
+        "playing": true
+      },
+      "optical_age": 0.0166666675359011
+    },
+    {
+      "head": 1,
+      "elapsed": 102.020717,
+      "kind": "off",
+      "audio": {
+        "active": false,
+        "bus": "Hollow",
+        "db": -16.9190196990967,
+        "events": 16,
+        "playing": true
+      },
+      "optical_age": 0.00833333376795053
+    },
+    {
+      "head": 1,
+      "elapsed": 108.054294,
+      "kind": "on",
+      "audio": {
+        "active": true,
+        "bus": "Hollow",
+        "db": -10.3647699356079,
+        "events": 17,
+        "playing": true
+      },
+      "optical_age": 0.025000000372529
+    }
+  ],
+  "crossing": {
+    "automatic": true,
+    "elapsed": 7.838804,
+    "forward_metres": 0.0,
+    "player": [
+      -5.44002866744995,
+      0.800937533378601,
+      -31.0
+    ],
+    "visible_seconds": 3.81666666666666
+  },
+  "sync_limit": "Same runtime state consumed after tower update. Audio device latency and acoustic onset not independently calibrated.",
+  "camera_limit": "Identical v3 cameras: road/rim pitch70, coast68. Secondary crown can cross lower frame edge; ordinary lower-pitch look cannot keep both heads visible."
+}

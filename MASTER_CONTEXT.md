@@ -1,3 +1,13 @@
+# Hydra v4 preview, 2026-10-13
+
+The isolated `codex/aftermath-hydra-v4-performance` candidate adds staged birth,
+joint gesture phrases and synchronized interference. See
+`docs/AFTERMATH_HYDRA_V4.md` for exact source/build/evidence and limitations.
+Disposition **REVISE**: secondary framing and subjective performance/audio remain
+unaccepted. One composition correction was rejected mechanically and rolled back.
+The root installed release is v4; v3 is preserved. Stop for user review.
+No canonical integration or extended QA; R0-R3 PASS, R4 NOT OPEN.
+
 # Hydra aftermath successor, 2026-10-12
 
 The explicit two-headed revision is isolated on `codex/aftermath-hydra-revision`,

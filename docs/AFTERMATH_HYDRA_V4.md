@@ -83,5 +83,56 @@ tolerance was weakened. Static lint remains 7/8, unchanged threshold520;
 main526 and lighthouse575 remain debt. Initial parse errors were repaired before
 rendering. Sandbox user-directory/shader-cache warnings remain documented.
 
-Delivery/evidence receipt will record the exact runtime commit, captures,
-installed executable hash, BAT verification and remaining camera limitations.
+## Delivery receipt, 2026-10-13
+
+Runtime/build source: `d5828059c7300c34f902e27a69b655b1a44a54c4`.
+Review packet: [aftermath-hydra-v4](reviews/aftermath-hydra-v4/).
+The [paired frames](reviews/aftermath-hydra-v4/fixed-comparisons.png) and
+[110-second synchronized preview](reviews/aftermath-hydra-v4/preview-with-audio.mp4)
+use the unchanged v3 camera itinerary, not actor tracking. The final ritual tick
+is staged; subsequent visible recovery, automatic birth and ordinary InputMap
+movement are live. Birth begins at wall7.838804s, visible age3.816667s, spawn
+z=-31, zero walking. Original voice assets remain unchanged.
+
+All3217 saved frames are distinct. Stationary25..34s gives270 distinct source
+frames, approximately30fps; walking/stopping/turning80..110s gives900 distinct
+frames, approximately30fps. Recovery/birth0..25s gives667 frames,26.923fps,
+maximum812.311ms gap. Thus the decisive birth capture does **not** establish
+30 distinct frames/sec throughout. The movie retains source timestamps; its
+30fps container must not be mistaken for30 independent source frames/sec.
+
+The48kHz stereo recording has pre-limiter peak-7.8198dBFS, output peak-10.3203,
+RMS-26.6767, zero clipped samples, zero discarded audio frames and finite mix.
+No normalization. All22 sampled post-growth STATIC onsets have their localized
+source playing; all21 endings clear active interference. A short tail remains.
+Optics, angular response and sound requests consume the same runtime event;
+device latency/acoustic onset is not independently calibrated. No subjective
+listening or localization acceptance is claimed.
+
+Both head centers fall inside a15pixel image margin in6/7 coast and3/7 road/rim
+fixed samples, versus0/7 in v3. This is only center projection, not an occlusion
+or complete-crown test. Road/rim pitch70 and coast68 remain steep upward views;
+the principal pitch30 view has0/7. The secondary crown is clipped in several
+poses, including portions of the birth. Complete visible breakout and readable
+two-head performance across ordinary free look remain **unmet**. The distant
+comparison shows one representative tower; telemetry covers all8, but footage
+does not establish the requested several-tower visual coverage. No added filming
+or artistic correction is used to conceal these limitations.
+
+Installed root release:
+`C:\Users\hunkb\OneDrive\Documents\Embryo\Shore\artifacts\releases\windows\MysteriumShore.exe`
+SHA256 `639AB1B5C006AE05694EF04828295649944316393DEFCFA5BBE427F7522FBDA3`.
+It matches the worktree export byte-for-byte. The existing root BAT is unchanged.
+Prior v3 SHA256 `3A84E0D3D719B37183537DE12C8F4953A5D10E74BE8AC67737F5CE0815AE4DAF`
+is verified in `artifacts/releases/hydra-v3-before-v4-20261013` under the root.
+Root BAT packaged `--verify-hydra` exits0 and identifies v4, junction2,5.2s
+growth, eight voices and two interference sources. Normal launch and playable
+`--review-hydra` receipts are retained in the packet. Normal launch retains the
+full game; review stages only completion and leaves normal player controls live.
+
+The first export was stopped because Godot was importing generated captures;
+adding ignored `artifacts/.gdignore` fixed that setup problem. The subsequent
+export completed. The known sandbox shader-cache warning persists. Root/v2/v3
+HEADs, status and tracked diffs, plus the root launcher hash, were compared and
+are unchanged. Only this successor owns runtime/evidence changes; old media and
+rollback builds remain. Stop here for user review, **REVISE**, no artistic PASS.

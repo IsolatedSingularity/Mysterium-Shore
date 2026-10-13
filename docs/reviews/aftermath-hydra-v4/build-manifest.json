@@ -1,0 +1,16 @@
+{
+  "branch": "codex/aftermath-hydra-v4-performance",
+  "previous_sha256": "3A84E0D3D719B37183537DE12C8F4953A5D10E74BE8AC67737F5CE0815AE4DAF",
+  "canonical_unchanged": "0c1edd9e0bd76395917418bc0344c327e86a06b2",
+  "sha256": "639AB1B5C006AE05694EF04828295649944316393DEFCFA5BBE427F7522FBDA3",
+  "engine": "4.7.1.stable.official.a13da4feb",
+  "source_commit": "d5828059c7300c34f902e27a69b655b1a44a54c4",
+  "backup": "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\releases\\hydra-v3-before-v4-20261013",
+  "disposition": "REVISE pending user visual/audio review",
+  "root_bat_checks": {
+    "normal_exit": 0,
+    "review_hydra_exit": 0,
+    "verify_hydra_exit": 0
+  },
+  "source_export_matches_installed": true
+}
