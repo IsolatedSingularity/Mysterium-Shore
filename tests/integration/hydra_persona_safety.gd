@@ -151,6 +151,7 @@ func run() -> void:
 		largest_quiet_window=maxf(largest_quiet_window,quiet_window)
 	check(largest_quiet_window<1.0,"continuous breath avoids prolonged whole-body stillness")
 	persona_checks()
+	v4_checks()
 	var report={"passed":failures.is_empty(),"failures":failures,"checks":checks,"primary_mesh_buffers_exact":preserved,
 		"trigger_position":str(trigger_position),"max_primary_joint_degrees":rad_to_deg(max_joint),"max_attachment_gap":max_gap,
 		"max_optical_error":max_optical,"max_secondary_beam_degrees":max_beam,"minimum_sampled_cross_body_clearance":min_clearance,
@@ -180,10 +181,41 @@ func persona_checks() -> void:
 	check(reversed and rebound,"stationary conflict releases into rebound and role reversal")
 	for h in 2:
 		check(seen[h].size()>=5,"both heads develop distinct held gestures")
-		check(optical[h].size()==4,"all four optical states occur independently")
+		# V4 explicitly makes RED optional/rare; priority states must still occur.
+		check(optical[h].has(0) and optical[h].has(2) and optical[h].has(3),"STATIC BLACK WHITE occur independently")
 	var before: float=motion.minds.stationary
 	motion.minds.observe(0.1,Vector3(3,1.5,84.4),Vector3.UP); motion.advance(0.1)
 	check(before>20 and motion.minds.last_stationary>20,"movement retains memory of long stationary interval")
 	var out := OS.get_environment("SHORE_HYDRA_OUT")
 	var file=FileAccess.open(out+"/persona-stationary-trace.json",FileAccess.WRITE)
 	file.store_string(JSON.stringify(rows)); file.close()
+
+func v4_checks() -> void:
+	var motion=preload("res://src/world/lighthouse_aftermath.gd").new()
+	motion.begin(711,true)
+	var stages := {}
+	var growth_rate := 0.0
+	var slow_rate := 0.0
+	var last := 0.0
+	var seen_static := [false,false]
+	var seen_off := [false,false]
+	for tick in 2800:
+		if tick==456: motion.begin_growth(5.2)
+		motion.advance(1.0/120.0)
+		stages[motion.performance_stage]=true
+		if motion.growth_age>0:
+			check(motion.growth>=last,"birth reveal never retracts a structural connection")
+			var rate: float=(motion.growth-last)*120.0
+			if motion.growth_age<1.4: slow_rate=maxf(slow_rate,rate)
+			growth_rate=maxf(growth_rate,rate); last=motion.growth
+		for h in 2:
+			seen_static[h]=seen_static[h] or motion.static_envelope[h]>0.7
+			seen_off[h]=seen_off[h] or (motion.minds.static_release[h]>0 and motion.minds.static_release[h]<0.2)
+	for phase in ["disturbance","suppressed_pressure","breakout","struggle","failed_separation","heavy_recovery","living"]:
+		check(stages.has(phase),"complete birth phrase: "+phase)
+	check(growth_rate>slow_rate*4.0,"rapid breakout is distinct from suppressed pressure")
+	check(not motion.minds.locked,"opening releases persona planner")
+	for h in 2: check(seen_static[h] and seen_off[h],"static onset and release shared events head "+str(h))
+	var audio=game.get_node("Ambience")._interference
+	check(audio.sources.size()==2,"dedicated head-local interference sources")
+	for source in audio.sources: check(source.bus=="Hollow" and source.max_db<=-10,"static preserves existing routing and bounded source gain")

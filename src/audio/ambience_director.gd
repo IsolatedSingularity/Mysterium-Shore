@@ -41,10 +41,12 @@ var _aftermath_stress: AudioStreamPlayer3D
 var _aftermath_gain := 0.0
 var _hydra_voices: Array[AudioStreamPlayer3D]=[]
 var _ritual_siren_started := false
+var _interference := preload("res://src/audio/hydra_interference.gd").new()
 var _flood_flow: AudioStreamPlayer
 
 func _ready() -> void:
 	_build_buses()
+	_interference.build(self)
 	# Read the lighthouse event after its process_priority=10 update.
 	process_priority=20
 	_aftermath_hum=_spatial("AftermathStructure","res://assets/audio/aftermath/structural_hum.wav",Vector3.ZERO,-80,1,"Hollow",true)
@@ -155,6 +157,7 @@ func _process(delta: float) -> void:
 		var motion = lighthouse.aftermath_motion
 		var eye: Vector3=player.get_node("FirstPersonCamera").global_position
 		var origins: Array[Vector3]=lighthouse.head_render_origins()
+		_interference.update(delta,motion,eye,origins)
 		if motion.active:
 			if not _aftermath_hum.playing:
 				_aftermath_hum.play(); _aftermath_stress.play()
@@ -184,6 +187,7 @@ func _process(delta: float) -> void:
 				# Blackout buries upper voices; red load swells the throat, never words.
 				if motion.minds.optics[head_index]==2 and voice%4>=2: gain*=0.012
 				if motion.minds.optics[head_index]==1: gain*=1.12 if voice%4<2 else 0.8
+				if motion.minds.optics[head_index]==0: gain*=0.48 if voice%4>=2 else 0.85
 				gain*=0.9 if head_index==0 else 0.82+0.15*breath_gain
 				source.volume_db=lerpf(source.volume_db,linear_to_db(maxf(0.0001,gain))+role_db,1.0-exp(-delta*9.0))
 				source.pitch_scale=0.88+float(voice%4)*0.025+motion.head_response[head_index]*0.07

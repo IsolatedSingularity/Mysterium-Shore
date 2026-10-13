@@ -1,0 +1,11 @@
+{
+  "author": "Mysterium Shore project, original procedural synthesis",
+  "sources": [],
+  "generator": "tools/assets/author_hydra_static.py",
+  "seed": 71104,
+  "rate": 22050,
+  "seconds": 11,
+  "sha256": "f29c189a1bb1c6284f1cfabda999c3fd795ef3702eb8f9e8f3b429035ae146a7",
+  "peak_dbfs": -3.068024344900065,
+  "permission": "User explicitly authorized new original static-specific audio."
+}

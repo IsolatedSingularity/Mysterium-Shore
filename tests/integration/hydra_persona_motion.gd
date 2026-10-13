@@ -88,7 +88,7 @@ func run() -> void:
 			"camera":[vec(eye.global_basis.x),vec(eye.global_basis.y),vec(eye.global_basis.z),vec(eye.global_position)],
 			"player":vec(player.position),"fov":eye.fov,"fade":game._fade_rect.color.a,
 			"optical_origins":[vec(origins[0]),vec(origins[1])],"hydra":tower.hydra.metrics(),"voices":voices,"horizon_angles":tower._aftermath._angles.map(func(v): return [v.x,v.y]),
-			"hum_db":ambience._aftermath_hum.volume_db,"stress_db":ambience._aftermath_stress.volume_db})
+			"interference":ambience._interference.telemetry(),"hum_db":ambience._aftermath_hum.volume_db,"stress_db":ambience._aftermath_stress.volume_db})
 	for action in ACTIONS: Input.action_release(action)
 	recorder.set_recording_active(false)
 	_mutex.lock(); _queue.append([]); _mutex.unlock(); _semaphore.post()

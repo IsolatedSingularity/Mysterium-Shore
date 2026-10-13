@@ -42,6 +42,9 @@ var conflict_count := 0
 var counterpull := 0.0
 var reversal_left := 0.0
 var dominant := 0
+var locked := false
+var static_edges := Vector2i.ZERO
+var static_release := Vector2(100,100)
 
 func observe(delta: float, position: Vector3, forward: Vector3) -> void:
 	if delta<=0.0: return
@@ -69,13 +72,12 @@ func _select(head: int) -> void:
 		"stare":
 			if not dominant_head or observed[head]>0.75 or gaze_error[head]>0.7: enter(head,"recoil",2.5+head*0.7)
 			else: enter(head,"avert",3.3)
-		"avert": enter(head,"withdraw" if count%2==0 else "snap",3.6 if count%2==0 else 2.6)
+		"avert", "search": enter(head,"withdraw" if count%2==0 else "snap",3.6 if count%2==0 else 2.6)
+		"idle", "recovery": enter(head,"stalk" if dominant_head else "search",7.8 if dominant_head else 4.3)
 		"withdraw": enter(head,"snap",2.6+head*0.4)
-		"snap", "recoil", "rebound", "surge": enter(head,"stalk" if dominant_head else "avert",8.5 if dominant_head else 4.6)
+		"snap", "recoil", "rebound", "surge": enter(head,"idle" if count%3==0 else ("stalk" if dominant_head else "search"),5.3+float(count%4)*0.73)
 
 func tick(dt: float, growth: float, strain: Vector2, opening_age: float = -1.0) -> void:
-	if opening_age>=0.0 and opening_age<1.7 and states[0]!="recoil": enter(0,"recoil",1.7)
-	elif opening_age>=1.7 and states[0]!="stare": enter(0,"stare",4.0)
 	resumed=false
 	if speed<0.25:
 		stationary+=dt
@@ -94,7 +96,7 @@ func tick(dt: float, growth: float, strain: Vector2, opening_age: float = -1.0) 
 	reversal_left=maxf(0.0,reversal_left-dt)
 	dominant=1 if reversal_left>0 else 0
 	tension=move_toward(tension,clampf(absf(strain.x-strain.y)*0.5+stationary/22.0+absf(turn.x-turn.y)*0.25,0,1),dt*0.14)
-	if conflict_age<0 and growth>=0.98 and conflict_wait>10.0 and (tension>0.55 or conflict_wait>17.0):
+	if not locked and conflict_age<0 and growth>=0.98 and conflict_wait>10.0 and (tension>0.55 or conflict_wait>17.0):
 		conflict_age=0; conflict_wait=0; conflict_count+=1
 		enter(dominant,"pull",4.2); enter(1-dominant,"withdraw",4.9)
 	if conflict_age>=0:
@@ -110,23 +112,29 @@ func tick(dt: float, growth: float, strain: Vector2, opening_age: float = -1.0) 
 	for h in 2:
 		state_age[h]+=dt; optical_age[h]+=dt
 		breath_clock[h]+=dt*(1.0+0.12*tension*(1 if h==0 else -1))
-		if resumed and conflict_age<0 and state_age[h]>2.0: enter(h,"approach" if h==dominant else "recoil",4.5 if h==dominant else 3.2)
-		elif state_age[h]>=dwell[h] and conflict_age<0: _select(h)
+		if not locked and resumed and conflict_age<0 and state_age[h]>2.0: enter(h,"approach" if h==dominant else "recoil",4.5 if h==dominant else 3.2)
+		elif not locked and state_age[h]>=dwell[h] and conflict_age<0: _select(h)
 		var target := 0.0
 		var sideways := 0.0
 		var optical := STATIC
 		match states[h]:
 			"stalk", "stare": target=0.12; optical=WHITE
 			"approach": target=0.65*smoothstep(0,3.1,state_age[h]); optical=WHITE
-			"avert": target=-0.20; sideways=0.85 if h==1 else -0.65; optical=STATIC
+			"avert", "search": target=-0.20; sideways=0.85 if h==1 else -0.65; optical=STATIC
 			"withdraw": target=-0.62; sideways=1.0 if h==1 else -0.8; optical=BLACK
 			"recoil": target=-0.85; sideways=0.4 if h==1 else -0.4; optical=BLACK
 			"snap": target=0.40; optical=STATIC if state_age[h]<1.2 else WHITE
-			"pull": target=0.92; sideways=-0.75 if h==0 else 0.9; optical=RED
+			"pull": target=0.92; sideways=-0.75 if h==0 else 0.9; optical=RED if conflict_count%3==2 else STATIC
 			"rebound": target=-0.35; optical=STATIC
 			"surge": target=1.05; sideways=0.65; optical=RED
-		if states[h]=="approach" and tension>0.65: optical=RED
-		if optical!=optics[h] and optical_age[h]>=1.2: optics[h]=optical; optical_age[h]=0
+		if states[h] in ["idle","recovery"]: target=-0.12; optical=WHITE if h==dominant else BLACK
+		if states[h]=="pressure": target=-0.7; optical=STATIC
+		if states[h]=="panic": target=0.85; optical=STATIC
+		static_release[h]+=dt
+		if optical!=optics[h] and optical_age[h]>=1.2:
+			if optics[h]==STATIC: static_release[h]=0.0
+			if optical==STATIC: static_edges[h]+=1
+			optics[h]=optical; optical_age[h]=0
 		gesture[h]=target; turn[h]=move_toward(turn[h],sideways,dt*(0.85 if states[h]=="snap" else 0.32))
 		var settled := spring(drive[h],drive_velocity[h],target,2.3 if h==0 else 3.7,dt)
 		drive[h]=settled.x; drive_velocity[h]=settled.y
@@ -156,7 +164,7 @@ func breathing(head: int, delay: float) -> float:
 	return lerpf(0.9,-0.65,smoothstep(4.4,6.7,t))
 
 func telemetry() -> Dictionary:
-	return {"states":states.duplicate(),"previous":previous.duplicate(),"state_age":[state_age.x,state_age.y],
+	return {"static_edges":[static_edges.x,static_edges.y],"static_release":[static_release.x,static_release.y],"states":states.duplicate(),"previous":previous.duplicate(),"state_age":[state_age.x,state_age.y],
 		"optics":[optics.x,optics.y],"optical_age":[optical_age.x,optical_age.y],"dominant":dominant,
 		"stationary":stationary,"last_stationary":last_stationary,"speed":speed,"tension":tension,
 		"conflict_age":conflict_age,"conflict_count":conflict_count,"reversal_left":reversal_left,

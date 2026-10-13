@@ -62,11 +62,19 @@ func _process(delta: float) -> void:
 		_remainder-=1.0/120.0; _motion_clock+=1.0/120.0
 		for i in _towers.size():
 			var t := maxf(0,_motion_clock-EMERGENCE[i].y)
-			var cycle := 13.0+i*1.7
-			var phase := fposmod(t+i*2.3,cycle)/cycle
-			# Distinct dwell, slow lean, held end pose, then a weighted correction.
-			var pose := smoothstep(0.08,0.42,phase)-smoothstep(0.66,0.83,phase)
-			var target := Vector2((pose-0.4)*(1.4+float(i%3)*0.6),(0.5-pose)*(1.0+float(i%4)*0.5))
+			var cycle := 19.0+i*2.17
+			var event := int(t/cycle)
+			var phase := fposmod(t,cycle)
+			var delay := 1.1+float((event*7+i*3)%9)*0.47
+			var local := phase-delay
+			var kind := (i+event)%4
+			var pose := 0.0
+			match kind:
+				0: pose=smoothstep(0,4.5,local)*(1-smoothstep(11.0,14.0,local))
+				1: pose=smoothstep(0,0.22,local)*(1-smoothstep(4.0,7.0,local))
+				2: pose=sin(local*13.0)*exp(-maxf(0,local)*1.8) if local>0 else 0.0
+				3: pose=smoothstep(0,2.0,local)-1.4*smoothstep(2.3,2.7,local)+0.4*smoothstep(5.0,8.5,local)
+			var target := Vector2(pose*(1.4+float(i%3)*0.6),pose*(0.65 if kind%2==0 else -1.25))
 			target*=deg_to_rad(1)*smoothstep(0,3,t)*(1.0 if i%2==0 else -1.0)
 			for axis in 2:
 				var v := preload("res://src/world/lighthouse_personas.gd").spring(_angles[i][axis],_velocities[i][axis],target[axis],1.0+i*0.11,1.0/120.0)

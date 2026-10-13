@@ -1,6 +1,12 @@
 extends RefCounted
 ## Shared analytic contractions; delayed responses cross the junction both ways.
 const JUNCTION_SECTION := 2
+const Phrases = preload("res://src/world/hydra_performance.gd")
+var performance_stage := "dormant"
+var secondary_lateral := PackedFloat32Array([0,0,0,0,0])
+var secondary_lateral_velocity := PackedFloat32Array([0,0,0,0,0])
+var static_envelope := Vector2.ZERO
+var _optics_before := Vector2i(3,0)
 var minds := preload("res://src/world/lighthouse_personas.gd").new()
 var active := false
 var age := 0.0
@@ -96,10 +102,18 @@ func _joint_response(chain: int, joint: int) -> float:
 		var distance := _pulse_distance(pulse,chain,joint)
 		var gain := 1.0 if int(pulse.y)==chain else 0.48*growth
 		value+=pulse.w*gain*0.65*response(age-pulse.x-distance*0.38)
-	return clampf(value*0.45+0.62*_breathing(chain,joint)+minds.drive[chain]*0.55,-1.25,1.25)
+	var phrase := Phrases.gesture(minds.states[chain],minds.state_age[chain],joint,chain)
+	var born := growth_age>=12.5
+	var birth := Phrases.opening(age,growth_age,chain,joint) if _birth_intro and not born else 0.0
+	var tip := 7 if chain==0 else 4
+	var upper := smoothstep(float(tip-3),float(tip),float(joint))
+	var seizure := upper*0.65*Phrases.envelope(minds.optical_age[chain],0.055,0.22,0.65) if minds.optics[chain]==minds.STATIC else 0.0
+	var release := -upper*0.5*Phrases.envelope(minds.static_release[chain],0.08,0.35,1.2)
+	return clampf(seizure+release+value*0.18+(0.24 if born else 0.1)*_breathing(chain,joint)+phrase.x+birth,-1.25,1.25)
 
 func _breathing(chain: int, joint: int) -> float:
-	return minds.breathing(chain,float(joint)*0.24)*smoothstep(0.0,1.8,age)
+	var interrupted := 0.2 if minds.optics[chain]==minds.STATIC else 1.0
+	return minds.breathing(chain,float(joint)*0.24)*smoothstep(0.0,1.8,age)*interrupted
 
 static func _spring(position: float, velocity: float, target: float, omega: float, dt: float) -> Vector2:
 	# Fixed 120Hz damped angular inertia, with momentum retained at reversals.
@@ -122,10 +136,23 @@ func _tick(delta: float) -> void:
 	age+=delta
 	if growth_age>=0.0:
 		growth_age+=maxf(delta,0.0)
-		growth=clampf(growth_age/growth_seconds,0.0,1.0)
-	while age>=_next_event: _start_event(false)
+		growth=Phrases.reveal(growth_age,growth_seconds)
+	if growth_age>=12.5 and age>=_next_event: _start_event(false)
 	event_age=age-_event_start
-	minds.tick(delta,growth,head_strain,age if _birth_intro and growth_age<0.0 else -1.0)
+	var next_stage := Phrases.stage(age,growth_age)
+	minds.locked=_birth_intro and next_stage!="living"
+	if _birth_intro and next_stage!=performance_stage:
+		performance_stage=next_stage
+		var pair: Array={"disturbance":["panic","avert"],"suppressed_pressure":["pressure","pressure"],"breakout":["recoil","surge"],"struggle":["snap","recoil"],"failed_separation":["pull","pull"],"heavy_recovery":["recovery","withdraw"],"living":["stare","search"]}[next_stage]
+		for h in 2: minds.enter(h,pair[h],7.0 if h==0 else 4.3)
+		if next_stage=="living": _next_event=age+7.0
+	minds.tick(delta,growth,head_strain)
+	for h in 2:
+		if minds.optics[h]!=_optics_before[h]:
+			if minds.optics[h]==minds.STATIC or _optics_before[h]==minds.STATIC:
+				_pulses.append(Vector4(age,h,5 if h==0 else 2,1.6 if minds.optics[h]==minds.STATIC else -1.25))
+		_optics_before[h]=minds.optics[h]
+		static_envelope[h]=(0.65+0.35*exp(-minds.optical_age[h]*5.0)) if minds.optics[h]==minds.STATIC else 0.0
 	breath=Vector2(_breathing(0,4),_breathing(1,2))
 	opposition=minds.counterpull*growth
 	strain=0.0
@@ -155,7 +182,8 @@ func _tick(delta: float) -> void:
 			for pulse in _pulses:
 				var gain := 1.0 if int(pulse.y)==0 else 0.48*growth
 				lateral+=pulse.w*gain*0.32*response(age-pulse.x-0.65-_pulse_distance(pulse,0,i)*0.44)
-			lateral+=0.22*_breathing(0,i+2)+0.60*opposition*float(i-1)/6.0+minds.body_yaw.x*float(i-1)/6.0
+			lateral+=0.12*_breathing(0,i+2)+0.60*opposition*float(i-1)/6.0+Phrases.gesture(minds.states[0],minds.state_age.x,i,0).y
+			if minds.locked: lateral+=Phrases.opening(age,growth_age,0,i)*0.35
 			if i==JUNCTION_SECTION: lateral+=shared_twist
 		settled=_spring(lateral_joints[i],lateral_velocity[i],clampf(lateral,-0.65,0.75),4.4+i*0.3,delta)
 		lateral_joints[i]=settled.x; lateral_velocity[i]=settled.y
@@ -163,6 +191,10 @@ func _tick(delta: float) -> void:
 	for i in 5:
 		var settled := _spring(secondary_joints[i],secondary_velocity[i],_joint_response(1,i)-(load if i==0 else 0.0),5.3+i*0.35,delta)
 		secondary_joints[i]=settled.x; secondary_velocity[i]=settled.y
+		var side := Phrases.gesture(minds.states[1],minds.state_age.y,i,1).y+opposition*0.4
+		if minds.locked: side+=Phrases.opening(age,growth_age,1,i)*0.55
+		settled=_spring(secondary_lateral[i],secondary_lateral_velocity[i],side,3.2+i*0.4,delta)
+		secondary_lateral[i]=settled.x; secondary_lateral_velocity[i]=settled.y
 	head_response=Vector2(joints[7]*0.8+joints[6]*0.2,secondary_joints[4]*0.85+secondary_joints[3]*0.15)
 	head_strain=Vector2(absf(head_response.x),absf(head_response.y))
 	junction_strain=clampf(absf(joints[JUNCTION_SECTION])+absf(secondary_joints[0])*growth*0.45+opposition*0.35,0.0,1.0)
@@ -170,13 +202,14 @@ func _tick(delta: float) -> void:
 	signal_tick=int(floor(age*11.0))
 	for head in 2:
 		head_light[head]=[0.82,0.95,0.0,1.25][minds.optics[head]]
+		if minds.optics[head]==minds.STATIC: head_light[head]*=0.80+0.20*sin(age*17.0+head*2.7)
 		head_red[head]=1.0 if minds.optics[head]==minds.RED else 0.0
 		head_departure[head]=head_response[head]*0.25+minds.turn[head]
 	static_amount=clampf(strain*1.4,0.0,1.0)
 	light_level=head_light.x
 
 func telemetry() -> Dictionary:
-	return {"personas":minds.telemetry(),"active":active,"age":age,"event_id":event_id,"event_age":event_age,
+	return {"performance_stage":performance_stage,"static_envelope":[static_envelope.x,static_envelope.y],"secondary_lateral":Array(secondary_lateral),"personas":minds.telemetry(),"active":active,"age":age,"event_id":event_id,"event_age":event_age,
 		"opening":opening,"joints":Array(joints),"lateral_joints":Array(lateral_joints),"secondary_joints":Array(secondary_joints),
 		"strain":strain,"head_kick":head_kick,"static":static_amount,"light":light_level,
 		"signal_tick":signal_tick,"next_event":_next_event,"growth_age":growth_age,"growth":growth,

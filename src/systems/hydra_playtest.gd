@@ -6,7 +6,7 @@ static func start(game: Node3D, verify: bool) -> void:
 	if not verify:
 		# Run the real completion and visible recovery; leave ordinary input live.
 		ritual._begin(); ritual.age=18.48
-		print("HYDRA_PLAYTEST: remain still after recovery: main spasm, held attention, then automatic rear-branch birth.")
+		print("HYDRA_PLAYTEST: remain still after recovery: pressure, violent breakout, failed separation and heavy recovery; ordinary controls remain live.")
 		return
 	# Packaged runtime proof, explicitly staged, separate from natural-route QA.
 	game.process_mode=Node.PROCESS_MODE_DISABLED
@@ -23,11 +23,12 @@ static func start(game: Node3D, verify: bool) -> void:
 	tower.update_abyss_watch(0,eye.global_position)
 	game.get_node("Ambience")._process(0.1)
 	var ok: bool=tower.aftermath_motion.minds.states.size()==2 and tower.aftermath_motion.growth==1.0 and tower.hydra.visible and tower.hydra.members.size()==5
-	ok=ok and tower.aftermath_motion.joint_velocity.size()==8 and absf(tower.aftermath_motion.breath.x)>0.1
+	ok=ok and tower.aftermath_motion.joint_velocity.size()==8 and is_finite(tower.aftermath_motion.breath.x) and tower.aftermath_motion.performance_stage=="living"
 	ok=ok and tower.hydra.ATTACH_SECTION==2 and tower.aftermath_motion.JUNCTION_SECTION==2
+	ok=ok and game.get_node("Ambience")._interference.sources.size()==2
 	for voice in game.get_node("Ambience")._hydra_voices: ok=ok and voice.playing and voice.stream.loop_end==418950
 	for i in 4: await RenderingServer.frame_post_draw
 	var image_path := OS.get_environment("SHORE_EXE_CHECK_IMAGE")
 	if not image_path.is_empty(): game.get_viewport().get_texture().get_image().save_png(image_path)
-	print("EXE_HYDRA_", "PASS" if ok else "FAIL", " runtime=hydra-v3-automatic-birth junction=",tower.hydra.ATTACH_SECTION," birth_seconds=",tower.hydra_growth_seconds," states=",tower.aftermath_motion.minds.states," optics=",tower.aftermath_motion.minds.optics," growth=",tower.aftermath_motion.growth," breath=",tower.aftermath_motion.breath," inertial_joints=",tower.aftermath_motion.joint_velocity.size()," voices=",game.get_node("Ambience")._hydra_voices.size())
+	print("EXE_HYDRA_", "PASS" if ok else "FAIL", " runtime=hydra-v4-performance junction=",tower.hydra.ATTACH_SECTION," birth_seconds=",tower.hydra_growth_seconds," states=",tower.aftermath_motion.minds.states," optics=",tower.aftermath_motion.minds.optics," growth=",tower.aftermath_motion.growth," breath=",tower.aftermath_motion.breath," inertial_joints=",tower.aftermath_motion.joint_velocity.size()," voices=",game.get_node("Ambience")._hydra_voices.size())
 	await game._quit_cleanly(0 if ok else 2)
