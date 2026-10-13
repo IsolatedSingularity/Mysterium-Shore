@@ -68,3 +68,105 @@ No further artistic iteration is authorized in this candidate.
 
 Final evidence and delivery receipt follow in the review packet. Disposition:
 **REVISE current candidate; pending USER VISUAL/AUDIO REVIEW.**
+
+## Mechanical admission and ownership
+
+- Godot 4.7.1 import completed; restricted user-directory warning retained.
+- Existing controller checks: 493 PASS, including BLACK passive motion and
+  fixed-input 30/60/144 Hz agreement. New counterfactual/two-seed checks: 17 PASS.
+- Final correction scene-safety checks: 5,773 PASS. Primary mesh buffers exact;
+  maximum sampled primary joint 18.0859 degrees against 22; attachment gap zero;
+  optical error 0.00119604; secondary beam error 0.00000871 degrees; minimum
+  sampled cross-body clearance 2610.446 nominal units. Not exhaustive collision QA.
+- Static: 7/8. Unchanged main.gd 526 and lighthouse_system.gd 575 exceed 520.
+  All checks were separately invoked to expose the remaining passes. Python
+  validator tests: 42 run, 1 skipped. First attempt failed from sandbox temporary
+  directory permissions; rerun used a writable project-local TEMP/TMP, unchanged tests.
+- No broad route regression, performance campaign, export/install or R4 work.
+
+Changed owners: `lighthouse_mind.gd` (memory, decisions and phrases),
+`lighthouse_personas.gd` (remembered targets), `lighthouse_aftermath.gd` (physical
+sensory snapshots), `lighthouse_attention.gd` (other-crown attention),
+`lighthouse_hydra.gd` (two distal rest joints), `horizon_lighthouses.gd` (sparse
+subset), `hydra_vocals.gd` (expressive playback). Tests: existing fixed-view and
+live-motion capture harnesses plus `hydra_duet_test.gd`. Review packaging:
+`tools/qa/package_hydra_v6.py`. Context/report changes only outside those owners.
+
+`preservation.json` verifies unchanged principal geometry owner, authored birth
+phrases, ritual, player, experience settings, shaders, ambience bus owner,
+project configuration and all eight V5 WAVs. Installed V5 SHA256 remains
+`92C7052FE51AF6BFECD2B179F8795BC8E760B113809318E08B0937C79451BEC4`.
+Root BAT SHA256 remains
+`BCBA7EE4D29285E34A5641B9527C6D7E2204A6509FB3E74C3E5F393F53BCA80A`.
+V4 HEAD `375d9d73e3e78bd05724042e6b92e5d9982e8075` and V5 HEAD
+`428e0271cda5deb7e9bee07ca019ddeaa0c0ac4b` are preserved. The initially empty
+app-managed checkout was archived; implementation uses the isolated writable
+`artifacts/hydra-v6-worktree` checkout. Existing worktrees were not switched.
+
+## Final review packet
+
+Runtime and capture source: `c2c8da71035cc93e9ca1d00154509842a8e113a9`, directly
+descending from V5 `428e027`, 17 ahead / 0 behind canonical. Later delivery
+changes contain review tooling, documentation and evidence, with no runtime edits.
+
+- [137-second road/rim movie with live audio](reviews/aftermath-hydra-v6/road-rim-with-audio.mp4):
+  original stationary/walking/stopping itinerary, seed 711; 4,044 distinct images.
+- [90-second coast movie with live audio](reviews/aftermath-hydra-v6/coast-with-audio.mp4):
+  seed 1907; 2,665 distinct images. Supplemental fixed coast setup uses the existing
+  feet seed (-20,1,28), yaw 1.35 and pitch 68 degrees immediately after recovery.
+  Normal physics then settles the player at the shore/water interface; no input
+  locomotion or actor tracking. The trace's `view=coast` overrides its inherited
+  road-itinerary prose. It is not a matched-camera comparison with the road movie.
+- [Matched V5/V6 frames](reviews/aftermath-hydra-v6/fixed-comparisons.png),
+  [visibility diagnosis](reviews/aftermath-hydra-v6/visibility-diagnosis.png),
+  [full telemetry and logs](reviews/aftermath-hydra-v6/evidence-traces.zip), and
+  [source/media receipt](reviews/aftermath-hydra-v6/candidate-manifest.json).
+  All 35 fixed camera matrices and FOVs match retained V5 exactly.
+- Unnormalized lossless FLAC recordings accompany both movies. Video muxing uses
+  measured source timestamps. Maximum source-frame gaps remain 763/771 ms,
+  primarily around birth; 30 fps encoding does not certify 30 unique source images
+  per second. Audio-device onset latency is not independently calibrated.
+
+Natural road/coast traces record 12/7 causal inter-head responses and 8/6 Hunter
+actions, 9/7 Withdrawn actions. These are counts, not an artistic score. Useful
+coast review windows: 23..30 s (player-directed stare, opposing brace, then pull
+and physical vocal effort); 32.60 s (aversion after release); 60.97..64 s (Hunter
+snap followed by Withdrawn arrest after a real vocal onset). Road 53.84 s shows
+Withdrawn's delayed rebound after release. Actions were not forced for footage.
+Natural STATIC/BLACK first appears at road 35.443 s and coast 55.202 s. The
+headless seed-1907 controller run had no mixed episode; that negative remains in
+`duet.json`, and is not erased by the differently observed live-audio run.
+
+Both saved mixes are finite, 48 kHz stereo, zero clipped samples and no gain
+normalization. Road output peak/RMS: -10.47/-31.42 dBFS; coast: -8.99/-28.34 dBFS.
+Before Master protection, peaks are -7.97/-6.49 dBFS. In-loop capture-discard
+counters are zero. The road console later reports 512 discarded analysis frames:
+the capture effect remains active during post-recording JSON serialization,
+after the WAV recorder has stopped. This late buffer overflow is retained in
+the log, not concealed or mislabeled as a loss from the saved WAV.
+
+## Remaining negatives and disposition
+
+- Road/rim/principal have zero complete two-crown fixed samples. The meaningful
+  coast view improves from V5 0/7 to 7/7, but lower-border proximity and distant
+  overlap remain composition concerns. Do not infer every-frame visibility or
+  independently established all-pose geometric feasibility.
+- Other-head attention is anatomically bounded and can fail to achieve its target.
+  Gaze errors, requested/realized joints, sensory observations, ignored events,
+  decisions and actual voice events/gains are retained. Intent is not perfect gaze.
+  During player-targeted living samples, Hunter residuals are 10.79..65.78 degrees
+  on the road and 9.25..37.19 at the coast (including acquisition transients).
+  Withdrawn has 26.21..66.41 degrees on the road and never chooses player attention
+  in this coast recording. Complete optical fixation is therefore not proven.
+- Head movements are still constrained by the accepted architectural rig. Whether
+  the performance feels deeply characterized, disturbing and sufficiently varied
+  remains a user judgment. Neither state counts nor safety tests accept it.
+- No agent subjective listening, headphone localization acceptance, full route
+  regression or performance gate. Source-frame stalls and inherited static debt
+  remain. No V6 executable is installed; the V5 review/verification identity remains.
+
+Focused controller/rig checks **PASS**. Overall **REVISE current candidate**,
+stopped at **USER VISUAL/AUDIO REVIEW** after the one correction. R4 NOT OPEN;
+no canonical merge. Handoff: **Codex / requested Astra High (actual effort not
+exposed) / SAME CHAT** for the user's review; a further artistic revision requires
+a concrete new user decision.

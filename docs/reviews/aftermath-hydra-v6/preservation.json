@@ -1,0 +1,56 @@
+{
+  "baseline": "428e0271cda5deb7e9bee07ca019ddeaa0c0ac4b",
+  "runtime_source": "c2c8da71035cc93e9ca1d00154509842a8e113a9",
+  "preserved_files": {
+    "src/world/lighthouse_system.gd": true,
+    "src/world/hydra_performance.gd": true,
+    "src/systems/shore_ritual.gd": true,
+    "src/player/player_controller.gd": true,
+    "src/core/experience.gd": true,
+    "project.godot": true,
+    "shaders/environment/lighthouse_monolith.gdshader": true,
+    "shaders/effects/lighthouse_beam.gdshader": true,
+    "src/audio/ambience_director.gd": true
+  },
+  "voice_assets_equal": true,
+  "root_files": {
+    "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\Launch_Mysterium_Shore.bat": "bcba7ee4d29285e34a5641b9527c6d7e2204a6509fb3e74c3e5f393f53bca80a",
+    "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\releases\\windows\\MysteriumShore.exe": "92c7052fe51af6bfecd2b179f8795bc8e760b113809318e08b0937c79451bec4"
+  },
+  "worktrees": {
+    "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore": {
+      "head": "3c163b7a935d153cb37a7b93909ed72229f169aa",
+      "status": " M Launch_Mysterium_Shore.bat\n?? docs/ASTRA_LIGHTHOUSE_HANDOFF_2026_10_11.txt\n?? docs/LOCAL_RECOVERY_2026_10_11.md\n?? src/world/water_interface.gd.uid\n?? tests/integration/chasm_water_boundary_test.gd.uid\n?? tests/integration/chasm_water_gpu_test.gd.uid\n?? tests/integration/chasm_water_preview.gd.uid\n?? tests/integration/chasm_water_startup_test.gd.uid\n?? tests/integration/drowned_chamber_preview.gd.uid\n?? tests/integration/drowned_chamber_test.gd.uid\n?? tests/integration/drowned_relic_diagnostics.gd.uid\n?? tests/integration/flood_runtime_identity.gd.uid\n?? tests/integration/lighthouse_beam_test.gd.uid\n?? tests/integration/lighthouse_joint_probe.gd.uid\n?? tests/integration/lighthouse_motion_test.gd.uid\n?? tests/integration/lighthouse_presentation_test.gd.uid\n?? tests/integration/lighthouse_r1_render_test.gd.uid\n?? tests/integration/lighthouse_recovery_test.gd.uid\n?? tests/integration/lighthouse_rest_evidence.gd.uid\n?? tests/integration/lighthouse_scale_comparison.gd.uid\n?? tests/integration/lighthouse_taper_evidence.gd.uid\n?? tests/integration/lighthouse_temporal_test.gd.uid\n?? tests/integration/lighthouse_visual_loop.gd.uid\n?? tests/integration/mouse_focus_test.gd.uid\n?? tests/integration/r2_closure_performance.gd.uid\n?? tests/integration/r2_free_look_test.gd.uid\n?? tests/integration/road_profile.gd.uid\n?? tests/integration/water_motion_contact_probe.gd.uid\n?? tests/integration/water_motion_revision_preview.gd.uid\n?? tests/integration/water_response_preview.gd.uid\n?? tests/integration/water_response_test.gd.uid\n?? tests/unit/test_lighthouse_precision.gd.uid\n?? tests/unit/test_lighthouse_rest_awareness.gd.uid\n?? tests/unit/test_lighthouse_taper.gd.uid\n"
+    },
+    "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\hydra-v4-worktree": {
+      "head": "375d9d73e3e78bd05724042e6b92e5d9982e8075",
+      "status": ""
+    },
+    "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\hydra-v5-worktree": {
+      "head": "428e0271cda5deb7e9bee07ca019ddeaa0c0ac4b",
+      "status": ""
+    }
+  },
+  "line_counts": {
+    "src/core/main.gd": 526,
+    "src/world/lighthouse_system.gd": 575
+  },
+  "v4_rollback_sha256": "639ab1b5c006ae05694ef04828295649944316393defcfa5bbe427f7522fbda3",
+  "v4_rollback_manifest": {
+    "branch": "codex/aftermath-hydra-v4-performance",
+    "previous_sha256": "3A84E0D3D719B37183537DE12C8F4953A5D10E74BE8AC67737F5CE0815AE4DAF",
+    "canonical_unchanged": "0c1edd9e0bd76395917418bc0344c327e86a06b2",
+    "sha256": "639AB1B5C006AE05694EF04828295649944316393DEFCFA5BBE427F7522FBDA3",
+    "engine": "4.7.1.stable.official.a13da4feb",
+    "source_commit": "d5828059c7300c34f902e27a69b655b1a44a54c4",
+    "backup": "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\releases\\hydra-v3-before-v4-20261013",
+    "disposition": "REVISE pending user visual/audio review",
+    "root_bat_checks": {
+      "normal_exit": 0,
+      "review_hydra_exit": 0,
+      "verify_hydra_exit": 0
+    },
+    "source_export_matches_installed": true
+  },
+  "final_recheck": "Root BAT, installed V5, root/v4/v5 HEADs and statuses match first in-session snapshots."
+}

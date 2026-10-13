@@ -1,3 +1,13 @@
+# Hydra V6 isolated review candidate, 2026-10-13
+
+`codex/aftermath-hydra-v6-duet` starts at pushed V5 `428e027` and adds
+remembered inter-head conflict, distinct action phrases, effort-driven voices
+and a bounded distal rest-pose correction. See `docs/AFTERMATH_HYDRA_V6.md`.
+Runtime source `c2c8da71035cc93e9ca1d00154509842a8e113a9`.
+Disposition REVISE pending USER VISUAL/AUDIO REVIEW. R0-R3 PASS; R4 NOT OPEN.
+V5 remains installed, V4 rollback preserved, root BAT unchanged. No canonical
+integration or installation replacement. Older successor headers below are history.
+
 # Hydra V5 current artistic successor, 2026-10-13
 
 `codex/aftermath-hydra-v5-agency` implements independent head controllers,

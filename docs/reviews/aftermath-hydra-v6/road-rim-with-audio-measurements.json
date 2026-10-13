@@ -1,0 +1,798 @@
+{
+  "source_commit": "c2c8da71035cc93e9ca1d00154509842a8e113a9",
+  "seed": 711,
+  "view": "original-road-rim-itinerary",
+  "frames": 4044,
+  "distinct_frames": 4044,
+  "source_fps": 29.525125059863594,
+  "max_gap_ms": 763.018,
+  "audio": {
+    "rate": 48000,
+    "channels": 2,
+    "peak_dbfs": -10.467653498641024,
+    "rms_dbfs": -31.416685759480995,
+    "clipped_samples": 0,
+    "pre_limiter_peak_dbfs": -7.9674340683844616,
+    "finite": true,
+    "dropped_frames": 0,
+    "normalization": false,
+    "subjective_listening": "Pending user"
+  },
+  "actions": [
+    {
+      "stare": 6,
+      "arrest": 3,
+      "snap": 3,
+      "search": 1,
+      "regard": 2,
+      "pull": 3,
+      "escape": 2,
+      "approach": 1
+    },
+    {
+      "search": 4,
+      "brace": 5,
+      "regard": 1,
+      "distress": 1,
+      "arrest": 4,
+      "rebound": 1,
+      "stare": 1,
+      "recoil": 3,
+      "avert": 1
+    }
+  ],
+  "causal_responses": [
+    {
+      "elapsed": 41.509592,
+      "file": "frame-1179.png",
+      "head": 0,
+      "state": "snap",
+      "cause": "other_acceleration",
+      "reaction_count": 1,
+      "senses": {
+        "arrest": true,
+        "distress": 0.0,
+        "looking": 0.0,
+        "motion": 0.0677518916874096,
+        "release": 0.0139298550784588,
+        "strain": 0.173377096652985,
+        "voice": 3,
+        "voice_strength": 5.125996849209e-10
+      },
+      "other_state": "arrest"
+    },
+    {
+      "elapsed": 53.843326,
+      "file": "frame-1549.png",
+      "head": 1,
+      "state": "rebound",
+      "cause": "other_release",
+      "reaction_count": 1,
+      "senses": {
+        "arrest": false,
+        "distress": 0.0,
+        "looking": 0.232145115733147,
+        "motion": 0.0296486069089557,
+        "release": 0.000283095752820373,
+        "strain": 0.155971586704254,
+        "voice": 4,
+        "voice_strength": 2.420978462e-23
+      },
+      "other_state": "search"
+    },
+    {
+      "elapsed": 57.808638,
+      "file": "frame-1668.png",
+      "head": 0,
+      "state": "regard",
+      "cause": "other_acceleration",
+      "reaction_count": 2,
+      "senses": {
+        "arrest": false,
+        "distress": 0.568860650062561,
+        "looking": 0.0,
+        "motion": 0.185038323544215,
+        "release": 0.0243881158530712,
+        "strain": 0.124881863594055,
+        "voice": 4,
+        "voice_strength": 1.07413779260046e-10
+      },
+      "other_state": "rebound"
+    },
+    {
+      "elapsed": 72.475037,
+      "file": "frame-2108.png",
+      "head": 1,
+      "state": "recoil",
+      "cause": "other_acceleration",
+      "reaction_count": 2,
+      "senses": {
+        "arrest": false,
+        "distress": 0.304333835840225,
+        "looking": 0.0,
+        "motion": 0.185502330117006,
+        "release": 0.0321891829371452,
+        "strain": 0.145188793540001,
+        "voice": 7,
+        "voice_strength": 0.109793156385422
+      },
+      "other_state": "escape"
+    },
+    {
+      "elapsed": 82.108492,
+      "file": "frame-2397.png",
+      "head": 0,
+      "state": "pull",
+      "cause": "other_resistance",
+      "reaction_count": 3,
+      "senses": {
+        "arrest": false,
+        "distress": 0.0,
+        "looking": 0.0,
+        "motion": 0.0538095109418298,
+        "release": 0.000670913723297417,
+        "strain": 0.400210440158844,
+        "voice": 5,
+        "voice_strength": 9.7772334813462e-19
+      },
+      "other_state": "search"
+    },
+    {
+      "elapsed": 84.774514,
+      "file": "frame-2477.png",
+      "head": 1,
+      "state": "arrest",
+      "cause": "other_acceleration",
+      "reaction_count": 3,
+      "senses": {
+        "arrest": false,
+        "distress": 0.0,
+        "looking": 0.0,
+        "motion": 0.106300184149532,
+        "release": 1.79182040938031e-06,
+        "strain": 0.608842551708221,
+        "voice": 8,
+        "voice_strength": 0.490727722644806
+      },
+      "other_state": "pull"
+    },
+    {
+      "elapsed": 101.939923,
+      "file": "frame-2992.png",
+      "head": 1,
+      "state": "recoil",
+      "cause": "other_acceleration",
+      "reaction_count": 4,
+      "senses": {
+        "arrest": false,
+        "distress": 0.0,
+        "looking": 0.0386418625712395,
+        "motion": 0.22466207489043,
+        "release": 0.0398901775479317,
+        "strain": 0.382425278425217,
+        "voice": 9,
+        "voice_strength": 8.5435e-28
+      },
+      "other_state": "stare"
+    },
+    {
+      "elapsed": 103.706857,
+      "file": "frame-3045.png",
+      "head": 0,
+      "state": "regard",
+      "cause": "other_release",
+      "reaction_count": 4,
+      "senses": {
+        "arrest": false,
+        "distress": 0.548797905445099,
+        "looking": 0.0,
+        "motion": 0.0617883458311683,
+        "release": 0.0192539729177952,
+        "strain": 0.525484681129456,
+        "voice": 7,
+        "voice_strength": 0.579779863357544
+      },
+      "other_state": "recoil"
+    },
+    {
+      "elapsed": 120.139912,
+      "file": "frame-3538.png",
+      "head": 1,
+      "state": "recoil",
+      "cause": "other_acceleration",
+      "reaction_count": 5,
+      "senses": {
+        "arrest": false,
+        "distress": 0.0,
+        "looking": 0.0,
+        "motion": 0.117366536198968,
+        "release": 0.0245161894708872,
+        "strain": 0.508834183216095,
+        "voice": 9,
+        "voice_strength": 0.0
+      },
+      "other_state": "stare"
+    },
+    {
+      "elapsed": 121.773963,
+      "file": "frame-3587.png",
+      "head": 0,
+      "state": "snap",
+      "cause": "other_acceleration",
+      "reaction_count": 5,
+      "senses": {
+        "arrest": false,
+        "distress": 0.623377680778503,
+        "looking": 0.0,
+        "motion": 0.0635613814431283,
+        "release": 0.00868832040578127,
+        "strain": 0.548844456672668,
+        "voice": 8,
+        "voice_strength": 4.30535583291203e-05
+      },
+      "other_state": "recoil"
+    },
+    {
+      "elapsed": 132.305667,
+      "file": "frame-3903.png",
+      "head": 0,
+      "state": "pull",
+      "cause": "other_resistance",
+      "reaction_count": 6,
+      "senses": {
+        "arrest": false,
+        "distress": 0.0,
+        "looking": 0.0,
+        "motion": 0.143798048818555,
+        "release": 0.000397921889089048,
+        "strain": 0.733181476593018,
+        "voice": 9,
+        "voice_strength": 0.646078765392303
+      },
+      "other_state": "brace"
+    },
+    {
+      "elapsed": 133.006878,
+      "file": "frame-3924.png",
+      "head": 1,
+      "state": "arrest",
+      "cause": "other_acceleration",
+      "reaction_count": 6,
+      "senses": {
+        "arrest": false,
+        "distress": 0.0,
+        "looking": 0.0960586294531822,
+        "motion": 0.0355140997725169,
+        "release": 0.0244465842843056,
+        "strain": 0.471879303455353,
+        "voice": 11,
+        "voice_strength": 0.56907069683075
+      },
+      "other_state": "pull"
+    }
+  ],
+  "natural_static_black_samples": 637,
+  "natural_static_black_first": 35.442865,
+  "voice_events": [
+    {
+      "effort": 0.612008631229401,
+      "head": 0,
+      "intent": "groan",
+      "kind": "onset",
+      "load": 0.0,
+      "serial": 1,
+      "time": 0.266666666666667
+    },
+    {
+      "head": 0,
+      "intent": "groan",
+      "kind": "release",
+      "time": 4.72500000000002
+    },
+    {
+      "effort": 0.928658783435822,
+      "head": 0,
+      "intent": "groan",
+      "kind": "onset",
+      "load": 0.114378862082958,
+      "serial": 4,
+      "time": 5.77500000000008
+    },
+    {
+      "effort": 0.99395489692688,
+      "head": 1,
+      "intent": "strain",
+      "kind": "onset",
+      "load": 0.587694048881531,
+      "serial": 5,
+      "time": 11.2083333333333
+    },
+    {
+      "effort": 0.999994993209839,
+      "head": 0,
+      "intent": "strain",
+      "kind": "onset",
+      "load": 0.660143852233887,
+      "serial": 6,
+      "time": 11.2916666666667
+    },
+    {
+      "head": 1,
+      "intent": "silent",
+      "kind": "interrupted",
+      "time": 12.075
+    },
+    {
+      "head": 0,
+      "intent": "silent",
+      "kind": "interrupted",
+      "time": 12.8416666666666
+    },
+    {
+      "effort": 0.632549166679382,
+      "head": 1,
+      "intent": "strain",
+      "kind": "onset",
+      "load": 0.445886135101318,
+      "serial": 6,
+      "time": 20.0583333333328
+    },
+    {
+      "head": 1,
+      "intent": "strain",
+      "kind": "release",
+      "time": 25.2916666666659
+    },
+    {
+      "effort": 0.593986034393311,
+      "head": 1,
+      "intent": "cry",
+      "kind": "onset",
+      "load": 0.344134420156479,
+      "serial": 7,
+      "time": 31.9416666666655
+    },
+    {
+      "head": 1,
+      "intent": "cry",
+      "kind": "release",
+      "time": 34.858333333332
+    },
+    {
+      "effort": 0.283139050006866,
+      "head": 0,
+      "intent": "threat",
+      "kind": "onset",
+      "load": 0.134556397795677,
+      "serial": 7,
+      "time": 37.9916666666652
+    },
+    {
+      "head": 0,
+      "intent": "threat",
+      "kind": "release",
+      "time": 41.6249999999983
+    },
+    {
+      "effort": 0.82791006565094,
+      "head": 1,
+      "intent": "strain",
+      "kind": "onset",
+      "load": 0.226257652044296,
+      "serial": 8,
+      "time": 47.8416666666646
+    },
+    {
+      "head": 1,
+      "intent": "protest",
+      "kind": "release",
+      "time": 50.8749999999978
+    },
+    {
+      "effort": 0.471396297216415,
+      "head": 0,
+      "intent": "threat",
+      "kind": "onset",
+      "load": 0.207349255681038,
+      "serial": 8,
+      "time": 57.3249999999974
+    },
+    {
+      "head": 0,
+      "intent": "threat",
+      "kind": "release",
+      "time": 60.8916666666639
+    },
+    {
+      "effort": 0.744641304016113,
+      "head": 0,
+      "intent": "strain",
+      "kind": "onset",
+      "load": 0.213172629475594,
+      "serial": 9,
+      "time": 63.1249999999971
+    },
+    {
+      "head": 0,
+      "intent": "groan",
+      "kind": "release",
+      "time": 68.1250000000003
+    },
+    {
+      "effort": 0.310069620609283,
+      "head": 0,
+      "intent": "groan",
+      "kind": "onset",
+      "load": 0.156988114118576,
+      "serial": 10,
+      "time": 68.6416666666674
+    },
+    {
+      "effort": 0.234983518719673,
+      "head": 1,
+      "intent": "cry",
+      "kind": "onset",
+      "load": 0.124876514077187,
+      "serial": 10,
+      "time": 68.9583333333343
+    },
+    {
+      "head": 1,
+      "intent": "cry",
+      "kind": "release",
+      "time": 71.8083333333365
+    },
+    {
+      "head": 0,
+      "intent": "groan",
+      "kind": "release",
+      "time": 72.3250000000036
+    },
+    {
+      "effort": 0.639614105224609,
+      "head": 0,
+      "intent": "strain",
+      "kind": "onset",
+      "load": 0.390218436717987,
+      "serial": 11,
+      "time": 78.608333333342
+    },
+    {
+      "effort": 0.616025924682617,
+      "head": 1,
+      "intent": "strain",
+      "kind": "onset",
+      "load": 0.414485275745392,
+      "serial": 11,
+      "time": 78.7750000000088
+    },
+    {
+      "head": 1,
+      "intent": "silent",
+      "kind": "interrupted",
+      "time": 81.9083333333446
+    },
+    {
+      "head": 0,
+      "intent": "groan",
+      "kind": "release",
+      "time": 83.241666666679
+    },
+    {
+      "effort": 0.448905378580093,
+      "head": 0,
+      "intent": "groan",
+      "kind": "onset",
+      "load": 0.282172441482544,
+      "serial": 12,
+      "time": 84.125000000013
+    },
+    {
+      "head": 0,
+      "intent": "groan",
+      "kind": "release",
+      "time": 87.8416666666826
+    },
+    {
+      "effort": 0.793957054615021,
+      "head": 1,
+      "intent": "cry",
+      "kind": "onset",
+      "load": 0.328833878040314,
+      "serial": 12,
+      "time": 98.4166666666911
+    },
+    {
+      "head": 1,
+      "intent": "cry",
+      "kind": "release",
+      "time": 101.350000000027
+    },
+    {
+      "effort": 0.512353360652924,
+      "head": 1,
+      "intent": "strain",
+      "kind": "onset",
+      "load": 0.158112645149231,
+      "serial": 13,
+      "time": 112.150000000035
+    },
+    {
+      "head": 1,
+      "intent": "cry",
+      "kind": "release",
+      "time": 117.183333333373
+    },
+    {
+      "effort": 0.566352069377899,
+      "head": 0,
+      "intent": "threat",
+      "kind": "onset",
+      "load": 0.510287940502167,
+      "serial": 13,
+      "time": 118.283333333374
+    },
+    {
+      "head": 0,
+      "intent": "threat",
+      "kind": "release",
+      "time": 121.950000000043
+    },
+    {
+      "effort": 0.693787276744843,
+      "head": 1,
+      "intent": "strain",
+      "kind": "onset",
+      "load": 0.542528867721558,
+      "serial": 15,
+      "time": 126.650000000047
+    },
+    {
+      "effort": 0.915998637676239,
+      "head": 0,
+      "intent": "strain",
+      "kind": "onset",
+      "load": 0.561751365661621,
+      "serial": 14,
+      "time": 128.800000000047
+    },
+    {
+      "head": 1,
+      "intent": "silent",
+      "kind": "interrupted",
+      "time": 130.133333333379
+    }
+  ],
+  "crossing": {
+    "automatic": true,
+    "elapsed": 7.561307,
+    "forward_metres": 0.0,
+    "player": [
+      -5.44002866744995,
+      0.800937533378601,
+      -31.0
+    ],
+    "visible_seconds": 3.81666666666666
+  },
+  "final_vocals": {
+    "active_role": [
+      2,
+      -1
+    ],
+    "cooldown": [
+      1.08350169658661,
+      0.433569520711899
+    ],
+    "events": [
+      {
+        "head": 1,
+        "intent": "protest",
+        "kind": "release",
+        "time": 50.8749999999978
+      },
+      {
+        "effort": 0.471396297216415,
+        "head": 0,
+        "intent": "threat",
+        "kind": "onset",
+        "load": 0.207349255681038,
+        "serial": 8,
+        "time": 57.3249999999974
+      },
+      {
+        "head": 0,
+        "intent": "threat",
+        "kind": "release",
+        "time": 60.8916666666639
+      },
+      {
+        "effort": 0.744641304016113,
+        "head": 0,
+        "intent": "strain",
+        "kind": "onset",
+        "load": 0.213172629475594,
+        "serial": 9,
+        "time": 63.1249999999971
+      },
+      {
+        "head": 0,
+        "intent": "groan",
+        "kind": "release",
+        "time": 68.1250000000003
+      },
+      {
+        "effort": 0.310069620609283,
+        "head": 0,
+        "intent": "groan",
+        "kind": "onset",
+        "load": 0.156988114118576,
+        "serial": 10,
+        "time": 68.6416666666674
+      },
+      {
+        "effort": 0.234983518719673,
+        "head": 1,
+        "intent": "cry",
+        "kind": "onset",
+        "load": 0.124876514077187,
+        "serial": 10,
+        "time": 68.9583333333343
+      },
+      {
+        "head": 1,
+        "intent": "cry",
+        "kind": "release",
+        "time": 71.8083333333365
+      },
+      {
+        "head": 0,
+        "intent": "groan",
+        "kind": "release",
+        "time": 72.3250000000036
+      },
+      {
+        "effort": 0.639614105224609,
+        "head": 0,
+        "intent": "strain",
+        "kind": "onset",
+        "load": 0.390218436717987,
+        "serial": 11,
+        "time": 78.608333333342
+      },
+      {
+        "effort": 0.616025924682617,
+        "head": 1,
+        "intent": "strain",
+        "kind": "onset",
+        "load": 0.414485275745392,
+        "serial": 11,
+        "time": 78.7750000000088
+      },
+      {
+        "head": 1,
+        "intent": "silent",
+        "kind": "interrupted",
+        "time": 81.9083333333446
+      },
+      {
+        "head": 0,
+        "intent": "groan",
+        "kind": "release",
+        "time": 83.241666666679
+      },
+      {
+        "effort": 0.448905378580093,
+        "head": 0,
+        "intent": "groan",
+        "kind": "onset",
+        "load": 0.282172441482544,
+        "serial": 12,
+        "time": 84.125000000013
+      },
+      {
+        "head": 0,
+        "intent": "groan",
+        "kind": "release",
+        "time": 87.8416666666826
+      },
+      {
+        "effort": 0.793957054615021,
+        "head": 1,
+        "intent": "cry",
+        "kind": "onset",
+        "load": 0.328833878040314,
+        "serial": 12,
+        "time": 98.4166666666911
+      },
+      {
+        "head": 1,
+        "intent": "cry",
+        "kind": "release",
+        "time": 101.350000000027
+      },
+      {
+        "effort": 0.512353360652924,
+        "head": 1,
+        "intent": "strain",
+        "kind": "onset",
+        "load": 0.158112645149231,
+        "serial": 13,
+        "time": 112.150000000035
+      },
+      {
+        "head": 1,
+        "intent": "cry",
+        "kind": "release",
+        "time": 117.183333333373
+      },
+      {
+        "effort": 0.566352069377899,
+        "head": 0,
+        "intent": "threat",
+        "kind": "onset",
+        "load": 0.510287940502167,
+        "serial": 13,
+        "time": 118.283333333374
+      },
+      {
+        "head": 0,
+        "intent": "threat",
+        "kind": "release",
+        "time": 121.950000000043
+      },
+      {
+        "effort": 0.693787276744843,
+        "head": 1,
+        "intent": "strain",
+        "kind": "onset",
+        "load": 0.542528867721558,
+        "serial": 15,
+        "time": 126.650000000047
+      },
+      {
+        "effort": 0.915998637676239,
+        "head": 0,
+        "intent": "strain",
+        "kind": "onset",
+        "load": 0.561751365661621,
+        "serial": 14,
+        "time": 128.800000000047
+      },
+      {
+        "head": 1,
+        "intent": "silent",
+        "kind": "interrupted",
+        "time": 130.133333333379
+      }
+    ],
+    "gains": [
+      0.167282715439796,
+      0.663397967815399,
+      0.461178719997406,
+      4.54e-30,
+      2.57850164830931e-11,
+      1.35930558475827e-10,
+      1.63731209146256e-10,
+      0.0
+    ],
+    "interruptions": [
+      1,
+      3
+    ],
+    "phrases": [
+      11,
+      9
+    ]
+  },
+  "clamp_hits": [
+    0,
+    0
+  ],
+  "limits": [
+    "No subjective listening or localization acceptance.",
+    "30 fps container holds frames across measured source gaps; not proof of 30 distinct source frames per second.",
+    "Source timestamps retain real render/audio clock; audio-device onset latency not independently calibrated.",
+    "Causal events require advancing reaction_count; historical decision_cause alone is not an event.",
+    "Final ritual tick staged; coast additionally uses the existing fixed coast feet/bearing after recovery. Actors are not forced."
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "runtime_source": "c2c8da71035cc93e9ca1d00154509842a8e113a9",
+  "runtime_commit_time": "2026-10-13T16:15:26-07:00",
+  "starting_v5": "428e0271cda5deb7e9bee07ca019ddeaa0c0ac4b",
+  "canonical": "0c1edd9e0bd76395917418bc0344c327e86a06b2",
+  "branch": "codex/aftermath-hydra-v6-duet",
+  "disposition": "REVISE: USER VISUAL/AUDIO REVIEW",
+  "installation": "V5 unchanged, V4 rollback preserved; no V6 executable installed",
+  "fixed_camera_match": "All 35 camera matrices and FOVs exactly equal retained V5 manifest",
+  "commands": [
+    "Godot --headless --editor --path . --import --quit",
+    "Godot --headless --path . --script tests/integration/hydra_agency_test.gd",
+    "Godot --headless --path . --script tests/integration/hydra_duet_test.gd",
+    "Godot --headless --path . --fixed-fps 60 --script tests/integration/hydra_persona_safety.gd",
+    "Godot --path . --resolution 480x270 --script tests/integration/hydra_persona_views.gd",
+    "Godot --path . --audio-driver WASAPI --script tests/integration/hydra_persona_motion.gd"
+  ],
+  "capture_environment": {
+    "road-rim": {
+      "SHORE_HYDRA_SECONDS": 137,
+      "SHORE_HYDRA_SEED": 711
+    },
+    "coast": {
+      "SHORE_HYDRA_SECONDS": 90,
+      "SHORE_HYDRA_SEED": 1907,
+      "SHORE_HYDRA_VIEW": "coast"
+    }
+  },
+  "media_sha256": {
+    "coast-with-audio.flac": "393d899dac6aab9f41dbc555bcef8ca799c886bebf9a3460231ef35340593d87",
+    "coast-with-audio.mp4": "8b0cedb065f957df1be66703ba0ea944ee88f7046e18246b6256ed58a709441f",
+    "evidence-traces.zip": "f005266528d09822ef12b6a842fdf8985c8e01b769c0667dc6c07617692a6a6a",
+    "road-rim-with-audio.flac": "c207114d130a026f07f9ceff5000296f6c102ad8d9493b7b5f2fd469571a7d76",
+    "road-rim-with-audio.mp4": "5dff25fca2bfc933ffa810440e1a6134c254ecde4bc518725054fba11608f70f"
+  }
+}
