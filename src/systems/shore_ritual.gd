@@ -4,6 +4,7 @@ extends Node
 var age := -1.0
 var phase := "idle"
 var completed := false
+var _aftermath_pending := false
 var recovery_count := 0
 var _game: Node3D
 var _player: ShorePlayer
@@ -77,6 +78,7 @@ func _physics_process(delta: float) -> void:
 			phase="recovery"
 			recovery_count+=1
 			completed=true
+			_aftermath_pending=true
 			_lighthouse.persistent_red=true
 			_game._on_abyss_fall(_player)
 
@@ -97,3 +99,10 @@ func reset_effects() -> void:
 	_breakoff.reset()
 	_ambience.set_ritual_mix(-1.0)
 	_depth_warned=completed
+
+# Called by the recovery coordinator only when gameplay is visible. Debug keys
+# consume a pending opening without replaying it, but keep completed identity.
+func reveal_aftermath(natural_recovery: bool) -> void:
+	if not completed: return
+	_lighthouse.aftermath_motion.begin(_lighthouse.aftermath_seed,natural_recovery and _aftermath_pending)
+	_aftermath_pending=false

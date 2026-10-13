@@ -1,0 +1,25 @@
+{
+  "author": "Original project procedural synthesis",
+  "seed": 711,
+  "external_sources": [],
+  "license": "Repository-owned generated media; no third-party samples",
+  "generator": "tools/assets/generate_aftermath_audio.py",
+  "sample_rate": 44100,
+  "generator_sha256": "74543cb193978c5c44bc4febda559af00633b4e8893db6af85cf882fb0fab91a",
+  "outputs": {
+    "structural_hum.wav": {
+      "sha256": "0d7dc0d76fff217ac65f5ccf4945fd236c3d20c3eec6e9effc4e6ae4e5ea5170",
+      "seconds": 12,
+      "peak_dbfs": -8.000117030469568,
+      "rms_dbfs": -16.862618355504694,
+      "loop_seam_sample_delta": 25
+    },
+    "structural_stress.wav": {
+      "sha256": "c3e5452d501665f9dafd1bf707490b6026199bbb4962c04374ee69d970a64b3d",
+      "seconds": 12,
+      "peak_dbfs": -8.000117030469568,
+      "rms_dbfs": -20.23603838209307,
+      "loop_seam_sample_delta": -238
+    }
+  }
+}

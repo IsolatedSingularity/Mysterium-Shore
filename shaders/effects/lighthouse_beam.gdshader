@@ -9,6 +9,7 @@ uniform float beam_radius = 60000.0;
 uniform float beam_source_radius = 2400.0;
 uniform float volume_density = 12.0;
 uniform float beam_energy = 1.1;
+uniform float static_amount = 0.0;
 varying vec3 local_position;
 varying vec3 local_camera;
 varying float world_per_local;
@@ -76,5 +77,7 @@ void fragment() {
     }
     float phase=0.55+0.45*pow(max(rd.z,0.0),4.0);
     ALBEDO=beam_color*beam_energy;
-    ALPHA=(1.0-exp(-optical_depth))*phase;
+    // Static lives on the lantern. The player can be inside this immense
+    // cone, so screen-space grain here would become an unwanted view overlay.
+    ALPHA=(1.0-exp(-optical_depth))*phase*(1.0-static_amount*0.18);
 }

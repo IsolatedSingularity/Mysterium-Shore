@@ -71,7 +71,13 @@ var _watch_origin: Marker3D
 var _beacon_pivot: Node3D
 var acquisition := 0.0
 var finale_pressure := 0.0
-var persistent_red := false
+var persistent_red := false # Legacy completed flag also reveals the distant towers.
+# Aftermath-only controls: degrees, no rebuild; clamps protect the accepted rig.
+@export_range(55.0,85.0,1.0) var aftermath_slouch_degrees := 78.0
+@export_range(0.0,4.0,0.1) var aftermath_impulse_degrees := 3.0
+@export_range(0.0,5.0,0.1) var aftermath_head_recoil_degrees := 4.0
+@export var aftermath_seed := 711
+var aftermath_motion := preload("res://src/world/lighthouse_aftermath.gd").new()
 var _contact_light: SpotLight3D
 var _aftermath: Node3D
 var _neck_pose := Transform3D.IDENTITY
@@ -311,7 +317,7 @@ func _sync_pose() -> void:
 	var target := canonical_attention_target()
 	var pressure := _ease(clampf(finale_pressure,0,1))
 	# A fresh session is unaware until the existing acquisition envelope rises.
-	# Completed-ritual aftermath deliberately keeps the old attentive red pose.
+	# Completion retains awareness; the visible aftermath supplies its own slouch.
 	var awareness := 1.0 if persistent_red else maxf(acquisition,pressure)
 	var rest_bearing := Vector3(-ISLAND_POSITION.x,0,-ISLAND_POSITION.z).normalized().rotated(Vector3.UP,BOW_AZIMUTH)
 	var rest_basis := Basis.looking_at(rest_bearing,Vector3.UP)
@@ -322,12 +328,17 @@ func _sync_pose() -> void:
 	# Live depth deepens the bow without introducing a fixed finale bearing.
 	var depth := smoothstep(0.0,110.0,-_watcher_position.y)
 	var tip_angle := (deg_to_rad(lerpf(30.0,50.0,acquisition)+15.0*depth)+pressure*deg_to_rad(18.0))*awareness
+	if aftermath_motion.active:
+		tip_angle=deg_to_rad(clampf(aftermath_slouch_degrees,55.0,85.0))
 	_spine_poses.clear()
 	_spine_angles.clear()
 	var neck := Vector3.UP*foundation_height
+	var impulse_angle := 0.0
 	for i in SPINE_SECTIONS:
 		var distribution := float(i)/(SPINE_SECTIONS-1)
-		var angle := tip_angle*distribution
+		if aftermath_motion.active:
+			impulse_angle+=deg_to_rad(clampf(aftermath_impulse_degrees,0,4))*aftermath_motion.joints[i]
+		var angle := tip_angle*distribution+impulse_angle
 		var frame := Basis(axis,angle)*Basis.looking_at(bend_bearing,Vector3.UP)
 		_spine_poses.append(Transform3D(frame,neck))
 		_spine_angles.append(angle)
@@ -355,9 +366,12 @@ func _sync_pose() -> void:
 	var entry_height := 730.0*lantern_radius_scale*AUTHORING_MAGNIFICATION*LANDMARK_RENDER_SCALE-18.0
 	var mouth := Vector3(0,entry_height,196)
 	var destination := rest_render.lerp(close_watch,acquisition).lerp(mouth,pressure)
+	if aftermath_motion.active: destination=rest_render
 	var gaze := (_watcher_position-destination).normalized()
 	head_basis=_swing((-head_basis.z).normalized(),gaze)*head_basis
 	head_basis=rest_basis.slerp(head_basis.orthonormalized(),awareness)
+	if aftermath_motion.active:
+		head_basis=Basis(axis,deg_to_rad(clampf(aftermath_head_recoil_degrees,0,5))*aftermath_motion.head_kick)*head_basis
 	# Keep the full-width seat behind the gallery's underside as the crown nods.
 	# Support of both tapered-seat end circles along crown-up gives the minimum
 	# lift out of the embedded corbel housing; no neck bending or mesh reshaping.
@@ -366,10 +380,12 @@ func _sync_pose() -> void:
 	var seat_radial_projection := crown_up.cross(neck_basis.y).length()
 	var seat_support := maxf(neck_radius*0.95*seat_radial_projection,
 		neck_radius*seat_radial_projection-neck_length*crown_up.dot(neck_basis.y))
-	pivot += crown_up*maxf(0.0,seat_support)
+	# Millimetre-scale render clearance protects the analytic seat plane from
+	# float32 rounding at nominal coordinates around 200,000 units.
+	pivot += crown_up*(maxf(0.0,seat_support)+(0.1 if aftermath_motion.active else 0.0))
 	var optical := pivot+head_basis*optical_local
 	_approach_offset=_watcher_position+(destination-_watcher_position)/LANDMARK_RENDER_SCALE-ISLAND_POSITION-AUTHORING_MAGNIFICATION*optical
-	if awareness==0.0: _approach_offset=Vector3.ZERO
+	if awareness==0.0 or aftermath_motion.active: _approach_offset=Vector3.ZERO
 	_head_pose=Transform3D(head_basis.orthonormalized(),pivot)
 	if _rig==null:return
 	var camera:=get_viewport().get_camera_3d() if is_inside_tree() else null
@@ -396,11 +412,18 @@ func _sync_pose() -> void:
 	# Beam and crown share the awakening. A dormant beam follows the fixed crown
 	# forward axis; exact render-space correction is acquired with the same envelope.
 	var optical_direction:=(-_head_pose.basis.z).slerp(target_ray,awareness).normalized()
+	if aftermath_motion.active:
+		optical_direction=optical_direction.rotated(axis,deg_to_rad(5.0)*aftermath_motion.head_kick)
 	var optical_basis:=Basis.looking_at(optical_direction,Vector3.FORWARD if absf(optical_direction.y)>0.98 else Vector3.UP)
 	_beacon_pivot.basis=_watch_origin.global_basis.orthonormalized().inverse()*optical_basis
 	var red:=maxf(acquisition,1.0 if persistent_red else 0.0)
 	var color:=Color("eee1b6").lerp(Color("ef3420"),red).lerp(Color("e00803"),pressure)
+	if aftermath_motion.active: color=Color("d9eaff")
 	for material in _monolith_materials:
+		material.set_shader_parameter("aftermath_active",aftermath_motion.active)
+		material.set_shader_parameter("signal_tick",float(aftermath_motion.signal_tick))
+		material.set_shader_parameter("static_amount",aftermath_motion.static_amount)
+		material.set_shader_parameter("light_level",aftermath_motion.light_level)
 		material.set_shader_parameter("render_eye",render_eye)
 		material.set_shader_parameter("render_scale",render_scale)
 		material.set_shader_parameter("attention_color",Vector3(color.r,color.g,color.b))
@@ -410,7 +433,8 @@ func _sync_pose() -> void:
 	var mat:=beam.material_override as ShaderMaterial
 	mat.set_shader_parameter("beam_color",Vector3(color.r,color.g,color.b))
 	mat.set_shader_parameter("volume_density",12.0+pressure*8.0)
-	mat.set_shader_parameter("beam_energy",1.1+pressure*0.6)
+	mat.set_shader_parameter("beam_energy",(0.7*aftermath_motion.light_level) if aftermath_motion.active else 1.1+pressure*0.6)
+	mat.set_shader_parameter("static_amount",aftermath_motion.static_amount if aftermath_motion.active else 0.0)
 
 func attention_metrics() -> Dictionary:
 	var optical := _head_pose*Vector3(0,deck_height+0.04*lantern_axial_scale,0)
@@ -476,6 +500,7 @@ func _build_beacon() -> void:
 
 func _process(delta: float) -> void:
 	_timer += delta
+	aftermath_motion.advance(delta)
 	if _aftermath != null: _aftermath.revealed = persistent_red
 	if _beacon_pivot == null: return
 	_sync_pose()
@@ -485,8 +510,9 @@ func _process(delta: float) -> void:
 	var observing:=(_watcher_position-_watch_origin.global_position).normalized()
 	_contact_light.position=_watcher_position-observing*65.0
 	_contact_light.look_at(_watcher_position,Vector3.FORWARD if absf(observing.y)>0.98 else Vector3.UP)
+	if aftermath_motion.active: color=Color("d9eaff")
 	_contact_light.light_color=color
-	_contact_light.light_energy=acquisition*(1.25+pressure*3.5)
+	_contact_light.light_energy=aftermath_motion.light_level*0.8 if aftermath_motion.active else acquisition*(1.25+pressure*3.5)
 
 func _build_reef() -> void:
 	# Coastal geology is not part of the magnified articulated structure.

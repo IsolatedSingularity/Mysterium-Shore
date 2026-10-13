@@ -8,6 +8,10 @@ uniform bool paint_bands = false;
 uniform float red_attention = 0.0;
 uniform vec3 attention_color : source_color = vec3(0.93,0.2,0.1);
 uniform float finale_pressure = 0.0;
+uniform bool aftermath_active = false;
+uniform float signal_tick = 0.0;
+uniform float static_amount = 0.0;
+uniform float light_level = 0.65;
 uniform vec3 render_eye = vec3(0.0);
 uniform float render_scale = 0.015;
 varying vec3 world_position;
@@ -29,6 +33,7 @@ void fragment() {
 	if (paint_bands) {
 		float band = step(0.5, fract(UV.y / tower_height * 4.0 + 0.15));
 		paint = mix(base_color, vec3(0.23,0.075,0.06), band);
+		if (aftermath_active) paint=mix(vec3(0.53,0.57,0.58),vec3(0.035,0.13,0.32),band);
 	}
 	if (emission_strength > 0.1) paint = mix(base_color,attention_color,red_attention);
 	vec3 stone = paint * mix(0.36, 1.0, facet);
@@ -44,4 +49,12 @@ void fragment() {
 		stone=mix(stone,vec3(0.26,0.34,0.35),wash*breakup*0.55);
 	}
 	ALBEDO = stone + paint * emission_strength * (1.0+finale_pressure*0.8) * (0.85 + 0.15 * sin(TIME * 0.22));
+	if (aftermath_active && emission_strength>0.1) {
+		// Discrete, crown-local cells. No screen overlay and no shader TIME clock.
+		vec2 cell=floor(vec2(UV.x,UV.y)/1500.0);
+		float signal=fract(sin(dot(cell,vec2(127.1,311.7))+signal_tick*74.7)*43758.5453);
+		float binary=step(0.48,signal);
+		vec3 pixels=mix(vec3(0.018,0.03,0.05),vec3(0.85,0.94,1.0),binary);
+		ALBEDO=mix(vec3(0.72,0.80,0.86),pixels,static_amount)*light_level;
+	}
 }

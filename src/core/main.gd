@@ -253,7 +253,10 @@ func _on_abyss_fall(body: Node3D) -> void:
 		_player.set_physics_process(true)
 	)
 	_respawn_tween.tween_property(_fade_rect, "color:a", 0.0, 1.45)
-	_respawn_tween.tween_callback(func(): _is_respawning = false)
+	_respawn_tween.tween_callback(func():
+		_is_respawning = false
+		get_node("ShoreRitual").reveal_aftermath(true)
+	)
 
 func _debug_respawn(to_chasm := false) -> void:
 	if _respawn_tween != null and _respawn_tween.is_valid():
@@ -261,6 +264,7 @@ func _debug_respawn(to_chasm := false) -> void:
 	_is_respawning = false
 	_fade_rect.color.a = 0.0
 	get_node("ShoreRitual").reset_effects()
+	get_node("ShoreRitual").reveal_aftermath(false)
 	_player.reset_to_spawn()
 	get_node("ShoreExploration").reset_presentation()
 	_player.set_physics_process(true)

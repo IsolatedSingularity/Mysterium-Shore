@@ -30,13 +30,25 @@ var _warning_until := 0.0
 var _ritual_age := -1.0
 var _hill_hush := -1.0
 var _hill_noticed := false
-var _aftermath_age := 0.0
-var _aftermath_answered := false
+var _aftermath_hum: AudioStreamPlayer3D
+var _aftermath_stress: AudioStreamPlayer3D
+var _aftermath_gain := 0.0
 var _ritual_siren_started := false
 var _flood_flow: AudioStreamPlayer
 
 func _ready() -> void:
 	_build_buses()
+	# Read the lighthouse event after its process_priority=10 update.
+	process_priority=20
+	_aftermath_hum=_spatial("AftermathStructure","res://assets/audio/aftermath/structural_hum.wav",Vector3.ZERO,-80,1,"Hollow",true)
+	_aftermath_stress=_spatial("AftermathStress","res://assets/audio/aftermath/structural_stress.wav",Vector3.ZERO,-80,1,"Hollow",true)
+	for source in [_aftermath_hum,_aftermath_stress]:
+		source.attenuation_model=AudioStreamPlayer3D.ATTENUATION_DISABLED
+		source.max_distance=0
+		source.max_db=0
+		source.panning_strength=0.45
+		source.attenuation_filter_cutoff_hz=12000
+		source.stop()
 	_rain = _global("ForegroundRain", RAIN_PATH, -10.0, "Rain")
 	_underwater = _global("SubmergedBubbles","res://assets/audio/maritime/ritual/underwater.wav",-70.0,"WaterBody")
 	_flood_flow = _global("FloodPressure","res://assets/audio/abyss/water_belches.wav",-80.0,"WaterBody")
@@ -122,11 +134,19 @@ func _process(delta: float) -> void:
 		var witness := get_parent().get_node("ShoreWorld/Props/ForestWitness")
 		if not _hill_noticed and witness.seen_seconds>0.25:
 			_hill_noticed=true; _hill_hush=0.0
-		if lighthouse.persistent_red:
-			_aftermath_age+=delta
-			if _aftermath_age>12.0 and not _aftermath_answered:
-				_aftermath_answered=true
-				_siren.play(4.0); _siren_age=0.0; _siren_count+=1
+		var motion = lighthouse.aftermath_motion
+		if motion.active:
+			if not _aftermath_hum.playing:
+				_aftermath_hum.play(); _aftermath_stress.play()
+			_aftermath_gain=lerpf(_aftermath_gain,motion.strain,1.0-exp(-delta*18.0))
+			_aftermath_hum.global_position=player.global_position+bearing*70.0
+			_aftermath_stress.global_position=_aftermath_hum.global_position
+			_aftermath_hum.volume_db=linear_to_db(0.025+_aftermath_gain*0.9)-7.0
+			_aftermath_hum.pitch_scale=0.82+_aftermath_gain*0.22+motion.head_kick*0.035
+			_aftermath_stress.volume_db=linear_to_db(maxf(0.0001,_aftermath_gain*motion.static_amount))*0.85-14.0
+			_aftermath_stress.pitch_scale=0.8+_aftermath_gain*0.32
+		else:
+			_aftermath_hum.stop(); _aftermath_stress.stop(); _aftermath_gain=0.0
 		_shelter = smoothstep(0.0,35.0,-player.position.y)
 		_underwater.volume_db=lerpf(-70.0,-13.0,smoothstep(0.02,0.55,player.underwater_depth))
 		_water_filter.cutoff_hz=lerpf(14000.0,1800.0 if _ritual_age>=0.0 else 850.0,smoothstep(0.0,1.2,player.underwater_depth))

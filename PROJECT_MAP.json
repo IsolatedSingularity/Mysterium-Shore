@@ -64,7 +64,8 @@
         "shaders/environment/lighthouse_monolith.gdshader",
         "shaders/effects/lighthouse_beam.gdshader",
         "src/world/horizon_lighthouses.gd",
-        "shaders/environment/horizon_lighthouse.gdshader"
+        "shaders/environment/horizon_lighthouse.gdshader",
+        "src/world/lighthouse_aftermath.gd"
       ],
       "checks": [
         "tests/unit/test_horror_direction.gd",
@@ -78,7 +79,10 @@
         "tests/integration/lighthouse_visual_loop.gd",
         "tests/integration/lighthouse_motion_test.gd",
         "tests/integration/smoke_test.gd",
-        "tests/integration/lighthouse_recovery_test.gd"
+        "tests/integration/lighthouse_recovery_test.gd",
+        "tests/integration/aftermath_lighthouse_test.gd",
+        "tests/integration/aftermath_lighthouse_views.gd",
+        "tests/integration/aftermath_lighthouse_motion.gd"
       ]
     },
     "water": {
