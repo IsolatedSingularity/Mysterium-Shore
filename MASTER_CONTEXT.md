@@ -1,3 +1,12 @@
+# Principal lighthouse aftermath candidate, 2026-10-12
+
+Explicit successor authorization is limited to the principal lighthouse after
+completed recovery. `docs/AFTERMATH_LIGHTHOUSE_CANDIDATE.md` records the candidate,
+minimum checks and actual renderer/audio review packet. It is AWAITING USER
+VISUAL/AUDIO REVIEW, not accepted. R3 remains PASS and R4 remains NOT OPEN.
+Canonical remote was verified at 0c1edd9 before this isolated candidate.
+The historical pending-integration statements below predate that verification.
+
 # Current gate: R3 technical PASS; R4 NOT OPEN
 
 The authorized entrance repair closes the exact left-edge sprint return blocker.

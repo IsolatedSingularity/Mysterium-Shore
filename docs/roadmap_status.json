@@ -71,5 +71,18 @@
   },
   "successor_art_direction": "docs/ART_DIRECTION_ADDENDUM_2026_10_12.md",
   "architecture_commit": "357aec307ab7e47ad59b12f5f34d9a3abc7f5773",
-  "implementation_commit": "42448ac45066102a74a7404ac5f83d49f8520a5c"
+  "implementation_commit": "42448ac45066102a74a7404ac5f83d49f8520a5c",
+  "artistic_successor": {
+    "objective": "Principal lighthouse post-climax transformation",
+    "authorized_by": "Explicit user request in aftermath lighthouse chat, 2026-10-12",
+    "baseline": "0c1edd9e0bd76395917418bc0344c327e86a06b2",
+    "runtime_commit": "99d6c7164a2698f17ad4dbea976e943a6e196f2a",
+    "candidate_branch": "codex/aftermath-lighthouse-procedural",
+    "state": "AWAITING USER VISUAL/AUDIO REVIEW",
+    "report": "docs/AFTERMATH_LIGHTHOUSE_CANDIDATE.md",
+    "packet": "docs/reviews/aftermath-lighthouse/provenance.json",
+    "visual_accepted": false,
+    "audio_accepted": false,
+    "R4_open": false
+  }
 }
