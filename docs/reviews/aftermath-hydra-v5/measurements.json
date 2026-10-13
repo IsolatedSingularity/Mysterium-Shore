@@ -1,0 +1,120 @@
+{
+  "source_commit": "331f3e36b72c9f508d0cd83a815f4b0e7de3ad33",
+  "disposition": "REVISE",
+  "frames": 4043,
+  "distinct_frames": 4043,
+  "windows": {
+    "birth": {
+      "frames": 683,
+      "distinct": 683,
+      "source_fps": 27.336247061954676,
+      "max_gap_ms": 777.194
+    },
+    "stationary": {
+      "frames": 270,
+      "distinct": 270,
+      "source_fps": 30.002846366688765,
+      "max_gap_ms": 34.68900000000019
+    },
+    "walking_stopping": {
+      "frames": 900,
+      "distinct": 900,
+      "source_fps": 30.00176473116683,
+      "max_gap_ms": 42.18500000000347
+    },
+    "distant_examples": {
+      "frames": 660,
+      "distinct": 660,
+      "source_fps": 29.999524286754475,
+      "max_gap_ms": 36.26300000000526
+    }
+  },
+  "max_gap_ms": 777.194,
+  "capture_failures": 0,
+  "audio": {
+    "peak_dbfs": -11.121491967677496,
+    "rms_dbfs": -28.69107172940845,
+    "pre_limiter_peak_dbfs": -8.621343054723182,
+    "clipped_samples": 0,
+    "finite": true,
+    "dropped_frames": 0,
+    "rate": 48000,
+    "channels": 2,
+    "normalization": false,
+    "subjective_listening": "Pending user"
+  },
+  "crossing": {
+    "automatic": true,
+    "elapsed": 7.585412,
+    "forward_metres": 0.0,
+    "player": [
+      -5.44002866744995,
+      0.800937533378601,
+      -31.0
+    ],
+    "visible_seconds": 3.81666666666666
+  },
+  "full_crown_bounds": {
+    "road": {
+      "both_complete_bounds": 0,
+      "samples": 7
+    },
+    "coast": {
+      "both_complete_bounds": 0,
+      "samples": 7
+    },
+    "rim": {
+      "both_complete_bounds": 0,
+      "samples": 7
+    },
+    "principal": {
+      "both_complete_bounds": 0,
+      "samples": 7
+    },
+    "distant": {
+      "both_complete_bounds": 0,
+      "samples": 7
+    }
+  },
+  "events": {
+    "hunter fixation / other aversion": {
+      "sample_count": 898,
+      "first_seconds": 20.085026
+    },
+    "STATIC / BLACK": {
+      "sample_count": 0,
+      "first_seconds": null
+    },
+    "pull / brace or arrest": {
+      "sample_count": 79,
+      "first_seconds": 57.217657
+    },
+    "black_release_seconds": 78.449816
+  },
+  "final_vocal_performance": {
+    "cooldown": [
+      1.86677968502045,
+      3.28347611427307
+    ],
+    "gains": [
+      0.471803218126297,
+      0.842852294445038,
+      0.978490889072418,
+      0.0,
+      0.386832922697067,
+      0.519964933395386,
+      7.68529123065771e-18,
+      0.346299231052399
+    ],
+    "phrases": [
+      24,
+      17
+    ]
+  },
+  "living_clamp_hits": [
+    111,
+    0
+  ],
+  "visibility_limit": "Full projected mesh AABBs replace optical-center admission; actual images still require silhouette/depth/occlusion judgment. No camera compensation.",
+  "sync_limit": "Same runtime state and source frame timestamps. Audio device latency/acoustic onset not independently calibrated."
+}

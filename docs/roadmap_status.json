@@ -83,6 +83,8 @@
     "audio_accepted": false,
     "R4_open": false,
     "preserved_v4_branch": "codex/aftermath-hydra-v4-performance",
-    "remaining_blocker": "Crown clipping; rejected bend-plane clearance correction rolled back. User motion/audio review pending."
+    "remaining_blocker": "Crown clipping; rejected bend-plane clearance correction rolled back. User motion/audio review pending.",
+    "runtime_commit": "331f3e36b72c9f508d0cd83a815f4b0e7de3ad33",
+    "packet": "docs/reviews/aftermath-hydra-v5/measurements.json"
   }
 }

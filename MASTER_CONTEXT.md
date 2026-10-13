@@ -5,6 +5,8 @@ mode-specific motor behavior and movement-responsive original vocal phrases.
 See `docs/AFTERMATH_HYDRA_V5.md`. V4 form/presentation is scoped-approved by
 Jeff; V5 motion/audio and remaining crown visibility require user review.
 Disposition REVISE. R0-R3 PASS; R4 NOT OPEN; no canonical integration.
+Installed root release matches source331f3e3; see the V5 report for SHA256,
+review media, retained failures and verified V4 rollback. Root BAT is unchanged.
 All older candidate identities below are historical, not the current successor.
 
 # Hydra v4 preview, 2026-10-13
