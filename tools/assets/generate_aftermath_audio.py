@@ -72,15 +72,16 @@ def generate_voices():
                 'generator_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                 'technique': 'Glottal harmonics, time-varying formants, aspiration, muffling; no linguistic model',
                 'sample_rate': rate, 'outputs': {}}
-    fundamentals = [61, 83, 106, 132, 54, 74, 97, 121]
+    fundamentals = [34, 47, 65, 91, 29, 42, 59, 83]
     for voice, base in enumerate(fundamentals):
+        role = voice % 4
         rng = np.random.default_rng(SEED + 47 * voice)
         knots = np.linspace(0, seconds, 53)
         wander = np.interp(t, knots, rng.uniform(-1, 1, len(knots)))
-        f0 = base * (1 + .065 * wander + .008 * np.sin(t * 36 + voice))
+        f0 = base * (1 + .11 * wander + .022 * np.sin(t * (19+role) + voice))
         phase = np.cumsum(f0) / rate * (2 * np.pi)
-        f1 = 250 + voice % 4 * 53 + wander * 95
-        f2 = 800 + voice % 3 * 165 - wander * 180
+        f1 = 170 + role * 63 + wander * 80
+        f2 = 490 + role * 130 - wander * 140
         signal = np.zeros_like(t)
         for harmonic in range(1, 31):
             frequency = harmonic * f0
@@ -90,17 +91,20 @@ def generate_voices():
         noise = rng.standard_normal(len(t))
         frequencies = np.fft.rfftfreq(len(t), 1/rate)
         aspiration = np.fft.irfft(np.fft.rfft(noise) / (1 + (frequencies/700)**4), n=len(t))
-        signal += aspiration * .28
+        # Subharmonic vocal fry and turbulent throat constriction, not notes.
+        signal *= .70 + .30*np.sin(phase*.5 + .65*np.sin(t*3.1))
+        signal += .42*np.sin(phase*.5) + aspiration * (.18 + role*.15)
+        signal = np.tanh(signal*1.7)
         envelope = np.zeros_like(t)
         cursor = rng.uniform(.05, .9)
         while cursor < seconds-1:
-            duration = rng.uniform(.26, .95)
+            duration = rng.uniform(1.4, 3.8) if role>=2 else rng.uniform(2.8, 5.0)
             q = np.clip((t-cursor)/duration, 0, 1)
             envelope += np.sin(np.pi*q)**2 * rng.uniform(.35, 1.0)
-            cursor += duration * rng.uniform(.55, 1.5) + rng.uniform(.03, .23)
-        signal *= envelope
+            cursor += duration * rng.uniform(.65, 1.45) + rng.uniform(.10, .8)
+        signal *= (.42 + envelope*.45) if role<2 else envelope
         # Fabric-like spectral obstruction is baked into every source.
-        signal = np.fft.irfft(np.fft.rfft(signal)/(1+(frequencies/(850+voice*37))**6), n=len(t))
+        signal = np.fft.irfft(np.fft.rfft(signal)/(1+(frequencies/(620+role*135))**6), n=len(t))
         signal *= np.minimum(t/.12, 1) * np.clip((seconds-t)/.18, 0, 1)
         signal -= signal.mean()
         signal *= 10**(-14/20)/np.max(np.abs(signal))
@@ -112,7 +116,8 @@ def generate_voices():
             w.setnchannels(1); w.setsampwidth(2); w.setframerate(rate)
             w.writeframes(pcm.tobytes())
         manifest['outputs'][name] = {'sha256': hashlib.sha256(path.read_bytes()).hexdigest(),
-            'head': voice//4, 'fundamental_hz': base, 'seconds': seconds,
+            'head': voice//4, 'role': ['buried drone','throat drone','guttural roar','obstructed strained call'][role],
+            'fundamental_hz': base, 'seconds': seconds,
             'peak_dbfs': float(20*np.log10(np.max(np.abs(pcm.astype(float)))/32768)),
             'rms_dbfs': float(20*np.log10(np.sqrt(np.mean((pcm.astype(float)/32768)**2)))),
             'finite': True, 'loop_seam_sample_delta': int(pcm[0])-int(pcm[-1])}

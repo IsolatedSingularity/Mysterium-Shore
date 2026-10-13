@@ -22,7 +22,9 @@ func mesh_hash(node: MeshInstance3D) -> String:
 	hash.update(var_to_bytes(node.mesh.surface_get_arrays(0)))
 	return hash.finish().hex_encode()
 func run() -> void:
-	DirAccess.make_dir_recursive_absolute("res://artifacts/qa/hydra")
+	var out := OS.get_environment("SHORE_HYDRA_OUT")
+	if out.is_empty(): out="res://artifacts/qa/hydra"
+	DirAccess.make_dir_recursive_absolute(out)
 	seed(711)
 	game=load("res://scenes/main.tscn").instantiate(); root.add_child(game)
 	player=game.get_node("Player"); tower=game.get_node("ShoreWorld/LighthouseLandmark"); ritual=game.get_node("ShoreRitual")
@@ -93,6 +95,7 @@ func run() -> void:
 			max_joint=maxf(max_joint,absf(rotation.get_rotation_quaternion().get_angle()))
 		check(absf(tower._head_pose.basis.determinant()-1.0)<0.0001,"primary rigid basis")
 		check(absf(tower.hydra.head_pose.basis.determinant()-1.0)<0.0001,"secondary rigid basis")
+		check(tower.hydra.head_pose.basis.y.angle_to(tower.hydra.poses[-1].basis.y)<=deg_to_rad(12.01),"secondary crown follows curved seat within twelve degrees")
 		check(tower._head.get_node("LanternRoom").mesh.get_aabb().size==initial_dimensions,"primary crown dimensions")
 		max_gap=maxf(max_gap,tower.hydra.metrics().attachment_gap)
 		var expected: Transform3D=tower._spine_poses[4]*Transform3D(Basis.IDENTITY,Vector3(0,7000,12000))
@@ -129,11 +132,23 @@ func run() -> void:
 	for i in 1200: a.advance(1.0/60.0)
 	for i in 600: b.advance(1.0/30.0)
 	check(absf(a.strain-b.strain)<0.0001 and a.event_id==b.event_id,"30/60Hz shared state agreement")
+	for i in 8: check(absf(a.joints[i]-b.joints[i])<0.0001,"30/60Hz primary angular state agreement")
+	for i in 5: check(absf(a.secondary_joints[i]-b.secondary_joints[i])<0.0001,"30/60Hz secondary angular state agreement")
+	var largest_quiet_window := 0.0
+	var quiet_window := 0.0
+	for i in 1200:
+		a.advance(1.0/60.0)
+		var speed := 0.0
+		for velocity in a.joint_velocity: speed=maxf(speed,absf(velocity))
+		quiet_window=quiet_window+1.0/60.0 if speed<0.05 else 0.0
+		largest_quiet_window=maxf(largest_quiet_window,quiet_window)
+	check(largest_quiet_window<1.0,"continuous breath avoids prolonged whole-body stillness")
 	var report={"passed":failures.is_empty(),"failures":failures,"checks":checks,"primary_mesh_buffers_exact":preserved,
 		"trigger_position":str(trigger_position),"max_primary_joint_degrees":rad_to_deg(max_joint),"max_attachment_gap":max_gap,
 		"max_optical_error":max_optical,"max_secondary_beam_degrees":max_beam,"minimum_sampled_cross_body_clearance":min_clearance,
 		"scope":"Bounded safety only; no artistic acceptance or exhaustive collision certification."}
-	var f=FileAccess.open("res://artifacts/qa/hydra/safety.json",FileAccess.WRITE)
+	report["longest_quiet_window_seconds"]=largest_quiet_window
+	var f=FileAccess.open(out+"/safety.json",FileAccess.WRITE)
 	f.store_string(JSON.stringify(report,"  ")); f.close()
 	print("HYDRA_SAFETY_","PASS" if failures.is_empty() else "FAIL"," ",report)
 	await game._quit_cleanly(0 if failures.is_empty() else 2)

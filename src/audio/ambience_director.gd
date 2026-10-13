@@ -178,8 +178,10 @@ func _process(delta: float) -> void:
 				source.global_position=eye+(origins[head_index]-eye).normalized()*70.0
 				var local_strain: float=absf(motion.joints[4+voice%4]) if head_index==0 else absf(motion.secondary_joints[1+voice%4])
 				var optical_gain: float=0.82+0.18*clampf(motion.head_light[head_index],0.0,1.0)
-				var gain: float=(0.28+motion.head_strain[head_index]*0.75+local_strain*0.20+motion.junction_strain*0.22)*optical_gain*emergence
-				source.volume_db=lerpf(source.volume_db,linear_to_db(maxf(0.0001,gain))-1.5,1.0-exp(-delta*9.0))
+				var breath_gain: float=0.5+0.5*motion.breath[head_index]
+				var gain: float=(0.32+motion.head_strain[head_index]*0.45+local_strain*0.15+breath_gain*0.35+motion.opposition*0.28)*optical_gain*emergence
+				var role_db: float=[-1.5,-3.0,-6.0,-10.0][voice%4]
+				source.volume_db=lerpf(source.volume_db,linear_to_db(maxf(0.0001,gain))+role_db,1.0-exp(-delta*9.0))
 				source.pitch_scale=0.88+float(voice%4)*0.025+motion.head_response[head_index]*0.07
 		else:
 			_aftermath_hum.stop(); _aftermath_stress.stop(); _aftermath_gain=0.0

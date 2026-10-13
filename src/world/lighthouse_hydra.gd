@@ -76,7 +76,7 @@ func build(tower: ShoreLighthouse) -> void:
 	beacon.add_child(beam)
 	lantern=preload("res://src/world/lighthouse_lantern.gd").new()
 	lantern.build(head,head.get_node("LanternRoom"),radius,2400.0,24000.0)
-	head.get_node("LanternRoom").material_override=lantern.glazing
+	head.get_node("LanternRoom").material_override=_head_materials[2]
 	visible=false
 
 func update_pose(delta: float) -> void:
@@ -97,8 +97,9 @@ func update_pose(delta: float) -> void:
 		var reveal := smoothstep(float(i)*0.15+0.06,float(i)*0.15+0.38,motion.growth)
 		exposed[i]=LENGTHS[i]*reveal
 		accumulated+=deg_to_rad(5.5)*motion.secondary_joints[i]
-		var angle: float=deg_to_rad([68.0,76.0,71.0,64.0,69.0][i])+accumulated
-		var basis := spine.basis*Basis(Vector3.UP,REAR_SPLAY)*Basis(Vector3.RIGHT,angle)
+		var angle: float=deg_to_rad([70.0,88.0,108.0,125.0,136.0][i])+accumulated
+		var splay: float=[0.25,0.50,0.75,1.0,1.15][i]+deg_to_rad(14.0)*motion.opposition*float(i)/4.0
+		var basis := spine.basis*Basis(Vector3.UP,splay)*Basis(Vector3.RIGHT,angle)
 		var pose := Transform3D(basis,cursor)
 		poses.append(pose); members[i].transform=pose
 		members[i].visible=reveal>0.0001
@@ -115,16 +116,21 @@ func update_pose(delta: float) -> void:
 	var lag := _eye_target.angle_to(gaze)
 	if lag>deg_to_rad(3): _eye_target=gaze.slerp(_eye_target,deg_to_rad(3)/lag)
 	var head_basis: Basis=poses[-1].basis
-	head_basis=t._swing(-head_basis.z,_eye_target)*head_basis
-	head_basis=Basis(spine.basis.x,deg_to_rad(7)*motion.head_response.y)*head_basis
-	head_basis=Basis(Vector3.UP,deg_to_rad(8)*motion.head_departure.y)*head_basis
+	# Turn around the existing curved seat; never swing its up-axis to force aim.
+	var planar := (_eye_target-head_basis.y*_eye_target.dot(head_basis.y)).normalized()
+	var turn := atan2(head_basis.y.dot((-head_basis.z).cross(planar)),(-head_basis.z).dot(planar))
+	head_basis=head_basis*Basis(Vector3.UP,clampf(turn,deg_to_rad(-50),deg_to_rad(50)))
+	var nod: float=asin(clampf(_eye_target.dot(head_basis.y),-1.0,1.0))+deg_to_rad(3)*motion.head_response.y
+	head_basis=head_basis*Basis(Vector3.RIGHT,clampf(nod,deg_to_rad(-12),deg_to_rad(12)))
 	var support := RADII[-1]*head_basis.y.cross(poses[-1].basis.y).length()
 	cursor+=head_basis.y*(support+0.2)
 	head_pose=Transform3D(head_basis.orthonormalized(),cursor)
 	head.transform=head_pose
 	for material in _head_materials: material.set_shader_parameter("reveal_height",lerpf(-6500,40000,crown_reveal))
-	lantern.update_state(motion,1)
-	lantern.set_reveal_height(lerpf(-6500,40000,crown_reveal))
+	lantern.visible=false
+	_head_materials[2].set_shader_parameter("signal_tick",float(motion.signal_tick)+7.0)
+	_head_materials[2].set_shader_parameter("static_amount",clampf(motion.head_strain.y*1.4,0.0,1.0))
+	_head_materials[2].set_shader_parameter("light_level",motion.head_light.y)
 	# Recompute at the actual optical center after the support correction.
 	var optical_ray := (t._watcher_position-optical.global_position).normalized()
 	var ray := optical_ray.slerp(_eye_target,0.35).normalized().rotated(spine.basis.x,deg_to_rad(8)*motion.head_departure.y)

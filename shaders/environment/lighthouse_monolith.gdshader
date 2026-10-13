@@ -51,4 +51,10 @@ void fragment() {
 		stone=mix(stone,vec3(0.26,0.34,0.35),wash*breakup*0.55);
 	}
 	ALBEDO = stone + paint * emission_strength * (1.0+finale_pressure*0.8) * (0.85 + 0.15 * sin(TIME * 0.22));
+	if (aftermath_active && emission_strength>0.1) {
+		vec2 cell=floor(vec2(UV.x,UV.y)/1500.0);
+		float signal=fract(sin(dot(cell,vec2(127.1,311.7))+signal_tick*74.7)*43758.5453);
+		vec3 pixels=mix(vec3(0.018,0.03,0.05),vec3(0.85,0.94,1.0),step(0.48,signal));
+		ALBEDO=mix(vec3(0.72,0.80,0.86),pixels,static_amount)*light_level;
+	}
 }

@@ -8,6 +8,12 @@ var opening := false
 var joints := PackedFloat32Array([0,0,0,0,0,0,0,0])
 var secondary_joints := PackedFloat32Array([0,0,0,0,0])
 var lateral_joints := PackedFloat32Array([0,0,0,0,0,0,0,0])
+var joint_velocity := PackedFloat32Array([0,0,0,0,0,0,0,0])
+var lateral_velocity := PackedFloat32Array([0,0,0,0,0,0,0,0])
+var secondary_velocity := PackedFloat32Array([0,0,0,0,0])
+var breath := Vector2.ZERO
+var opposition := 0.0
+var _accumulator := 0.0
 var strain := 0.0
 var head_kick := 0.0
 var static_amount := 0.0
@@ -32,7 +38,7 @@ func begin(sequence_seed: int, with_opening: bool) -> void:
 	active=true
 	_rng.seed=sequence_seed
 	if with_opening: _start_event(true)
-	else: _next_event=_rng.randf_range(12.0,16.0)
+	else: _next_event=_rng.randf_range(4.0,6.0)
 
 func begin_growth(seconds: float) -> void:
 	if not active or growth_age>=0.0: return
@@ -57,7 +63,7 @@ func _start_event(first: bool) -> void:
 	_pulses.append(Vector4(_event_start,chain,origin,direction))
 	_pulses.append(Vector4(_event_start+1.7,chain,mini(origin+1,4),-direction*0.72))
 	_pulses.append(Vector4(_event_start+3.9,1-chain,3,direction*0.65))
-	_next_event=_event_start+_rng.randf_range(13.5,18.5)
+	_next_event=_event_start+_rng.randf_range(6.5,9.0)
 
 static func response(t: float) -> float:
 	if t<0.0 or t>16.0: return 0.0
@@ -77,35 +83,65 @@ func _joint_response(chain: int, joint: int) -> float:
 	for pulse in _pulses:
 		var distance := _pulse_distance(pulse,chain,joint)
 		var gain := 1.0 if int(pulse.y)==chain else 0.48*growth
-		value+=pulse.w*gain*response(age-pulse.x-distance*0.38)
-	# Shared slow correction envelope has true rests, spatial delay and no noise.
-	var t := fposmod(age-float(joint)*0.24-float(chain)*2.7+48.0,11.5)
-	if t<4.2 and age>1.0: value+=0.10*sin(t*PI/4.2)*sin(t*1.5+chain*1.2)
-	return clampf(value,-1.0,1.0)
+		value+=pulse.w*gain*0.65*response(age-pulse.x-distance*0.38)
+	return clampf(value+0.78*_breathing(chain,joint),-1.25,1.25)
+
+func _breathing(chain: int, joint: int) -> float:
+	# Dancer's circulating arc, arrested extension, then quick staggered release.
+	# Every masonry section stays rigid; only its joint rotates.
+	var phase := fposmod(age-float(joint)*0.24-float(chain)*0.95+30.0,5.2)/5.2
+	var wave := -0.85
+	if phase<0.40: wave=lerpf(-0.85,1.0,smoothstep(0.0,0.40,phase))
+	elif phase<0.46: wave=1.0
+	elif phase<0.72: wave=lerpf(1.0,-0.85,smoothstep(0.46,0.72,phase))
+	return wave*smoothstep(0.0,1.8,age)
+
+static func _spring(position: float, velocity: float, target: float, omega: float, dt: float) -> Vector2:
+	# Fixed 120Hz damped angular inertia, with momentum retained at reversals.
+	velocity+=((target-position)*omega*omega-1.35*omega*velocity)*dt
+	velocity=clampf(velocity,-2.6,2.6)
+	position+=velocity*dt
+	if absf(position)>1.35:
+		position=clampf(position,-1.35,1.35)
+		if position*velocity>0: velocity=0.0
+	return Vector2(position,velocity)
 
 func advance(delta: float) -> void:
 	if not active: return
-	age+=maxf(delta,0.0)
+	_accumulator+=maxf(delta,0.0)
+	while _accumulator>=1.0/120.0-0.0000001:
+		_accumulator-=1.0/120.0
+		_tick(1.0/120.0)
+
+func _tick(delta: float) -> void:
+	age+=delta
 	if growth_age>=0.0:
 		growth_age+=maxf(delta,0.0)
 		growth=clampf(growth_age/growth_seconds,0.0,1.0)
 	while age>=_next_event: _start_event(false)
 	event_age=age-_event_start
+	breath=Vector2(_breathing(0,4),_breathing(1,2))
+	opposition=pow(0.5+0.5*sin(age*TAU/7.4),2.0)*growth
 	strain=0.0
 	for i in 8:
-		joints[i]=_joint_response(0,i) if i>0 else 0.0
+		var settled := _spring(joints[i],joint_velocity[i],_joint_response(0,i) if i>0 else 0.0,5.0+i*0.3,delta)
+		joints[i]=settled.x; joint_velocity[i]=settled.y
 		# Delayed lateral follow-through gives the body wave a second plane.
-		lateral_joints[i]=0.0
+		var lateral := 0.0
 		if i>1:
 			for pulse in _pulses:
 				var gain := 1.0 if int(pulse.y)==0 else 0.48*growth
-				lateral_joints[i]+=pulse.w*gain*0.42*response(age-pulse.x-0.65-_pulse_distance(pulse,0,i)*0.44)
-			lateral_joints[i]=clampf(lateral_joints[i],-0.48,0.48)
+				lateral+=pulse.w*gain*0.32*response(age-pulse.x-0.65-_pulse_distance(pulse,0,i)*0.44)
+			lateral+=0.22*_breathing(0,i+2)+0.36*opposition*float(i-1)/6.0
+		settled=_spring(lateral_joints[i],lateral_velocity[i],clampf(lateral,-0.65,0.75),4.4+i*0.3,delta)
+		lateral_joints[i]=settled.x; lateral_velocity[i]=settled.y
 		strain=maxf(strain,absf(joints[i]))
-	for i in 5: secondary_joints[i]=_joint_response(1,i)
+	for i in 5:
+		var settled := _spring(secondary_joints[i],secondary_velocity[i],_joint_response(1,i),5.3+i*0.35,delta)
+		secondary_joints[i]=settled.x; secondary_velocity[i]=settled.y
 	head_response=Vector2(joints[7]*0.8+joints[6]*0.2,secondary_joints[4]*0.85+secondary_joints[3]*0.15)
 	head_strain=Vector2(absf(head_response.x),absf(head_response.y))
-	junction_strain=clampf(absf(joints[4])+absf(secondary_joints[0])*growth*0.45,0.0,1.0)
+	junction_strain=clampf(absf(joints[4])+absf(secondary_joints[0])*growth*0.45+opposition*0.35,0.0,1.0)
 	head_kick=head_response.x
 	signal_tick=int(floor(age*11.0))
 	for head in 2:
@@ -123,5 +159,6 @@ func telemetry() -> Dictionary:
 		"opening":opening,"joints":Array(joints),"lateral_joints":Array(lateral_joints),"secondary_joints":Array(secondary_joints),
 		"strain":strain,"head_kick":head_kick,"static":static_amount,"light":light_level,
 		"signal_tick":signal_tick,"next_event":_next_event,"growth_age":growth_age,"growth":growth,
+		"breath":[breath.x,breath.y],"opposition":opposition,"joint_velocity":Array(joint_velocity),
 		"head_strain":[head_strain.x,head_strain.y],"head_response":[head_response.x,head_response.y],
 		"head_light":[head_light.x,head_light.y],"junction_strain":junction_strain}

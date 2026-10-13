@@ -1,5 +1,6 @@
 """Package bounded Hydra evidence without changing runtime audio levels/timing."""
 from pathlib import Path
+import argparse
 import hashlib
 import json
 import math
@@ -85,8 +86,7 @@ def main():
         'crossing':timing['crossing'],'recovered_elapsed':timing['recovered_elapsed']}
     (OUT/'measurements.json').write_text(json.dumps(metrics,indent=2)+'\n')
     with zipfile.ZipFile(OUT/'evidence-traces.zip','w',zipfile.ZIP_DEFLATED) as z:
-        for p in [VIEWS/'manifest.json',MOTION/'timing.json',QA/'safety.json',QA/'safety-06-console.log',
-                  QA/'views-03-console.log',QA/'motion-03-console.log']:
+        for p in [VIEWS/'manifest.json',MOTION/'timing.json',QA/'safety.json']:
             z.write(p,p.relative_to(QA))
         for p in VIEWS.glob('*.png'): z.write(p,p.relative_to(QA))
     provenance = OUT/'provenance.json'
@@ -98,4 +98,15 @@ def main():
     print(json.dumps(metrics,indent=2))
 
 
-if __name__=='__main__': main()
+if __name__=='__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--qa', default='artifacts/qa/hydra')
+    parser.add_argument('--out', default='docs/reviews/aftermath-hydra')
+    parser.add_argument('--views', default='views-03')
+    parser.add_argument('--motion', default='motion-03')
+    args = parser.parse_args()
+    QA, OUT = ROOT/args.qa, ROOT/args.out
+    VIEWS, MOTION = QA/args.views, QA/args.motion
+    if OUT.exists():
+        raise SystemExit('Refusing to overwrite an existing review packet')
+    main()

@@ -457,8 +457,9 @@ func _sync_pose() -> void:
 	mat.set_shader_parameter("beam_energy",(0.7*aftermath_motion.light_level) if aftermath_motion.active else 1.1+pressure*0.6)
 	mat.set_shader_parameter("static_amount",aftermath_motion.static_amount if aftermath_motion.active else 0.0)
 	var room := _head.get_node("LanternRoom") as MeshInstance3D
-	room.material_override=_lantern_interior.glazing if aftermath_motion.active else room.get_meta("original_lamp_material")
-	_lantern_interior.update_state(aftermath_motion,0)
+	# User prefers the cylindrical static in the version they played.
+	room.material_override=room.get_meta("original_lamp_material")
+	_lantern_interior.visible=false
 	hydra.update_pose(_pose_delta)
 
 func head_render_origins() -> Array[Vector3]:
