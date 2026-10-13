@@ -1,0 +1,48 @@
+{
+  "failures": [],
+  "jump_spam": false,
+  "lane": -1.65,
+  "max_depth": 6.51430266421716,
+  "max_jumps_per_direction": 32,
+  "passed": true,
+  "policy": "Normal spawn; input actions and yaw steering only; physics continuously enabled; no P/R/position assignments.",
+  "sprint": true,
+  "stages": [
+    {
+      "position": "(-5.440029, 0.800486, -31.0)",
+      "stage": "normal-spawn",
+      "ticks": 0
+    },
+    {
+      "position": "(-4.996352, 0.819549, 139.7907)",
+      "stage": "entry",
+      "ticks": 2498
+    },
+    {
+      "position": "(68.64831, -111.1998, 246.0818)",
+      "stage": "gallery-bottom",
+      "ticks": 8710
+    },
+    {
+      "position": "(42.58405, -121.3046, 236.6477)",
+      "stage": "submerged",
+      "ticks": 9312
+    },
+    {
+      "position": "(68.6157, -111.1863, 245.6137)",
+      "stage": "dry-return",
+      "ticks": 9846
+    },
+    {
+      "position": "(-4.927682, 0.81386, 140.1397)",
+      "stage": "returned-entry",
+      "ticks": 16418
+    },
+    {
+      "position": "(-3.968212, 0.81386, 126.1814)",
+      "stage": "returned-road",
+      "ticks": 16620
+    }
+  ],
+  "ticks": 16620
+}

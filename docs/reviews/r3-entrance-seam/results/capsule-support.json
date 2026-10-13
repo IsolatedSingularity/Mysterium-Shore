@@ -1,0 +1,107 @@
+{
+  "failures": [],
+  "passed": true,
+  "policy": "Staged actual-player capsule support around retained point-ray miss; no changed collision layers, margins, controller or tolerances.",
+  "samples": [
+    {
+      "position": "(-2.101408, 0.8, 140.998)",
+      "supported": true
+    },
+    {
+      "position": "(-2.101408, 0.801094, 140.999)",
+      "supported": true
+    },
+    {
+      "position": "(-2.101408, 0.801094, 141.0)",
+      "supported": true
+    },
+    {
+      "position": "(-2.101408, 0.801094, 141.001)",
+      "supported": true
+    },
+    {
+      "position": "(-2.101408, 0.801094, 141.002)",
+      "supported": true
+    },
+    {
+      "position": "(-2.100407, 0.801094, 140.998)",
+      "supported": true
+    },
+    {
+      "position": "(-2.100407, 0.801094, 140.999)",
+      "supported": true
+    },
+    {
+      "position": "(-2.100407, 0.801094, 141.0)",
+      "supported": true
+    },
+    {
+      "position": "(-2.100407, 0.801094, 141.001)",
+      "supported": true
+    },
+    {
+      "position": "(-2.100407, 0.801094, 141.002)",
+      "supported": true
+    },
+    {
+      "position": "(-2.099407, 0.801094, 140.998)",
+      "supported": true
+    },
+    {
+      "position": "(-2.099407, 0.801094, 140.999)",
+      "supported": true
+    },
+    {
+      "position": "(-2.099407, 0.801094, 141.0)",
+      "supported": true
+    },
+    {
+      "position": "(-2.099407, 0.801094, 141.001)",
+      "supported": true
+    },
+    {
+      "position": "(-2.099407, 0.801094, 141.002)",
+      "supported": true
+    },
+    {
+      "position": "(-2.098408, 0.801094, 140.998)",
+      "supported": true
+    },
+    {
+      "position": "(-2.098408, 0.801094, 140.999)",
+      "supported": true
+    },
+    {
+      "position": "(-2.098408, 0.801094, 141.0)",
+      "supported": true
+    },
+    {
+      "position": "(-2.098408, 0.801094, 141.001)",
+      "supported": true
+    },
+    {
+      "position": "(-2.098408, 0.801094, 141.002)",
+      "supported": true
+    },
+    {
+      "position": "(-2.097407, 0.801094, 140.998)",
+      "supported": true
+    },
+    {
+      "position": "(-2.097407, 0.801094, 140.999)",
+      "supported": true
+    },
+    {
+      "position": "(-2.097407, 0.801094, 141.0)",
+      "supported": true
+    },
+    {
+      "position": "(-2.097407, 0.801094, 141.001)",
+      "supported": true
+    },
+    {
+      "position": "(-2.097407, 0.801094, 141.002)",
+      "supported": true
+    }
+  ]
+}

@@ -2,10 +2,10 @@
 
 This roadmap keeps Mysterium Shore small enough to finish and deep enough to reward repeated exploration. It is a sequencing contract, not a feature wishlist. `roadmap_status.json` records the active phase and is the machine-readable gate between chats.
 
-Current R3 gate: staircase structure approved; technical **REVISE** for the left
-entrance/headland collision seam. See [closure](R3_TECHNICAL_CLOSURE_2026_10_12.md)
+Current R3 gate: staircase structure approved; technical **PASS** after the local
+entrance repair. See [closure](R3_ENTRANCE_SEAM_REPAIR_2026_10_12.md)
 and [approved successor direction](ART_DIRECTION_ADDENDUM_2026_10_12.md).
-Neither this record nor eventual R3 PASS automatically authorizes R4 or those
+Neither this record nor R3 PASS automatically authorizes R4 or those
 successors. R4–R10 and their existing gates remain unchanged.
 
 ## Working rule

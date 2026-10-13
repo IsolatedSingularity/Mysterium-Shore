@@ -1,0 +1,56 @@
+{
+  "mesh_hash_equal": {
+    "DescentRoute/ConcreteCollars": true,
+    "DescentRoute/ContinuousGallery": true,
+    "DescentRoute/GallerySupport": true,
+    "DescentRoute/RailsGratingsAndCables": false,
+    "DescentRoute/RedTidalBasin/DrownedMaintenanceStairs/SubmergedStairSupport": true,
+    "DescentRoute/RedTidalBasin/RedWater": true
+  },
+  "unchanged_first_63_road_boxes": true,
+  "road_shape_counts": [
+    64,
+    121
+  ],
+  "changed_guard_indices": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "guard_counts": [
+    1289,
+    1289
+  ],
+  "rail_vertex_count": [
+    600996,
+    600996
+  ],
+  "rail_changed_entries": 69,
+  "rail_max_delta_m": 0.00014632846787048824,
+  "hidden_throat_counts": [
+    59520,
+    59520
+  ],
+  "hidden_throat_changed_entries": 6,
+  "hidden_throat_original_changed_heights": [
+    0.0
+  ],
+  "hidden_throat_max_delta_m": 0.367499977350235,
+  "safety_hash_equal": {
+    "ConcreteCollars": true,
+    "ExcavatedFacing": false,
+    "ExcavatedThroat": false,
+    "GallerySupport": true,
+    "RedTidalBasin/DrownedMaintenanceStairs/SubmergedStairSupport": true,
+    "RedTidalBasin/RedWater": true,
+    "existing_guards": false,
+    "route": true
+  },
+  "candidate_media_identical_to_earlier_preserved": {
+    "down": true,
+    "left-return": true,
+    "right-return": true,
+    "nearby": true
+  }
+}

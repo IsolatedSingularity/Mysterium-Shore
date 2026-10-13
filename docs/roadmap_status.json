@@ -5,7 +5,8 @@
   "completed_phases": [
     "R0",
     "R1",
-    "R2"
+    "R2",
+    "R3"
   ],
   "verified_runtime": {
     "version": "4.7.1.stable.official.a13da4feb",
@@ -29,41 +30,40 @@
     "Historical generators/shaders and uncertain source media are retained. Re-audit export attribution/contents before distribution; the legacy grafting entry point is now fail-closed.",
     "Before R9 expansion, review the current z-based approach signal plus local shaft-depth boost; it is not general distance-to-chasm progression.",
     "User direction 2026-10-12: transfer remaining gallery/structural/architectural coherence of supports, landings, rails and cables into R3 stair architecture/traversal. Not an R2 artistic blocker.",
-    "Optional R2 polish retained: early fracture/secondary-event legibility, blackened/leaning proxy identity, ritual sound refinement and relic refinement. Main structure/destruction/climax accepted good enough; subjective audition was not performed by the agent and is not retroactively claimed."
+    "Optional R2 polish retained: early fracture/secondary-event legibility, blackened/leaning proxy identity, ritual sound refinement and relic refinement. Main structure/destruction/climax accepted good enough; subjective audition was not performed by the agent and is not retroactively claimed.",
+    "R3 numerical point-ray seam: one of 5,185 supplemental road rays misses between convex pieces; four 1 mm neighbors hit and all 25 actual-player capsule support checks pass. Retained negative diagnostic; overlap repair rejected because it restored the lane snag. See entrance-seam closure."
   ],
   "current_phase": "R3",
-  "state": "REVISE",
+  "state": "PASS",
   "phase_baseline": "1133bcbca6ab3b2333178669849ccc15a8dd66b0",
   "next_phase": "R4",
   "next_phase_authorized": false,
   "next_phase_state": "NOT OPEN",
   "next_phase_allowed_when": "R3 technical PASS and separate explicit authorization. No automatic R4 or artistic successor execution.",
-  "blocking_issues": [
-    "Ordinary-input sprint return at lane -1.65 snags against FracturedHeadlandVolumeCollision near the road/gallery entrance. Center and right lane return pass. Retain the failing lane criterion and review a narrow entrance/headland repair before R3 PASS."
-  ],
-  "review_report": "docs/R3_TECHNICAL_CLOSURE_2026_10_12.md",
-  "disposition": "REVISE current phase: staircase structure/geometry/rails accepted by Jeff; left entrance collision seam remains a technical blocker.",
+  "blocking_issues": [],
+  "review_report": "docs/R3_ENTRANCE_SEAM_REPAIR_2026_10_12.md",
+  "disposition": "PASS to next phase gate: exact left sprint return repaired; accepted staircase art preserved. Browser independent review and canonical integration pending. R4 NOT OPEN.",
   "accepted_R2_record": {
     "decision": "docs/visual_baselines/r2-integrated-approved-20261012/decision.json",
     "report": "docs/R2_TECHNICAL_CLOSURE_2026_10_12.md",
     "historical_status_commit": "3a50c9b538656b74ef059ffa033d33617406e27d"
   },
   "fresh_checks": [
-    "Godot 4.7.1 import/parser and static 8/8 PASS; Python QA 77 run, 2 skipped.",
-    "1,920 floor rays and 484 bearing contacts PASS; geometry preservation hashes match.",
-    "Continuous center, right-edge sprint and bounded center jump descent/submerged return/road return PASS. Left-edge sprint return FAIL at the entrance/headland seam; retained blocker.",
-    "18 staged physical P/R cases PASS; repeated requests, ignored echo, ritual/recovery and session semantics. Normal launcher focused mouse look PASS.",
-    "Full ritual journey completion and 10-second cancellation PASS; stationary-input feedback PASS.",
-    "Fresh real-clock entry/landing/basin p95 7.292/5.537/8.145 ms; 60-fps gate PASS, 144-fps stretch debt remains.",
-    "Normal-camera views and 10-second silent walking/P clip inspected; no new artistic acceptance or subjective listening claimed."
+    "Original -1.65 sprint failure reproduced, then exact unchanged-tolerance continuous left/center/right/jump descent and submerged/road return PASS.",
+    "1,920 gallery rays and 484 bearings PASS; route/deck/support/water hashes exact. Four entrance guard boxes changed; 69 bearing-derived rail entries differ by at most 0.146 mm.",
+    "Ten fresh injected physical P/R ordinary/underwater/recovery/aftermath cases PASS. Previous ritual-window, full-ritual and launcher evidence reused without claiming fresh execution.",
+    "Parser/import and static 8/8 PASS; Python 78 tests, 2 skipped.",
+    "Real-clock entry/landing/basin p95 6.859/5.596/5.560 ms; 60-fps gate PASS.",
+    "Same-camera normal views and four-second staged walking comparison inspected. Only localized lip pixels change; no material artistic change.",
+    "Supplemental point support: 5,184/5,185 rays hit. One isolated hull point-ray seam retained as nonblocking; all 25 actual-player support samples at/around it PASS."
   ],
   "human_review": {
     "approved": true,
-    "status": "SCOPED STAIRCASE STRUCTURE ACCEPTED; TECHNICAL GATE REVISE",
+    "status": "SCOPED STAIRCASE STRUCTURE ACCEPTED; ENTRANCE TECHNICAL GATE PASS; NO NEW ART ACCEPTANCE",
     "decision": "docs/visual_baselines/r3-gallery-approved-20261012/decision.json",
     "packet": "docs/reviews/r3-gallery/provenance.json"
   },
-  "reviewed_branch_head": "7d2c2bd258aebf2eed989ff7697dfb10876b418d",
+  "reviewed_branch_head": "42448ac45066102a74a7404ac5f83d49f8520a5c",
   "accepted_R3_structure": {
     "decision": "docs/visual_baselines/r3-gallery-approved-20261012/decision.json",
     "candidate_head": "3a50c9b538656b74ef059ffa033d33617406e27d",
@@ -71,5 +71,5 @@
   },
   "successor_art_direction": "docs/ART_DIRECTION_ADDENDUM_2026_10_12.md",
   "architecture_commit": "357aec307ab7e47ad59b12f5f34d9a3abc7f5773",
-  "implementation_commit": "7d2c2bd258aebf2eed989ff7697dfb10876b418d"
+  "implementation_commit": "42448ac45066102a74a7404ac5f83d49f8520a5c"
 }

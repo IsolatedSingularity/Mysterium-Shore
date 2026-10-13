@@ -1,0 +1,27 @@
+{
+  "local_snag_target_reached": false,
+  "motion_end": "(-3.045427, 0.552527, 142.446)",
+  "policy": "Fixed normal-eye-height views, identical cameras/state; physics disabled only for comparison stills. Separate staged local walking motion uses active physics/input, not full-route proof.",
+  "views": [
+    {
+      "camera": "[X: (-0.857493, 0.0, 0.514496), Y: (0.163928, 0.947883, 0.273213), Z: (-0.487682, 0.318619, -0.812803), O: (-5.0, 1.46, 140.0)]",
+      "fov": 69.0,
+      "view": "down"
+    },
+    {
+      "camera": "[X: (0.977685, 0.0, -0.210075), Y: (-0.00425, 0.999795, -0.019778), Z: (0.210032, 0.020229, 0.977485), O: (-3.04443, 1.192035, 142.4472)]",
+      "fov": 69.0,
+      "view": "left-return"
+    },
+    {
+      "camera": "[X: (0.972806, 0.0, 0.231621), Y: (0.003219, 0.999903, -0.013518), Z: (-0.231598, 0.013896, 0.972712), O: (-6.0, 1.46, 142.2)]",
+      "fov": 69.0,
+      "view": "right-return"
+    },
+    {
+      "camera": "[X: (-0.904561, 0.0, 0.426345), Y: (0.212141, 0.867418, 0.450092), Z: (-0.369819, 0.497581, -0.784632), O: (54.10643, -16.335, 181.6824)]",
+      "fov": 69.0,
+      "view": "nearby"
+    }
+  ]
+}

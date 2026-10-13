@@ -1,0 +1,9 @@
+{
+  "failures": [
+    "unsupported (-2.099407, 141.0)"
+  ],
+  "minimum_floor_y": -0.386767506599426,
+  "passed": false,
+  "rays": 5185,
+  "scope": "Full road width +/-4.2m, z136..142 at 0.1m spacing; no collider layer changes."
+}

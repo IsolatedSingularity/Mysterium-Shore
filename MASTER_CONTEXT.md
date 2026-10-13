@@ -1,12 +1,12 @@
-# Current gate: R3 structure accepted, technical REVISE
+# Current gate: R3 technical PASS; R4 NOT OPEN
 
-Jeff approved the first staircase structure, geometry and rails. The immutable
-`docs/visual_baselines/r3-gallery-approved-20261012/decision.json` adopts the
-existing packet. `docs/R3_TECHNICAL_CLOSURE_2026_10_12.md` records physical P
-through the existing reset coordinator and the remaining left entrance collision
-snag. Accepted visible geometry is unchanged. R4 and artistic successors remain
-NOT OPEN. `docs/ART_DIRECTION_ADDENDUM_2026_10_12.md` records the requested future
-water/UI, dense industrial chasm/audio, relic and principal aftermath direction.
+The authorized entrance repair closes the exact left-edge sprint return blocker.
+`docs/R3_ENTRANCE_SEAM_REPAIR_2026_10_12.md` records unchanged-tolerance routes,
+preservation checks, matched renderer comparisons, performance and one explicitly
+nonblocking numerical point-ray seam with actual-player support verification.
+The approved staircase packet remains immutable. Browser independent review and
+canonical integration are pending; no R4 or artistic successor is authorized.
+`docs/ART_DIRECTION_ADDENDUM_2026_10_12.md` retains future direction.
 The earlier gate entries below are historical.
 
 # R2 closure gate
