@@ -97,8 +97,8 @@ func update_pose(delta: float) -> void:
 		var reveal := smoothstep(float(i)*0.15+0.06,float(i)*0.15+0.38,motion.growth)
 		exposed[i]=LENGTHS[i]*reveal
 		accumulated+=deg_to_rad(5.5)*motion.secondary_joints[i]
-		var angle: float=deg_to_rad([70.0,88.0,108.0,125.0,136.0][i])+accumulated
-		var splay: float=[0.25,0.50,0.75,1.0,1.15][i]+deg_to_rad(14.0)*motion.opposition*float(i)/4.0
+		var angle: float=deg_to_rad([55.0,75.0,95.0,115.0,135.0][i])+accumulated
+		var splay: float=[1.35,1.85,2.35,2.85,3.35][i]+deg_to_rad(14.0)*motion.opposition*float(i)/4.0+motion.minds.body_yaw.y*float(i)/4.0
 		var basis := spine.basis*Basis(Vector3.UP,splay)*Basis(Vector3.RIGHT,angle)
 		var pose := Transform3D(basis,cursor)
 		poses.append(pose); members[i].transform=pose
@@ -110,35 +110,20 @@ func update_pose(delta: float) -> void:
 	_crown_socket.transform=Transform3D(poses[-1].basis,cursor)
 	_crown_socket.visible=exposed[-1]>0.01
 	head.visible=crown_reveal>0.001
-	var gaze := (t._watcher_position-(t.rig_to_render*cursor)).normalized()
-	if not _has_target: _eye_target=gaze; _has_target=true
-	_eye_target=_eye_target.slerp(gaze,1.0-exp(-maxf(delta,0.0)/1.65)).normalized()
-	var lag := _eye_target.angle_to(gaze)
-	if lag>deg_to_rad(3): _eye_target=gaze.slerp(_eye_target,deg_to_rad(3)/lag)
-	var head_basis: Basis=poses[-1].basis
-	# Turn around the existing curved seat; never swing its up-axis to force aim.
-	var planar := (_eye_target-head_basis.y*_eye_target.dot(head_basis.y)).normalized()
-	var turn := atan2(head_basis.y.dot((-head_basis.z).cross(planar)),(-head_basis.z).dot(planar))
-	head_basis=head_basis*Basis(Vector3.UP,clampf(turn,deg_to_rad(-50),deg_to_rad(50)))
-	var nod: float=asin(clampf(_eye_target.dot(head_basis.y),-1.0,1.0))+deg_to_rad(3)*motion.head_response.y
-	head_basis=head_basis*Basis(Vector3.RIGHT,clampf(nod,deg_to_rad(-12),deg_to_rad(12)))
+	var remembered: Vector3=(motion.minds.attention[1]-t.landmark_position)/t.apparent_scale
+	var head_basis: Basis=t.AftermathAttention.solve(motion,1,poses[-1].basis,cursor,remembered)
 	var support := RADII[-1]*head_basis.y.cross(poses[-1].basis.y).length()
 	cursor+=head_basis.y*(support+0.2)
 	head_pose=Transform3D(head_basis.orthonormalized(),cursor)
 	head.transform=head_pose
 	for material in _head_materials: material.set_shader_parameter("reveal_height",lerpf(-6500,40000,crown_reveal))
 	lantern.visible=false
-	_head_materials[2].set_shader_parameter("signal_tick",float(motion.signal_tick)+7.0)
-	_head_materials[2].set_shader_parameter("static_amount",clampf(motion.head_strain.y*1.4,0.0,1.0))
-	_head_materials[2].set_shader_parameter("light_level",motion.head_light.y)
-	# Recompute at the actual optical center after the support correction.
-	var optical_ray := (t._watcher_position-optical.global_position).normalized()
-	var ray := optical_ray.slerp(_eye_target,0.35).normalized().rotated(spine.basis.x,deg_to_rad(8)*motion.head_departure.y)
-	var optical_basis := Basis.looking_at(ray,Vector3.FORWARD if absf(ray.y)>0.98 else Vector3.UP)
-	beacon.basis=optical.global_basis.orthonormalized().inverse()*optical_basis
+	t.AftermathAttention.apply_lantern(_head_materials[2],motion,1)
+	# Beam is the visible rigid crown's forward axis, with no perfect hidden aim.
+	beacon.basis=Basis.IDENTITY
 	beacon.visible=crown_reveal>0.50
 	var beam_material: ShaderMaterial=beacon.get_node("LighthouseBeam").material_override
-	beam_material.set_shader_parameter("beam_color",Vector3(0.68,0.83,1.0).lerp(Vector3(1,0.04,0.01),motion.head_red.y))
+	beam_material.set_shader_parameter("beam_color",Vector3(t.AftermathAttention.color(motion,1).r,t.AftermathAttention.color(motion,1).g,t.AftermathAttention.color(motion,1).b))
 	beam_material.set_shader_parameter("beam_energy",motion.head_light.y*0.32*smoothstep(0.50,0.80,crown_reveal))
 	beam_material.set_shader_parameter("volume_density",12.0)
 	beam_material.set_shader_parameter("static_amount",0.0)

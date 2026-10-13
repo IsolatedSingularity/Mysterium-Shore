@@ -11,6 +11,7 @@ const CROWN_ROOT := 0.87
 const CROWN_T := 0.917 # Actual midpoint of the lantern room, not the roof.
 const LANDMARK_RENDER_SCALE := 0.003
 const MONOLITH_SHADER_PATH := "res://shaders/environment/lighthouse_monolith.gdshader"
+const AftermathAttention = preload("res://src/world/lighthouse_attention.gd")
 const BEAM_SHADER_PATH := "res://shaders/effects/lighthouse_beam.gdshader"
 
 # Independent dimensions and a lateral move from the recovered placement.
@@ -387,8 +388,8 @@ func _sync_pose() -> void:
 	head_basis=_swing((-head_basis.z).normalized(),gaze)*head_basis
 	head_basis=rest_basis.slerp(head_basis.orthonormalized(),awareness)
 	if aftermath_motion.active:
-		head_basis=Basis(axis,deg_to_rad(clampf(aftermath_head_recoil_degrees,0,8))*aftermath_motion.head_kick)*head_basis
-		head_basis=Basis(Vector3.UP,deg_to_rad(6)*aftermath_motion.head_departure.x)*head_basis
+		var remembered: Vector3=(aftermath_motion.minds.attention[0]-ISLAND_POSITION)/AUTHORING_MAGNIFICATION
+		head_basis=AftermathAttention.solve(aftermath_motion,0,neck_basis,pivot,remembered)
 	# Keep the full-width seat behind the gallery's underside as the crown nods.
 	# Support of both tapered-seat end circles along crown-up gives the minimum
 	# lift out of the embedded corbel housing; no neck bending or mesh reshaping.
@@ -430,16 +431,12 @@ func _sync_pose() -> void:
 	# forward axis; exact render-space correction is acquired with the same envelope.
 	var optical_direction:=(-_head_pose.basis.z).slerp(target_ray,awareness).normalized()
 	if aftermath_motion.active:
-		if not _aftermath_eye_valid: _aftermath_eye_ray=target_ray; _aftermath_eye_valid=true
-		_aftermath_eye_ray=_aftermath_eye_ray.slerp(target_ray,1.0-exp(-_pose_delta/0.85)).normalized()
-		var lag := _aftermath_eye_ray.angle_to(target_ray)
-		if lag>deg_to_rad(3.0): _aftermath_eye_ray=target_ray.slerp(_aftermath_eye_ray,deg_to_rad(3.0)/lag)
-		optical_direction=_aftermath_eye_ray.rotated(axis,deg_to_rad(8.0)*aftermath_motion.head_departure.x)
+		optical_direction=-head_basis.z
 	var optical_basis:=Basis.looking_at(optical_direction,Vector3.FORWARD if absf(optical_direction.y)>0.98 else Vector3.UP)
 	_beacon_pivot.basis=_watch_origin.global_basis.orthonormalized().inverse()*optical_basis
 	var red:=maxf(acquisition,1.0 if persistent_red else 0.0)
 	var color:=Color("eee1b6").lerp(Color("ef3420"),red).lerp(Color("e00803"),pressure)
-	if aftermath_motion.active: color=Color("d9eaff")
+	if aftermath_motion.active: color=AftermathAttention.color(aftermath_motion,0)
 	for material in _monolith_materials:
 		material.set_shader_parameter("aftermath_active",aftermath_motion.active)
 		material.set_shader_parameter("signal_tick",float(aftermath_motion.signal_tick))
@@ -459,6 +456,7 @@ func _sync_pose() -> void:
 	var room := _head.get_node("LanternRoom") as MeshInstance3D
 	# User prefers the cylindrical static in the version they played.
 	room.material_override=room.get_meta("original_lamp_material")
+	if aftermath_motion.active: AftermathAttention.apply_lantern(room.material_override,aftermath_motion,0)
 	_lantern_interior.visible=false
 	hydra.update_pose(_pose_delta)
 
@@ -530,6 +528,8 @@ func _build_beacon() -> void:
 func _process(delta: float) -> void:
 	_timer += delta
 	_pose_delta=delta
+	var camera := get_viewport().get_camera_3d()
+	if camera!=null: aftermath_motion.minds.observe(delta,_watcher_position,-camera.global_basis.z)
 	aftermath_motion.advance(delta)
 	if _aftermath != null: _aftermath.revealed = persistent_red
 	if _beacon_pivot == null: return
@@ -540,7 +540,10 @@ func _process(delta: float) -> void:
 	var observing:=(_watcher_position-_watch_origin.global_position).normalized()
 	_contact_light.position=_watcher_position-observing*65.0
 	_contact_light.look_at(_watcher_position,Vector3.FORWARD if absf(observing.y)>0.98 else Vector3.UP)
-	if aftermath_motion.active: color=Color("d9eaff")
+	if aftermath_motion.active:
+		color=AftermathAttention.color(aftermath_motion,0)
+		_contact_light.position=_watch_origin.global_position
+		_contact_light.basis=_beacon_pivot.global_basis.orthonormalized()
 	_contact_light.light_color=color
 	_contact_light.light_energy=aftermath_motion.light_level*0.8 if aftermath_motion.active else acquisition*(1.25+pressure*3.5)
 

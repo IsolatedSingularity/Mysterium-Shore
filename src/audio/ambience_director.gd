@@ -181,6 +181,10 @@ func _process(delta: float) -> void:
 				var breath_gain: float=0.5+0.5*motion.breath[head_index]
 				var gain: float=(0.32+motion.head_strain[head_index]*0.45+local_strain*0.15+breath_gain*0.35+motion.opposition*0.28)*optical_gain*emergence
 				var role_db: float=[-1.5,-3.0,-6.0,-10.0][voice%4]
+				# Blackout buries upper voices; red load swells the throat, never words.
+				if motion.minds.optics[head_index]==2 and voice%4>=2: gain*=0.012
+				if motion.minds.optics[head_index]==1: gain*=1.12 if voice%4<2 else 0.8
+				gain*=0.9 if head_index==0 else 0.82+0.15*breath_gain
 				source.volume_db=lerpf(source.volume_db,linear_to_db(maxf(0.0001,gain))+role_db,1.0-exp(-delta*9.0))
 				source.pitch_scale=0.88+float(voice%4)*0.025+motion.head_response[head_index]*0.07
 		else:

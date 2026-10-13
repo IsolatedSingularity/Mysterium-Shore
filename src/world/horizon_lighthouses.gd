@@ -18,6 +18,10 @@ const EMERGENCE := [Vector2(0.3,6.8),Vector2(2.1,9.2),
 	Vector2(7.2,14.4),Vector2(9.1,16.0),Vector2(3.7,11.3)]
 var _anchors: Array[Vector3]=[]
 var _towers: Array[MeshInstance3D]=[]
+var _angles: Array[Vector2]=[]
+var _velocities: Array[Vector2]=[]
+var _motion_clock := 0.0
+var _remainder := 0.0
 var revealed := false
 var age := 0.0
 var _materials: Array[ShaderMaterial] = []
@@ -47,11 +51,27 @@ func _ready() -> void:
 		tower.position=at*COMPRESSION
 		tower.scale=Vector3.ONE*COMPRESSION
 		if AUTHORED_IDS[i]==7: tower.rotation.z=deg_to_rad(3.2)
+		_angles.append(Vector2.ZERO); _velocities.append(Vector2.ZERO)
 		_towers.append(tower)
 		tower.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 func _process(delta: float) -> void:
 	if not revealed: return
 	visible=true; age+=delta
+	_remainder+=maxf(delta,0)
+	while _remainder>=1.0/120.0:
+		_remainder-=1.0/120.0; _motion_clock+=1.0/120.0
+		for i in _towers.size():
+			var t := maxf(0,_motion_clock-EMERGENCE[i].y)
+			var cycle := 13.0+i*1.7
+			var phase := fposmod(t+i*2.3,cycle)/cycle
+			# Distinct dwell, slow lean, held end pose, then a weighted correction.
+			var pose := smoothstep(0.08,0.42,phase)-smoothstep(0.66,0.83,phase)
+			var target := Vector2((pose-0.4)*(1.4+float(i%3)*0.6),(0.5-pose)*(1.0+float(i%4)*0.5))
+			target*=deg_to_rad(1)*smoothstep(0,3,t)*(1.0 if i%2==0 else -1.0)
+			for axis in 2:
+				var v := preload("res://src/world/lighthouse_personas.gd").spring(_angles[i][axis],_velocities[i][axis],target[axis],1.0+i*0.11,1.0/120.0)
+				_angles[i][axis]=v.x; _velocities[i][axis]=v.y
+			_towers[i].rotation=Vector3(_angles[i].x,0,_angles[i].y+(deg_to_rad(3.2) if AUTHORED_IDS[i]==7 else 0.0))
 	var camera := get_viewport().get_camera_3d()
 	for i in _towers.size():
 		_towers[i].position=camera.global_position+(_anchors[i]-camera.global_position)*COMPRESSION

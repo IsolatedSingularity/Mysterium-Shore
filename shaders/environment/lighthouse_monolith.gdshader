@@ -9,6 +9,7 @@ uniform float red_attention = 0.0;
 uniform vec3 attention_color : source_color = vec3(0.93,0.2,0.1);
 uniform float finale_pressure = 0.0;
 uniform bool aftermath_active = false;
+uniform int lantern_state = 0; // STATIC, RED, BLACK, WHITE; lantern contents only.
 uniform float signal_tick = 0.0;
 uniform float static_amount = 0.0;
 uniform float light_level = 0.65;
@@ -56,5 +57,8 @@ void fragment() {
 		float signal=fract(sin(dot(cell,vec2(127.1,311.7))+signal_tick*74.7)*43758.5453);
 		vec3 pixels=mix(vec3(0.018,0.03,0.05),vec3(0.85,0.94,1.0),step(0.48,signal));
 		ALBEDO=mix(vec3(0.72,0.80,0.86),pixels,static_amount)*light_level;
+		if (lantern_state==1) ALBEDO=vec3(1.0,0.012,0.003)*light_level;
+		if (lantern_state==2) ALBEDO=vec3(0.0);
+		if (lantern_state==3) ALBEDO=vec3(0.84,0.93,1.0)*light_level;
 	}
 }
