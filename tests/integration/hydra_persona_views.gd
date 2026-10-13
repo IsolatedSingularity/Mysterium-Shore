@@ -29,6 +29,9 @@ func run() -> void:
 		root.get_texture().get_image().save_png(out+"/"+view[0]+"-pre.png")
 		tower.persistent_red=true; tower.aftermath_motion.begin(711,true); tower.aftermath_motion.begin_growth(26)
 		tower._aftermath.age=0
+		if tower._aftermath.get("_motion_clock")!=null:
+			tower._aftermath._motion_clock=0; tower._aftermath._remainder=0
+			for i in 8: tower._aftermath._angles[i]=Vector2.ZERO; tower._aftermath._velocities[i]=Vector2.ZERO
 		for tick in 620:
 			tower.update_abyss_watch(0,eye.global_position); tower._process(0.1); tower._aftermath._process(0.1)
 			if tick not in [279,329,389,419,449,509,589]: continue
@@ -36,7 +39,7 @@ func run() -> void:
 			var label: String=view[0]+"-%03d"%(tick+1)
 			root.get_texture().get_image().save_png(out+"/"+label+".png")
 			records.append({"file":label+".png","camera":[vec(eye.global_basis.x),vec(eye.global_basis.y),vec(eye.global_basis.z),vec(eye.global_position)],
-				"fov":eye.fov,"motion":tower.aftermath_motion.telemetry(),"attention":tower.attention_metrics(),"hydra":tower.hydra.metrics(),"secondary_seat":[vec(tower.hydra.poses[-1].basis.x),vec(tower.hydra.poses[-1].basis.y),vec(tower.hydra.poses[-1].basis.z)],"origins":[vec(tower._watch_origin.global_position),vec(tower.hydra.optical.global_position)]})
+				"fov":eye.fov,"motion":tower.aftermath_motion.telemetry(),"attention":tower.attention_metrics(),"horizon_age":tower._aftermath.age,"horizon_clock":tower._aftermath.get("_motion_clock"),"hydra":tower.hydra.metrics(),"secondary_seat":[vec(tower.hydra.poses[-1].basis.x),vec(tower.hydra.poses[-1].basis.y),vec(tower.hydra.poses[-1].basis.z)],"origins":[vec(tower._watch_origin.global_position),vec(tower.hydra.optical.global_position)]})
 	var f=FileAccess.open(out+"/manifest.json",FileAccess.WRITE)
 	f.store_string(JSON.stringify({"frames":records,"engine":Engine.get_version_info(),"renderer":RenderingServer.get_current_rendering_method(),
 		"seed":711,"clock":"World and shader TIME frozen; runtime pose/state/horizon ticked at 0.1s. Identical numeric cameras across versions. Distant view adds a declared fixed horizon camera, not compensation."},"  ")); f.close()

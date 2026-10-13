@@ -98,7 +98,7 @@ func run() -> void:
 		check(tower.hydra.head_pose.basis.y.angle_to(tower.hydra.poses[-1].basis.y)<=deg_to_rad(12.01),"secondary crown follows curved seat within twelve degrees")
 		check(tower._head.get_node("LanternRoom").mesh.get_aabb().size==initial_dimensions,"primary crown dimensions")
 		max_gap=maxf(max_gap,tower.hydra.metrics().attachment_gap)
-		var expected: Transform3D=tower._spine_poses[4]*Transform3D(Basis.IDENTITY,Vector3(0,7000,12000))
+		var expected: Transform3D=tower._spine_poses[tower.hydra.ATTACH_SECTION]*Transform3D(Basis.IDENTITY,Vector3(0,7000,12000))
 		check(tower.hydra.attachment.is_equal_approx(expected),"stable authored rear attachment")
 		max_optical=maxf(max_optical,(tower.rig_to_render*(tower.hydra.head_pose*Vector3(0,14400,0))).distance_to(tower.hydra.optical.global_position))
 		var ray: Vector3=-tower.hydra.head_pose.basis.z
@@ -122,6 +122,8 @@ func run() -> void:
 	check(min_clearance>0,"sampled non-junction cross-body clearance")
 	check(tower.aftermath_motion.growth==1.0,"growth completes")
 	check(tower.hydra.exposed==PackedFloat32Array(tower.hydra.LENGTHS),"complete rigid member lengths")
+	check(tower.hydra.ATTACH_SECTION==2 and tower.aftermath_motion.JUNCTION_SECTION==2,"lower branch and physical load share section two")
+	check(tower.hydra.LENGTHS.reduce(func(total,value): return total+value,0.0)==202000.0,"authorized longer secondary chain")
 	var ambience=game.get_node("Ambience")
 	ambience._process(0.1)
 	check(ambience._hydra_voices.size()==8,"eight authored voices")

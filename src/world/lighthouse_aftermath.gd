@@ -1,5 +1,6 @@
 extends RefCounted
 ## Shared analytic contractions; delayed responses cross the junction both ways.
+const JUNCTION_SECTION := 2
 var minds := preload("res://src/world/lighthouse_personas.gd").new()
 var active := false
 var age := 0.0
@@ -45,7 +46,7 @@ func begin_growth(seconds: float) -> void:
 	if not active or growth_age>=0.0: return
 	growth_age=0.0
 	growth_seconds=clampf(seconds,22.0,34.0)
-	_pulses.append(Vector4(age+0.2,0,4,0.95))
+	_pulses.append(Vector4(age+0.2,0,JUNCTION_SECTION,0.95))
 	_pulses.append(Vector4(age+4.5,1,1,-1.0))
 	_pulses.append(Vector4(age+11.0,1,3,1.05))
 	_pulses.append(Vector4(age+19.0,1,4,-0.9))
@@ -77,7 +78,7 @@ static func response(t: float) -> float:
 
 func _pulse_distance(pulse: Vector4, chain: int, joint: int) -> float:
 	if int(pulse.y)==chain: return absf(joint-pulse.z)
-	return absf(pulse.z-4.0)+float(joint)+2.0 if chain==1 else pulse.z+absf(joint-4.0)+2.0
+	return absf(pulse.z-float(JUNCTION_SECTION))+float(joint)+2.0 if chain==1 else pulse.z+absf(joint-float(JUNCTION_SECTION))+2.0
 
 func _joint_response(chain: int, joint: int) -> float:
 	var value := 0.0
@@ -119,9 +120,9 @@ func _tick(delta: float) -> void:
 	opposition=minds.counterpull*growth
 	strain=0.0
 	# Equal opposing loads couple the actual shared joint to the rear root.
-	var load := clampf((secondary_joints[0]-joints[4])*0.25,-0.35,0.35)*growth
+	var load := clampf((secondary_joints[0]-joints[JUNCTION_SECTION])*0.25,-0.35,0.35)*growth
 	for i in 8:
-		var target := _joint_response(0,i)+(load if i==4 else 0.0)
+		var target := _joint_response(0,i)+(load if i==JUNCTION_SECTION else 0.0)
 		var settled := _spring(joints[i],joint_velocity[i],target if i>0 else 0.0,5.0+i*0.3,delta)
 		joints[i]=settled.x; joint_velocity[i]=settled.y
 		# Delayed lateral follow-through gives the body wave a second plane.
@@ -139,7 +140,7 @@ func _tick(delta: float) -> void:
 		secondary_joints[i]=settled.x; secondary_velocity[i]=settled.y
 	head_response=Vector2(joints[7]*0.8+joints[6]*0.2,secondary_joints[4]*0.85+secondary_joints[3]*0.15)
 	head_strain=Vector2(absf(head_response.x),absf(head_response.y))
-	junction_strain=clampf(absf(joints[4])+absf(secondary_joints[0])*growth*0.45+opposition*0.35,0.0,1.0)
+	junction_strain=clampf(absf(joints[JUNCTION_SECTION])+absf(secondary_joints[0])*growth*0.45+opposition*0.35,0.0,1.0)
 	head_kick=head_response.x
 	signal_tick=int(floor(age*11.0))
 	for head in 2:

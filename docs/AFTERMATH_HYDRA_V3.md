@@ -1,6 +1,6 @@
 # Hydra v3: conflicting minds
 
-CANDIDATE AWAITING USER VISUAL/AUDIO REVIEW. Codex / requested Astra High /
+REVISE current phase: longer-branch framing remains unresolved. User review pending. Codex / requested Astra High /
 SAME CHAT for acceptance. No canonical integration; R0-R3 PASS, R4 NOT OPEN.
 
 ## Bounded hybrid contract
@@ -50,7 +50,7 @@ state age, dwell, transitions, breath clock, angular velocity and optical age.
 Stationary duration, resumed movement, movement direction, observation, gaze
 residual and differing strain influence transitions. Breaths use different 8.8s
 held and 6.7s interrupted profiles. A shared held pull fails into a heavy rebound,
-then a nine-second role reversal. Bidirectional load acts at primary joint4 and
+then a nine-second role reversal. Bidirectional load now acts at primary joint2 and
 secondary root; delayed cross-junction impulses remain. These are bounded
 procedural gestures, not a destruction or elastic structural simulation.
 
@@ -68,8 +68,9 @@ corrections after each emergence, varied periods 13..24.9s. No duplicate Hydra r
 The one artistic correction changes only secondary resting joint pitch/splay:
 [70,88,108,125,136] to [55,75,95,115,135] degrees and
 [.25,.50,.75,1,1.15] to [1.35,1.85,2.35,2.85,3.35] radians.
-Lengths/radii and primary geometry remain unchanged. This redirects the existing
-curve into view; the secondary crown still clips the upper frame in some poses.
+This upper-junction candidate retained lengths/radii and primary geometry. Its
+packet remains preserved separately; it is superseded by the user-requested
+lower junction below.
 
 ## Verification and evidence
 
@@ -91,3 +92,27 @@ and user-directory warnings are retained as environment limitations.
 
 Subjective listening and artistic acceptance remain PENDING. No numerical gate
 establishes personality, horror, localization or aesthetic success.
+
+## User-requested lower bifurcation, 2026-10-13
+
+The user explicitly requested a much lower split for longer independent necks.
+Attachment and bidirectional impulse/load coupling move together from primary
+section4 to section2. Primary meshes, base, dimensions and limits stay unchanged;
+two more existing primary sections are above the fork. Secondary rigid lengths
+change from [31000,31000,30000,29000,27000] to
+[42000,42000,41000,40000,37000], total148000 to202000 (36.49% longer).
+Radii, crowns, reveal duration, trigger, cameras and rendering remain fixed.
+
+Fixed renderer views immediately showed the longer branch leaving the top of
+the frame. One bounded correction for this newly requested lower junction set
+secondary rest pitches to [75,105,130,155,175] degrees, retaining the already
+corrected splay. No further artistic search was performed. The corrected branch
+still carries its crown outside the fixed road/coast/rim views in sampled poses.
+This prevents a claim that both personalities are clearly readable together.
+Mechanical validity does not resolve that visual limitation: REVISE current phase.
+
+Final lower-junction safety: 3418 assertions PASS, primary mesh buffers exact,
+max primary joint17.57136deg, zero secondary link gap, optical error0.000743
+render units, sampled cross-body clearance24709.598 nominal units. This remains
+bounded sampling. Initial lower-junction views and corrected views are retained
+as distinct packets under artifacts/qa/hydra-v3-low/views-01 and views-02.

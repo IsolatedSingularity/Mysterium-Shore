@@ -1,9 +1,9 @@
 extends Node3D
 ## Authored rear branch in the primary's nominal frame. Rigid members emerge
 ## through local reveal planes with moving stone closure faces. No actor scaling.
-const ATTACH_SECTION := 4
+const ATTACH_SECTION := 2
 const REAR_SPLAY := 0.25 # Radians about the stable spine frame, not camera/gaze.
-const LENGTHS := [31000.0,31000.0,30000.0,29000.0,27000.0]
+const LENGTHS := [42000.0,42000.0,41000.0,40000.0,37000.0]
 const RADII := [18500.0,17300.0,15800.0,14200.0,12800.0,12000.0]
 var owner_tower: ShoreLighthouse
 var members: Array[Node3D]=[]
@@ -97,7 +97,7 @@ func update_pose(delta: float) -> void:
 		var reveal := smoothstep(float(i)*0.15+0.06,float(i)*0.15+0.38,motion.growth)
 		exposed[i]=LENGTHS[i]*reveal
 		accumulated+=deg_to_rad(5.5)*motion.secondary_joints[i]
-		var angle: float=deg_to_rad([55.0,75.0,95.0,115.0,135.0][i])+accumulated
+		var angle: float=deg_to_rad([75.0,105.0,130.0,155.0,175.0][i])+accumulated
 		var splay: float=[1.35,1.85,2.35,2.85,3.35][i]+deg_to_rad(14.0)*motion.opposition*float(i)/4.0+motion.minds.body_yaw.y*float(i)/4.0
 		var basis := spine.basis*Basis(Vector3.UP,splay)*Basis(Vector3.RIGHT,angle)
 		var pose := Transform3D(basis,cursor)
