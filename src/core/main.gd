@@ -287,6 +287,8 @@ func _debug_respawn(to_chasm := false) -> void:
 
 
 func _configure_qa_modes() -> void:
+	if "--review-hydra" in _arguments or "--verify-hydra" in _arguments:
+		preload("res://src/systems/hydra_playtest.gd").start(self,"--verify-hydra" in _arguments)
 	var forced_influence := -1.0
 	var reframe_watching_lighthouse := false
 	if "--review-drowned-chamber" in _arguments:
