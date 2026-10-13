@@ -1,0 +1,24 @@
+{
+  "raw": {
+    "deleted_files": 24510,
+    "freed_bytes": 3342313249.0,
+    "freed_GiB": 3.113
+  },
+  "duplicate_movies": {
+    "files": 6,
+    "bytes": 98918347,
+    "manifest": "artifacts/qa/verified-duplicate-movies.json"
+  },
+  "superseded_movies": {
+    "files": 10,
+    "bytes": 163977596,
+    "manifest": "artifacts/qa/superseded-movie-cleanup.json"
+  },
+  "total_bytes": 3833996925.0,
+  "retained": "All docs review packets and accepted baselines; supplied references; logs and measurements; raw-deletion manifest retained locally.",
+  "discarded_current_first_attempt": {
+    "removed_files": 2189,
+    "bytes": 228787733.0,
+    "reason": "Discarded hidden-branch first attempt from this task; final corrected movie, lossless audio and raw motion-02 retained"
+  }
+}

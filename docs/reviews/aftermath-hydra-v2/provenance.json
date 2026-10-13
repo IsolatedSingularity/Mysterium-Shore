@@ -1,0 +1,42 @@
+{
+  "starting_head": "3d8d43a92e89abf5e9bb9da890af85f4ab66b591",
+  "motion_runtime_commit": "93c62c9306e2e34766570ab13e653ea9c29b895d",
+  "packaged_runtime_commit": "629bdb745efa5408c825a07818b2598d17e6a78e",
+  "branch": "codex/aftermath-hydra-revision",
+  "canonical_unchanged": "0c1edd9e0bd76395917418bc0344c327e86a06b2",
+  "old_candidate_preserved": "3c163b7a935d153cb37a7b93909ed72229f169aa",
+  "state": "CANDIDATE AWAITING USER VISUAL/AUDIO REVIEW",
+  "artistic_corrections": 1,
+  "motion_capture": "artifacts/qa/hydra-v2/motion-02",
+  "fixed_views": "artifacts/qa/hydra-v2/views-02",
+  "subjective_listening": false,
+  "installed_exe_check": "EXE_HYDRA_PASS growth=1.0 breath=(-0.85, -0.85) inertial_joints=8 voices=8",
+  "source_sha256": {
+    "src/world/lighthouse_aftermath.gd": "729f0d0e65f9f27bc29839b8dd07ceb93fee65c58f28204e4db72fb34155b92d",
+    "src/world/lighthouse_hydra.gd": "3f13c94b1f6d33824382f0838d1b776fe0638ffad4408cc41e32712fbb94487a",
+    "src/world/lighthouse_system.gd": "5bd53b668e8b446817948a914e9e93dac1cd33c8989ab8112258c9f81c8bc9e7",
+    "src/audio/ambience_director.gd": "f330708b30e15a074e14a540da302148dcccd8a0ca264060bbf3bb95e9c9c46f",
+    "shaders/environment/lighthouse_monolith.gdshader": "32f7c203094c5055f0213a50902cb448c676492f0806f52affe012497aef4b4c",
+    "src/systems/hydra_playtest.gd": "482e6f85bd72657b31179262f0a9574c77b4e3573744706623d616834208f435",
+    "Launch_Mysterium_Shore.bat": "bcba7ee4d29285e34a5641b9527c6d7e2204a6509fb3e74c3e5f393f53bca80a",
+    "export_presets.cfg": "e89c7b7aa5712a2c15ab9eec9c585a094ce792d5c1a4b8e56defad85b64f08a9"
+  },
+  "packet_sha256": {
+    "build-manifest.json": "a8de4f13ac4886fb4f0b9116c303f5cd5aeaa975fb85f3b0c8127e3f17341495",
+    "cleanup.json": "0094d8506fc05e4a28dcf003669e47ef8edbcd7d75d5aa97aa9aa9d90096b976",
+    "evidence-traces.zip": "166434f7e0da1a62b2335d200ff2714e268eec0a266ce0fefb67b6dea729e099",
+    "fixed-comparisons.png": "7fea88f74ef7ec97b450538fcf3066ae03995ab38079b547b2ca5bb2d0955ee3",
+    "growth-stages.png": "153f6f75d94972f4ef25d728cbf0ed299e3016b8bbc142a23b501352c4c5e727",
+    "hydra-walk-growth.mp4": "a03a8adfe845e105233d1046f508cc129b28eaf2898b09bf9390529f7b2b0a3a",
+    "installed-exe-hydra.png": "02391278aa97a1b511dd0c0857168ef083f7acf1a854b58ea3d1216554780554",
+    "installed-exe-smoke.txt": "1b8e82044bcc4b7d406e4c40b96b7ee7d55c546f4e60d7945d41d116e7980ad8",
+    "main-launcher-playtest.txt": "37ffb9c64ee448c650f640f0f8dbfca5cb25d94f99bc49ef6cb8d667e3e52c0b",
+    "Master-review.flac": "59f00259ce68e5caa77e6bdf53acbf0f47a772540e2e3fc60cf1a3c309f82297",
+    "measurements.json": "a8f2161c4786fcbc59a4e934b9f64e4bf1c27d867dceaa3d608c06c44a4dad82",
+    "motion-keyframes.png": "20477a64d2b45d849f7484f9931b90ff33953c640dc606a3bab4bcf863e738f0",
+    "preservation.png": "7ecd90f2b91450946b1f76f57da57bd74c2e4a2bd4b1944cea48ded124c2bb5b",
+    "preview.png": "d5285799ad2b4d49630daf7ca08b8300b9547b861bedabf98280488c365e6fcb",
+    "static-validation.json": "96d92e64d636341bce65041066e84f9e8da49242fba2fafcc67df2aa6ef5c9c7"
+  },
+  "static_gate": "7/8 PASS; pre-existing 520-line architecture limit exceeded (main 526 vs prior 524, lighthouse 572 vs prior 571)."
+}

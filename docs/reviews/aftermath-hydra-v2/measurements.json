@@ -1,0 +1,73 @@
+{
+  "preclimax": {
+    "road-fork": {
+      "preclimax_pixel_identical": false,
+      "changed_pixels": 4
+    },
+    "coast-fork": {
+      "preclimax_pixel_identical": true,
+      "changed_pixels": 0
+    },
+    "rim-fork": {
+      "preclimax_pixel_identical": true,
+      "changed_pixels": 0
+    },
+    "preserved-principal": {
+      "preclimax_pixel_identical": false,
+      "changed_pixels": 21
+    }
+  },
+  "safety": {
+    "checks": 2569,
+    "failures": [],
+    "longest_quiet_window_seconds": 0.0,
+    "max_attachment_gap": 0.0,
+    "max_optical_error": 0.00119603995699435,
+    "max_primary_joint_degrees": 18.150819615506,
+    "max_secondary_beam_degrees": 9.64188435317269,
+    "minimum_sampled_cross_body_clearance": 30202.2109375,
+    "passed": true,
+    "primary_mesh_buffers_exact": true,
+    "scope": "Bounded safety only; no artistic acceptance or exhaustive collision certification.",
+    "trigger_position": "(3.317892, 0.819562, 75.01979)"
+  },
+  "capture": {
+    "frames": 2190,
+    "distinct_pngs": 2190,
+    "actual_fps": 29.9970403102941,
+    "median_interval_ms": 33.32400000000746,
+    "p95_interval_ms": 49.35279999999835,
+    "max_interval_ms": 51.057999999997605,
+    "requested_fps": 30,
+    "packaged_fps": 30,
+    "clip_wall_interval": [
+      18,
+      73
+    ]
+  },
+  "audio": {
+    "rate": 48000,
+    "channels": 2,
+    "full_seconds": 73.01333333333334,
+    "pre_limiter_peak_dbfs": -8.594063508281685,
+    "post_limiter_peak_dbfs": -11.094827665423226,
+    "rms_dbfs": -26.559953999968712,
+    "clipped_samples": 0,
+    "finite": true,
+    "dropped_frames": 0,
+    "all_eight_playing_after_growth": true,
+    "gain_normalization": false,
+    "agent_subjective_listening": false,
+    "user_listening": "PENDING"
+  },
+  "crossing": {
+    "elapsed": 28.150783,
+    "forward_metres": 33.0579795837402,
+    "player": [
+      3.31774878501892,
+      0.8194899559021,
+      75.0563812255859
+    ]
+  },
+  "recovered_elapsed": 2.285144
+}

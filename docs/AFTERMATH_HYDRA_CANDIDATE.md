@@ -1,5 +1,8 @@
 # Hydra aftermath candidate, 2026-10-12
 
+Historical first candidate. Current user-directed revision and actual main
+BAT/EXE playtest: [Hydra v2](AFTERMATH_HYDRA_V2.md). This packet is preserved.
+
 **CANDIDATE AWAITING USER VISUAL/AUDIO REVIEW.** Codex / requested Astra High /
 SAME CHAT. R0-R3 remain PASS; R4 remains NOT OPEN. No artistic acceptance is inferred.
 
