@@ -1,3 +1,12 @@
+# Hydra V5 current artistic successor, 2026-10-13
+
+`codex/aftermath-hydra-v5-agency` implements independent head controllers,
+mode-specific motor behavior and movement-responsive original vocal phrases.
+See `docs/AFTERMATH_HYDRA_V5.md`. V4 form/presentation is scoped-approved by
+Jeff; V5 motion/audio and remaining crown visibility require user review.
+Disposition REVISE. R0-R3 PASS; R4 NOT OPEN; no canonical integration.
+All older candidate identities below are historical, not the current successor.
+
 # Hydra v4 preview, 2026-10-13
 
 The isolated `codex/aftermath-hydra-v4-performance` candidate adds staged birth,

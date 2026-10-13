@@ -6,6 +6,16 @@ var performance_stage := "dormant"
 var secondary_lateral := PackedFloat32Array([0,0,0,0,0])
 var secondary_lateral_velocity := PackedFloat32Array([0,0,0,0,0])
 var static_envelope := Vector2.ZERO
+var requested := [PackedVector2Array(),PackedVector2Array()]
+var held := [PackedVector2Array(),PackedVector2Array()]
+var effort := Vector2.ZERO
+var angular_speed := Vector2.ZERO
+var braking := Vector2.ZERO
+var held_tension := Vector2.ZERO
+var release_effort := Vector2.ZERO
+var _last_speed := Vector2.ZERO
+var _last_load := Vector2.ZERO
+var clamp_hits := Vector2i.ZERO
 var _optics_before := Vector2i(3,0)
 var minds := preload("res://src/world/lighthouse_personas.gd").new()
 var active := false
@@ -50,6 +60,7 @@ func begin(sequence_seed: int, with_opening: bool) -> void:
 	if active: return
 	active=true
 	_rng.seed=sequence_seed
+	minds.configure(sequence_seed)
 	_birth_intro=with_opening
 	if with_opening:
 		_start_event(true)
@@ -137,7 +148,8 @@ func _tick(delta: float) -> void:
 	if growth_age>=0.0:
 		growth_age+=maxf(delta,0.0)
 		growth=Phrases.reveal(growth_age,growth_seconds)
-	if growth_age>=12.5 and age>=_next_event: _start_event(false)
+	# No post-birth body event scheduler: each mind authors its own motion.
+	if growth_age>=12.5: _pulses.clear()
 	event_age=age-_event_start
 	var next_stage := Phrases.stage(age,growth_age)
 	minds.locked=_birth_intro and next_stage!="living"
@@ -146,15 +158,18 @@ func _tick(delta: float) -> void:
 		var pair: Array={"disturbance":["panic","avert"],"suppressed_pressure":["pressure","pressure"],"breakout":["recoil","surge"],"struggle":["snap","recoil"],"failed_separation":["pull","pull"],"heavy_recovery":["recovery","withdraw"],"living":["stare","search"]}[next_stage]
 		for h in 2: minds.enter(h,pair[h],7.0 if h==0 else 4.3)
 		if next_stage=="living": _next_event=age+7.0
-	minds.tick(delta,growth,head_strain)
+	minds.tick(delta,growth,Vector2(absf(shared_load)*2.0,absf(shared_load)*2.0))
 	for h in 2:
-		if minds.optics[h]!=_optics_before[h]:
-			if minds.optics[h]==minds.STATIC or _optics_before[h]==minds.STATIC:
-				_pulses.append(Vector4(age,h,5 if h==0 else 2,1.6 if minds.optics[h]==minds.STATIC else -1.25))
+		var count := 8 if h==0 else 5
+		if requested[h].size()!=count:
+			requested[h].resize(count); held[h].resize(count)
+		if minds.optics[h]==minds.BLACK and _optics_before[h]!=minds.BLACK:
+			for i in count:
+				held[h][i]=Vector2(joints[i],lateral_joints[i]) if h==0 else Vector2(secondary_joints[i],secondary_lateral[i])
 		_optics_before[h]=minds.optics[h]
-		static_envelope[h]=(0.65+0.35*exp(-minds.optical_age[h]*5.0)) if minds.optics[h]==minds.STATIC else 0.0
+		static_envelope[h]=(0.5+0.5*clampf(effort[h],0,1)) if minds.optics[h]==minds.STATIC else 0.0
 	breath=Vector2(_breathing(0,4),_breathing(1,2))
-	opposition=minds.counterpull*growth
+	opposition=clampf((minds.drive.x-minds.drive.y)*0.45,-0.4,0.5)*growth
 	strain=0.0
 	# Every articulated member contributes position and velocity to the shared
 	# reaction, so breaths and held gestures couple even between discrete pulses.
@@ -173,28 +188,24 @@ func _tick(delta: float) -> void:
 	junction_twist=twist.x; _twist_velocity=twist.y
 	var load := shared_load
 	for i in 8:
-		var target := _joint_response(0,i)+(load if i==JUNCTION_SECTION else 0.0)
+		var own := _motor(0,i)
+		requested[0][i]=own
+		var target := own.x+load*exp(-absf(float(i-JUNCTION_SECTION))*0.55)
 		var settled := _spring(joints[i],joint_velocity[i],target if i>0 else 0.0,5.0+i*0.3,delta)
 		joints[i]=settled.x; joint_velocity[i]=settled.y
-		# Delayed lateral follow-through gives the body wave a second plane.
-		var lateral := 0.0
-		if i>1:
-			for pulse in _pulses:
-				var gain := 1.0 if int(pulse.y)==0 else 0.48*growth
-				lateral+=pulse.w*gain*0.32*response(age-pulse.x-0.65-_pulse_distance(pulse,0,i)*0.44)
-			lateral+=0.12*_breathing(0,i+2)+0.60*opposition*float(i-1)/6.0+Phrases.gesture(minds.states[0],minds.state_age.x,i,0).y
-			if minds.locked: lateral+=Phrases.opening(age,growth_age,0,i)*0.35
-			if i==JUNCTION_SECTION: lateral+=shared_twist
+		var lateral := own.y+(shared_twist if i==JUNCTION_SECTION else 0.0)
+		if not minds.locked and (lateral < -0.65 or lateral > 0.75 or absf(target)>1.35): clamp_hits.x+=1
 		settled=_spring(lateral_joints[i],lateral_velocity[i],clampf(lateral,-0.65,0.75),4.4+i*0.3,delta)
 		lateral_joints[i]=settled.x; lateral_velocity[i]=settled.y
 		strain=maxf(strain,absf(joints[i]))
 	for i in 5:
-		var settled := _spring(secondary_joints[i],secondary_velocity[i],_joint_response(1,i)-(load if i==0 else 0.0),5.3+i*0.35,delta)
+		var own := _motor(1,i)
+		requested[1][i]=own
+		var settled := _spring(secondary_joints[i],secondary_velocity[i],own.x-load*exp(-float(i)*0.55),5.3+i*0.35,delta)
 		secondary_joints[i]=settled.x; secondary_velocity[i]=settled.y
-		var side := Phrases.gesture(minds.states[1],minds.state_age.y,i,1).y+opposition*0.4
-		if minds.locked: side+=Phrases.opening(age,growth_age,1,i)*0.55
-		settled=_spring(secondary_lateral[i],secondary_lateral_velocity[i],side,3.2+i*0.4,delta)
+		settled=_spring(secondary_lateral[i],secondary_lateral_velocity[i],own.y-shared_twist*exp(-float(i)*0.55),3.2+i*0.4,delta)
 		secondary_lateral[i]=settled.x; secondary_lateral_velocity[i]=settled.y
+	_update_effort(delta)
 	head_response=Vector2(joints[7]*0.8+joints[6]*0.2,secondary_joints[4]*0.85+secondary_joints[3]*0.15)
 	head_strain=Vector2(absf(head_response.x),absf(head_response.y))
 	junction_strain=clampf(absf(joints[JUNCTION_SECTION])+absf(secondary_joints[0])*growth*0.45+opposition*0.35,0.0,1.0)
@@ -208,8 +219,37 @@ func _tick(delta: float) -> void:
 	static_amount=clampf(strain*1.4,0.0,1.0)
 	light_level=head_light.x
 
+func _motor(head: int, joint: int) -> Vector2:
+	if minds.locked:
+		var side: float=Phrases.gesture(minds.states[head],minds.state_age[head],joint,head).y
+		side+=Phrases.opening(age,growth_age,head,joint)*(0.35 if head==0 else 0.55)
+		return Vector2(_joint_response(head,joint),side)
+	if minds.optics[head]==minds.BLACK: return held[head][joint]
+	var result: Vector2=minds.heads[head].trajectory(joint,7 if head==0 else 4)
+	result.x+=_breathing(head,joint)*0.12
+	if head==0: result.x+=minds.heads[head].steer_pitch*smoothstep(1.0,3.0,float(joint))
+	result.y+=_breathing(head,joint+2)*0.06
+	# Feasible regions preserve the V4 rig and keep objectives off safety limits.
+	if head==1: result.x=clampf(result.x,-0.38,0.65)
+	return result
+
+func _update_effort(dt: float) -> void:
+	for h in 2:
+		var velocities: PackedFloat32Array=joint_velocity if h==0 else secondary_velocity
+		var side_velocities: PackedFloat32Array=lateral_velocity if h==0 else secondary_lateral_velocity
+		var speed := 0.0
+		for i in velocities.size(): speed+=Vector2(velocities[i],side_velocities[i]).length()/float(velocities.size())
+		angular_speed[h]=speed*deg_to_rad(5.5)
+		braking[h]=lerpf(braking[h],clampf((_last_speed[h]-speed)/dt*0.15,0,1),1-exp(-dt*5))
+		var load := absf(shared_load)*2.0+absf(shared_twist)*0.5
+		held_tension[h]=lerpf(held_tension[h],clampf(load,0,1),1-exp(-dt*3))
+		release_effort[h]=lerpf(release_effort[h],clampf((_last_load[h]-load)/dt*0.2,0,1),1-exp(-dt*4))
+		effort[h]=lerpf(effort[h],clampf(speed*0.9+held_tension[h]*0.8+braking[h]*0.35+release_effort[h]*0.25,0,1),1-exp(-dt*6))
+		_last_speed[h]=speed; _last_load[h]=load
+
+
 func telemetry() -> Dictionary:
-	return {"performance_stage":performance_stage,"static_envelope":[static_envelope.x,static_envelope.y],"secondary_lateral":Array(secondary_lateral),"personas":minds.telemetry(),"active":active,"age":age,"event_id":event_id,"event_age":event_age,
+	return {"effort":[effort.x,effort.y],"angular_speed":[angular_speed.x,angular_speed.y],"braking":[braking.x,braking.y],"held_tension":[held_tension.x,held_tension.y],"release_effort":[release_effort.x,release_effort.y],"clamp_hits":[clamp_hits.x,clamp_hits.y],"requested":requested.map(func(a): return Array(a).map(func(v): return [v.x,v.y])),"performance_stage":performance_stage,"static_envelope":[static_envelope.x,static_envelope.y],"secondary_lateral":Array(secondary_lateral),"personas":minds.telemetry(),"active":active,"age":age,"event_id":event_id,"event_age":event_age,
 		"opening":opening,"joints":Array(joints),"lateral_joints":Array(lateral_joints),"secondary_joints":Array(secondary_joints),
 		"strain":strain,"head_kick":head_kick,"static":static_amount,"light":light_level,
 		"signal_tick":signal_tick,"next_event":_next_event,"growth_age":growth_age,"growth":growth,

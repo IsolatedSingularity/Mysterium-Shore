@@ -73,18 +73,16 @@
   "architecture_commit": "357aec307ab7e47ad59b12f5f34d9a3abc7f5773",
   "implementation_commit": "42448ac45066102a74a7404ac5f83d49f8520a5c",
   "artistic_successor": {
-    "objective": "Connected Hydra with continuous inertial breathing, opposed outward curve, retained cylindrical static and eight guttural voices",
-    "authorized_by": "Explicit Hydra successor request and Dancer motion reference, 2026-10-12",
-    "baseline": "3c163b7a935d153cb37a7b93909ed72229f169aa",
-    "canonical_baseline": "0c1edd9e0bd76395917418bc0344c327e86a06b2",
-    "previous_runtime_commit": "a4763f99efb402ce64c38d3342ebac69316117f0",
-    "runtime_commit": "629bdb745efa5408c825a07818b2598d17e6a78e",
-    "candidate_branch": "codex/aftermath-hydra-revision",
+    "objective": "V5 two independent lighthouse minds and effort-driven vocal performance",
+    "authorized_by": "Explicit user V5 direction, 2026-10-13; scoped V4 baseline form/presentation approval",
+    "baseline": "375d9d73e3e78bd05724042e6b92e5d9982e8075",
+    "candidate_branch": "codex/aftermath-hydra-v5-agency",
     "state": "AWAITING USER VISUAL/AUDIO REVIEW",
-    "report": "docs/AFTERMATH_HYDRA_V2.md",
-    "packet": "docs/reviews/aftermath-hydra-v2/provenance.json",
+    "report": "docs/AFTERMATH_HYDRA_V5.md",
     "visual_accepted": false,
     "audio_accepted": false,
-    "R4_open": false
+    "R4_open": false,
+    "preserved_v4_branch": "codex/aftermath-hydra-v4-performance",
+    "remaining_blocker": "Crown clipping; rejected bend-plane clearance correction rolled back. User motion/audio review pending."
   }
 }

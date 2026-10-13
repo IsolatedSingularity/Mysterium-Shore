@@ -21,6 +21,11 @@ var _towers: Array[MeshInstance3D]=[]
 var _angles: Array[Vector2]=[]
 var _velocities: Array[Vector2]=[]
 var _motion_clock := 0.0
+var _minds: Array=[]
+var _held_targets: Array[Vector2]=[]
+var _modes: Array[int]=[]
+var _last_eye := Vector3.ZERO
+var _player_speed := 0.0
 var _remainder := 0.0
 var revealed := false
 var age := 0.0
@@ -33,6 +38,9 @@ func _ready() -> void:
 		var height := spec.z
 		var at := Vector3(sin(spec.x)*spec.y,-80.0,cos(spec.x)*spec.y)
 		_anchors.append(at)
+		var mind=preload("res://src/world/lighthouse_mind.gd").new()
+		mind.configure(i%3==0,711+i*12037)
+		_minds.append(mind); _held_targets.append(Vector2.ZERO); _modes.append(3)
 		var material := ShaderMaterial.new()
 		material.shader=preload("res://shaders/environment/horizon_lighthouse.gdshader")
 		material.set_shader_parameter("phase",float(AUTHORED_IDS[i])*0.67)
@@ -57,31 +65,34 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if not revealed: return
 	visible=true; age+=delta
+	var camera := get_viewport().get_camera_3d()
+	var travel := camera.global_position-_last_eye
+	_player_speed=Vector2(travel.x,travel.z).length()/maxf(delta,0.0001) if travel.length()<3 else 0.0
+	_last_eye=camera.global_position
 	_remainder+=maxf(delta,0)
-	while _remainder>=1.0/120.0:
+	while _remainder>=1.0/120.0-0.0000001:
 		_remainder-=1.0/120.0; _motion_clock+=1.0/120.0
 		for i in _towers.size():
-			var t := maxf(0,_motion_clock-EMERGENCE[i].y)
-			var cycle := 19.0+i*2.17
-			var event := int(t/cycle)
-			var phase := fposmod(t,cycle)
-			var delay := 1.1+float((event*7+i*3)%9)*0.47
-			var local := phase-delay
-			var kind := (i+event)%4
-			var pose := 0.0
-			match kind:
-				0: pose=smoothstep(0,4.5,local)*(1-smoothstep(11.0,14.0,local))
-				1: pose=smoothstep(0,0.22,local)*(1-smoothstep(4.0,7.0,local))
-				2: pose=sin(local*13.0)*exp(-maxf(0,local)*1.8) if local>0 else 0.0
-				3: pose=smoothstep(0,2.0,local)-1.4*smoothstep(2.3,2.7,local)+0.4*smoothstep(5.0,8.5,local)
-			var target := Vector2(pose*(1.4+float(i%3)*0.6),pose*(0.65 if kind%2==0 else -1.25))
-			target*=deg_to_rad(1)*smoothstep(0,3,t)*(1.0 if i%2==0 else -1.0)
+			if _motion_clock<EMERGENCE[i].y: continue
+			var mind=_minds[i]
+			mind.observed=(-camera.global_basis.z).dot((_towers[i].global_position-camera.global_position).normalized())
+			mind.tick(1.0/120.0,_player_speed,camera.global_position,0.0,false)
+			var motor: Vector2=mind.trajectory(2,3)
+			var target := Vector2(motor.x*2.8,motor.y*2.3)*deg_to_rad(1)
+			if mind.optical==mind.BLACK:
+				if _modes[i]!=mind.BLACK: _held_targets[i]=_angles[i]
+				target=_held_targets[i]
+			_modes[i]=mind.optical
 			for axis in 2:
-				var v := preload("res://src/world/lighthouse_personas.gd").spring(_angles[i][axis],_velocities[i][axis],target[axis],1.0+i*0.11,1.0/120.0)
+				var v := preload("res://src/world/lighthouse_mind.gd").spring(_angles[i][axis],_velocities[i][axis],target[axis],1.0+i*0.11,1.0/120.0)
 				_angles[i][axis]=v.x; _velocities[i][axis]=v.y
 			_towers[i].rotation=Vector3(_angles[i].x,0,_angles[i].y+(deg_to_rad(3.2) if AUTHORED_IDS[i]==7 else 0.0))
-	var camera := get_viewport().get_camera_3d()
+			_materials[i].set_shader_parameter("head_mode",mind.optical)
+			_materials[i].set_shader_parameter("head_clock",mind.age)
 	for i in _towers.size():
 		_towers[i].position=camera.global_position+(_anchors[i]-camera.global_position)*COMPRESSION
 	for i in _materials.size():
 		_materials[i].set_shader_parameter("reveal",smoothstep(EMERGENCE[i].x,EMERGENCE[i].y,age))
+
+func telemetry() -> Array:
+	return _minds.map(func(m): return m.telemetry())

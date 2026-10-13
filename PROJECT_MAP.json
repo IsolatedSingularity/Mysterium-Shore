@@ -69,7 +69,11 @@
         "src/world/lighthouse_hydra.gd",
         "src/world/lighthouse_lantern.gd",
         "shaders/environment/lighthouse_glass.gdshader",
-        "shaders/effects/lighthouse_inner_light.gdshader"
+        "shaders/effects/lighthouse_inner_light.gdshader",
+        "src/world/lighthouse_mind.gd",
+        "src/world/lighthouse_personas.gd",
+        "src/world/hydra_performance.gd",
+        "src/world/lighthouse_attention.gd"
       ],
       "checks": [
         "tests/unit/test_horror_direction.gd",
@@ -89,7 +93,8 @@
         "tests/integration/aftermath_lighthouse_motion.gd",
         "tests/integration/hydra_safety.gd",
         "tests/integration/hydra_views.gd",
-        "tests/integration/hydra_motion.gd"
+        "tests/integration/hydra_motion.gd",
+        "tests/integration/hydra_agency_test.gd"
       ]
     },
     "water": {
@@ -164,7 +169,10 @@
         "src/audio/surface_footsteps.gd",
         "tools/assets/horror_sound_design.scd",
         "tools/assets/ritual_sound_design.scd",
-        "tools/assets/master_ritual_audio.py"
+        "tools/assets/master_ritual_audio.py",
+        "src/audio/hydra_vocals.gd",
+        "src/audio/hydra_interference.gd",
+        "tools/assets/author_hydra_v5_voices.py"
       ],
       "checks": [
         "tests/integration/audio_mix_test.gd",

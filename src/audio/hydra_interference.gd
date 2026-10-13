@@ -28,7 +28,7 @@ func update(dt: float, motion: RefCounted, eye: Vector3, origins: Array[Vector3]
 			if on: source.play(0.0 if h==0 else 3.1)
 		source.global_position=eye+(origins[h]-eye).normalized()*70.0
 		gain[h]=move_toward(gain[h],motion.static_envelope[h] if on else 0.0,dt*(55.0 if on else 12.0))
-		source.volume_db=-10.0+linear_to_db(maxf(0.0001,gain[h]))
+		source.volume_db=-18.0+linear_to_db(maxf(0.0001,gain[h]))
 		if not on and gain[h]<=0.0: source.stop()
 
 func telemetry() -> Array:

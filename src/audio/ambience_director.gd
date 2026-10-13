@@ -5,10 +5,10 @@ extends Node3D
 const RAIN_PATH := "res://assets/audio/weather/rain_field.ogg"
 const SIREN_PATH := "res://assets/audio/maritime/civil_defense_siren.ogg"
 const HYDRA_VOICE_PATHS := [
-	"res://assets/audio/aftermath/murmur_0.wav", "res://assets/audio/aftermath/murmur_1.wav",
-	"res://assets/audio/aftermath/murmur_2.wav", "res://assets/audio/aftermath/murmur_3.wav",
-	"res://assets/audio/aftermath/murmur_4.wav", "res://assets/audio/aftermath/murmur_5.wav",
-	"res://assets/audio/aftermath/murmur_6.wav", "res://assets/audio/aftermath/murmur_7.wav",
+	"res://assets/audio/aftermath/v5_voice_0.wav", "res://assets/audio/aftermath/v5_voice_1.wav",
+	"res://assets/audio/aftermath/v5_voice_2.wav", "res://assets/audio/aftermath/v5_voice_3.wav",
+	"res://assets/audio/aftermath/v5_voice_4.wav", "res://assets/audio/aftermath/v5_voice_5.wav",
+	"res://assets/audio/aftermath/v5_voice_6.wav", "res://assets/audio/aftermath/v5_voice_7.wav",
 ]
 var _rain: AudioStreamPlayer
 var _wind: AudioStreamPlayer
@@ -41,6 +41,7 @@ var _aftermath_stress: AudioStreamPlayer3D
 var _aftermath_gain := 0.0
 var _hydra_voices: Array[AudioStreamPlayer3D]=[]
 var _ritual_siren_started := false
+var _vocals := preload("res://src/audio/hydra_vocals.gd").new()
 var _interference := preload("res://src/audio/hydra_interference.gd").new()
 var _flood_flow: AudioStreamPlayer
 
@@ -68,6 +69,7 @@ func _ready() -> void:
 		source.panning_strength=0.75
 		source.attenuation_filter_cutoff_hz=2200
 		source.stop()
+		if voice%4>=2: source.stream.loop_mode=AudioStreamWAV.LOOP_DISABLED
 		_hydra_voices.append(source)
 	_rain = _global("ForegroundRain", RAIN_PATH, -10.0, "Rain")
 	_underwater = _global("SubmergedBubbles","res://assets/audio/maritime/ritual/underwater.wav",-70.0,"WaterBody")
@@ -161,36 +163,14 @@ func _process(delta: float) -> void:
 		if motion.active:
 			if not _aftermath_hum.playing:
 				_aftermath_hum.play(); _aftermath_stress.play()
-			_aftermath_gain=lerpf(_aftermath_gain,motion.strain,1.0-exp(-delta*18.0))
+			_aftermath_gain=lerpf(_aftermath_gain,maxf(motion.effort.x,motion.effort.y),1.0-exp(-delta*18.0))
 			_aftermath_hum.global_position=eye+(origins[0]-eye).normalized()*70.0
 			_aftermath_stress.global_position=eye+(origins[1 if motion.growth>0.8 else 0]-eye).normalized()*70.0
 			_aftermath_hum.volume_db=linear_to_db(0.035+_aftermath_gain*0.9)-12.0
 			_aftermath_hum.pitch_scale=0.82+_aftermath_gain*0.22+motion.head_kick*0.035
 			_aftermath_stress.volume_db=linear_to_db(maxf(0.0001,motion.junction_strain*motion.static_amount))*0.85-18.0
 			_aftermath_stress.pitch_scale=0.8+_aftermath_gain*0.32
-			for voice in 8:
-				var head_index := voice/4
-				var source := _hydra_voices[voice]
-				var emergence := 1.0 if head_index==0 else smoothstep(0.79,0.98,motion.growth)
-				if emergence<=0.0:
-					source.stop()
-					continue
-				if not source.playing: source.play(fmod(float(voice)*2.31,19.0))
-				# Rendering and audio share the compressed optical origins. Mapping
-				# radius is bounded, but its bearing is exact for each moving head.
-				source.global_position=eye+(origins[head_index]-eye).normalized()*70.0
-				var local_strain: float=absf(motion.joints[4+voice%4]) if head_index==0 else absf(motion.secondary_joints[1+voice%4])
-				var optical_gain: float=0.82+0.18*clampf(motion.head_light[head_index],0.0,1.0)
-				var breath_gain: float=0.5+0.5*motion.breath[head_index]
-				var gain: float=(0.32+motion.head_strain[head_index]*0.45+local_strain*0.15+breath_gain*0.35+motion.opposition*0.28)*optical_gain*emergence
-				var role_db: float=[-1.5,-3.0,-6.0,-10.0][voice%4]
-				# Blackout buries upper voices; red load swells the throat, never words.
-				if motion.minds.optics[head_index]==2 and voice%4>=2: gain*=0.012
-				if motion.minds.optics[head_index]==1: gain*=1.12 if voice%4<2 else 0.8
-				if motion.minds.optics[head_index]==0: gain*=0.48 if voice%4>=2 else 0.85
-				gain*=0.9 if head_index==0 else 0.82+0.15*breath_gain
-				source.volume_db=lerpf(source.volume_db,linear_to_db(maxf(0.0001,gain))+role_db,1.0-exp(-delta*9.0))
-				source.pitch_scale=0.88+float(voice%4)*0.025+motion.head_response[head_index]*0.07
+			_vocals.update(delta,motion,eye,origins,_hydra_voices)
 		else:
 			_aftermath_hum.stop(); _aftermath_stress.stop(); _aftermath_gain=0.0
 			for source in _hydra_voices: source.stop(); source.volume_db=-80.0

@@ -24,7 +24,19 @@ func run() -> void:
 	if out.is_empty() or DirAccess.dir_exists_absolute(out) or DisplayServer.get_name()=="headless": quit(2); return
 	DirAccess.make_dir_recursive_absolute(out); seed(711)
 	_writer.start(_write_frames)
+	var warm=load("res://scenes/main.tscn").instantiate(); root.add_child(warm)
+	AudioServer.set_bus_mute(0,true)
+	for i in 10: await physics_frame
+	var warm_tower=warm.get_node("ShoreWorld/LighthouseLandmark")
+	warm_tower.persistent_red=true; warm_tower.aftermath_motion.begin(711,true); warm_tower.aftermath_motion.begin_growth(5.2)
+	for i in 36:
+		warm_tower.aftermath_motion.advance(0.5)
+		warm_tower.update_abyss_watch(0.0,Vector3(-20,2,28))
+		await RenderingServer.frame_post_draw
+	warm.queue_free(); await process_frame
+	seed(711)
 	var game=load("res://scenes/main.tscn").instantiate(); root.add_child(game)
+	AudioServer.set_bus_mute(0,false)
 	game._qa_daylight=0.12
 	var player: ShorePlayer=game.get_node("Player")
 	var eye: Camera3D=player.get_node("FirstPersonCamera")
@@ -57,7 +69,7 @@ func run() -> void:
 		for v in pcm:
 			finite=finite and v.is_finite()
 			peak=maxf(peak,maxf(absf(v.x),absf(v.y))); squares+=v.length_squared(); samples+=2
-		if elapsed>=110.0: break
+		if elapsed>=137.0: break
 		for action in ACTIONS: Input.action_release(action)
 		if ritual._hydra_recovered and not game._is_respawning:
 			if recovered<0: recovered=elapsed
@@ -66,6 +78,11 @@ func run() -> void:
 			var glance := smoothstep(94.0,96.0,age)*(1.0-smoothstep(101.0,104.0,age))
 			player.rotation.y=lerpf(PI,PI-2.2,up)+glance*(2.80-(PI-2.2))
 			player._camera_pitch=lerpf(-0.04,deg_to_rad(70),up)-glance*deg_to_rad(54)
+			# Supplemental ordinary free-look directions, after the unchanged V4 itinerary.
+			if age>=108:
+				var index := mini(2,int((age-108)/7.0))
+				player.rotation.y=[-2.28,-1.83,0.70][index]
+				player._camera_pitch=deg_to_rad([30.0,16.0,34.0][index])
 			if (age>=32 and player.position.z<84.0) or (age>=78 and age<82) or (age>=85 and age<94 and player.position.z<137):
 				var direction := Vector3(game._world.road_center(player.position.z+2.0)-player.position.x,0,2.0).normalized()
 				var local := player.basis.inverse()*direction
@@ -88,7 +105,7 @@ func run() -> void:
 			"camera":[vec(eye.global_basis.x),vec(eye.global_basis.y),vec(eye.global_basis.z),vec(eye.global_position)],
 			"player":vec(player.position),"fov":eye.fov,"fade":game._fade_rect.color.a,
 			"optical_origins":[vec(origins[0]),vec(origins[1])],"hydra":tower.hydra.metrics(),"voices":voices,"horizon_angles":tower._aftermath._angles.map(func(v): return [v.x,v.y]),
-			"interference":ambience._interference.telemetry(),"hum_db":ambience._aftermath_hum.volume_db,"stress_db":ambience._aftermath_stress.volume_db})
+			"vocal_performance":ambience._vocals.telemetry(),"distant_minds":tower._aftermath.telemetry(),"interference":ambience._interference.telemetry(),"hum_db":ambience._aftermath_hum.volume_db,"stress_db":ambience._aftermath_stress.volume_db})
 	for action in ACTIONS: Input.action_release(action)
 	recorder.set_recording_active(false)
 	_mutex.lock(); _queue.append([]); _mutex.unlock(); _semaphore.post()
@@ -101,6 +118,6 @@ func run() -> void:
 		"recovered_elapsed":recovered,"crossing":crossing,"growth_complete":tower.aftermath_motion.growth==1.0,
 		"audio_driver":AudioServer.get_driver_name(),"engine":Engine.get_version_info(),"renderer":RenderingServer.get_current_rendering_method(),
 		"seed":711,"source_commit":OS.get_environment("SHORE_HYDRA_SOURCE"),"viewport":[480,270],"fov":69,
-		"setup":"Final ritual tick staged at 18.48 s. Production visible recovery, no movement through age32, automatic birth after 3.8 visible seconds with 5.2-second growth. Ordinary InputMap walk to z84 then stationary through age78, walk age78..82, stop82..85, walk85..94, fixed horizon glance94..104. No actor tracking or FOV changes. Prescribed independent free-look itinerary. Real wall/render/audio clocks; 30Hz requested captures with measured timestamps. Master muted downstream of recording; no gain normalization."},"  ")); file.close()
+		"setup":"Final ritual tick staged at 18.48 s. Production visible recovery, no movement through age32, automatic birth after 3.8 visible seconds with 5.2-second growth. Ordinary InputMap walk to z84 then stationary through age78, walk age78..82, stop82..85, walk85..94, fixed horizon glance94..104. Supplemental fixed distant bearings -2.28/-1.83/0.70 after age108, seven seconds each, no forced actor states. No actor tracking or FOV changes. Prescribed independent free-look itinerary. Real wall/render/audio clocks; 30Hz requested captures with measured timestamps. Master muted downstream of recording; no gain normalization."},"  ")); file.close()
 	print("HYDRA_MOTION_CAPTURED frames=",frames.size()," crossing=",crossing," peak=",peak," dropped=",capture.get_discarded_frames())
 	await game._quit_cleanly(0 if saved and finite and peak<1.0 and not crossing.is_empty() and tower.aftermath_motion.growth==1.0 else 2)

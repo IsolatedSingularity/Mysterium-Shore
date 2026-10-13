@@ -8,6 +8,13 @@ and [approved successor direction](ART_DIRECTION_ADDENDUM_2026_10_12.md).
 Neither this record nor R3 PASS automatically authorizes R4 or those
 successors. R4–R10 and their existing gates remain unchanged.
 
+Current artistic successor: [V5 two minds](AFTERMATH_HYDRA_V5.md), isolated on
+`codex/aftermath-hydra-v5-agency`. V4 baseline form/presentation has scoped user
+approval; remaining motion, vocals and crown visibility require review. This
+successor does not open R4. Nihei/BLAME! chasm research is the next separately
+authorized artistic objective; bottom relic, rain/both-water-body refinements
+and R4-R10 remain recorded.
+
 ## Working rule
 
 One implementation chat gets **one primary phase objective**. Do not combine a lighthouse redesign, flood rewrite, stair rewrite and audio pass merely because the model can discuss all of them. A phase may include adjacent work required to make that objective correct, testable and coherent, but unrelated polish waits.

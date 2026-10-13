@@ -1,0 +1,100 @@
+{
+  "author": "Mysterium Shore original synthesis",
+  "external_sources": [],
+  "license": "Repository-owned generated media",
+  "generator": "tools/assets/author_hydra_v5_voices.py",
+  "generator_sha256": "44c620568b3a411e40b15a5340616d2b14fa0bdb3eb69e1dc798570ad35949ce",
+  "technique": "Subharmonic glottal excitation, moving throat formants, turbulent constriction, low-pass muffling. Runtime effort gates and phrases.",
+  "sample_rate": 22050,
+  "subjective_listening": "Requires user listening; no agent listening claim",
+  "outputs": {
+    "v5_voice_0.wav": {
+      "head": 0,
+      "role": "low bed",
+      "seed": 71150,
+      "seconds": 13,
+      "sha256": "e1da8593b8e17cfd521fa0bd4554bd8ae8294abf68d26acde2feaf7c9a8546d9",
+      "peak_dbfs": -17.722153659060965,
+      "rms_dbfs": -22.952222300793007,
+      "finite": true,
+      "seam_delta": 0
+    },
+    "v5_voice_1.wav": {
+      "head": 0,
+      "role": "loaded throat",
+      "seed": 71187,
+      "seconds": 9,
+      "sha256": "d021ce46914603dc072a960ebfc553f0f932520e1843c66b879e45e8586a2d41",
+      "peak_dbfs": -17.862610861553588,
+      "rms_dbfs": -23.712809178542273,
+      "finite": true,
+      "seam_delta": 0
+    },
+    "v5_voice_2.wav": {
+      "head": 0,
+      "role": "exertion groan",
+      "seed": 71224,
+      "seconds": 4.8,
+      "sha256": "6ae118c170586be2b7f436cb5d8b3b35c339d1755da83c48389be8abda1c4f72",
+      "peak_dbfs": -15.00914158993941,
+      "rms_dbfs": -24.80232518455239,
+      "finite": true,
+      "seam_delta": 0
+    },
+    "v5_voice_3.wav": {
+      "head": 0,
+      "role": "buried cry",
+      "seed": 71261,
+      "seconds": 5.6,
+      "sha256": "78be3a5e2a1c42d3068463a6b07023dacf95425f7a18483e591d9caf39551da0",
+      "peak_dbfs": -14.997164662531153,
+      "rms_dbfs": -23.927398349352146,
+      "finite": true,
+      "seam_delta": 0
+    },
+    "v5_voice_4.wav": {
+      "head": 1,
+      "role": "low bed",
+      "seed": 71251,
+      "seconds": 13,
+      "sha256": "a02675736aa69ac72f522efe5a448a0ff82a669f90b8401f75dded6094bb8289",
+      "peak_dbfs": -17.72670432884423,
+      "rms_dbfs": -24.54208088533001,
+      "finite": true,
+      "seam_delta": 0
+    },
+    "v5_voice_5.wav": {
+      "head": 1,
+      "role": "loaded throat",
+      "seed": 71288,
+      "seconds": 9,
+      "sha256": "109b96fc5dd4e4f8be1dae4da428b5a930a9f22947147bb2ec7cae8917598e9d",
+      "peak_dbfs": -17.83788838394601,
+      "rms_dbfs": -24.64527504337742,
+      "finite": true,
+      "seam_delta": 0
+    },
+    "v5_voice_6.wav": {
+      "head": 1,
+      "role": "exertion groan",
+      "seed": 71325,
+      "seconds": 4.8,
+      "sha256": "34a08c925570e9011ab7698e164f6e82892179242b41562ec339776ce4247578",
+      "peak_dbfs": -15.390542937344083,
+      "rms_dbfs": -28.26524857133295,
+      "finite": true,
+      "seam_delta": 0
+    },
+    "v5_voice_7.wav": {
+      "head": 1,
+      "role": "buried cry",
+      "seed": 71362,
+      "seconds": 5.6,
+      "sha256": "76841ecd15da865d3830a0b319273eb83bdcfac9514e8d9d4d7a5e2f19a199d2",
+      "peak_dbfs": -15.119310118481586,
+      "rms_dbfs": -27.551656491049282,
+      "finite": true,
+      "seam_delta": 0
+    }
+  }
+}

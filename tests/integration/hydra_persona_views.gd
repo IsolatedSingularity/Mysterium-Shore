@@ -31,7 +31,12 @@ func run() -> void:
 		tower._aftermath.age=0
 		if tower._aftermath.get("_motion_clock")!=null:
 			tower._aftermath._motion_clock=0; tower._aftermath._remainder=0
-			for i in 8: tower._aftermath._angles[i]=Vector2.ZERO; tower._aftermath._velocities[i]=Vector2.ZERO
+			for i in 8:
+				tower._aftermath._angles[i]=Vector2.ZERO; tower._aftermath._velocities[i]=Vector2.ZERO
+				if tower._aftermath.get("_minds")!=null:
+					var mind=preload("res://src/world/lighthouse_mind.gd").new()
+					mind.configure(i%3==0,711+i*12037); tower._aftermath._minds[i]=mind
+					tower._aftermath._held_targets[i]=Vector2.ZERO; tower._aftermath._modes[i]=3
 		for tick in 620:
 			tower.update_abyss_watch(0,eye.global_position); tower._process(0.1); tower._aftermath._process(0.1)
 			if tick not in [279,329,389,419,449,509,589]: continue
@@ -39,8 +44,21 @@ func run() -> void:
 			var label: String=view[0]+"-%03d"%(tick+1)
 			root.get_texture().get_image().save_png(out+"/"+label+".png")
 			records.append({"file":label+".png","camera":[vec(eye.global_basis.x),vec(eye.global_basis.y),vec(eye.global_basis.z),vec(eye.global_position)],
-				"fov":eye.fov,"motion":tower.aftermath_motion.telemetry(),"attention":tower.attention_metrics(),"horizon_age":tower._aftermath.age,"horizon_clock":tower._aftermath.get("_motion_clock"),"hydra":tower.hydra.metrics(),"secondary_seat":[vec(tower.hydra.poses[-1].basis.x),vec(tower.hydra.poses[-1].basis.y),vec(tower.hydra.poses[-1].basis.z)],"origins":[vec(tower._watch_origin.global_position),vec(tower.hydra.optical.global_position)]})
+				"crowns":[crown_bounds(tower._head,tower._head_pose,tower,eye),crown_bounds(tower.hydra.head,tower.hydra.head_pose,tower,eye)],"fov":eye.fov,"motion":tower.aftermath_motion.telemetry(),"attention":tower.attention_metrics(),"horizon_age":tower._aftermath.age,"horizon_clock":tower._aftermath.get("_motion_clock"),"hydra":tower.hydra.metrics(),"secondary_seat":[vec(tower.hydra.poses[-1].basis.x),vec(tower.hydra.poses[-1].basis.y),vec(tower.hydra.poses[-1].basis.z)],"origins":[vec(tower._watch_origin.global_position),vec(tower.hydra.optical.global_position)]})
 	var f=FileAccess.open(out+"/manifest.json",FileAccess.WRITE)
 	f.store_string(JSON.stringify({"frames":records,"engine":Engine.get_version_info(),"renderer":RenderingServer.get_current_rendering_method(),
 		"seed":711,"clock":"World and shader TIME frozen; runtime pose/state/horizon ticked at 0.1s. Identical numeric cameras across versions. Distant view adds a declared fixed horizon camera, not compensation."},"  ")); f.close()
 	Engine.time_scale=1; print("PERSONA_VIEWS_CAPTURED"); await game._quit_cleanly(0)
+
+func crown_bounds(head: Node3D, pose: Transform3D, tower: ShoreLighthouse, eye: Camera3D) -> Dictionary:
+	var minimum := Vector2(INF,INF); var maximum := Vector2(-INF,-INF)
+	var behind := false
+	for child in head.get_children():
+		if not child is MeshInstance3D: continue
+		var box: AABB=child.mesh.get_aabb()
+		for i in 8:
+			var p: Vector3=tower.rig_to_render*(pose*(child.transform*box.get_endpoint(i)))
+			behind=behind or eye.is_position_behind(p)
+			var pixel := eye.unproject_position(p)
+			minimum=minimum.min(pixel); maximum=maximum.max(pixel)
+	return {"min":[minimum.x,minimum.y],"max":[maximum.x,maximum.y],"behind":behind,"complete_bounds":not behind and minimum.x>=0 and minimum.y>=0 and maximum.x<480 and maximum.y<270,"limit":"Conservative projected complete mesh AABBs; not an occlusion proof."}

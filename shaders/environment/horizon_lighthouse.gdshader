@@ -5,6 +5,8 @@ uniform float phase=0.0;
 uniform float distance_veil=0.0;
 uniform float reveal=0.0;
 uniform float blackening=0.0;
+uniform int head_mode=3;
+uniform float head_clock=0.0;
 varying vec3 local;
 void vertex() { local=VERTEX; }
 void fragment() {
@@ -16,6 +18,7 @@ void fragment() {
 	color*=0.55+facet*0.45;
 	color=mix(color,vec3(0.026,0.029,0.028)*(0.7+facet*0.3),blackening);
 	float lantern=step(height*0.89,local.y)*(1.0-step(height*0.97,local.y));
-	float pulse=0.28+0.72*pow(0.5+0.5*sin(TIME*0.48-phase),6.0);
+	float pulse=head_mode==2 ? 0.015 : (head_mode==0 ? 0.25+0.75*grain : 0.72);
+	if(head_mode==0) pulse*=0.8+0.2*sin(head_clock*17.0);
 	ALBEDO=mix(mix(color,vec3(0.38,0.66,1.0)*pulse,lantern),vec3(0.13,0.18,0.20),distance_veil);
 }
