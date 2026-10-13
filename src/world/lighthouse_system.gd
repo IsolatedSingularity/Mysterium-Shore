@@ -74,8 +74,9 @@ var finale_pressure := 0.0
 var persistent_red := false # Legacy completed flag also reveals the distant towers.
 # Aftermath-only controls: degrees, no rebuild; clamps protect the accepted rig.
 @export_range(55.0,85.0,1.0) var aftermath_slouch_degrees := 78.0
-@export_range(0.0,4.0,0.1) var aftermath_impulse_degrees := 3.0
-@export_range(0.0,5.0,0.1) var aftermath_head_recoil_degrees := 4.0
+@export_range(0.0,6.0,0.1) var aftermath_impulse_degrees := 5.5
+@export_range(0.0,8.0,0.1) var aftermath_head_recoil_degrees := 6.0
+@export_range(22.0,34.0,1.0) var hydra_growth_seconds := 26.0
 @export var aftermath_seed := 711
 var aftermath_motion := preload("res://src/world/lighthouse_aftermath.gd").new()
 var _contact_light: SpotLight3D
@@ -83,6 +84,11 @@ var _aftermath: Node3D
 var _neck_pose := Transform3D.IDENTITY
 var _head_pose := Transform3D.IDENTITY
 var _approach_offset := Vector3.ZERO
+var hydra: Node3D
+var _lantern_interior: Node3D
+var _aftermath_eye_ray := Vector3.ZERO
+var _aftermath_eye_valid := false
+var _pose_delta := 0.0
 
 func build() -> void:
 	name = "LighthouseLandmark"
@@ -132,6 +138,10 @@ func build() -> void:
 	_watch_origin.position.y = deck_height+0.04*lantern_axial_scale
 	_head.add_child(_watch_origin)
 	_build_beacon()
+	_lantern_interior=preload("res://src/world/lighthouse_lantern.gd").new()
+	_lantern_interior.build(_head,_head.get_node("LanternRoom"),room_radius,deck_height,0.08*lantern_axial_scale)
+	hydra=preload("res://src/world/lighthouse_hydra.gd").new()
+	hydra.build(self)
 	_build_reef()
 	_aftermath = preload("res://src/world/horizon_lighthouses.gd").new()
 	add_child(_aftermath)
@@ -334,12 +344,18 @@ func _sync_pose() -> void:
 	_spine_angles.clear()
 	var neck := Vector3.UP*foundation_height
 	var impulse_angle := 0.0
+	var last_frame := Basis.looking_at(bend_bearing,Vector3.UP)
 	for i in SPINE_SECTIONS:
 		var distribution := float(i)/(SPINE_SECTIONS-1)
 		if aftermath_motion.active:
-			impulse_angle+=deg_to_rad(clampf(aftermath_impulse_degrees,0,4))*aftermath_motion.joints[i]
+			impulse_angle+=deg_to_rad(clampf(aftermath_impulse_degrees,0,6))*aftermath_motion.joints[i]
 		var angle := tip_angle*distribution+impulse_angle
 		var frame := Basis(axis,angle)*Basis.looking_at(bend_bearing,Vector3.UP)
+		if aftermath_motion.active and i>0:
+			var local_pitch := tip_angle/float(SPINE_SECTIONS-1)+deg_to_rad(clampf(aftermath_impulse_degrees,0,6))*aftermath_motion.joints[i]
+			var local_roll := deg_to_rad(clampf(aftermath_impulse_degrees,0,6))*aftermath_motion.lateral_joints[i]
+			frame=(last_frame*Basis(Vector3.RIGHT,-local_pitch)*Basis(Vector3.FORWARD,local_roll)).orthonormalized()
+		last_frame=frame
 		_spine_poses.append(Transform3D(frame,neck))
 		_spine_angles.append(angle)
 		neck += frame.y*spine_length
@@ -371,7 +387,8 @@ func _sync_pose() -> void:
 	head_basis=_swing((-head_basis.z).normalized(),gaze)*head_basis
 	head_basis=rest_basis.slerp(head_basis.orthonormalized(),awareness)
 	if aftermath_motion.active:
-		head_basis=Basis(axis,deg_to_rad(clampf(aftermath_head_recoil_degrees,0,5))*aftermath_motion.head_kick)*head_basis
+		head_basis=Basis(axis,deg_to_rad(clampf(aftermath_head_recoil_degrees,0,8))*aftermath_motion.head_kick)*head_basis
+		head_basis=Basis(Vector3.UP,deg_to_rad(6)*aftermath_motion.head_departure.x)*head_basis
 	# Keep the full-width seat behind the gallery's underside as the crown nods.
 	# Support of both tapered-seat end circles along crown-up gives the minimum
 	# lift out of the embedded corbel housing; no neck bending or mesh reshaping.
@@ -413,7 +430,11 @@ func _sync_pose() -> void:
 	# forward axis; exact render-space correction is acquired with the same envelope.
 	var optical_direction:=(-_head_pose.basis.z).slerp(target_ray,awareness).normalized()
 	if aftermath_motion.active:
-		optical_direction=optical_direction.rotated(axis,deg_to_rad(5.0)*aftermath_motion.head_kick)
+		if not _aftermath_eye_valid: _aftermath_eye_ray=target_ray; _aftermath_eye_valid=true
+		_aftermath_eye_ray=_aftermath_eye_ray.slerp(target_ray,1.0-exp(-_pose_delta/0.85)).normalized()
+		var lag := _aftermath_eye_ray.angle_to(target_ray)
+		if lag>deg_to_rad(3.0): _aftermath_eye_ray=target_ray.slerp(_aftermath_eye_ray,deg_to_rad(3.0)/lag)
+		optical_direction=_aftermath_eye_ray.rotated(axis,deg_to_rad(8.0)*aftermath_motion.head_departure.x)
 	var optical_basis:=Basis.looking_at(optical_direction,Vector3.FORWARD if absf(optical_direction.y)>0.98 else Vector3.UP)
 	_beacon_pivot.basis=_watch_origin.global_basis.orthonormalized().inverse()*optical_basis
 	var red:=maxf(acquisition,1.0 if persistent_red else 0.0)
@@ -435,6 +456,13 @@ func _sync_pose() -> void:
 	mat.set_shader_parameter("volume_density",12.0+pressure*8.0)
 	mat.set_shader_parameter("beam_energy",(0.7*aftermath_motion.light_level) if aftermath_motion.active else 1.1+pressure*0.6)
 	mat.set_shader_parameter("static_amount",aftermath_motion.static_amount if aftermath_motion.active else 0.0)
+	var room := _head.get_node("LanternRoom") as MeshInstance3D
+	room.material_override=_lantern_interior.glazing if aftermath_motion.active else room.get_meta("original_lamp_material")
+	_lantern_interior.update_state(aftermath_motion,0)
+	hydra.update_pose(_pose_delta)
+
+func head_render_origins() -> Array[Vector3]:
+	return [_watch_origin.global_position,hydra.optical.global_position]
 
 func attention_metrics() -> Dictionary:
 	var optical := _head_pose*Vector3(0,deck_height+0.04*lantern_axial_scale,0)
@@ -500,6 +528,7 @@ func _build_beacon() -> void:
 
 func _process(delta: float) -> void:
 	_timer += delta
+	_pose_delta=delta
 	aftermath_motion.advance(delta)
 	if _aftermath != null: _aftermath.revealed = persistent_red
 	if _beacon_pivot == null: return

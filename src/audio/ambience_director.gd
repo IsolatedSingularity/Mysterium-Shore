@@ -33,6 +33,7 @@ var _hill_noticed := false
 var _aftermath_hum: AudioStreamPlayer3D
 var _aftermath_stress: AudioStreamPlayer3D
 var _aftermath_gain := 0.0
+var _hydra_voices: Array[AudioStreamPlayer3D]=[]
 var _ritual_siren_started := false
 var _flood_flow: AudioStreamPlayer
 
@@ -43,12 +44,23 @@ func _ready() -> void:
 	_aftermath_hum=_spatial("AftermathStructure","res://assets/audio/aftermath/structural_hum.wav",Vector3.ZERO,-80,1,"Hollow",true)
 	_aftermath_stress=_spatial("AftermathStress","res://assets/audio/aftermath/structural_stress.wav",Vector3.ZERO,-80,1,"Hollow",true)
 	for source in [_aftermath_hum,_aftermath_stress]:
+		# Imported QOA bytes are not PCM frames. Keep the whole decoded loop.
+		source.stream.loop_end=roundi(source.stream.get_length()*source.stream.mix_rate)
 		source.attenuation_model=AudioStreamPlayer3D.ATTENUATION_DISABLED
 		source.max_distance=0
 		source.max_db=0
 		source.panning_strength=0.45
 		source.attenuation_filter_cutoff_hz=12000
 		source.stop()
+	for voice in 8:
+		var source := _spatial("HydraMurmur%d"%voice,"res://assets/audio/aftermath/murmur_%d.wav"%voice,Vector3.ZERO,-80,1,"Hollow",true)
+		source.stream.loop_end=roundi(source.stream.get_length()*source.stream.mix_rate)
+		source.attenuation_model=AudioStreamPlayer3D.ATTENUATION_DISABLED
+		source.max_distance=0; source.max_db=0
+		source.panning_strength=0.75
+		source.attenuation_filter_cutoff_hz=2200
+		source.stop()
+		_hydra_voices.append(source)
 	_rain = _global("ForegroundRain", RAIN_PATH, -10.0, "Rain")
 	_underwater = _global("SubmergedBubbles","res://assets/audio/maritime/ritual/underwater.wav",-70.0,"WaterBody")
 	_flood_flow = _global("FloodPressure","res://assets/audio/abyss/water_belches.wav",-80.0,"WaterBody")
@@ -135,18 +147,37 @@ func _process(delta: float) -> void:
 		if not _hill_noticed and witness.seen_seconds>0.25:
 			_hill_noticed=true; _hill_hush=0.0
 		var motion = lighthouse.aftermath_motion
+		var eye: Vector3=player.get_node("FirstPersonCamera").global_position
+		var origins: Array[Vector3]=lighthouse.head_render_origins()
 		if motion.active:
 			if not _aftermath_hum.playing:
 				_aftermath_hum.play(); _aftermath_stress.play()
 			_aftermath_gain=lerpf(_aftermath_gain,motion.strain,1.0-exp(-delta*18.0))
-			_aftermath_hum.global_position=player.global_position+bearing*70.0
-			_aftermath_stress.global_position=_aftermath_hum.global_position
-			_aftermath_hum.volume_db=linear_to_db(0.025+_aftermath_gain*0.9)-7.0
+			_aftermath_hum.global_position=eye+(origins[0]-eye).normalized()*70.0
+			_aftermath_stress.global_position=eye+(origins[1 if motion.growth>0.8 else 0]-eye).normalized()*70.0
+			_aftermath_hum.volume_db=linear_to_db(0.035+_aftermath_gain*0.9)-12.0
 			_aftermath_hum.pitch_scale=0.82+_aftermath_gain*0.22+motion.head_kick*0.035
-			_aftermath_stress.volume_db=linear_to_db(maxf(0.0001,_aftermath_gain*motion.static_amount))*0.85-14.0
+			_aftermath_stress.volume_db=linear_to_db(maxf(0.0001,motion.junction_strain*motion.static_amount))*0.85-18.0
 			_aftermath_stress.pitch_scale=0.8+_aftermath_gain*0.32
+			for voice in 8:
+				var head_index := voice/4
+				var source := _hydra_voices[voice]
+				var emergence := 1.0 if head_index==0 else smoothstep(0.79,0.98,motion.growth)
+				if emergence<=0.0:
+					source.stop()
+					continue
+				if not source.playing: source.play(fmod(float(voice)*2.31,19.0))
+				# Rendering and audio share the compressed optical origins. Mapping
+				# radius is bounded, but its bearing is exact for each moving head.
+				source.global_position=eye+(origins[head_index]-eye).normalized()*70.0
+				var local_strain: float=absf(motion.joints[4+voice%4]) if head_index==0 else absf(motion.secondary_joints[1+voice%4])
+				var optical_gain: float=0.82+0.18*clampf(motion.head_light[head_index],0.0,1.0)
+				var gain: float=(0.28+motion.head_strain[head_index]*0.75+local_strain*0.20+motion.junction_strain*0.22)*optical_gain*emergence
+				source.volume_db=lerpf(source.volume_db,linear_to_db(maxf(0.0001,gain))-1.5,1.0-exp(-delta*9.0))
+				source.pitch_scale=0.88+float(voice%4)*0.025+motion.head_response[head_index]*0.07
 		else:
 			_aftermath_hum.stop(); _aftermath_stress.stop(); _aftermath_gain=0.0
+			for source in _hydra_voices: source.stop(); source.volume_db=-80.0
 		_shelter = smoothstep(0.0,35.0,-player.position.y)
 		_underwater.volume_db=lerpf(-70.0,-13.0,smoothstep(0.02,0.55,player.underwater_depth))
 		_water_filter.cutoff_hz=lerpf(14000.0,1800.0 if _ritual_age>=0.0 else 850.0,smoothstep(0.0,1.2,player.underwater_depth))

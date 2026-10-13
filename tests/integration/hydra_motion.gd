@@ -1,0 +1,106 @@
+extends SceneTree
+## Ordinary input-driven return walk, prescribed free look, real GPU/audio clock.
+var frames := []
+var _queue := []
+var _mutex := Mutex.new()
+var _semaphore := Semaphore.new()
+var _writer := Thread.new()
+var _save_failures := 0
+const ACTIONS := ["move_left","move_right","move_forward","move_back"]
+func _write_frames() -> void:
+	while true:
+		_semaphore.wait()
+		_mutex.lock()
+		var item: Array=_queue.pop_front()
+		_mutex.unlock()
+		if item.is_empty(): return
+		if item[0].save_png(item[1])!=OK: _save_failures+=1
+func _initialize() -> void:
+	Engine.max_fps=60
+	call_deferred("run")
+func vec(v: Vector3) -> Array: return [v.x,v.y,v.z]
+func run() -> void:
+	var out := OS.get_environment("SHORE_HYDRA_OUT")
+	if out.is_empty() or DirAccess.dir_exists_absolute(out) or DisplayServer.get_name()=="headless": quit(2); return
+	DirAccess.make_dir_recursive_absolute(out); seed(711)
+	_writer.start(_write_frames)
+	var game=load("res://scenes/main.tscn").instantiate(); root.add_child(game)
+	game._qa_daylight=0.12
+	var player: ShorePlayer=game.get_node("Player")
+	var eye: Camera3D=player.get_node("FirstPersonCamera")
+	var tower: ShoreLighthouse=game.get_node("ShoreWorld/LighthouseLandmark")
+	var ritual=game.get_node("ShoreRitual")
+	var ambience=game.get_node("Ambience")
+	for i in 30: await physics_frame
+	if AudioServer.get_driver_name()=="Dummy": await game._quit_cleanly(2); return
+	var capture := AudioEffectCapture.new(); capture.buffer_length=2.0
+	AudioServer.add_bus_effect(0,capture,0)
+	var recorder := AudioEffectRecord.new(); recorder.format=AudioStreamWAV.FORMAT_16_BITS
+	AudioServer.add_bus_effect(0,recorder)
+	var mute := AudioEffectAmplify.new(); mute.volume_db=-80.0
+	AudioServer.add_bus_effect(0,mute) # Downstream only; recorded runtime mix is unchanged.
+	recorder.set_recording_active(true)
+	var started := Time.get_ticks_usec()
+	var next_frame := 0.0
+	var peak := 0.0
+	var finite := true
+	var squares := 0.0
+	var samples := 0
+	var crossing := {}
+	var recovered := -1.0
+	# Only the final ritual tick is staged. Recovery, movement and trigger are live.
+	ritual._begin(); ritual.age=18.48
+	while true:
+		await RenderingServer.frame_post_draw
+		var elapsed := float(Time.get_ticks_usec()-started)/1000000.0
+		var pcm := capture.get_buffer(capture.get_frames_available())
+		for v in pcm:
+			finite=finite and v.is_finite()
+			peak=maxf(peak,maxf(absf(v.x),absf(v.y))); squares+=v.length_squared(); samples+=2
+		if elapsed>=73.0: break
+		for action in ACTIONS: Input.action_release(action)
+		if ritual._hydra_recovered and not game._is_respawning:
+			if recovered<0: recovered=elapsed
+			var age: float=tower.aftermath_motion.age
+			var up := smoothstep(17.0,22.0,age)
+			var glance := smoothstep(60.0,63.0,age)*(1.0-smoothstep(66.0,69.0,age))
+			player.rotation.y=lerpf(PI,PI-2.2,up)+glance*(1.35-(PI-2.2))
+			player._camera_pitch=lerpf(-0.04,deg_to_rad(70),up)-glance*deg_to_rad(2)
+			if player.position.z<84.0:
+				var direction := Vector3(game._world.road_center(player.position.z+2.0)-player.position.x,0,2.0).normalized()
+				var local := player.basis.inverse()*direction
+				for pair in [["move_right",local.x],["move_left",-local.x],["move_back",local.z],["move_forward",-local.z]]:
+					if pair[1]>0: Input.action_press(pair[0],pair[1])
+		if crossing.is_empty() and tower.aftermath_motion.growth_age>=0:
+			crossing={"elapsed":elapsed,"player":vec(player.position),"forward_metres":ritual._hydra_forward_metres}
+		if elapsed<next_frame: continue
+		next_frame+=1.0/30.0
+		# Never synthesize missed images; retain actual measured frame timestamps.
+		if next_frame<elapsed-1.0/30.0: next_frame=elapsed+1.0/30.0
+		var name := "frame-%04d.png"%frames.size()
+		var captured := root.get_texture().get_image()
+		_mutex.lock(); _queue.append([captured,out+"/"+name]); _mutex.unlock(); _semaphore.post()
+		var voices := []
+		for source in ambience._hydra_voices:
+			voices.append({"db":source.volume_db,"pitch":source.pitch_scale,"position":vec(source.global_position),"playing":source.playing})
+		var origins := tower.head_render_origins()
+		frames.append({"file":name,"elapsed":elapsed,"motion":tower.aftermath_motion.telemetry(),
+			"camera":[vec(eye.global_basis.x),vec(eye.global_basis.y),vec(eye.global_basis.z),vec(eye.global_position)],
+			"player":vec(player.position),"fov":eye.fov,"fade":game._fade_rect.color.a,
+			"optical_origins":[vec(origins[0]),vec(origins[1])],"hydra":tower.hydra.metrics(),"voices":voices,
+			"hum_db":ambience._aftermath_hum.volume_db,"stress_db":ambience._aftermath_stress.volume_db})
+	for action in ACTIONS: Input.action_release(action)
+	recorder.set_recording_active(false)
+	_mutex.lock(); _queue.append([]); _mutex.unlock(); _semaphore.post()
+	_writer.wait_to_finish()
+	var recording := recorder.get_recording()
+	var saved := recording!=null and recording.save_to_wav(out+"/Master.wav")==OK
+	var file=FileAccess.open(out+"/timing.json",FileAccess.WRITE)
+	file.store_string(JSON.stringify({"frames":frames,"png_save_failures":_save_failures,"audio_saved":saved,"float_mix_finite":finite,
+		"pre_limiter_peak":peak,"pre_limiter_rms":sqrt(squares/maxi(1,samples)),"dropped_audio_frames":capture.get_discarded_frames(),
+		"recovered_elapsed":recovered,"crossing":crossing,"growth_complete":tower.aftermath_motion.growth==1.0,
+		"audio_driver":AudioServer.get_driver_name(),"engine":Engine.get_version_info(),"renderer":RenderingServer.get_current_rendering_method(),
+		"seed":711,"source_commit":OS.get_environment("SHORE_HYDRA_SOURCE"),"viewport":[480,270],"fov":69,
+		"setup":"Final ritual tick staged at 18.48 s. Production visible recovery, ordinary InputMap walk from respawn to z84, real crossing at z75. Prescribed independent free-look itinerary. Real wall/render/audio clocks; 30Hz requested captures with measured timestamps. Master muted downstream of recording; no gain normalization."},"  ")); file.close()
+	print("HYDRA_MOTION_CAPTURED frames=",frames.size()," crossing=",crossing," peak=",peak," dropped=",capture.get_discarded_frames())
+	await game._quit_cleanly(0 if saved and finite and peak<1.0 and not crossing.is_empty() and tower.aftermath_motion.growth==1.0 else 2)

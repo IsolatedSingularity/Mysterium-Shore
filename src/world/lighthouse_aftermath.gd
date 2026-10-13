@@ -1,70 +1,127 @@
 extends RefCounted
-## One seeded event timeline. No noise clocks in the pose, lamp or sound owners.
-## Rigid joints receive delayed underdamped impulse responses, not random angles.
+## Shared analytic contractions; delayed responses cross the junction both ways.
 var active := false
 var age := 0.0
 var event_id := -1
 var event_age := 0.0
 var opening := false
 var joints := PackedFloat32Array([0,0,0,0,0,0,0,0])
+var secondary_joints := PackedFloat32Array([0,0,0,0,0])
+var lateral_joints := PackedFloat32Array([0,0,0,0,0,0,0,0])
 var strain := 0.0
 var head_kick := 0.0
 var static_amount := 0.0
 var light_level := 0.65
 var signal_tick := 0
+var head_strain := Vector2.ZERO
+var head_response := Vector2.ZERO
+var head_light := Vector2(0.65,0.65)
+var head_red := Vector2.ZERO
+var head_departure := Vector2.ZERO
+var junction_strain := 0.0
+var growth_age := -1.0
+var growth_seconds := 26.0
+var growth := 0.0
 var _rng := RandomNumberGenerator.new()
 var _event_start := 0.0
 var _next_event := 0.0
-var _pulses: Array[Vector3] = [] # time, originating joint, signed impulse
+var _pulses: Array[Vector4] = [] # absolute age, chain, originating joint, impulse
 
 func begin(sequence_seed: int, with_opening: bool) -> void:
 	if active: return
 	active=true
 	_rng.seed=sequence_seed
 	if with_opening: _start_event(true)
-	else: _next_event=_rng.randf_range(14.0,24.0)
+	else: _next_event=_rng.randf_range(12.0,16.0)
+
+func begin_growth(seconds: float) -> void:
+	if not active or growth_age>=0.0: return
+	growth_age=0.0
+	growth_seconds=clampf(seconds,22.0,34.0)
+	_pulses.append(Vector4(age+0.2,0,4,0.95))
+	_pulses.append(Vector4(age+4.5,1,1,-1.0))
+	_pulses.append(Vector4(age+11.0,1,3,1.05))
+	_pulses.append(Vector4(age+19.0,1,4,-0.9))
 
 func _start_event(first: bool) -> void:
 	event_id+=1
 	opening=first
 	_event_start=0.0 if first else _next_event
-	_pulses.clear()
-	if first:
-		_pulses.assign([Vector3(0,3,1.0),Vector3(0.63,5,-0.8),Vector3(2.05,2,0.85),Vector3(2.34,6,0.55)])
-	else:
-		var origin := _rng.randi_range(2,5)
-		var direction := -1.0 if _rng.randf()<0.5 else 1.0
-		_pulses.append(Vector3(0,origin,direction*_rng.randf_range(0.6,0.85)))
-		_pulses.append(Vector3(_rng.randf_range(0.55,1.65),mini(origin+1,6),-direction*0.5))
-	_next_event=_event_start+8.0+_rng.randf_range(14.0,25.0)
+	var retained: Array[Vector4]=[]
+	for pulse in _pulses:
+		if age-pulse.x<16.0: retained.append(pulse)
+	_pulses=retained
+	var chain := 1 if growth>0.65 and event_id%2==0 else 0
+	var origin := _rng.randi_range(2,4)
+	var direction := -1.0 if event_id%2==0 else 1.0
+	_pulses.append(Vector4(_event_start,chain,origin,direction))
+	_pulses.append(Vector4(_event_start+1.7,chain,mini(origin+1,4),-direction*0.72))
+	_pulses.append(Vector4(_event_start+3.9,1-chain,3,direction*0.65))
+	_next_event=_event_start+_rng.randf_range(13.5,18.5)
+
+static func response(t: float) -> float:
+	if t<0.0 or t>16.0: return 0.0
+	# Dancer reference: an arc catches near extension, then releases quickly.
+	# Time remapping changes the rigid pose timing, never masonry dimensions.
+	var phase := t
+	if t>0.5 and t<1.05: phase=lerpf(0.5,0.61,smoothstep(0.5,1.05,t))
+	elif t>=1.05 and t<1.32: phase=lerpf(0.61,1.32,smoothstep(1.05,1.32,t))
+	return (1.0-exp(-phase*7.0))*exp(-phase*0.34)*sin(phase*2.65)
+
+func _pulse_distance(pulse: Vector4, chain: int, joint: int) -> float:
+	if int(pulse.y)==chain: return absf(joint-pulse.z)
+	return absf(pulse.z-4.0)+float(joint)+2.0 if chain==1 else pulse.z+absf(joint-4.0)+2.0
+
+func _joint_response(chain: int, joint: int) -> float:
+	var value := 0.0
+	for pulse in _pulses:
+		var distance := _pulse_distance(pulse,chain,joint)
+		var gain := 1.0 if int(pulse.y)==chain else 0.48*growth
+		value+=pulse.w*gain*response(age-pulse.x-distance*0.38)
+	# Shared slow correction envelope has true rests, spatial delay and no noise.
+	var t := fposmod(age-float(joint)*0.24-float(chain)*2.7+48.0,11.5)
+	if t<4.2 and age>1.0: value+=0.10*sin(t*PI/4.2)*sin(t*1.5+chain*1.2)
+	return clampf(value,-1.0,1.0)
 
 func advance(delta: float) -> void:
 	if not active: return
 	age+=maxf(delta,0.0)
+	if growth_age>=0.0:
+		growth_age+=maxf(delta,0.0)
+		growth=clampf(growth_age/growth_seconds,0.0,1.0)
 	while age>=_next_event: _start_event(false)
 	event_age=age-_event_start
 	strain=0.0
 	for i in 8:
-		var value := 0.0
-		for pulse in _pulses:
-			var t := event_age-pulse.x-absf(float(i)-pulse.y)*0.16
-			if t>=0.0 and t<8.0:
-				# Analytic response avoids integration instability at variable FPS.
-				value+=pulse.z*(1.0-exp(-t*24.0))*exp(-t*1.05)*sin(t*4.6)
-		joints[i]=clampf(value,-1.0,1.0) if i>0 else 0.0
+		joints[i]=_joint_response(0,i) if i>0 else 0.0
+		# Delayed lateral follow-through gives the body wave a second plane.
+		lateral_joints[i]=0.0
+		if i>1:
+			for pulse in _pulses:
+				var gain := 1.0 if int(pulse.y)==0 else 0.48*growth
+				lateral_joints[i]+=pulse.w*gain*0.42*response(age-pulse.x-0.65-_pulse_distance(pulse,0,i)*0.44)
+			lateral_joints[i]=clampf(lateral_joints[i],-0.48,0.48)
 		strain=maxf(strain,absf(joints[i]))
-	# A short crown recoil follows the wave arriving at the upper masonry.
-	head_kick=joints[7]*0.75+joints[6]*0.25
-	signal_tick=int(floor(age*14.0))
-	var cell := fposmod(sin(float(signal_tick+event_id*71)*12.9898)*43758.5453,1.0)
-	static_amount=clampf(strain*1.7,0.0,1.0)
-	light_level=0.65
-	if strain>0.08:
-		if cell<0.16: light_level=0.025
-		elif cell>0.81: light_level=1.3
-		else: light_level=0.35+cell*0.55
+	for i in 5: secondary_joints[i]=_joint_response(1,i)
+	head_response=Vector2(joints[7]*0.8+joints[6]*0.2,secondary_joints[4]*0.85+secondary_joints[3]*0.15)
+	head_strain=Vector2(absf(head_response.x),absf(head_response.y))
+	junction_strain=clampf(absf(joints[4])+absf(secondary_joints[0])*growth*0.45,0.0,1.0)
+	head_kick=head_response.x
+	signal_tick=int(floor(age*11.0))
+	for head in 2:
+		var tick := int(floor((age-head*0.73)*11.0))
+		var cell := fposmod(sin(float(tick+head*137+event_id*71)*12.9898)*43758.5453,1.0)
+		head_light[head]=0.52+head*0.08
+		if head_strain[head]>0.09: head_light[head]=0.04 if cell<0.17 else (1.35 if cell>0.76 else 0.35+cell*0.5)
+		head_red[head]=head_strain[head]*0.7 if cell>0.92 else 0.0
+		head_departure[head]=head_response[head]*0.9+0.15*sin((age-head*1.8)*0.55)*head_strain[head]
+	static_amount=clampf(strain*1.4,0.0,1.0)
+	light_level=head_light.x
 
 func telemetry() -> Dictionary:
 	return {"active":active,"age":age,"event_id":event_id,"event_age":event_age,
-		"opening":opening,"joints":Array(joints),"strain":strain,"head_kick":head_kick,
-		"static":static_amount,"light":light_level,"signal_tick":signal_tick,"next_event":_next_event}
+		"opening":opening,"joints":Array(joints),"lateral_joints":Array(lateral_joints),"secondary_joints":Array(secondary_joints),
+		"strain":strain,"head_kick":head_kick,"static":static_amount,"light":light_level,
+		"signal_tick":signal_tick,"next_event":_next_event,"growth_age":growth_age,"growth":growth,
+		"head_strain":[head_strain.x,head_strain.y],"head_response":[head_response.x,head_response.y],
+		"head_light":[head_light.x,head_light.y],"junction_strain":junction_strain}

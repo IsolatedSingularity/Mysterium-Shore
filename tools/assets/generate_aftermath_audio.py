@@ -57,5 +57,72 @@ def main():
     print(json.dumps(manifest['outputs'], indent=2))
 
 
+def generate_voices():
+    """Eight original source/filter murmurs, with no words or sampled voices.
+
+    Glottal harmonic excitation, wandering resonances, aspiration and a steep
+    low-pass obstruction. Each source has its own irregular breath/phrase shape.
+    Runtime supplies head-specific strain and light envelopes, not this script.
+    """
+    rate, seconds = 22050, 19
+    t = np.arange(rate * seconds) / rate
+    manifest = {'author': 'Original project procedural synthesis', 'seed': SEED,
+                'external_sources': [], 'license': 'Repository-owned generated media',
+                'generator': 'tools/assets/generate_aftermath_audio.py --hydra',
+                'generator_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+                'technique': 'Glottal harmonics, time-varying formants, aspiration, muffling; no linguistic model',
+                'sample_rate': rate, 'outputs': {}}
+    fundamentals = [61, 83, 106, 132, 54, 74, 97, 121]
+    for voice, base in enumerate(fundamentals):
+        rng = np.random.default_rng(SEED + 47 * voice)
+        knots = np.linspace(0, seconds, 53)
+        wander = np.interp(t, knots, rng.uniform(-1, 1, len(knots)))
+        f0 = base * (1 + .065 * wander + .008 * np.sin(t * 36 + voice))
+        phase = np.cumsum(f0) / rate * (2 * np.pi)
+        f1 = 250 + voice % 4 * 53 + wander * 95
+        f2 = 800 + voice % 3 * 165 - wander * 180
+        signal = np.zeros_like(t)
+        for harmonic in range(1, 31):
+            frequency = harmonic * f0
+            resonances = (.16 + 1.9 * np.exp(-((frequency-f1)/115)**2)
+                          + .8 * np.exp(-((frequency-f2)/210)**2))
+            signal += np.sin(phase * harmonic + harmonic * .13) * resonances / harmonic**1.35
+        noise = rng.standard_normal(len(t))
+        frequencies = np.fft.rfftfreq(len(t), 1/rate)
+        aspiration = np.fft.irfft(np.fft.rfft(noise) / (1 + (frequencies/700)**4), n=len(t))
+        signal += aspiration * .28
+        envelope = np.zeros_like(t)
+        cursor = rng.uniform(.05, .9)
+        while cursor < seconds-1:
+            duration = rng.uniform(.26, .95)
+            q = np.clip((t-cursor)/duration, 0, 1)
+            envelope += np.sin(np.pi*q)**2 * rng.uniform(.35, 1.0)
+            cursor += duration * rng.uniform(.55, 1.5) + rng.uniform(.03, .23)
+        signal *= envelope
+        # Fabric-like spectral obstruction is baked into every source.
+        signal = np.fft.irfft(np.fft.rfft(signal)/(1+(frequencies/(850+voice*37))**6), n=len(t))
+        signal *= np.minimum(t/.12, 1) * np.clip((seconds-t)/.18, 0, 1)
+        signal -= signal.mean()
+        signal *= 10**(-14/20)/np.max(np.abs(signal))
+        assert np.isfinite(signal).all()
+        pcm = np.rint(signal*32767).astype('<i2')
+        name = f'murmur_{voice}.wav'
+        path = OUT/name
+        with wave.open(str(path), 'wb') as w:
+            w.setnchannels(1); w.setsampwidth(2); w.setframerate(rate)
+            w.writeframes(pcm.tobytes())
+        manifest['outputs'][name] = {'sha256': hashlib.sha256(path.read_bytes()).hexdigest(),
+            'head': voice//4, 'fundamental_hz': base, 'seconds': seconds,
+            'peak_dbfs': float(20*np.log10(np.max(np.abs(pcm.astype(float)))/32768)),
+            'rms_dbfs': float(20*np.log10(np.sqrt(np.mean((pcm.astype(float)/32768)**2)))),
+            'finite': True, 'loop_seam_sample_delta': int(pcm[0])-int(pcm[-1])}
+    (OUT/'voices-provenance.json').write_text(json.dumps(manifest, indent=2)+'\n')
+    print(json.dumps(manifest['outputs'], indent=2))
+
+
 if __name__ == '__main__':
-    main()
+    import sys
+    if '--hydra' in sys.argv:
+        generate_voices()
+    else:
+        main()

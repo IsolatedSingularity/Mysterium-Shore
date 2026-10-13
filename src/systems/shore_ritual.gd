@@ -16,6 +16,11 @@ var _clock := 0.0
 var _ambience: MysteriumAmbience
 var _depth_warned := false
 var _breakoff: Node3D
+const HYDRA_THRESHOLD_Z := 75.0
+var _hydra_recovered := false
+var _hydra_last_position := Vector3.ZERO
+var _hydra_tracking := false
+var _hydra_forward_metres := 0.0
 
 func configure(game: Node3D) -> void:
 	name="ShoreRitual"
@@ -51,6 +56,7 @@ func _physics_process(delta: float) -> void:
 	var from_crown := (_lighthouse._curve_point(ShoreLighthouse.CROWN_T)-_player.global_position).normalized()
 	_horn.global_position=_player.global_position+from_crown*35.0
 	if age<0.0:
+		_update_hydra_progress(delta)
 		if not completed and _lighthouse.acquisition>0.9 and not _noticed and _ambience.request_warning("acquisition"):
 			_noticed=true
 			_horn.play()
@@ -85,6 +91,9 @@ func _physics_process(delta: float) -> void:
 	_lighthouse.finale_pressure=pressure
 
 func reset_effects() -> void:
+	# Recovery/shortcuts break the crossing sample, never the once-only growth.
+	_hydra_tracking=false
+	_hydra_forward_metres=0.0
 	age=-1.0
 	phase="aftermath" if completed else "idle"
 	_horn.stop()
@@ -104,5 +113,27 @@ func reset_effects() -> void:
 # consume a pending opening without replaying it, but keep completed identity.
 func reveal_aftermath(natural_recovery: bool) -> void:
 	if not completed: return
+	if natural_recovery: _hydra_recovered=true
 	_lighthouse.aftermath_motion.begin(_lighthouse.aftermath_seed,natural_recovery and _aftermath_pending)
 	_aftermath_pending=false
+
+func _update_hydra_progress(delta: float) -> void:
+	if not completed or not _hydra_recovered or not _lighthouse.aftermath_motion.active or _game._is_respawning:
+		_hydra_tracking=false
+		return
+	if _lighthouse.aftermath_motion.growth_age>=0.0: return
+	var current := _player.global_position
+	var previous := _hydra_last_position
+	_hydra_last_position=current
+	if not _hydra_tracking:
+		_hydra_tracking=true
+		return
+	var step := current-previous
+	var legitimate := _player.is_on_floor() and step.length()<maxf(0.4,delta*10.0) and step.z>0.001
+	var on_approach := current.z>42.0 and current.z<139.0 and absf(current.x-_game._world.road_center(current.z))<7.5 and current.y>-1.0 and current.y<4.0
+	if not legitimate or not on_approach:
+		if step.length()>maxf(0.4,delta*10.0): _hydra_forward_metres=0.0
+		return
+	_hydra_forward_metres+=step.z
+	if previous.z<HYDRA_THRESHOLD_Z and current.z>=HYDRA_THRESHOLD_Z and _hydra_forward_metres>=8.0:
+		_lighthouse.aftermath_motion.begin_growth(_lighthouse.hydra_growth_seconds)

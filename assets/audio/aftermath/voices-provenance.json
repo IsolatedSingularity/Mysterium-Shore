@@ -1,0 +1,92 @@
+{
+  "author": "Original project procedural synthesis",
+  "seed": 711,
+  "external_sources": [],
+  "license": "Repository-owned generated media",
+  "generator": "tools/assets/generate_aftermath_audio.py --hydra",
+  "generator_sha256": "b6097f93f031b45a2a837c37b182b5f6f5e23cce56d19aa8200ffaac54d22bd8",
+  "technique": "Glottal harmonics, time-varying formants, aspiration, muffling; no linguistic model",
+  "sample_rate": 22050,
+  "outputs": {
+    "murmur_0.wav": {
+      "sha256": "52e6e72c5ddb9f1e4b067464e5983092e1ddd9a408d2ca90642feeb224268e70",
+      "head": 0,
+      "fundamental_hz": 61,
+      "seconds": 19,
+      "peak_dbfs": -14.000100374307355,
+      "rms_dbfs": -32.3789943146405,
+      "finite": true,
+      "loop_seam_sample_delta": 0
+    },
+    "murmur_1.wav": {
+      "sha256": "01e244bb2d7849868f8b1dabd654d98884ffeea7b16a23782dada834f95b21cc",
+      "head": 0,
+      "fundamental_hz": 83,
+      "seconds": 19,
+      "peak_dbfs": -14.000100374307355,
+      "rms_dbfs": -31.47090305478217,
+      "finite": true,
+      "loop_seam_sample_delta": 0
+    },
+    "murmur_2.wav": {
+      "sha256": "54164cde5ed6358c8f7e4bdaf225e15460e7558315d359e7ef4bb98c42f3ad37",
+      "head": 0,
+      "fundamental_hz": 106,
+      "seconds": 19,
+      "peak_dbfs": -14.000100374307355,
+      "rms_dbfs": -31.36347003970021,
+      "finite": true,
+      "loop_seam_sample_delta": 0
+    },
+    "murmur_3.wav": {
+      "sha256": "61314b826e17f04b70d2efdc8d669c404f976e5f73be5cb771fc586dcf1670b2",
+      "head": 0,
+      "fundamental_hz": 132,
+      "seconds": 19,
+      "peak_dbfs": -14.000100374307355,
+      "rms_dbfs": -30.258366630287277,
+      "finite": true,
+      "loop_seam_sample_delta": 0
+    },
+    "murmur_4.wav": {
+      "sha256": "33bc30ef05191d27929c4ecac56fa9c49347fe542fe0c23ebacb7751e2868b9f",
+      "head": 1,
+      "fundamental_hz": 54,
+      "seconds": 19,
+      "peak_dbfs": -14.000100374307355,
+      "rms_dbfs": -32.612721127751996,
+      "finite": true,
+      "loop_seam_sample_delta": 0
+    },
+    "murmur_5.wav": {
+      "sha256": "1e86a8fc5ce3a27ce3f4f52a1d94342072bc748065fe17e3494a1f745c7bccf1",
+      "head": 1,
+      "fundamental_hz": 74,
+      "seconds": 19,
+      "peak_dbfs": -14.000100374307355,
+      "rms_dbfs": -32.3626588188841,
+      "finite": true,
+      "loop_seam_sample_delta": 0
+    },
+    "murmur_6.wav": {
+      "sha256": "80dbc38b67264eacfe65bba63459357d47757078533cf2f5dac06f83bf0baa65",
+      "head": 1,
+      "fundamental_hz": 97,
+      "seconds": 19,
+      "peak_dbfs": -14.000100374307355,
+      "rms_dbfs": -30.59178408589038,
+      "finite": true,
+      "loop_seam_sample_delta": 0
+    },
+    "murmur_7.wav": {
+      "sha256": "1dffb62bfdc278e278ad988e22e804b17690798a86546067af00b89cba65e3d2",
+      "head": 1,
+      "fundamental_hz": 121,
+      "seconds": 19,
+      "peak_dbfs": -14.000100374307355,
+      "rms_dbfs": -30.516262758013255,
+      "finite": true,
+      "loop_seam_sample_delta": 0
+    }
+  }
+}
