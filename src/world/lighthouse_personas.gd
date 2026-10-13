@@ -71,9 +71,11 @@ func _select(head: int) -> void:
 			else: enter(head,"avert",3.3)
 		"avert": enter(head,"withdraw" if count%2==0 else "snap",3.6 if count%2==0 else 2.6)
 		"withdraw": enter(head,"snap",2.6+head*0.4)
-		"snap", "recoil", "rebound": enter(head,"stalk" if dominant_head else "avert",8.5 if dominant_head else 4.6)
+		"snap", "recoil", "rebound", "surge": enter(head,"stalk" if dominant_head else "avert",8.5 if dominant_head else 4.6)
 
-func tick(dt: float, growth: float, strain: Vector2) -> void:
+func tick(dt: float, growth: float, strain: Vector2, opening_age: float = -1.0) -> void:
+	if opening_age>=0.0 and opening_age<1.7 and states[0]!="recoil": enter(0,"recoil",1.7)
+	elif opening_age>=1.7 and states[0]!="stare": enter(0,"stare",4.0)
 	resumed=false
 	if speed<0.25:
 		stationary+=dt
@@ -122,6 +124,7 @@ func tick(dt: float, growth: float, strain: Vector2) -> void:
 			"snap": target=0.40; optical=STATIC if state_age[h]<1.2 else WHITE
 			"pull": target=0.92; sideways=-0.75 if h==0 else 0.9; optical=RED
 			"rebound": target=-0.35; optical=STATIC
+			"surge": target=1.05; sideways=0.65; optical=RED
 		if states[h]=="approach" and tension>0.65: optical=RED
 		if optical!=optics[h] and optical_age[h]>=1.2: optics[h]=optical; optical_age[h]=0
 		gesture[h]=target; turn[h]=move_toward(turn[h],sideways,dt*(0.85 if states[h]=="snap" else 0.32))

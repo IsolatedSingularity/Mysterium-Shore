@@ -98,7 +98,7 @@ func update_pose(delta: float) -> void:
 		exposed[i]=LENGTHS[i]*reveal
 		accumulated+=deg_to_rad(5.5)*motion.secondary_joints[i]
 		var angle: float=deg_to_rad([75.0,105.0,130.0,155.0,175.0][i])+accumulated
-		var splay: float=[1.35,1.85,2.35,2.85,3.35][i]+deg_to_rad(14.0)*motion.opposition*float(i)/4.0+motion.minds.body_yaw.y*float(i)/4.0
+		var splay: float=[1.35,1.85,2.35,2.85,3.35][i]+deg_to_rad(14.0)*motion.opposition*float(i)/4.0+motion.minds.body_yaw.y*float(i)/4.0+motion.junction_twist
 		var basis := spine.basis*Basis(Vector3.UP,splay)*Basis(Vector3.RIGHT,angle)
 		var pose := Transform3D(basis,cursor)
 		poses.append(pose); members[i].transform=pose

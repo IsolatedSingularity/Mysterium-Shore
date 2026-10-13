@@ -6,7 +6,7 @@ static func start(game: Node3D, verify: bool) -> void:
 	if not verify:
 		# Run the real completion and visible recovery; leave ordinary input live.
 		ritual._begin(); ritual.age=18.48
-		print("HYDRA_PLAYTEST: walk back toward the chasm after recovery; growth starts at road z75.")
+		print("HYDRA_PLAYTEST: remain still after recovery: main spasm, held attention, then automatic rear-branch birth.")
 		return
 	# Packaged runtime proof, explicitly staged, separate from natural-route QA.
 	game.process_mode=Node.PROCESS_MODE_DISABLED
@@ -18,7 +18,7 @@ static func start(game: Node3D, verify: bool) -> void:
 	player._update_head_bob(0,0,0); eye.position=Vector3.UP*ShorePlayer.CAMERA_EYE_HEIGHT
 	game._qa_daylight=0.12; game._process(0)
 	tower.persistent_red=true
-	tower.aftermath_motion.begin(711,true); tower.aftermath_motion.begin_growth(26)
+	tower.aftermath_motion.begin(711,true); tower.aftermath_motion.begin_growth(tower.hydra_growth_seconds)
 	for i in 380: tower.aftermath_motion.advance(0.1)
 	tower.update_abyss_watch(0,eye.global_position)
 	game.get_node("Ambience")._process(0.1)
@@ -29,5 +29,5 @@ static func start(game: Node3D, verify: bool) -> void:
 	for i in 4: await RenderingServer.frame_post_draw
 	var image_path := OS.get_environment("SHORE_EXE_CHECK_IMAGE")
 	if not image_path.is_empty(): game.get_viewport().get_texture().get_image().save_png(image_path)
-	print("EXE_HYDRA_", "PASS" if ok else "FAIL", " runtime=hydra-v3-low-junction junction=",tower.hydra.ATTACH_SECTION," states=",tower.aftermath_motion.minds.states," optics=",tower.aftermath_motion.minds.optics," growth=",tower.aftermath_motion.growth," breath=",tower.aftermath_motion.breath," inertial_joints=",tower.aftermath_motion.joint_velocity.size()," voices=",game.get_node("Ambience")._hydra_voices.size())
+	print("EXE_HYDRA_", "PASS" if ok else "FAIL", " runtime=hydra-v3-automatic-birth junction=",tower.hydra.ATTACH_SECTION," birth_seconds=",tower.hydra_growth_seconds," states=",tower.aftermath_motion.minds.states," optics=",tower.aftermath_motion.minds.optics," growth=",tower.aftermath_motion.growth," breath=",tower.aftermath_motion.breath," inertial_joints=",tower.aftermath_motion.joint_velocity.size()," voices=",game.get_node("Ambience")._hydra_voices.size())
 	await game._quit_cleanly(0 if ok else 2)

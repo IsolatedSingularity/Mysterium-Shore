@@ -27,8 +27,13 @@ var head_light := Vector2(0.65,0.65)
 var head_red := Vector2.ZERO
 var head_departure := Vector2.ZERO
 var junction_strain := 0.0
+var shared_load := 0.0
+var shared_twist := 0.0
+var junction_twist := 0.0
+var _twist_velocity := 0.0
+var _birth_intro := false
 var growth_age := -1.0
-var growth_seconds := 26.0
+var growth_seconds := 5.2
 var growth := 0.0
 var _rng := RandomNumberGenerator.new()
 var _event_start := 0.0
@@ -39,17 +44,22 @@ func begin(sequence_seed: int, with_opening: bool) -> void:
 	if active: return
 	active=true
 	_rng.seed=sequence_seed
-	if with_opening: _start_event(true)
+	_birth_intro=with_opening
+	if with_opening:
+		_start_event(true)
+		_pulses.append(Vector4(0.1,0,6,2.3))
+		_pulses.append(Vector4(0.65,0,4,-1.5))
 	else: _next_event=_rng.randf_range(4.0,6.0)
 
 func begin_growth(seconds: float) -> void:
 	if not active or growth_age>=0.0: return
 	growth_age=0.0
-	growth_seconds=clampf(seconds,22.0,34.0)
-	_pulses.append(Vector4(age+0.2,0,JUNCTION_SECTION,0.95))
-	_pulses.append(Vector4(age+4.5,1,1,-1.0))
-	_pulses.append(Vector4(age+11.0,1,3,1.05))
-	_pulses.append(Vector4(age+19.0,1,4,-0.9))
+	growth_seconds=clampf(seconds,4.0,8.0)
+	minds.enter(0,"recoil",2.2); minds.enter(1,"surge",growth_seconds)
+	_pulses.append(Vector4(age+0.12,0,JUNCTION_SECTION,-1.8))
+	_pulses.append(Vector4(age+0.3,1,0,2.3))
+	_pulses.append(Vector4(age+growth_seconds*0.42,1,3,-1.5))
+	_pulses.append(Vector4(age+growth_seconds*0.8,1,4,1.2))
 
 func _start_event(first: bool) -> void:
 	event_id+=1
@@ -115,12 +125,26 @@ func _tick(delta: float) -> void:
 		growth=clampf(growth_age/growth_seconds,0.0,1.0)
 	while age>=_next_event: _start_event(false)
 	event_age=age-_event_start
-	minds.tick(delta,growth,head_strain)
+	minds.tick(delta,growth,head_strain,age if _birth_intro and growth_age<0.0 else -1.0)
 	breath=Vector2(_breathing(0,4),_breathing(1,2))
 	opposition=minds.counterpull*growth
 	strain=0.0
-	# Equal opposing loads couple the actual shared joint to the rear root.
-	var load := clampf((secondary_joints[0]-joints[JUNCTION_SECTION])*0.25,-0.35,0.35)*growth
+	# Every articulated member contributes position and velocity to the shared
+	# reaction, so breaths and held gestures couple even between discrete pulses.
+	var main_moment := 0.0; var rear_moment := 0.0
+	var main_speed := 0.0; var rear_speed := 0.0
+	for i in range(JUNCTION_SECTION,8):
+		var weight := float(i-JUNCTION_SECTION+1)/21.0
+		main_moment+=joints[i]*weight; main_speed+=joint_velocity[i]*weight
+	for i in 5:
+		var weight := float(i+1)/15.0
+		rear_moment+=secondary_joints[i]*weight; rear_speed+=secondary_velocity[i]*weight
+	main_moment+=minds.crown_angles[0].y*0.15; rear_moment+=minds.crown_angles[1].y*0.15
+	shared_load=clampf((rear_moment-main_moment)*0.34+(rear_speed-main_speed)*0.12,-0.42,0.42)*growth
+	shared_twist=clampf((minds.body_yaw.y/deg_to_rad(12)-lateral_joints[JUNCTION_SECTION])*0.18+(minds.body_velocity.y/deg_to_rad(12)-lateral_velocity[JUNCTION_SECTION])*0.05+(minds.crown_angles[1].x-minds.crown_angles[0].x)*0.08,-0.3,0.3)*growth
+	var twist := _spring(junction_twist,_twist_velocity,-shared_twist*deg_to_rad(8),3.5,delta)
+	junction_twist=twist.x; _twist_velocity=twist.y
+	var load := shared_load
 	for i in 8:
 		var target := _joint_response(0,i)+(load if i==JUNCTION_SECTION else 0.0)
 		var settled := _spring(joints[i],joint_velocity[i],target if i>0 else 0.0,5.0+i*0.3,delta)
@@ -132,6 +156,7 @@ func _tick(delta: float) -> void:
 				var gain := 1.0 if int(pulse.y)==0 else 0.48*growth
 				lateral+=pulse.w*gain*0.32*response(age-pulse.x-0.65-_pulse_distance(pulse,0,i)*0.44)
 			lateral+=0.22*_breathing(0,i+2)+0.60*opposition*float(i-1)/6.0+minds.body_yaw.x*float(i-1)/6.0
+			if i==JUNCTION_SECTION: lateral+=shared_twist
 		settled=_spring(lateral_joints[i],lateral_velocity[i],clampf(lateral,-0.65,0.75),4.4+i*0.3,delta)
 		lateral_joints[i]=settled.x; lateral_velocity[i]=settled.y
 		strain=maxf(strain,absf(joints[i]))
@@ -157,4 +182,4 @@ func telemetry() -> Dictionary:
 		"signal_tick":signal_tick,"next_event":_next_event,"growth_age":growth_age,"growth":growth,
 		"breath":[breath.x,breath.y],"opposition":opposition,"joint_velocity":Array(joint_velocity),
 		"head_strain":[head_strain.x,head_strain.y],"head_response":[head_response.x,head_response.y],
-		"head_light":[head_light.x,head_light.y],"junction_strain":junction_strain}
+		"head_light":[head_light.x,head_light.y],"junction_strain":junction_strain,"shared_load":shared_load,"shared_twist":shared_twist,"junction_twist":junction_twist}

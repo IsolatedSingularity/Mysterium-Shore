@@ -8,7 +8,7 @@ SAME CHAT for acceptance. No canonical integration; R0-R3 PASS, R4 NOT OPEN.
 BASELINE: verified remote v2 d6898538fc37648cf75aca3dd02112dfa26f6672,
 8 ahead / 0 behind canonical 0c1edd9e0bd76395917418bc0344c327e86a06b2.
 PRESERVE: accepted primary meshes/dimensions, rooted base, 78-degree rest,
-rigid crowns, 26-second growth and z75 walking trigger, once-only/R/P behavior,
+rigid crowns, once-only/R/P behavior; birth timing/trigger superseded below,
 ritual, eight distant placements/dimensions/emergence, environment/player owners,
 FOV69, 480x270 Compatibility, depth dithering, voice assets and buses/limiter.
 MODIFY: independent behavioral memory and breath; constrained attention;
@@ -116,3 +116,25 @@ max primary joint17.57136deg, zero secondary link gap, optical error0.000743
 render units, sampled cross-body clearance24709.598 nominal units. This remains
 bounded sampling. Initial lower-junction views and corrected views are retained
 as distinct packets under artifacts/qa/hydra-v3-low/views-01 and views-02.
+
+## Superseding request: automatic living birth
+
+The user's subsequent request explicitly removes the walking gate and calls
+for spawn, primary spasm and attention, then aggressive rear emergence.
+After natural visible recovery the primary recoils for1.7s, holds attention,
+and rear birth begins at3.8 visible seconds without input/location conditions.
+The newly authorized emergence duration is5.2s instead of26s. A rear surge
+and opposite primary recoil accompany the burst. R/P cannot replay birth.
+Pre-climax ritual/flood/destruction and their cancellation are preserved;
+only post-recovery progression in shore_ritual.gd changes.
+
+Continuous reaction now includes weighted positions and velocities of every
+member above the lower fork, plus crown deflection. A separate damped twist
+reaction couples lateral motion and body yaw both ways. Discrete contractions
+still propagate with delays. This is a bounded animation model with inertia,
+not a claim of a physically simulated masonry structure. The two existing
+independent idle/breath/state policies and optical/audio coupling remain.
+
+This supersedes the preceding walking-trigger runtime and its recordings.
+The automatic-birth packet is the current delivery. Earlier packets remain
+historical, including their original source identities and limitations.

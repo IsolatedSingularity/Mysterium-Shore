@@ -17,6 +17,8 @@ var _ambience: MysteriumAmbience
 var _depth_warned := false
 var _breakoff: Node3D
 const HYDRA_THRESHOLD_Z := 75.0
+const HYDRA_BIRTH_DELAY := 3.8
+var _hydra_visible_age := 0.0
 var _hydra_recovered := false
 var _hydra_last_position := Vector3.ZERO
 var _hydra_tracking := false
@@ -91,7 +93,7 @@ func _physics_process(delta: float) -> void:
 	_lighthouse.finale_pressure=pressure
 
 func reset_effects() -> void:
-	# Recovery/shortcuts break the crossing sample, never the once-only growth.
+	# Shortcuts never restart the visible birth or once-only growth.
 	_hydra_tracking=false
 	_hydra_forward_metres=0.0
 	age=-1.0
@@ -122,18 +124,7 @@ func _update_hydra_progress(delta: float) -> void:
 		_hydra_tracking=false
 		return
 	if _lighthouse.aftermath_motion.growth_age>=0.0: return
-	var current := _player.global_position
-	var previous := _hydra_last_position
-	_hydra_last_position=current
-	if not _hydra_tracking:
-		_hydra_tracking=true
-		return
-	var step := current-previous
-	var legitimate := _player.is_on_floor() and step.length()<maxf(0.4,delta*10.0) and step.z>0.001
-	var on_approach := current.z>42.0 and current.z<139.0 and absf(current.x-_game._world.road_center(current.z))<7.5 and current.y>-1.0 and current.y<4.0
-	if not legitimate or not on_approach:
-		if step.length()>maxf(0.4,delta*10.0): _hydra_forward_metres=0.0
-		return
-	_hydra_forward_metres+=step.z
-	if previous.z<HYDRA_THRESHOLD_Z and current.z>=HYDRA_THRESHOLD_Z and _hydra_forward_metres>=8.0:
+	# Visible recovery, spasm, held attention, then birth. No input or location gate.
+	_hydra_visible_age+=maxf(delta,0.0)
+	if _hydra_visible_age>=HYDRA_BIRTH_DELAY:
 		_lighthouse.aftermath_motion.begin_growth(_lighthouse.hydra_growth_seconds)

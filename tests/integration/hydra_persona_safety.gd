@@ -48,35 +48,38 @@ func run() -> void:
 	check(not tower.aftermath_motion.active,"no change through obscured recovery")
 	await create_timer(1.5).timeout
 	check(tower.aftermath_motion.active and ritual._hydra_recovered and game._fade_rect.color.a==0,"natural visible recovery arms progression")
-	await key(KEY_P)
-	for i in 3: await physics_frame
-	check(tower.aftermath_motion.growth_age<0,"P teleport does not trigger")
-	await key(KEY_R)
-	# Explicit relocation across the threshold must never be interpreted as walking.
-	player.position=Vector3(game._world.road_center(74),1.0,74)
-	for i in 3: await physics_frame
-	player.position=Vector3(game._world.road_center(78),1.0,78)
-	for i in 3: await physics_frame
-	check(tower.aftermath_motion.growth_age<0,"relocation across threshold rejected")
-	await key(KEY_R)
-	# Stage on the same road before approach, then ordinary InputMap/controller
-	# walking supplies >8m forward travel and the actual z=75 crossing.
-	player.position=Vector3(game._world.road_center(61),1.0,61)
-	player.velocity=Vector3.ZERO
-	for i in 10: await physics_frame
-	Input.action_press("move_forward")
-	for i in 320:
-		var delta_xz := Vector2(game._world.road_center(player.position.z+2)-player.position.x,2)
-		player.rotation.y=atan2(-delta_xz.x,-delta_xz.y)
-		await physics_frame
-		if tower.aftermath_motion.growth_age>=0.0: break
-	Input.action_release("move_forward")
+	var still_position := player.position
+	await create_timer(1.0).timeout
+	check(tower.aftermath_motion.growth_age<0,"main spasm and attention precede rear birth")
+	await create_timer(3.3).timeout
 	var trigger_position := player.position
-	check(tower.aftermath_motion.growth_age>=0.0 and player.position.z<75.5,"legitimate threshold crossing")
+	check(tower.aftermath_motion.growth_age>=0.0,"rear branch starts automatically after visible recovery")
+	check(Vector2(player.position.x-still_position.x,player.position.z-still_position.z).length()<0.05,"zero walking required for birth")
+	check(tower.aftermath_motion.growth_seconds==5.2,"authorized aggressive birth duration")
 	var prior: float=tower.aftermath_motion.growth_age
 	await key(KEY_R); await key(KEY_P)
-	check(tower.aftermath_motion.growth_age>=prior,"R/P preserve once-only growth")
+	check(tower.aftermath_motion.growth_age>=prior,"R/P preserve once-only birth")
 	game.process_mode=Node.PROCESS_MODE_DISABLED
+	for source_chain in 2:
+		var control=load("res://src/world/lighthouse_aftermath.gd").new()
+		var impulse=load("res://src/world/lighthouse_aftermath.gd").new()
+		for rig in [control,impulse]:
+			rig.begin(711,false); rig.growth=1; rig.growth_age=10; rig._next_event=1000
+		if source_chain==0: impulse.joints[7]=0.6; impulse.joint_velocity[7]=0.5
+		else: impulse.secondary_joints[4]=0.6; impulse.secondary_velocity[4]=0.5
+		control.advance(1.0/120.0); impulse.advance(1.0/120.0)
+		var received: float=absf(impulse.secondary_joints[0]-control.secondary_joints[0]) if source_chain==0 else absf(impulse.joints[2]-control.joints[2])
+		check(received>0.000001,"continuous member-to-other-branch reaction chain "+str(source_chain))
+	for source_chain in 2:
+		var control=load("res://src/world/lighthouse_aftermath.gd").new()
+		var impulse=load("res://src/world/lighthouse_aftermath.gd").new()
+		for rig in [control,impulse]:
+			rig.begin(711,false); rig.growth=1; rig.growth_age=10; rig._next_event=1000
+		if source_chain==0: impulse.lateral_joints[2]=0.6
+		else: impulse.minds.body_yaw.y=deg_to_rad(8)
+		control.advance(1.0/120.0); impulse.advance(1.0/120.0)
+		var received: float=absf(impulse.junction_twist-control.junction_twist) if source_chain==0 else absf(impulse.lateral_joints[2]-control.lateral_joints[2])
+		check(received>0.0000001,"continuous twisting reaction chain "+str(source_chain))
 	var max_joint := 0.0
 	var max_gap := 0.0
 	var max_optical := 0.0
@@ -132,7 +135,7 @@ func run() -> void:
 		check(source.stream.loop_end==418950,"complete 19-second voice loop after compression")
 	var a=preload("res://src/world/lighthouse_aftermath.gd").new()
 	var b=preload("res://src/world/lighthouse_aftermath.gd").new()
-	a.begin(711,true); b.begin(711,true); a.begin_growth(26); b.begin_growth(26)
+	a.begin(711,true); b.begin(711,true); a.begin_growth(5.2); b.begin_growth(5.2)
 	for i in 1200: a.advance(1.0/60.0)
 	for i in 600: b.advance(1.0/30.0)
 	check(absf(a.strain-b.strain)<0.0001 and a.event_id==b.event_id,"30/60Hz shared state agreement")
@@ -160,7 +163,7 @@ func run() -> void:
 
 func persona_checks() -> void:
 	var motion=preload("res://src/world/lighthouse_aftermath.gd").new()
-	motion.begin(711,true); motion.begin_growth(26)
+	motion.begin(711,true); motion.begin_growth(5.2)
 	var seen := [{},{}]; var optical := [{},{}]; var reversed := false; var rebound := false
 	var independent := 0; var rows := []
 	for i in 750:

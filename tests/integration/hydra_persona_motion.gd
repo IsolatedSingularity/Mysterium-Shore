@@ -62,17 +62,17 @@ func run() -> void:
 		if ritual._hydra_recovered and not game._is_respawning:
 			if recovered<0: recovered=elapsed
 			var age: float=tower.aftermath_motion.age
-			var up := smoothstep(17.0,22.0,age)
+			var up := smoothstep(0.0,1.2,age)
 			var glance := smoothstep(94.0,96.0,age)*(1.0-smoothstep(101.0,104.0,age))
 			player.rotation.y=lerpf(PI,PI-2.2,up)+glance*(2.80-(PI-2.2))
 			player._camera_pitch=lerpf(-0.04,deg_to_rad(70),up)-glance*deg_to_rad(54)
-			if player.position.z<84.0 or (age>=78 and age<82) or (age>=85 and age<94 and player.position.z<137):
+			if (age>=32 and player.position.z<84.0) or (age>=78 and age<82) or (age>=85 and age<94 and player.position.z<137):
 				var direction := Vector3(game._world.road_center(player.position.z+2.0)-player.position.x,0,2.0).normalized()
 				var local := player.basis.inverse()*direction
 				for pair in [["move_right",local.x],["move_left",-local.x],["move_back",local.z],["move_forward",-local.z]]:
 					if pair[1]>0: Input.action_press(pair[0],pair[1])
 		if crossing.is_empty() and tower.aftermath_motion.growth_age>=0:
-			crossing={"elapsed":elapsed,"player":vec(player.position),"forward_metres":ritual._hydra_forward_metres}
+			crossing={"elapsed":elapsed,"player":vec(player.position),"forward_metres":ritual._hydra_forward_metres,"visible_seconds":ritual._hydra_visible_age,"automatic":true}
 		if elapsed<next_frame: continue
 		next_frame+=1.0/30.0
 		# Never synthesize missed images; retain actual measured frame timestamps.
@@ -101,6 +101,6 @@ func run() -> void:
 		"recovered_elapsed":recovered,"crossing":crossing,"growth_complete":tower.aftermath_motion.growth==1.0,
 		"audio_driver":AudioServer.get_driver_name(),"engine":Engine.get_version_info(),"renderer":RenderingServer.get_current_rendering_method(),
 		"seed":711,"source_commit":OS.get_environment("SHORE_HYDRA_SOURCE"),"viewport":[480,270],"fov":69,
-		"setup":"Final ritual tick staged at 18.48 s. Production visible recovery, ordinary InputMap walk from respawn to z84, real crossing at z75; stationary through age78 (including at least twenty seconds with both heads), walk age78..82, stop82..85, walk85..94, fixed horizon glance94..104. No actor tracking or FOV changes. Prescribed independent free-look itinerary. Real wall/render/audio clocks; 30Hz requested captures with measured timestamps. Master muted downstream of recording; no gain normalization."},"  ")); file.close()
+		"setup":"Final ritual tick staged at 18.48 s. Production visible recovery, no movement through age32, automatic birth after 3.8 visible seconds with 5.2-second growth. Ordinary InputMap walk to z84 then stationary through age78, walk age78..82, stop82..85, walk85..94, fixed horizon glance94..104. No actor tracking or FOV changes. Prescribed independent free-look itinerary. Real wall/render/audio clocks; 30Hz requested captures with measured timestamps. Master muted downstream of recording; no gain normalization."},"  ")); file.close()
 	print("HYDRA_MOTION_CAPTURED frames=",frames.size()," crossing=",crossing," peak=",peak," dropped=",capture.get_discarded_frames())
 	await game._quit_cleanly(0 if saved and finite and peak<1.0 and not crossing.is_empty() and tower.aftermath_motion.growth==1.0 else 2)

@@ -27,7 +27,7 @@ func run() -> void:
 		tower._aftermath.hide()
 		for i in 4: await RenderingServer.frame_post_draw
 		root.get_texture().get_image().save_png(out+"/"+view[0]+"-pre.png")
-		tower.persistent_red=true; tower.aftermath_motion.begin(711,true); tower.aftermath_motion.begin_growth(26)
+		tower.persistent_red=true; tower.aftermath_motion.begin(711,true); tower.aftermath_motion.begin_growth(tower.hydra_growth_seconds)
 		tower._aftermath.age=0
 		if tower._aftermath.get("_motion_clock")!=null:
 			tower._aftermath._motion_clock=0; tower._aftermath._remainder=0

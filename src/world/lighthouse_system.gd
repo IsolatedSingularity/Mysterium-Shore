@@ -77,7 +77,7 @@ var persistent_red := false # Legacy completed flag also reveals the distant tow
 @export_range(55.0,85.0,1.0) var aftermath_slouch_degrees := 78.0
 @export_range(0.0,6.0,0.1) var aftermath_impulse_degrees := 5.5
 @export_range(0.0,8.0,0.1) var aftermath_head_recoil_degrees := 6.0
-@export_range(22.0,34.0,1.0) var hydra_growth_seconds := 26.0
+@export_range(4.0,8.0,0.1) var hydra_growth_seconds := 5.2
 @export var aftermath_seed := 711
 var aftermath_motion := preload("res://src/world/lighthouse_aftermath.gd").new()
 var _contact_light: SpotLight3D
