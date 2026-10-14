@@ -31,6 +31,9 @@ func build(road_curve: Callable) -> void:
 	_route = preload("res://src/world/descent_route.gd").new()
 	add_child(_route)
 	_route.build(self)
+	var installation := preload("res://src/world/industrial_chasm.gd").new()
+	add_child(installation)
+	installation.build(self)
 	_trim_road_overlap()
 	_build_fall_trigger()
 

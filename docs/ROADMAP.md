@@ -8,12 +8,17 @@ and [approved successor direction](ART_DIRECTION_ADDENDUM_2026_10_12.md).
 Neither this record nor R3 PASS automatically authorizes R4 or those
 successors. R4–R10 and their existing gates remain unchanged.
 
-Current artistic successor: [V5 two minds](AFTERMATH_HYDRA_V5.md), isolated on
-`codex/aftermath-hydra-v5-agency`. V4 baseline form/presentation has scoped user
-approval; remaining motion, vocals and crown visibility require review. This
-successor does not open R4. Nihei/BLAME! chasm research is the next separately
-authorized artistic objective; bottom relic, rain/both-water-body refinements
-and R4-R10 remain recorded.
+Current separately authorized objective: [industrial chasm foundation](INDUSTRIAL_CHASM_FOUNDATION.md).
+Hydra at root `5ff7002` is **FOUNDATION FROZEN**, not production accepted.
+Its explicit artistic debt is deferred; historical V5/V6 records remain.
+The chasm is **PROTOTYPE awaiting user visual/audio review**, with adjacent
+physical L developer state testing. This does not open R4.
+
+Development states: PROTOTYPE explores a system; FOUNDATION FROZEN preserves its
+architecture/core design with a refinement backlog; PRODUCTION ACCEPTED requires
+complete artistic, audio, interaction and technical acceptance. Deferred artistic
+debt does not block separately authorized exploration. Dangerous mechanical or
+downstream-breaking failures still block it.
 
 ## Working rule
 

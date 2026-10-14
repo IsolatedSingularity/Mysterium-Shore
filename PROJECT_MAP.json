@@ -239,6 +239,30 @@
       "checks": [
         "tools/qa/test_validate_project.py"
       ]
+    },
+    "industrial_chasm": {
+      "owner": "src/world/industrial_chasm.gd",
+      "related": [
+        "src/world/abyss_system.gd",
+        "src/audio/industrial_acoustics.gd",
+        "tools/assets/industrial_sound_design.scd"
+      ],
+      "checks": [
+        "tests/integration/industrial_clearance.gd",
+        "tests/integration/industrial_motion.gd",
+        "tests/integration/r3_gallery_safety.gd",
+        "tools/qa/industrial_audio_report.py"
+      ]
+    },
+    "developer_state": {
+      "owner": "src/systems/developer_state.gd",
+      "related": [
+        "src/core/main.gd",
+        "src/systems/shore_ritual.gd"
+      ],
+      "checks": [
+        "src/systems/industrial_toggle_probe.gd"
+      ]
     }
   },
   "contracts": [

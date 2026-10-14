@@ -1,3 +1,12 @@
+# Current objective: industrial chasm prototype, 2026-10-13
+
+Hydra is FOUNDATION FROZEN at root `5ff7002`, with explicit artistic refinement
+debt, not production acceptance. The separately authorized chasm prototype and
+physical L developer state toggle are current. See
+`docs/INDUSTRIAL_CHASM_FOUNDATION.md`. Continue on the existing root branch;
+R0-R3 technical PASS, R4 NOT OPEN. This header supersedes historical successor
+and installation statements below. No Hydra implementation refinement in this pass.
+
 # Hydra V6 isolated review candidate, 2026-10-13
 
 `codex/aftermath-hydra-v6-duet` starts at pushed V5 `428e027` and adds

@@ -119,6 +119,25 @@ func reveal_aftermath(natural_recovery: bool) -> void:
 	_lighthouse.aftermath_motion.begin(_lighthouse.aftermath_seed,natural_recovery and _aftermath_pending)
 	_aftermath_pending=false
 
+func developer_complete_at_spawn() -> void:
+	# Development snapshot of completed, visible recovery. No ritual/birth playback.
+	completed=true
+	recovery_count=1
+	_lighthouse.persistent_red=true
+	reset_effects()
+	reveal_aftermath(false)
+	_hydra_recovered=true
+	_hydra_visible_age=HYDRA_BIRTH_DELAY
+	var motion=_lighthouse.aftermath_motion
+	motion.age=38.0
+	motion.growth_seconds=_lighthouse.hydra_growth_seconds
+	motion.growth_age=34.0
+	motion.growth=1.0
+	motion.performance_stage="living"
+	_lighthouse._aftermath.revealed=true
+	_lighthouse._aftermath.age=38.0
+	_player.reset_to_spawn()
+
 func _update_hydra_progress(delta: float) -> void:
 	if not completed or not _hydra_recovered or not _lighthouse.aftermath_motion.active or _game._is_respawning:
 		_hydra_tracking=false

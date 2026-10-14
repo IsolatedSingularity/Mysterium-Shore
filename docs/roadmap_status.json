@@ -73,6 +73,17 @@
   "architecture_commit": "357aec307ab7e47ad59b12f5f34d9a3abc7f5773",
   "implementation_commit": "42448ac45066102a74a7404ac5f83d49f8520a5c",
   "artistic_successor": {
+    "objective": "Nihei-inspired industrial chasm foundation and adjacent L developer state toggle",
+    "authorized_by": "Explicit user attached request, 2026-10-13",
+    "baseline": "5ff70028d58b885caa1935cd8581b558ed26bfa2",
+    "candidate_branch": "codex/aftermath-hydra-v6-duet",
+    "state": "PROTOTYPE AWAITING USER VISUAL/AUDIO REVIEW",
+    "report": "docs/INDUSTRIAL_CHASM_FOUNDATION.md",
+    "visual_accepted": false,
+    "audio_accepted": false,
+    "R4_open": false
+  },
+  "historical_artistic_successor": {
     "objective": "V5 two independent lighthouse minds and effort-driven vocal performance",
     "authorized_by": "Explicit user V5 direction, 2026-10-13; scoped V4 baseline form/presentation approval",
     "baseline": "375d9d73e3e78bd05724042e6b92e5d9982e8075",
@@ -86,5 +97,20 @@
     "remaining_blocker": "Crown clipping; rejected bend-plane clearance correction rolled back. User motion/audio review pending.",
     "runtime_commit": "331f3e36b72c9f508d0cd83a815f4b0e7de3ad33",
     "packet": "docs/reviews/aftermath-hydra-v5/measurements.json"
+  },
+  "hydra_foundation": {
+    "state": "FOUNDATION FROZEN",
+    "source_commit": "5ff70028d58b885caa1935cd8581b558ed26bfa2",
+    "production_accepted": false,
+    "report": "docs/INDUSTRIAL_CHASM_FOUNDATION.md",
+    "refinement_backlog": [
+      "threat and audio",
+      "player fixation and pursuit",
+      "synchronized repetitive motion",
+      "secondary crown clipping and framing",
+      "inter-head conflict readability",
+      "distant tower composition and discoverability",
+      "lighting and artistic balance"
+    ]
   }
 }

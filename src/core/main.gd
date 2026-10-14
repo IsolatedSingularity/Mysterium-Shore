@@ -34,7 +34,7 @@ var _qa_daylight := -1.0
 func _ready() -> void:
 	if FileAccess.file_exists("res://build_identity.json"):
 		print("BUILD_IDENTITY ",FileAccess.get_file_as_string("res://build_identity.json"))
-	_arguments = _collect_arguments()
+	_arguments = preload("res://src/systems/developer_state.gd").collect_arguments()
 	if "--raster=360" in _arguments: get_window().content_scale_size=Vector2i(640,360)
 	_setup_lighting_and_environment()
 	_world = WorldScript.new()
@@ -65,6 +65,10 @@ func _ready() -> void:
 	var ritual := preload("res://src/systems/shore_ritual.gd").new()
 	add_child(ritual)
 	ritual.configure(self)
+	var industrial_audio := preload("res://src/audio/industrial_acoustics.gd").new()
+	add_child(industrial_audio); industrial_audio.configure(self)
+	var developer := preload("res://src/systems/developer_state.gd").new()
+	add_child(developer); developer.configure(self)
 	_configure_qa_modes()
 	_handle_smoke_test()
 	_handle_qa_capture()
@@ -122,10 +126,8 @@ static func daylight_for_phase(phase: float) -> float:
 	var solar_height := sin((wrapf(phase, 0.0, 1.0) - 0.25) * TAU) * 0.5 + 0.5
 	return smoothstep(0.08, 0.88, solar_height)
 
-
 func get_daylight_for_qa() -> float:
 	return opening_daylight(_cycle_time)
-
 
 func _setup_lighting_and_environment() -> void:
 	_environment = Environment.new()
@@ -180,7 +182,6 @@ func _setup_lighting_and_environment() -> void:
 	add_child(moon)
 	moon.look_at(Vector3.ZERO)
 
-
 func _setup_postprocessing() -> void:
 	var layer := CanvasLayer.new()
 	layer.name = "PostProcessLayer"
@@ -202,7 +203,6 @@ func _setup_postprocessing() -> void:
 	lens_rain.name = "LensRain"
 	lens_rain.configure(_post_material)
 	add_child(lens_rain)
-
 
 func _setup_control_hints() -> void:
 	var layer := CanvasLayer.new()
@@ -234,7 +234,6 @@ func _setup_control_hints() -> void:
 	tween.finished.connect(func():
 		if is_instance_valid(label): label.queue_free()
 	)
-
 
 func _on_abyss_fall(body: Node3D) -> void:
 	if body != _player or _is_respawning:
@@ -517,12 +516,3 @@ func _update_performance_test(_delta: float) -> void:
 	var meets_minimum: bool = sorted[p95_index] <= 1000.0 / 60.0
 	print("PERF_%s frames=%d avg_ms=%.2f p95_ms=%.2f max_ms=%.2f target_144=%s draw_calls=%d rendered_objects=%d cached_resources=%d internal=%s window=%s" % ["PASS" if meets_minimum else "FAIL", sorted.size(), total / sorted.size(), sorted[p95_index], sorted[-1], str(sorted[p95_index] <= 1000.0 / 144.0), int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)), int(Performance.get_monitor(Performance.RENDER_TOTAL_OBJECTS_IN_FRAME)), int(stats.get("resource_count", 0)), str(get_viewport().get_visible_rect().size), str(DisplayServer.window_get_size())])
 	_quit_cleanly(0 if meets_minimum else 2)
-
-
-func _collect_arguments() -> Array[String]:
-	var result: Array[String] = []
-	for argument in OS.get_cmdline_user_args(): result.append(String(argument))
-	for argument in OS.get_cmdline_args():
-		var value := String(argument)
-		if value not in result: result.append(value)
-	return result
