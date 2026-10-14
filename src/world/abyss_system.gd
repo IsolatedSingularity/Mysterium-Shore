@@ -34,6 +34,9 @@ func build(road_curve: Callable) -> void:
 	var installation := preload("res://src/world/industrial_chasm.gd").new()
 	add_child(installation)
 	installation.build(self)
+	var collector := preload("res://src/world/collector_gallery.gd").new()
+	add_child(collector)
+	collector.build()
 	_trim_road_overlap()
 	_build_fall_trigger()
 
@@ -89,7 +92,11 @@ func excavated_point(angle: float,depth: float) -> Vector3:
 	var joint := absf(sin(angle*11.0+depth*0.019))*3.8
 	joint += absf(sin(angle*7.0-depth*0.047))*2.5
 	joint *= smoothstep(0.0,14.0,depth)
-	return p+Vector3(sin(angle),0,-cos(angle))*joint
+	# One bounded recessed cavity between existing collars, stair bearing bands
+	# and ritual breakoff panels. Keep wall_point/route_point exactly unchanged.
+	# The regular throat grid remains the collision and water boundary authority.
+	var cavity := preload("res://src/world/collector_gallery.gd").recess(angle,depth)
+	return p+Vector3(sin(angle),0,-cos(angle))*(joint+cavity)
 
 func _build_throat() -> void:
 	var st := SurfaceTool.new()

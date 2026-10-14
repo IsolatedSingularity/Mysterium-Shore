@@ -1,0 +1,64 @@
+{
+  "blender": "4.5.14 LTS",
+  "units": "metres",
+  "source_axes": "X tangent, Y into cavity, Z up",
+  "export": "glTF Y up",
+  "source_objects": 491,
+  "batches": {
+    "Civil": {
+      "vertices": 6456,
+      "triangles": 12452,
+      "materials": [
+        "Concrete_CC0_2.2m",
+        "Machined_flange_edges",
+        "Recess_and_gaskets"
+      ]
+    },
+    "PressureAssembly": {
+      "vertices": 25952,
+      "triangles": 50864,
+      "materials": [
+        "Pressure_housing_faded_oxide",
+        "Machined_flange_edges",
+        "Concrete_CC0_2.2m",
+        "Aged_steel_CC0_2m"
+      ]
+    },
+    "ServiceSteel": {
+      "vertices": 19372,
+      "triangles": 32472,
+      "materials": [
+        "Aged_steel_CC0_2m",
+        "Machined_flange_edges",
+        "Oxide_maintenance_marking",
+        "Warm_service_glass"
+      ]
+    },
+    "SourcedCrane": {
+      "vertices": 77576,
+      "triangles": 89964,
+      "materials": [
+        "overhead_crane_trim",
+        "overhead_crane"
+      ]
+    }
+  },
+  "crane_source_bounds": [
+    [
+      -6.245830059051514,
+      -3.0447661876678467,
+      -3.913125991821289
+    ],
+    [
+      6.245830059051514,
+      0.9552342891693115,
+      1.2194554805755615
+    ]
+  ],
+  "crane_scale": 1,
+  "crane_offset": [
+    -0.0,
+    17.04476547241211,
+    20.130544662475586
+  ]
+}

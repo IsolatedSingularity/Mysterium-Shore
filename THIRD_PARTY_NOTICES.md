@@ -101,3 +101,12 @@ Project modifications: mono conversion, excerpts, bounded pitch changes, filteri
 fades and per-asset peak gain. Exact source hashes and edits are in
 `assets/audio/destruction/provenance.json`; reproduction script is
 `tools/assets/prepare_destruction_audio.py`. No license claim on site artwork.
+
+
+## Collector gallery prototype, 2026-10-14
+
+- **Overhead Crane** by Timothy3D. https://polyhaven.com/a/overhead_crane . CC0-1.0, https://polyhaven.com/license . Retrieved 2026-10-14.
+- **Concrete Wall 007** by Dario Barresi, Rico Cilliers, Charlotte Baglioni. https://polyhaven.com/a/concrete_wall_007 . CC0-1.0, https://polyhaven.com/license . Retrieved 2026-10-14.
+- **Rusty Metal Sheet** by Amal Kumar. https://polyhaven.com/a/rusty_metal_sheet . CC0-1.0, https://polyhaven.com/license . Retrieved 2026-10-14.
+
+Used: unscaled overhead crane and 1K concrete/corroded-steel PBR maps in `assets/models/collector_gallery/collector_gallery.glb`. Crane placement/batching and material tint/UV scale adapted. CC0 permits modification and redistribution; attribution is not required. Full source, author roles, exact downloads, hashes, revisions and emitted imports: `art_source/collector_gallery/PROVENANCE.json` and `vendor/admission-downloads.json`. Research imagery is not a game asset.
