@@ -1,11 +1,15 @@
 extends Node3D
-## Authored civil pressure spine, lateral transfer hall and lower distribution.
+## Site-specific civil and service assemblies. No route/collision owner here.
+## All supports terminate on triangles of the existing rendered excavation.
+const BAY_ANGLES := [0.48,1.22,2.05,2.86,3.62,4.43,5.22,5.92]
+const TIERS := [18.0,43.0,70.0,99.0]
+const PIPE_RADII := [1.7,0.72,0.38]
 var _abyss: ShoreAbyss
 var _faces: PackedVector3Array
 var _surfaces: Array[SurfaceTool]=[]
 var _materials: Array[Material]=[]
+var mounts: Array[Dictionary]=[]
 var sources: Array[Vector3]=[]
-var connections: Array[Dictionary]=[]
 var _unit_box := BoxMesh.new()
 var _unit_pipe := CylinderMesh.new()
 var _root: Node3D
@@ -15,146 +19,32 @@ func build(abyss: ShoreAbyss) -> void:
 	_faces=(abyss.get_node("ExcavatedFacing") as MeshInstance3D).mesh.get_faces()
 	_unit_box.size=Vector3.ONE
 	_unit_pipe.top_radius=1; _unit_pipe.bottom_radius=1; _unit_pipe.height=1
-	_unit_pipe.radial_segments=20; _unit_pipe.rings=1
-	for color in [Color("646d70"),Color("354950"),Color("655344"),Color("252d30")]:
+	_unit_pipe.radial_segments=12; _unit_pipe.rings=1
+	for color in [Color("555c5c"),Color("354950"),Color("655344"),Color("252d30")]:
 		var mat := StandardMaterial3D.new()
-		mat.albedo_color=color; mat.roughness=0.82; mat.metallic=0.4; mat.disable_fog=true
+		mat.albedo_color=color; mat.roughness=0.72; mat.metallic=0.48
+		# Match the excavation material's fog policy; leave world fog untouched.
+		mat.disable_fog=true
+		mat.uv1_triplanar=true; mat.uv1_scale=Vector3.ONE*0.3
 		_materials.append(mat)
-	_materials[0].metallic=0
-	_begin("EmbeddedRetainingCrown"); _crown(); _finish()
-	_begin("PressureSpine"); _spine(); _finish()
-	_begin("EasternTransferHall"); _hall(); _finish()
-	_begin("NorthernRecess"); _north(); _finish()
-	_begin("LowerDistributionWorks"); _lower(); _finish()
-	_begin("ContinuousPenstocks"); _penstocks(); _finish()
+	_materials[0].metallic=0.0
+	_materials[0].albedo_color=Color("646d70")
+	for i in BAY_ANGLES.size():
+		_begin("PressureBay%02d"%i)
+		_pressure_bay(BAY_ANGLES[i],i)
+		_finish()
+	for i in TIERS.size():
+		_begin("CollectorTier%02d"%i)
+		_collector(TIERS[i],i)
+		_finish()
+	for spec in [Vector3(0.72,2.45,26),Vector3(3.85,5.55,58),Vector3(2.68,4.23,88)]:
+		_begin("SuspendedServiceBridge")
+		_bridge(spec.x,spec.y,spec.z)
+		_finish()
+	_begin("LowerPressureHall")
+	for a in [0.48,1.22,3.62]: _machine(a)
+	_finish()
 	_faces.clear()
-
-func _crown() -> void:
-	_root.position.y=7.0
-	# Two embedded abutments enclose a real service slot and carry the intake.
-	for z in [221.0,245.0]: _box(Vector3(51,-15,z),Vector3(22,22,8),0)
-	_box(Vector3(51,-6,233),Vector3(22,4,32),0)
-	_box(Vector3(54,-25,233),Vector3(28,4,32),0)
-	_box(Vector3(61,-15,233),Vector3(3,18,16),2)
-	_fixture(Vector3(38,-9,233),false)
-	_box(Vector3(27,-17,219),Vector3(48,7,32),0)
-
-func _spine() -> void:
-	_root.position=Vector3(-22,0,-14)
-	# Deep back wall and continuous shear cheeks carry the crown to bedrock.
-	_box(Vector3(53,-61,233),Vector3(14,92,34),0)
-	for z in [212.0,254.0]: _box(Vector3(39,-62,z),Vector3(30,94,8),0)
-	_box(Vector3(43,-105,233),Vector3(42,12,54),0)
-	for depth in [28.0,48.0,72.0,91.0]:
-		_box(Vector3(37,-depth,233),Vector3(26,2,38),0)
-		_gallery(Vector3(23,-depth+1,216),Vector3(23,-depth+1,250),3.0)
-		_box(Vector3(45.8,-depth+2.6,246),Vector3(0.25,3.2,1.7),3)
-		_fixture(Vector3(30,-depth+6,247),false)
-		_beam(Vector3(25,-depth-2,212),Vector3(45,-depth+8,212),2.4,2.8,0)
-	for z in [249.0,250.0]: _pipe(Vector3(23,-10,z),Vector3(23,-100,z),0.16,3)
-	for d in range(15,100,8): _beam(Vector3(22,-d,248.5),Vector3(25,-d,250.5),0.22,0.2,2)
-
-func _hall() -> void:
-	# Actual lateral excavation behind two monumental portal frames.
-	_box(Vector3(106,-69,205),Vector3(78,6,66),0)
-	for x in [81.0,119.0]:
-		for z in [179.0,233.0]: _box(Vector3(x,-51,z),Vector3(8,36,9),0)
-		_box(Vector3(x,-34,206),Vector3(8,6,63),0)
-		_box(Vector3(x,-63,206),Vector3(11,6,63),0)
-	for z in [188.0,222.0]:
-		_box(Vector3(142,-50,z),Vector3(14,34,8),0)
-		_beam(Vector3(121,-36,z),Vector3(145,-42,z),5,6,0)
-	_gallery(Vector3(31,-47,233),Vector3(140,-47,233),4.0)
-	for x in [80.0,119.0]: _beam(Vector3(x,-63,233),Vector3(x+9,-49,233),2.5,3.2,0)
-	# The original R3 collar becomes a supported transfer beam over this hall.
-	for angle in [0.9,1.2,1.5,1.8,2.0]:
-		var at := _abyss.excavated_point(angle,49.0); var wall := _wall(angle,49.0)
-		_beam(at,wall+_radial(angle),3.2,4.5,0)
-		_beam(at+Vector3.DOWN*2,wall+Vector3.DOWN*12,2.2,3.2,0)
-	_fixture(Vector3(80,-37,223),false)
-	_fixture(Vector3(121,-39,196),true)
-	sources.append(Vector3(118,-48,233))
-
-func _north() -> void:
-	for x in [-14.0,21.0]: _box(Vector3(x,-71,298),Vector3(9,20,22),0)
-	_box(Vector3(3.5,-62,298),Vector3(44,5,22),0)
-	_gallery(Vector3(17,-71,240),Vector3(21,-71,298),3.2)
-	_beam(Vector3(21,-80,298),Vector3(17,-73,250),3.0,4.0,0)
-	_fixture(Vector3(18,-65,292),true)
-	sources.append(Vector3(21,-72,298))
-
-func _lower() -> void:
-	# Heavy anchored distribution region above the preserved basin.
-	_box(Vector3(34,-104,219),Vector3(65,10,46),0)
-	for z in [202.0,236.0]: _beam(Vector3(11,-88,z),Vector3(66,-100,z),5.0,6.0,0)
-	for z in [212.0,226.0]:
-		var wall := _outlet(z)
-		_box(wall,Vector3(10,8,12),0)
-		_box(wall-Vector3.RIGHT*3,Vector3(0.8,7,10),2)
-	_gallery(Vector3(2,-90,202),Vector3(2,-90,236),3.2)
-	_fixture(Vector3(16,-87,216),true)
-	sources.append(Vector3(16,-96,219))
-
-func _outlet(z: float) -> Vector3:
-	# Actual horizontal penetration at the exact conduit elevation and Z.
-	var start := Vector3(0,-96,z); var end := Vector3(180,-96,z)
-	var best := end
-	for i in range(0,_faces.size(),3):
-		var hit: Variant=Geometry3D.segment_intersects_triangle(start,end,_faces[i],_faces[i+1],_faces[i+2])
-		if hit!=null and hit.x<best.x: best=hit
-	return best
-
-func _penstocks() -> void:
-	# Continuous sweeps: intake sleeves, descent, long-radius bends, bulkheads.
-	for z in [212.0,226.0]:
-		var points: Array[Vector3]=[Vector3(62,-15,z),Vector3(9,-15,z)]
-		for i in range(1,13):
-			var a := PI*0.5*i/12.0
-			points.append(Vector3(9-6*sin(a),-21+6*cos(a),z))
-		points.append(Vector3(3,-88,z))
-		for i in range(1,13):
-			var a := PI*0.5*i/12.0
-			points.append(Vector3(10-7*cos(a),-88-7*sin(a),z))
-		var wall := _outlet(z)
-		points.append(wall+Vector3.RIGHT*2)
-		_sweep(points,2.4)
-		for d in [31.0,55.0,78.0]:
-			_flange(Vector3(3,-d,z),Vector3.UP,2.4)
-			_beam(Vector3(3,-d,z),Vector3(25,-d,z),1.2,1.5,2)
-			_box(Vector3(23.5,-d,z),Vector3(1.5,5,6),2)
-		_flange(points[0],Vector3.RIGHT,2.4)
-		_flange(points[-1]-Vector3.RIGHT*4,(points[-1]-points[-2]).normalized(),2.4)
-		connections.append({"source":points[0],"destination":points[-1],"path":points,"radius":2.4,"supports":"spine saddles at depths 31,55,78; crown and lower thrust blocks"})
-		sources.append(Vector3(3,-55,z))
-
-func _sweep(points: Array[Vector3],radius: float) -> void:
-	var st := _surfaces[1]
-	for i in points.size()-1:
-		var ta := (points[mini(i+1,points.size()-1)]-points[maxi(0,i-1)]).normalized()
-		var tb := (points[mini(i+2,points.size()-1)]-points[i]).normalized()
-		var u := Vector3.FORWARD
-		var va := ta.cross(u).normalized(); var vb := tb.cross(u).normalized()
-		for j in 24:
-			var a := TAU*j/24; var b := TAU*(j+1)/24
-			var p := points[i]+(u*cos(a)+va*sin(a))*radius
-			var q := points[i]+(u*cos(b)+va*sin(b))*radius
-			var r := points[i+1]+(u*cos(a)+vb*sin(a))*radius
-			var s := points[i+1]+(u*cos(b)+vb*sin(b))*radius
-			for tri in [[p,r,q],[q,r,s]]:
-				var normal: Vector3=(tri[1]-tri[0]).cross(tri[2]-tri[0]).normalized()
-				for v in tri:
-					st.set_normal(-normal); st.set_uv(Vector2(v.x,v.y)*0.1); st.add_vertex(v)
-
-func _gallery(a: Vector3,b: Vector3,width: float) -> void:
-	_beam(a-Vector3.UP,b-Vector3.UP,width,2,0)
-	var side := (b-a).normalized().cross(Vector3.UP)*width*0.5
-	for sign_side in [-1.0,1.0]:
-		var p: Vector3=a+side*sign_side; var q: Vector3=b+side*sign_side
-		for h in [0.55,1.1]: _beam(p+Vector3.UP*h,q+Vector3.UP*h,0.08,0.08,2)
-		var count := int(ceil(a.distance_to(b)/3))
-		for j in count+1:
-			var at := p.lerp(q,float(j)/count)
-			_beam(at,at+Vector3.UP*1.15,0.09,0.09,2)
 
 func _begin(label: String) -> void:
 	_root=Node3D.new(); _root.name=label; add_child(_root)
@@ -176,7 +66,7 @@ func _radial(a: float) -> Vector3: return Vector3(sin(a),0,-cos(a))
 func _wall(a: float,d: float) -> Vector3:
 	# Ray against actual rendered mesh, including localized mouth geometry.
 	var start := ShoreAbyss.CENTER+Vector3.DOWN*d
-	var end := start+_radial(a)*240.0
+	var end := start+_radial(a)*130.0
 	var best := end
 	for i in range(0,_faces.size(),3):
 		var lo := minf(_faces[i].y,minf(_faces[i+1].y,_faces[i+2].y))
@@ -210,6 +100,128 @@ func _flange(at: Vector3,axis: Vector3,r: float) -> void:
 	for j in 8:
 		var p := at+(u*cos(j*TAU/8.0)+v*sin(j*TAU/8.0))*r*1.08
 		_pipe(p-axis*0.19,p+axis*0.19,maxf(0.055,r*0.045),3)
+
+func _mount(a: float,d: float,p: Vector3) -> void:
+	# Relocate a whole bracket below the route, preserving its mounting logic.
+	# Never clip random triangles out of a finished support to obtain clearance.
+	var original_d := d
+	while not _clear_crossing(_wall(a,d),p,0.6) or not _clear_crossing(_wall(a,d)+Vector3.DOWN*1.8,p,0.4):
+		d+=4.0; p+=Vector3.DOWN*4.0
+		if d-original_d>20: push_error("Industrial bracket cannot clear gallery"); return
+	var wall := _wall(a,d)
+	_box(wall,Vector3(1.4,1.8,0.5),2,a)
+	_beam(wall,p,0.38,0.48,2)
+	_beam(wall+Vector3.DOWN*1.8,p,0.18,0.22,2)
+	mounts.append({"wall":wall,"end":p,"angle":a,"depth":d})
+
+func _clear_crossing(a: Vector3,b: Vector3,margin: float) -> bool:
+	for route in _abyss._route.route_points:
+		var closest := Geometry3D.get_closest_point_to_segment(route+Vector3.UP, a,b)
+		var delta: Vector3 = closest-route
+		if Vector2(delta.x,delta.z).length()<2.9+margin and delta.y> -0.55-margin and delta.y<2.3+margin: return false
+	return true
+
+func _pressure_bay(a: float,index: int) -> void:
+	# Paired reinforced pylons, with breaks at gallery height to retain clearance.
+	for d in TIERS:
+		var p := _at(a,d,9.5)
+		for side in [-1.0,1.0]:
+			var b: float = a+side*0.075
+			var foot := _at(b,d+9.0,9.5); var crown := _at(b,d-9.0,9.5)
+			_beam(foot,crown,2.7,2.8,0)
+			_mount(b,d+7.0,foot+Vector3.UP*2)
+		_beam(_at(a-0.085,d-8,9.5),_at(a+0.085,d-8,9.5),2.8,3.2,0)
+		# Recessed cassette panel and ribs create depth behind services.
+		var back := _wall(a,d)-_radial(a)*0.3
+		_box(back,Vector3(9.0,12.0,0.65),0,a)
+		for rib in [-3.6,0.0,3.6]:
+			var tangent := Vector3(cos(a),0,sin(a))
+			_box(back+tangent*rib-_radial(a)*0.6,Vector3(0.28,12,0.55),2,a)
+		# Gallery/view cutouts: route proximity is resolved per assembly below.
+		_fixture(p+Vector3.UP*5.5,index%3==0)
+	# Continuous penstock rack from rock inlet to drowned pump manifold.
+	for run in 3:
+		var b := a+(run-1)*0.058
+		var r: float=PIPE_RADII[run]
+		var points: Array[Vector3]=[]
+		for step in 25: points.append(_at(b,6.0+step*4.5,12.5+run*1.4))
+		# Inlets terminate above the gallery, then turn down inside the service rack.
+		var inlet_depth := 2.0
+		var elbow := _at(b,inlet_depth,12.5+run*1.4)
+		var inlet := _wall(b,inlet_depth)+_radial(b)*1.2
+		_pipe(inlet,elbow,r); _pipe(elbow,points[0],r); _flange(elbow,_radial(b),r)
+		for j in points.size()-1:
+			_pipe(points[j],points[j+1],r)
+			if j%2==0:
+				_flange(points[j],(points[j+1]-points[j]).normalized(),r)
+				if run==0: _mount(b,-points[j].y,points[j])
+		var end := points[-1]
+		_pipe(end,end+Vector3.DOWN*9,r)
+		if run==0: sources.append(points[12])
+
+func _collector(d: float,tier: int) -> void:
+	# Continuous perimeter collector, inside the gallery radius and vertically
+	# separated. Each rack feeds pressure bays; the middle tier has doubled services.
+	var count := 96
+	for j in count:
+		var a := TAU*j/count; var b := TAU*(j+1)/count
+		for run in (5 if tier==1 or tier==2 else 3):
+			var depth := d+run*1.15
+			var p := _at(a,depth,18.0); var q := _at(b,depth,18.0)
+			_pipe(p,q,0.48 if run==0 else 0.20,1 if run%2==0 else 2)
+			if j%4==0: _flange(p,(q-p).normalized(),0.48 if run==0 else 0.20)
+		if j%3==0:
+			_mount(a,d+7,_at(a,d+7,19))
+		# Cable ladders: two rails, cross rungs, four cable bundles on each rung.
+		var p := _at(a,d-2,15); var q := _at(b,d-2,15)
+		var outward := _radial(a)
+		for edge in [-0.75,0.75]: _beam(p+outward*edge,q+_radial(b)*edge,0.12,0.24,2)
+		for fraction in [0.0,0.33,0.66]:
+			var mid := p.lerp(q,fraction)
+			_beam(mid-outward*0.75,mid+outward*0.75,0.08,0.08,2)
+		for cable in 4:
+			var offset := -0.48+cable*0.32
+			_pipe(p+outward*offset+Vector3.UP*0.10,q+_radial(b)*offset+Vector3.UP*0.10,0.08,3)
+	for a in BAY_ANGLES:
+		_pipe(_at(a,d,18),_at(a,d,12.5),0.48)
+		# Electrical termination cabinet mounted directly at the tray junction.
+		var p := _at(a,d-2,15)
+		_box(p+Vector3.UP,Vector3(1.6,2.0,0.65),1,a)
+		_box(p+Vector3.UP-_radial(a)*0.35,Vector3(1.42,1.8,0.04),2,a)
+		for k in 3: _pipe(p+Vector3(cos(a),0,sin(a))*(k-1)*0.3,p+Vector3.UP*0.6+Vector3(cos(a),0,sin(a))*(k-1)*0.3,0.09,3)
+
+func _bridge(a: float,b: float,d: float) -> void:
+	var p := _at(a,d,18); var q := _at(b,d,18)
+	var side := (q-p).normalized().cross(Vector3.UP)
+	_beam(p,q,3.2,0.45,0)
+	for sign_side in [-1.0,1.0]:
+		var x: Vector3 = p+side*1.6*sign_side; var y: Vector3 = q+side*1.6*sign_side
+		_beam(x,y,0.25,1.0,2)
+		_beam(x+Vector3.UP*1.3,y+Vector3.UP*1.3,0.07,0.07,2)
+		for j in 14:
+			var u := x.lerp(y,j/14.0); var v := x.lerp(y,(j+1)/14.0)
+			_beam(u,v+Vector3.DOWN*3,0.16,0.2,2)
+			_beam(u+Vector3.DOWN*3,v,0.16,0.2,2)
+			_beam(u,u+Vector3.UP*1.3,0.07,0.07,2)
+		_beam(x+Vector3.DOWN*3,y+Vector3.DOWN*3,0.24,0.4,2)
+	_pipe(p+Vector3.UP*2.2,q+Vector3.UP*2.2,0.65)
+	for endpoint in [p,q]:
+		var angle := atan2(endpoint.x,ShoreAbyss.CENTER.z-endpoint.z)
+		_mount(angle,d,endpoint)
+	sources.append(p.lerp(q,0.6))
+
+func _machine(a: float) -> void:
+	var p := _at(a,111,17)
+	_box(p+Vector3.DOWN*5,Vector3(13,5,13),0,a)
+	_pipe(p+Vector3.DOWN*4,p+Vector3.UP*7,5.5,1)
+	for h in [-3.0,0.0,6.5]: _flange(p+Vector3.UP*h,Vector3.UP,5.5)
+	for j in 12:
+		var direction := _radial(j*TAU/12)
+		_beam(p+direction*5.5+Vector3.DOWN*3,p+direction*5.5+Vector3.UP*6.4,0.2,0.35,2)
+	_pipe(_at(a,111,12.5),p,1.7)
+	_pipe(p+Vector3.DOWN*7,p+Vector3.DOWN*19,2.8)
+	_fixture(p+Vector3.UP*8,false)
+	sources.append(p)
 
 func _fixture(at: Vector3,amber: bool) -> void:
 	_box(at,Vector3(1.4,0.4,0.5),3)

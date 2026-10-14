@@ -245,17 +245,13 @@
       "related": [
         "src/world/abyss_system.gd",
         "src/audio/industrial_acoustics.gd",
-        "tools/assets/industrial_sound_design.scd",
-        "src/world/chasm_excavation.gd"
+        "tools/assets/industrial_sound_design.scd"
       ],
       "checks": [
         "tests/integration/industrial_clearance.gd",
         "tests/integration/industrial_motion.gd",
         "tests/integration/r3_gallery_safety.gd",
-        "tools/qa/industrial_audio_report.py",
-        "tests/integration/chasm_v2_geometry.gd",
-        "tests/integration/chasm_v2_preview.gd",
-        "tests/integration/chasm_v2_motion.gd"
+        "tools/qa/industrial_audio_report.py"
       ]
     },
     "developer_state": {

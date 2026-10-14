@@ -102,12 +102,9 @@ func _build_throat() -> void:
 		for i in SEGMENTS:
 			var a0 := TAU*float(i)/SEGMENTS
 			var a1 := TAU*float(i+1)/SEGMENTS
-			var excavation = preload("res://src/world/chasm_excavation.gd")
-			var p := excavation.point(self,a0,d0); var q := excavation.point(self,a1,d0)
-			var r := excavation.point(self,a0,d1); var s := excavation.point(self,a1,d1)
-			_quad(st,p,q,r,s,false)
+			_quad(st,excavated_point(a0,d0),excavated_point(a1,d0),excavated_point(a0,d1),excavated_point(a1,d1),false)
 			var recess := Vector3(sin((a0+a1)*0.5),0,-cos((a0+a1)*0.5))*4.0 if breakoff_script.section_for(row,i)>=0 else Vector3.ZERO
-			_quad(facing,p+recess,q+recess,r+recess,s+recess)
+			_quad(facing,excavated_point(a0,d0)+recess,excavated_point(a1,d0)+recess,excavated_point(a0,d1)+recess,excavated_point(a1,d1)+recess)
 	st.generate_normals()
 	ShoreGeometry.add_static_mesh(self,"ExcavatedThroat",st.commit(),_material,true).visible=false
 	facing.generate_normals()
