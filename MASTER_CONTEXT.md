@@ -1,10 +1,14 @@
-# Current objective: industrial chasm V2, 2026-10-14
+# Current objective: asset-first industrial chasm revision, 2026-10-14
 
-See `docs/INDUSTRIAL_CHASM_V2.md`. Runtime checkpoint `ca8bdd3` preserves the
-R3 route and flood contracts, but fails the intended artistic reading: the spine
-obscures the middle reveal. One correction consumed. Stop for user judgment;
-no autonomous redesign, detail or lighting polish. Installed V1 source `bdd75a7`
-remains intact. Dedicated source/V1 review BATs distinguish their identities.
+User rejected V2's primitive, barely textured construction as a regression.
+Runtime checkpoint `ca8bdd3` was reverted by `0dab9cd`; its evidence remains
+historical in `docs/INDUSTRIAL_CHASM_V2.md`. Active runtime matches installed V1
+source `bdd75a7`; the normal launcher's identity verification passes again.
+No V2 installation or push occurred. Use sourced, licensed authored assets and
+proper materials for ordinary industrial structures and machinery. Inspect actual
+previews and establish a coherent architectural kit before another bounded build.
+Two Poly Haven machinery candidates were visually inspected, not imported; the
+main architectural kit remains unresolved. No new visual candidate is underway.
 R0-R3 PASS; R4 NOT OPEN. Older objective headers below are historical.
 
 # Current objective: industrial chasm prototype, 2026-10-13

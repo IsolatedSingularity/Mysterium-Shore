@@ -8,10 +8,12 @@ and [approved successor direction](ART_DIRECTION_ADDENDUM_2026_10_12.md).
 Neither this record nor R3 PASS automatically authorizes R4 or those
 successors. R4–R10 and their existing gates remain unchanged.
 
-Current separately authorized objective: [industrial chasm V2](INDUSTRIAL_CHASM_V2.md).
-One macro candidate and one correction are complete. Focused mechanical checks
-pass; the agent recommends REVISE because the middle reveal remains obscured.
-CHASM V2 CANDIDATE: AWAITING USER VISUAL REVIEW. Installed V1 is preserved.
+Current separately authorized objective: [industrial chasm revision](INDUSTRIAL_CHASM_V2.md).
+CHASM V2 REJECTED BY USER: primitive construction is a visual regression.
+Runtime reverted at `0dab9cd`; active source again matches the preserved V1
+installation and passes the normal launcher identity check. No V2 push/install.
+Disposition: REVISE current phase using licensed authored assets and materials.
+Asset sourcing has begun; the main architectural kit remains unresolved.
 Hydra remains FOUNDATION FROZEN. R4 remains NOT OPEN.
 
 Development states: PROTOTYPE explores a system; FOUNDATION FROZEN preserves its

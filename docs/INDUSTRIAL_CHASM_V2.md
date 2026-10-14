@@ -1,5 +1,40 @@
 # Industrial chasm V2 architectural candidate
 
+## Superseding user decision: REJECTED, 2026-10-14
+
+The user rejected the primitive, barely textured construction as a regression
+and directed an asset-first approach. This is not final or accepted art.
+Runtime commit `ca8bdd3` was reverted by `0dab9cd`. The active runtime once again
+matches installed V1 source `bdd75a7`, with the EXE and every runtime resource
+verified by `tools/Verify-InstalledBuild.ps1`. No V2 push or installation occurred.
+The temporary V2 review launchers and test harnesses were removed by the revert;
+they remain recoverable in `ca8bdd3`. Evidence remains in `c6f6cd7` and the review
+packet. Below is the historical candidate report, not current launch guidance.
+
+Disposition: **REVISE current phase**. R4 remains NOT OPEN. No new candidate was
+built after rejection. Ordinary industrial assets should come from suitable
+licensed authored models, with coherent materials and assembly; custom excavation
+and genuinely bespoke connections may remain procedural. Adding textures to the
+rejected slabs alone would not repair the architectural composition.
+
+Actual source previews inspected after rejection:
+- [Poly Haven modular industrial pipes](https://polyhaven.com/a/modular_industrial_pipes_01):
+  weathered flanged segments, elbows, junctions, valve and gauge; 12K triangles
+  for the listed set. Candidate for human-scale service detail.
+- [Poly Haven overhead crane](https://polyhaven.com/a/overhead_crane):
+  authored beam, trolley, winch and hook assembly with weathered materials;
+  listed 12.5 m wide and 90K triangles. Candidate for a legible machinery anchor.
+- Both list glTF downloads and [CC0 licensing](https://polyhaven.com/license).
+  No download, import, optimization or in-engine appearance has been validated.
+  These props do not constitute the main architectural kit, which remains
+  unresolved. No paid asset purchase was made.
+
+Handoff: **Codex / requested Astra High / SAME CHAT**. This names the requested
+setting, not a verified model identity. Asset-first revision remains the objective;
+the rejected candidate must not be treated as an accepted baseline.
+
+## Historical candidate report
+
 User-authorized bounded HYBRID reconstruction, 2026-10-14. Codex / requested
 Astra High / NEW CHAT. R0-R3 PASS; R4 NOT OPEN. Artistic acceptance remains open.
 
