@@ -1,3 +1,12 @@
+# Current objective: industrial chasm V2, 2026-10-14
+
+See `docs/INDUSTRIAL_CHASM_V2.md`. Runtime checkpoint `ca8bdd3` preserves the
+R3 route and flood contracts, but fails the intended artistic reading: the spine
+obscures the middle reveal. One correction consumed. Stop for user judgment;
+no autonomous redesign, detail or lighting polish. Installed V1 source `bdd75a7`
+remains intact. Dedicated source/V1 review BATs distinguish their identities.
+R0-R3 PASS; R4 NOT OPEN. Older objective headers below are historical.
+
 # Current objective: industrial chasm prototype, 2026-10-13
 
 Hydra is FOUNDATION FROZEN at root `5ff7002`, with explicit artistic refinement

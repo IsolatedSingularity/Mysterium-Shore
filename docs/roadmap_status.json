@@ -73,19 +73,19 @@
   "architecture_commit": "357aec307ab7e47ad59b12f5f34d9a3abc7f5773",
   "implementation_commit": "42448ac45066102a74a7404ac5f83d49f8520a5c",
   "artistic_successor": {
-    "objective": "Nihei-inspired industrial chasm foundation and adjacent L developer state toggle",
-    "authorized_by": "Explicit user attached request, 2026-10-13",
-    "baseline": "5ff70028d58b885caa1935cd8581b558ed26bfa2",
+    "objective": "Industrial chasm V2 macro-architecture reconstruction",
+    "authorized_by": "Explicit user attached request, 2026-10-14",
+    "baseline": "daaccc6e700a40967d3151c48d20176a108ebb7b",
     "candidate_branch": "codex/aftermath-hydra-v6-duet",
-    "state": "PROTOTYPE AWAITING USER VISUAL/AUDIO REVIEW",
-    "report": "docs/INDUSTRIAL_CHASM_FOUNDATION.md",
+    "state": "CANDIDATE AWAITING USER VISUAL REVIEW; AGENT RECOMMENDS REVISE",
+    "report": "docs/INDUSTRIAL_CHASM_V2.md",
     "visual_accepted": false,
     "audio_accepted": false,
     "R4_open": false,
-    "runtime_commit": "bdd75a72df8954cec34034d2e9c0461a76130241",
-    "disposition": "REVISE current prototype pending user visual/audio evaluation",
-    "packet": "docs/reviews/industrial-chasm/installed-build.json",
-    "mechanical_summary": "Import/export and focused clearance/preservation/reset checks pass; static size gate retains unchanged frozen-Hydra failure; no exhaustive QA."
+    "runtime_commit": "ca8bdd31e3ede5fdd1c353a27db517449d53bfe3",
+    "disposition": "REVISE current candidate: middle revelation is obscured; no further autonomous visual iterations.",
+    "packet": "docs/reviews/industrial-chasm-v2/provenance.json",
+    "mechanical_summary": "Focused stair coverage, clearance, water boundary and inland geometry checks pass; static retains frozen lighthouse size failure. Installed V1 preserved."
   },
   "historical_artistic_successor": {
     "objective": "V5 two independent lighthouse minds and effort-driven vocal performance",
@@ -116,5 +116,20 @@
       "distant tower composition and discoverability",
       "lighting and artistic balance"
     ]
+  },
+  "industrial_chasm_v1_history": {
+    "objective": "Nihei-inspired industrial chasm foundation and adjacent L developer state toggle",
+    "authorized_by": "Explicit user attached request, 2026-10-13",
+    "baseline": "5ff70028d58b885caa1935cd8581b558ed26bfa2",
+    "candidate_branch": "codex/aftermath-hydra-v6-duet",
+    "state": "PROTOTYPE AWAITING USER VISUAL/AUDIO REVIEW",
+    "report": "docs/INDUSTRIAL_CHASM_FOUNDATION.md",
+    "visual_accepted": false,
+    "audio_accepted": false,
+    "R4_open": false,
+    "runtime_commit": "bdd75a72df8954cec34034d2e9c0461a76130241",
+    "disposition": "REVISE current prototype pending user visual/audio evaluation",
+    "packet": "docs/reviews/industrial-chasm/installed-build.json",
+    "mechanical_summary": "Import/export and focused clearance/preservation/reset checks pass; static size gate retains unchanged frozen-Hydra failure; no exhaustive QA."
   }
 }

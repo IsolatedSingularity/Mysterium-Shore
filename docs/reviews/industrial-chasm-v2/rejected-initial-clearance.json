@@ -1,0 +1,432 @@
+{
+  "failures": [
+    {
+      "assembly": "PressureSpine",
+      "at": "(56.43611, -24.875, 215.819)",
+      "lane": 0.0,
+      "sample": 145
+    },
+    {
+      "assembly": "EmbeddedRetainingCrown",
+      "at": "(54.30277, -25.275, 216.5753)",
+      "lane": 1.65,
+      "sample": 147
+    },
+    {
+      "assembly": "EmbeddedRetainingCrown",
+      "at": "(54.30277, -25.275, 216.5753)",
+      "lane": 1.65,
+      "sample": 147
+    },
+    {
+      "assembly": "EmbeddedRetainingCrown",
+      "at": "(54.30277, -25.275, 216.5753)",
+      "lane": 1.65,
+      "sample": 147
+    },
+    {
+      "assembly": "EmbeddedRetainingCrown",
+      "at": "(55.79674, -26.075, 220.8896)",
+      "lane": -1.65,
+      "sample": 151
+    },
+    {
+      "assembly": "EmbeddedRetainingCrown",
+      "at": "(54.35199, -26.075, 220.0926)",
+      "lane": 0.0,
+      "sample": 151
+    },
+    {
+      "assembly": "EmbeddedRetainingCrown",
+      "at": "(52.90725, -26.075, 219.2956)",
+      "lane": 1.65,
+      "sample": 151
+    },
+    {
+      "assembly": "EmbeddedRetainingCrown",
+      "at": "(55.00496, -26.475, 222.2904)",
+      "lane": -1.65,
+      "sample": 153
+    },
+    {
+      "assembly": "EmbeddedRetainingCrown",
+      "at": "(55.00496, -26.475, 222.2904)",
+      "lane": -1.65,
+      "sample": 153
+    },
+    {
+      "assembly": "EmbeddedRetainingCrown",
+      "at": "(53.57467, -26.475, 221.4678)",
+      "lane": 0.0,
+      "sample": 153
+    },
+    {
+      "assembly": "EmbeddedRetainingCrown",
+      "at": "(53.57467, -26.475, 221.4678)",
+      "lane": 0.0,
+      "sample": 153
+    },
+    {
+      "assembly": "EmbeddedRetainingCrown",
+      "at": "(52.14437, -26.475, 220.6451)",
+      "lane": 1.65,
+      "sample": 153
+    },
+    {
+      "assembly": "EmbeddedRetainingCrown",
+      "at": "(54.20842, -26.875, 223.6608)",
+      "lane": -1.65,
+      "sample": 155
+    },
+    {
+      "assembly": "EmbeddedRetainingCrown",
+      "at": "(52.7833, -26.875, 222.8292)",
+      "lane": 0.0,
+      "sample": 155
+    },
+    {
+      "assembly": "EmbeddedRetainingCrown",
+      "at": "(51.35819, -26.875, 221.9976)",
+      "lane": 1.65,
+      "sample": 155
+    },
+    {
+      "assembly": "EmbeddedRetainingCrown",
+      "at": "(53.24097, -27.075, 225.1249)",
+      "lane": -1.65,
+      "sample": 157
+    },
+    {
+      "assembly": "EmbeddedRetainingCrown",
+      "at": "(51.91464, -27.075, 224.1434)",
+      "lane": 0.0,
+      "sample": 157
+    },
+    {
+      "assembly": "EmbeddedRetainingCrown",
+      "at": "(50.58831, -27.075, 223.1619)",
+      "lane": 1.65,
+      "sample": 157
+    },
+    {
+      "assembly": "EmbeddedRetainingCrown",
+      "at": "(52.32457, -27.075, 226.3778)",
+      "lane": -1.65,
+      "sample": 159
+    },
+    {
+      "assembly": "EmbeddedRetainingCrown",
+      "at": "(50.98527, -27.075, 225.4141)",
+      "lane": 0.0,
+      "sample": 159
+    },
+    {
+      "assembly": "EmbeddedRetainingCrown",
+      "at": "(49.64597, -27.075, 224.4504)",
+      "lane": 1.65,
+      "sample": 159
+    },
+    {
+      "assembly": "EmbeddedRetainingCrown",
+      "at": "(51.49466, -27.075, 227.5481)",
+      "lane": -1.65,
+      "sample": 161
+    },
+    {
+      "assembly": "EmbeddedRetainingCrown",
+      "at": "(50.08431, -27.075, 226.6917)",
+      "lane": 0.0,
+      "sample": 161
+    },
+    {
+      "assembly": "PressureSpine",
+      "at": "(50.08431, -27.075, 226.6917)",
+      "lane": 0.0,
+      "sample": 161
+    },
+    {
+      "assembly": "PressureSpine",
+      "at": "(50.08431, -27.075, 226.6917)",
+      "lane": 0.0,
+      "sample": 161
+    },
+    {
+      "assembly": "EmbeddedRetainingCrown",
+      "at": "(48.67396, -27.075, 225.8353)",
+      "lane": 1.65,
+      "sample": 161
+    },
+    {
+      "assembly": "EmbeddedRetainingCrown",
+      "at": "(50.84373, -27.475, 228.8192)",
+      "lane": -1.65,
+      "sample": 163
+    },
+    {
+      "assembly": "EmbeddedRetainingCrown",
+      "at": "(50.84373, -27.475, 228.8192)",
+      "lane": -1.65,
+      "sample": 163
+    },
+    {
+      "assembly": "EmbeddedRetainingCrown",
+      "at": "(49.36734, -27.475, 228.0825)",
+      "lane": 0.0,
+      "sample": 163
+    },
+    {
+      "assembly": "EmbeddedRetainingCrown",
+      "at": "(49.36734, -27.475, 228.0825)",
+      "lane": 0.0,
+      "sample": 163
+    },
+    {
+      "assembly": "EmbeddedRetainingCrown",
+      "at": "(47.89095, -27.475, 227.3458)",
+      "lane": 1.65,
+      "sample": 163
+    },
+    {
+      "assembly": "EmbeddedRetainingCrown",
+      "at": "(50.17631, -27.875, 230.2024)",
+      "lane": -1.65,
+      "sample": 165
+    },
+    {
+      "assembly": "PressureSpine",
+      "at": "(50.17631, -27.875, 230.2024)",
+      "lane": -1.65,
+      "sample": 165
+    },
+    {
+      "assembly": "PressureSpine",
+      "at": "(50.17631, -27.875, 230.2024)",
+      "lane": -1.65,
+      "sample": 165
+    },
+    {
+      "assembly": "EmbeddedRetainingCrown",
+      "at": "(48.68114, -27.875, 229.5045)",
+      "lane": 0.0,
+      "sample": 165
+    },
+    {
+      "assembly": "EmbeddedRetainingCrown",
+      "at": "(47.18597, -27.875, 228.8067)",
+      "lane": 1.65,
+      "sample": 165
+    },
+    {
+      "assembly": "PressureSpine",
+      "at": "(45.86102, -28.675, 231.8186)",
+      "lane": 1.65,
+      "sample": 169
+    },
+    {
+      "assembly": "PressureSpine",
+      "at": "(48.27757, -29.075, 234.6111)",
+      "lane": -1.65,
+      "sample": 171
+    },
+    {
+      "assembly": "PressureSpine",
+      "at": "(46.75098, -29.075, 233.985)",
+      "lane": 0.0,
+      "sample": 171
+    },
+    {
+      "assembly": "PressureSpine",
+      "at": "(45.2244, -29.075, 233.3589)",
+      "lane": 1.65,
+      "sample": 171
+    },
+    {
+      "assembly": "PressureSpine",
+      "at": "(47.63799, -29.475, 236.171)",
+      "lane": -1.65,
+      "sample": 173
+    },
+    {
+      "assembly": "PressureSpine",
+      "at": "(46.11296, -29.475, 235.541)",
+      "lane": 0.0,
+      "sample": 173
+    },
+    {
+      "assembly": "PressureSpine",
+      "at": "(44.58794, -29.475, 234.9111)",
+      "lane": 1.65,
+      "sample": 173
+    },
+    {
+      "assembly": "PressureSpine",
+      "at": "(46.96946, -29.875, 237.7653)",
+      "lane": -1.65,
+      "sample": 175
+    },
+    {
+      "assembly": "PressureSpine",
+      "at": "(45.45301, -29.875, 237.115)",
+      "lane": 0.0,
+      "sample": 175
+    },
+    {
+      "assembly": "PressureSpine",
+      "at": "(43.93655, -29.875, 236.4647)",
+      "lane": 1.65,
+      "sample": 175
+    },
+    {
+      "assembly": "ContinuousPenstocks",
+      "at": "(46.25571, -30.275, 239.3813)",
+      "lane": -1.65,
+      "sample": 177
+    },
+    {
+      "assembly": "ContinuousPenstocks",
+      "at": "(46.25571, -30.275, 239.3813)",
+      "lane": -1.65,
+      "sample": 177
+    },
+    {
+      "assembly": "ContinuousPenstocks",
+      "at": "(46.25571, -30.275, 239.3813)",
+      "lane": -1.65,
+      "sample": 177
+    },
+    {
+      "assembly": "ContinuousPenstocks",
+      "at": "(45.48165, -30.675, 241.0034)",
+      "lane": -1.65,
+      "sample": 179
+    },
+    {
+      "assembly": "ContinuousPenstocks",
+      "at": "(45.48165, -30.675, 241.0034)",
+      "lane": -1.65,
+      "sample": 179
+    },
+    {
+      "assembly": "ContinuousPenstocks",
+      "at": "(44.6347, -31.075, 242.6144)",
+      "lane": -1.65,
+      "sample": 181
+    },
+    {
+      "assembly": "ContinuousPenstocks",
+      "at": "(41.74894, -31.075, 241.0137)",
+      "lane": 1.65,
+      "sample": 181
+    },
+    {
+      "assembly": "ContinuousPenstocks",
+      "at": "(41.74894, -31.075, 241.0137)",
+      "lane": 1.65,
+      "sample": 181
+    },
+    {
+      "assembly": "PressureSpine",
+      "at": "(39.15823, -33.075, 249.9742)",
+      "lane": -1.65,
+      "sample": 191
+    },
+    {
+      "assembly": "PressureSpine",
+      "at": "(34.34124, -33.875, 249.9511)",
+      "lane": 1.65,
+      "sample": 195
+    },
+    {
+      "assembly": "PressureSpine",
+      "at": "(27.52166, -35.275, 258.2822)",
+      "lane": -1.65,
+      "sample": 207
+    },
+    {
+      "assembly": "LowerDistributionWorks",
+      "at": "(82.39822, -107.275, 222.5341)",
+      "lane": -1.65,
+      "sample": 617
+    },
+    {
+      "assembly": "LowerDistributionWorks",
+      "at": "(81.51074, -107.675, 224.6635)",
+      "lane": -1.65,
+      "sample": 619
+    },
+    {
+      "assembly": "LowerDistributionWorks",
+      "at": "(80.56266, -108.075, 226.7568)",
+      "lane": -1.65,
+      "sample": 621
+    },
+    {
+      "assembly": "LowerDistributionWorks",
+      "at": "(80.56266, -108.075, 226.7568)",
+      "lane": -1.65,
+      "sample": 621
+    },
+    {
+      "assembly": "LowerDistributionWorks",
+      "at": "(78.52953, -108.875, 230.8354)",
+      "lane": -1.65,
+      "sample": 625
+    },
+    {
+      "assembly": "LowerDistributionWorks",
+      "at": "(78.52953, -108.875, 230.8354)",
+      "lane": -1.65,
+      "sample": 625
+    },
+    {
+      "assembly": "LowerDistributionWorks",
+      "at": "(77.06722, -108.875, 230.0711)",
+      "lane": 0.0,
+      "sample": 625
+    },
+    {
+      "assembly": "LowerDistributionWorks",
+      "at": "(77.06722, -108.875, 230.0711)",
+      "lane": 0.0,
+      "sample": 625
+    },
+    {
+      "assembly": "LowerDistributionWorks",
+      "at": "(77.47108, -109.275, 232.8271)",
+      "lane": -1.65,
+      "sample": 627
+    },
+    {
+      "assembly": "LowerDistributionWorks",
+      "at": "(76.0181, -109.275, 232.0453)",
+      "lane": 0.0,
+      "sample": 627
+    },
+    {
+      "assembly": "LowerDistributionWorks",
+      "at": "(74.56512, -109.275, 231.2634)",
+      "lane": 1.65,
+      "sample": 627
+    },
+    {
+      "assembly": "LowerDistributionWorks",
+      "at": "(76.40265, -109.675, 234.7957)",
+      "lane": -1.65,
+      "sample": 629
+    },
+    {
+      "assembly": "LowerDistributionWorks",
+      "at": "(74.95403, -109.675, 234.0058)",
+      "lane": 0.0,
+      "sample": 629
+    },
+    {
+      "assembly": "LowerDistributionWorks",
+      "at": "(73.5054, -109.675, 233.2159)",
+      "lane": 1.65,
+      "sample": 629
+    }
+  ],
+  "pass": false,
+  "samples": 960
+}

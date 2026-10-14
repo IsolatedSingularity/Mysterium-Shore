@@ -8,11 +8,11 @@ and [approved successor direction](ART_DIRECTION_ADDENDUM_2026_10_12.md).
 Neither this record nor R3 PASS automatically authorizes R4 or those
 successors. R4–R10 and their existing gates remain unchanged.
 
-Current separately authorized objective: [industrial chasm foundation](INDUSTRIAL_CHASM_FOUNDATION.md).
-Hydra at root `5ff7002` is **FOUNDATION FROZEN**, not production accepted.
-Its explicit artistic debt is deferred; historical V5/V6 records remain.
-The chasm is **PROTOTYPE awaiting user visual/audio review**, with adjacent
-physical L developer state testing. This does not open R4.
+Current separately authorized objective: [industrial chasm V2](INDUSTRIAL_CHASM_V2.md).
+One macro candidate and one correction are complete. Focused mechanical checks
+pass; the agent recommends REVISE because the middle reveal remains obscured.
+CHASM V2 CANDIDATE: AWAITING USER VISUAL REVIEW. Installed V1 is preserved.
+Hydra remains FOUNDATION FROZEN. R4 remains NOT OPEN.
 
 Development states: PROTOTYPE explores a system; FOUNDATION FROZEN preserves its
 architecture/core design with a refinement backlog; PRODUCTION ACCEPTED requires
