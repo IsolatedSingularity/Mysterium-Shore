@@ -81,7 +81,11 @@
     "report": "docs/INDUSTRIAL_CHASM_FOUNDATION.md",
     "visual_accepted": false,
     "audio_accepted": false,
-    "R4_open": false
+    "R4_open": false,
+    "runtime_commit": "bdd75a72df8954cec34034d2e9c0461a76130241",
+    "disposition": "REVISE current prototype pending user visual/audio evaluation",
+    "packet": "docs/reviews/industrial-chasm/installed-build.json",
+    "mechanical_summary": "Import/export and focused clearance/preservation/reset checks pass; static size gate retains unchanged frozen-Hydra failure; no exhaustive QA."
   },
   "historical_artistic_successor": {
     "objective": "V5 two independent lighthouse minds and effort-driven vocal performance",

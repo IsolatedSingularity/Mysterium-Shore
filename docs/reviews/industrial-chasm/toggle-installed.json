@@ -1,0 +1,46 @@
+{
+  "input": "Input.parse_input_event physical L/P/R and echo; packaged production handlers",
+  "passed": true,
+  "states": [
+    {
+      "aftermath": false,
+      "audio_sources": 66,
+      "buses": 11,
+      "echo_ignored": true,
+      "growth": 0.0,
+      "horizon_visible": false,
+      "pass": true,
+      "position": "(-5.440029, 0.800938, -31.0)"
+    },
+    {
+      "aftermath": true,
+      "audio_sources": 66,
+      "buses": 11,
+      "echo_ignored": true,
+      "growth": 1.0,
+      "horizon_visible": true,
+      "pass": true,
+      "position": "(-5.440029, 0.800938, -31.0)"
+    },
+    {
+      "aftermath": false,
+      "audio_sources": 66,
+      "buses": 11,
+      "echo_ignored": true,
+      "growth": 0.0,
+      "horizon_visible": false,
+      "pass": true,
+      "position": "(-5.440029, 0.800938, -31.0)"
+    },
+    {
+      "aftermath": true,
+      "audio_sources": 66,
+      "buses": 11,
+      "echo_ignored": true,
+      "growth": 1.0,
+      "horizon_visible": true,
+      "pass": true,
+      "position": "(-5.440029, 0.800938, -31.0)"
+    }
+  ]
+}

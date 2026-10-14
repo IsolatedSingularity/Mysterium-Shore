@@ -78,5 +78,101 @@ only, not game assets or redistributed review media.
 
 ## Delivery
 
-Implementation and verification pending. Chasm status PROTOTYPE, awaiting user
-visual/audio review. Foundation acceptance is not inferred from mechanical checks.
+Runtime checkpoint: `bdd75a72df8954cec34034d2e9c0461a76130241`, on the existing
+root branch. Last pushed commit remains `5ff70028d58b885caa1935cd8581b558ed26bfa2`;
+no push, branch/worktree creation or canonical merge. A documentation-only delivery
+checkpoint follows the runtime commit. User-owned notes and untracked UID files
+were preserved.
+
+Authored `industrial_chasm.gd` builds eight pressure bays, four continuous
+perimeter collector/tray tiers, three braced service bridges and three lower
+pressure-machine assemblies. Penstocks enter from rock, descend through flanged
+racks, join perimeter manifolds and terminate below the drowned installation.
+Trays have rails, rungs, bundles and cabinet entries; brackets terminate on the
+actual excavated mesh triangles. The 32 bay fixtures plus three lower fixtures
+provide local cold/occasional amber illumination. New materials follow the rock
+material's fog-disabled policy; global fog and all existing lights are unchanged.
+Geometry is batched by material within named assemblies, not one whole-world mesh.
+
+`industrial_acoustics.gd` locates fourteen finite emitters at the equipment;
+events are separated by 18-34 seconds. Three original SC gestures provide
+pressure, settling metal and drainage. The existing metal footstep selector,
+ChasmFoley reverb, Environment arbitration and Master protection are unchanged.
+Natural footage captured two drain events; it does not demonstrate the complete
+event library. Isolated audio includes all three gestures. Measured pressure
+energy is 67.5% at 25-80 Hz and 29.4% at 80-250 Hz; settling is more bass-dominant.
+These measurements do not establish practical-headphone effectiveness.
+
+`developer_state.gd` handles non-echo physical L and reloads the current scene.
+Only a consumed one-shot argument crosses reload. `ShoreRitual` establishes the
+completed state, fully developed branches and revealed eight-tower horizon.
+Fresh reload reconstructs session-local discoveries and clears flood/effects.
+Reverb buffers are replaced with identical settings to remove old-state tails.
+The small command-line collector moved out of main to respect its size contract.
+
+Changed owner groups: `src/world/{abyss_system,industrial_chasm}.gd`,
+`src/audio/industrial_acoustics.gd`, `src/core/main.gd`,
+`src/systems/{shore_ritual,developer_state,industrial_toggle_probe}.gd`, original
+audio/score/provenance, two focused integration harnesses, audio analysis, project
+map and authoritative status documents. No lighthouse implementation file changed.
+
+### Verification and exact installation
+
+- Import/parse and export complete without script errors on Godot
+  `4.7.1.stable.official.a13da4feb`, Compatibility, AMD Radeon 860M.
+- 960 capsule lane samples: zero new visual-geometry overlaps. 1,920 floor rays
+  and 484 gallery bearings pass; route/guards/support/excavation/water mesh hashes
+  match `r3-entrance-seam/results/safety.json` exactly.
+- Installed root BAT `--verify-industrial-toggle`: A -> B -> A -> B PASS through
+  `Input.parse_input_event` physical L/P/R handlers. Echo ignored, stable 66
+  spatial sources and 11 buses, constant effect counts, clean discoveries,
+  no flood/force, safe grounded spawn, full growth only in B. This is instrumented
+  packaged-handler evidence, not a claimed manual keyboard playtest.
+- Ordinary fullscreen BAT launch, with only engine `--quit-after 180`, exit 0.
+  Build identity/source hashes verified; no test/installed processes remain.
+- Short two-start walking capture: 369 frames, all sampled grounded. Natural
+  Master audio 34.54 s, peak -4.80 dBFS, RMS -24.04 dBFS. Audio recorded after
+  limiter and before monitor mute. Video preserves recorded variable frame times
+  and trims its audio start to match the first captured frame.
+- Static checks: 7/8 PASS. Architecture size check FAILS on unchanged
+  `lighthouse_system.gd` (580 lines, also 580 at baseline; limit 520). Deferred
+  nonblocking frozen-Hydra tooling debt, not a changed threshold or full PASS.
+- No exhaustive route, full ritual regression, performance certification,
+  subjective listening or production artistic acceptance is claimed.
+
+Installed EXE: `artifacts/releases/windows/MysteriumShore.exe`.
+SHA256: `648C7655BA4BAE22F254EFB2CD75D8928DDCC3AD32D30DDCACABA8122C98E464`.
+Receipt: `artifacts/releases/windows/build-manifest.json`; retained copy and
+packaged launch/toggle logs in `docs/reviews/industrial-chasm/`.
+Rollback: `artifacts/recovery/industrial-chasm-20261013/previous-release/`,
+verified byte-for-byte against the original EXE hash above. Root BAT unchanged.
+
+### Review packet and limits
+
+[Matched comparisons](reviews/industrial-chasm/comparison.png),
+[walking with sound](reviews/industrial-chasm/walking.mp4),
+[natural audio](reviews/industrial-chasm/natural.wav),
+[isolated gestures](reviews/industrial-chasm/isolated-sounds.wav).
+Five selected frames and JSON receipts accompany these. Fixed views reuse R3's
+player-eye/69-degree/480x270 recipe; daylight/influence/clocks are staged identically
+for comparison. Motion uses production movement from two declared route starts,
+not full-route proof. Source-mode capture logs still print the previous ignored
+build_identity file; their producing geometry/audio match the committed source
+hash receipt. Packaged evidence prints the new embedded identity.
+
+The one artistic correction is consumed: material visibility and whole-support
+clearance were corrected, including a discovered local/world scaling defect.
+Earlier parse-failed captures are invalid and retained only under ignored QA.
+Rim fog still obscures much of the installation; far-wall continuity, monumental
+massing versus repetitive racks, lower-machine readability, wet/rust material
+detail and subtle acoustic effectiveness need Jeff's evaluation. Exact flange
+connections, equipment legibility and localized lighting remain refinement work.
+No subjective listening was performed or inferred.
+
+**Disposition: REVISE current prototype pending user visual/audio evaluation.**
+The chasm is PROTOTYPE, not FOUNDATION FROZEN or PRODUCTION ACCEPTED. This is an
+installed exploratory foundation candidate with mechanical safety evidence,
+not a claim that the Nihei atmosphere has met its artistic objective. Hydra
+foundation remains frozen; R0-R3 PASS; R4 NOT OPEN. Stop here.
+Handoff: **Codex / requested Astra High / SAME CHAT** for Jeff's visual/audio
+decision. Do not start the next objective.
