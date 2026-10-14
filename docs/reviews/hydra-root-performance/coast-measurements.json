@@ -1,0 +1,279 @@
+{
+  "source_commit": "edaf49e53ec58cf5a746e3cf4e9c0573af537a84",
+  "view": "coast",
+  "seed": 1907,
+  "frames": 2092,
+  "distinct_frames": 2092,
+  "max_gap_ms": 201.4600000000044,
+  "source_fps": 29.883396017722358,
+  "audio": {
+    "peak_dbfs": -5.2277096409076,
+    "rms_dbfs": -21.36112923677725,
+    "clipped_samples": 0,
+    "finite": true,
+    "discarded": 0,
+    "pre_limiter_peak_dbfs": -2.72726837660382,
+    "voice_vs_rain_wind_db_percentiles": [
+      27.61137349282043,
+      33.96247458764494,
+      38.8417922902071
+    ],
+    "active_vocal_samples": 628,
+    "normalization": false,
+    "subjective_listening": "Pending user"
+  },
+  "gaze": [
+    {
+      "samples": 1132,
+      "degrees_min": 0.048750188386381746,
+      "degrees_median": 11.943443806281788,
+      "degrees_max": 29.69401177510407
+    },
+    {
+      "samples": 0,
+      "degrees_min": null,
+      "degrees_median": null,
+      "degrees_max": null
+    }
+  ],
+  "head_screen_motion": [
+    {
+      "x_range": 122.29428100585903,
+      "y_range": 97.230560302734,
+      "in_frame_samples": 1530
+    },
+    {
+      "x_range": 48.50457763671801,
+      "y_range": 136.65495300292997,
+      "in_frame_samples": 31
+    }
+  ],
+  "causal_responses": [
+    {
+      "elapsed": 24.133735,
+      "head": 0,
+      "state": "pull",
+      "cause": "other_resistance",
+      "file": "frame-0724.png"
+    },
+    {
+      "elapsed": 25.833699,
+      "head": 1,
+      "state": "avert",
+      "cause": "other_acceleration",
+      "file": "frame-0775.png"
+    },
+    {
+      "elapsed": 36.083369,
+      "head": 0,
+      "state": "snap",
+      "cause": "other_acceleration",
+      "file": "frame-1082.png"
+    },
+    {
+      "elapsed": 40.566991,
+      "head": 1,
+      "state": "arrest",
+      "cause": "other_release",
+      "file": "frame-1214.png"
+    },
+    {
+      "elapsed": 60.710723,
+      "head": 0,
+      "state": "snap",
+      "cause": "other_resistance",
+      "file": "frame-1813.png"
+    },
+    {
+      "elapsed": 62.843715,
+      "head": 1,
+      "state": "arrest",
+      "cause": "other_release",
+      "file": "frame-1877.png"
+    }
+  ],
+  "horizon": {
+    "0": {
+      "center_in_frame_samples": 0,
+      "joint_range_degrees": [
+        [
+          6.481011543508308,
+          5.635868481603256
+        ],
+        [
+          9.809241276754344,
+          9.133399394466897
+        ],
+        [
+          11.642976100730099,
+          10.80367242367859
+        ],
+        [
+          6.516929587362703,
+          5.99027760612511
+        ]
+      ],
+      "limit": "Projection is not an occlusion or discoverability acceptance."
+    },
+    "1": {
+      "center_in_frame_samples": 0,
+      "joint_range_degrees": [
+        [
+          1.114148781705532,
+          10.669176820854348
+        ],
+        [
+          1.6872174478820559,
+          16.313593497647286
+        ],
+        [
+          2.004374934114068,
+          19.2986235140165
+        ],
+        [
+          1.12251683065585,
+          10.780871758125219
+        ]
+      ],
+      "limit": "Projection is not an occlusion or discoverability acceptance."
+    },
+    "3": {
+      "center_in_frame_samples": 1093,
+      "joint_range_degrees": [
+        [
+          8.418178269963102,
+          10.756921272913758
+        ],
+        [
+          12.718856826619911,
+          16.017072787662258
+        ],
+        [
+          15.097982896151455,
+          19.12459456283286
+        ],
+        [
+          8.450242166134903,
+          10.742398583190976
+        ]
+      ],
+      "limit": "Projection is not an occlusion or discoverability acceptance."
+    },
+    "4": {
+      "center_in_frame_samples": 0,
+      "joint_range_degrees": [
+        [
+          3.5430519892476315,
+          1.771524343772428
+        ],
+        [
+          5.3424677806867376,
+          0.8592128989133886
+        ],
+        [
+          6.319983003636076,
+          0.04500660433886986
+        ],
+        [
+          3.5274369495053657,
+          0.5492722291616499
+        ]
+      ],
+      "limit": "Projection is not an occlusion or discoverability acceptance."
+    },
+    "6": {
+      "center_in_frame_samples": 0,
+      "joint_range_degrees": [
+        [
+          1.5738719527095708,
+          7.737968054814581
+        ],
+        [
+          2.1937286953611714,
+          10.401383459631507
+        ],
+        [
+          2.3776708123514534,
+          12.545734583048581
+        ],
+        [
+          1.2044227516353518,
+          7.064480026469819
+        ]
+      ],
+      "limit": "Projection is not an occlusion or discoverability acceptance."
+    },
+    "7": {
+      "center_in_frame_samples": 0,
+      "joint_range_degrees": [
+        [
+          8.596069693122432,
+          9.877038801672947
+        ],
+        [
+          13.00582252884297,
+          14.91845564268592
+        ],
+        [
+          15.440010595255384,
+          17.689638412557535
+        ],
+        [
+          8.643419979543546,
+          9.894123666108086
+        ]
+      ],
+      "limit": "Projection is not an occlusion or discoverability acceptance."
+    },
+    "10": {
+      "center_in_frame_samples": 0,
+      "joint_range_degrees": [
+        [
+          4.657637742977484,
+          5.48461885163179
+        ],
+        [
+          6.937657500847874,
+          6.505722847760292
+        ],
+        [
+          8.94289031739384,
+          6.801256768833081
+        ],
+        [
+          5.281782630468431,
+          3.759271741807296
+        ]
+      ],
+      "limit": "Projection is not an occlusion or discoverability acceptance."
+    },
+    "11": {
+      "center_in_frame_samples": 0,
+      "joint_range_degrees": [
+        [
+          1.0855979506446418,
+          10.723870841293685
+        ],
+        [
+          1.64312174660045,
+          16.213902617842702
+        ],
+        [
+          1.9520083006344113,
+          19.238610910647814
+        ],
+        [
+          1.0933638757309503,
+          10.760376921746937
+        ]
+      ],
+      "limit": "Projection is not an occlusion or discoverability acceptance."
+    }
+  },
+  "limits": [
+    "Natural actors; final ritual tick staged. Prescribed camera/input itinerary, no actor-tracking camera.",
+    "30fps container does not prove 30 unique source frames per second.",
+    "Crown cropping remains unacceptable in fixed views.",
+    "Unity analysis sub-bus; no independently calibrated audio device onset latency."
+  ]
+}

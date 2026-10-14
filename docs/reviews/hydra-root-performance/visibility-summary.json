@@ -1,0 +1,14 @@
+{
+  "baseline-views": {
+    "road": 0,
+    "coast": 7,
+    "rim": 0,
+    "principal": 0
+  },
+  "views-final": {
+    "road": 0,
+    "coast": 0,
+    "rim": 0,
+    "principal": 0
+  }
+}
