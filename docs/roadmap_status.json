@@ -42,7 +42,7 @@
   "next_phase_allowed_when": "R3 technical PASS AND explicit human acceptance of the Nihei R3 artistic successor in actual game views AND bounded structural/route safety PASS AND independent integration/branch verification AND separate R4 authorization. PASS alone never bypasses this gate.",
   "blocking_issues": [],
   "review_report": "docs/R3_ENTRANCE_SEAM_REPAIR_2026_10_12.md",
-  "disposition": "R3 technical PASS remains scoped; Nihei architectural successor HOLD blocks R4 implementation; R4–R12 roadmap re-sequenced on documentation-only branch, not phase-opened or implemented.",
+  "disposition": "R3 retains scoped technical PASS. Current Nihei art PROTOTYPE is rejected as disconnected; the pushed 2026-10-15 design packet is research only, not an approved C-nave build. R3 artistic HOLD still blocks R4. R4-R6 dossiers are folded into roadmap on isolated documentation branch; no gameplay, admission or phase opening.",
   "accepted_R2_record": {
     "decision": "docs/visual_baselines/r2-integrated-approved-20261012/decision.json",
     "report": "docs/R2_TECHNICAL_CLOSURE_2026_10_12.md",
@@ -121,7 +121,14 @@
       "preserve frozen traits and negative evidence"
     ],
     "requested_checkpoint": "R6 if independently artistically accepted and technically safe; time ambition never supersedes gates",
-    "intended_pause": "Prepare resumable hiatus packet after the R4–R6 sprint or earlier if unresolved; do not falsely mark milestones completed."
+    "intended_pause": "Prepare resumable hiatus packet after the R4–R6 sprint or earlier if unresolved; do not falsely mark milestones completed.",
+    "research_dossiers": [
+      "docs/research/r4-r6-20261015/R4_ATMOSPHERE.md",
+      "docs/research/r4-r6-20261015/R5_ASCENT_ITEMS_UI.md",
+      "docs/research/r4-r6-20261015/R6_SOUND_DESIGN.md"
+    ],
+    "research_integrated_into": "docs/ROADMAP.md",
+    "new_r4_requirement": "Both sea and red liquid depth-dependent above-surface transmission, with compatible fog/optics and camera crossings; no naive ALPHA-only shortcut."
   },
   "artistic_successor_gate": {
     "id": "R3-NIHEI-ARCHITECTURE",
@@ -147,11 +154,16 @@
       "camera/FOV/scale compensation",
       "automatic acceptance from checks"
     ],
-    "latest_report": "Local report 2026-10-14 describes three failed collector-siting trials: sixth landing affects 22 bearing contacts; later north fails clearance; later east passes geometry but remains visually occluded, with diagnostic draw calls reportedly 253 to 642.",
+    "latest_report": "2026-10-15: Codex design research e8557f45596292f4ce40ea42655f4cd8b3e6922e has been independently reviewed against copied source and existing actual-game screenshots. Structural Services2 brackets cannot be hidden safely. Existing distant box-like collector remains incoherent; Jeff rejects visual composition and Browser does not authorize the packet's untested C-nave proposal. Historical A bearing conflict, B clearance conflict, C occlusion and draw increase remain negative evidence.",
     "local_diagnostic_commit": "d2ab015fcf9047a1c5485ebadac3a768d16b2737",
     "local_diagnostic_commit_verified_remote": false,
-    "no_pushed_nihei_branch_verified": true,
-    "followup": "Evidence-preserving research/architecture redesign first; fixed real renderer composition and short traversal; explicit user decision before implementation or R4 opening",
-    "gate_requires": "Artistic acceptance of an in-game Nihei chasm slice, verified structural/route safety, and independent safe integration."
+    "no_pushed_nihei_branch_verified": false,
+    "followup": "DESIGN-ONLY topology-first chasm atlas and two visibly coherent macro-composition alternatives using fixed actual-game route cameras; preserve ALL R3 protected geometry. No new finished architecture until explicit user choice. R4 phase NOT OPEN.",
+    "gate_requires": "Artistic acceptance of an in-game Nihei chasm slice, verified structural/route safety, and independent safe integration.",
+    "nihei_research_branch": "codex/r3-nihei-reveal-research",
+    "nihei_research_head": "e8557f45596292f4ce40ea42655f4cd8b3e6922e",
+    "nihei_research_only": true,
+    "latest_user_art_judgment": "REVISE architectural conception, not a fourth asset/position Hail Mary; user has NOT selected the proposed pressure-nave composition or accepted the existing Nihei visuals.",
+    "review_document": "docs/R3_NIHEI_ARCHITECTURE_RESET_2026_10_15.md"
   }
 }
