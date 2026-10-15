@@ -23,12 +23,12 @@
   },
   "nonblocking_debt": [
     "C9: road 144 fps stretch debt explicitly nonblocking under 2026-10-11 focused-repair authorization. Normal repeat p95 7.15 ms; diagnostic matrix 7.51/9.18/11.48 ms. All meet 60 fps minimum; no shipping setting changes or claimed performance fix.",
-    "Beam appearance and bespoke lighthouse sound explicitly deferred until after R2; current motion provisionally accepted and unchanged. Attachment/aim correctness remains a technical contract. HRTF/spatial localization remains R8.",
+    "Beam appearance and bespoke lighthouse sound explicitly deferred until after R2; current motion provisionally accepted and unchanged. Attachment/aim correctness remains a technical contract. HRTF/spatial localization remains R10.",
     "R2 wall containment and accepted water presentation are closed; retained GPU and optics evidence has exact producing-source correspondence.",
-    "R3/R4: retain smooth gallery collision until measured and distinguish 60-fps minimum from 144-fps target. Compatibility depth reconstruction is now exercised by the R2 underwater candidate; broader renderer experiments remain separate.",
-    "R6-R8: humanoid admission, constrained motion and spatial-audio listening acceptance remain future gates; no new assets, rig or DSP backend admitted.",
+    "R3/R7 renderer experiment: retain smooth gallery collision until measured and distinguish 60-fps minimum from 144-fps target. Compatibility depth reconstruction is now exercised by the R2 underwater candidate; broader renderer experiments remain separate.",
+    "R8–R10: humanoid admission, constrained motion and spatial-audio listening acceptance remain future gates; no new assets, rig or DSP backend admitted.",
     "Historical generators/shaders and uncertain source media are retained. Re-audit export attribution/contents before distribution; the legacy grafting entry point is now fail-closed.",
-    "Before R9 expansion, review the current z-based approach signal plus local shaft-depth boost; it is not general distance-to-chasm progression.",
+    "Before R11 expansion, review the current z-based approach signal plus local shaft-depth boost; it is not general distance-to-chasm progression.",
     "User direction 2026-10-12: transfer remaining gallery/structural/architectural coherence of supports, landings, rails and cables into R3 stair architecture/traversal. Not an R2 artistic blocker.",
     "Optional R2 polish retained: early fracture/secondary-event legibility, blackened/leaning proxy identity, ritual sound refinement and relic refinement. Main structure/destruction/climax accepted good enough; subjective audition was not performed by the agent and is not retroactively claimed.",
     "R3 numerical point-ray seam: one of 5,185 supplemental road rays misses between convex pieces; four 1 mm neighbors hit and all 25 actual-player capsule support checks pass. Retained negative diagnostic; overlap repair rejected because it restored the lane snag. See entrance-seam closure."
@@ -38,11 +38,11 @@
   "phase_baseline": "1133bcbca6ab3b2333178669849ccc15a8dd66b0",
   "next_phase": "R4",
   "next_phase_authorized": false,
-  "next_phase_state": "NOT OPEN",
-  "next_phase_allowed_when": "R3 technical PASS and separate explicit authorization. No automatic R4 or artistic successor execution.",
+  "next_phase_state": "NOT OPEN — R3 NIHEI ARTISTIC HOLD",
+  "next_phase_allowed_when": "R3 technical PASS AND explicit human acceptance of the Nihei R3 artistic successor in actual game views AND bounded structural/route safety PASS AND independent integration/branch verification AND separate R4 authorization. PASS alone never bypasses this gate.",
   "blocking_issues": [],
   "review_report": "docs/R3_ENTRANCE_SEAM_REPAIR_2026_10_12.md",
-  "disposition": "PASS to next phase gate: exact left sprint return repaired; accepted staircase art preserved. Browser independent review and canonical integration pending. R4 NOT OPEN.",
+  "disposition": "R3 technical PASS remains scoped; Nihei architectural successor HOLD blocks R4 implementation; R4–R12 roadmap re-sequenced on documentation-only branch, not phase-opened or implemented.",
   "accepted_R2_record": {
     "decision": "docs/visual_baselines/r2-integrated-approved-20261012/decision.json",
     "report": "docs/R2_TECHNICAL_CLOSURE_2026_10_12.md",
@@ -71,5 +71,87 @@
   },
   "successor_art_direction": "docs/ART_DIRECTION_ADDENDUM_2026_10_12.md",
   "architecture_commit": "357aec307ab7e47ad59b12f5f34d9a3abc7f5773",
-  "implementation_commit": "42448ac45066102a74a7404ac5f83d49f8520a5c"
+  "implementation_commit": "42448ac45066102a74a7404ac5f83d49f8520a5c",
+  "roadmap_revision": {
+    "decision_date": "2026-10-15",
+    "authority": "User-confirmed R4 -> former R6 -> former R7 -> former R5 resequence; follow with renumbered creature/audio/expansion/release phases",
+    "decision_record": "docs/ROADMAP_DECISION_2026_10_15.md",
+    "phase_order": [
+      "R4",
+      "R5",
+      "R6",
+      "R7",
+      "R8",
+      "R9",
+      "R10",
+      "R11",
+      "R12"
+    ],
+    "phase_titles": {
+      "R4": "Whole-island atmosphere, water, rain, fog, weather and materials",
+      "R5": "Forest ascent, uncanny brain/eye/heart collectibles and minimalist interface",
+      "R6": "Targeted horror sound design",
+      "R7": "Compatibility versus Forward+ A/B rendering experiment",
+      "R8": "Encounter asset admission and creature rig",
+      "R9": "Creature locomotion and chase",
+      "R10": "Advanced headphone/spatial-audio hero-source integration",
+      "R11": "Dense island and mine/tunnel expansion",
+      "R12": "Release hardening"
+    },
+    "research_now": [
+      "R4",
+      "R5",
+      "R6"
+    ],
+    "research_later": [
+      "R7",
+      "R8",
+      "R9",
+      "R10",
+      "R11",
+      "R12"
+    ],
+    "research_brief": "docs/RESEARCH_BRIEF_R4_R6_2026_10_15.md",
+    "horror_theme": "Implied common machine–flesh–lighthouse phenomenon; preserve ambiguity and minimal exposition",
+    "cross_phase_quality_gates": [
+      "asset-first/proven-methods research with exact licenses",
+      "one convincing actual-renderer hero slice first",
+      "separate technical PASS and explicit human artistic/audio acceptance",
+      "coherent escalating horror throughout player journey",
+      "preserve frozen traits and negative evidence"
+    ],
+    "requested_checkpoint": "R6 if independently artistically accepted and technically safe; time ambition never supersedes gates",
+    "intended_pause": "Prepare resumable hiatus packet after the R4–R6 sprint or earlier if unresolved; do not falsely mark milestones completed."
+  },
+  "artistic_successor_gate": {
+    "id": "R3-NIHEI-ARCHITECTURE",
+    "classification": "ARTISTIC HOLD — BLOCKS R4 IMPLEMENTATION",
+    "technical_R3_closure_preserved": true,
+    "human_accepted": false,
+    "objective": "One convincing, visibly monumental BLAME!-inspired single-backbone chasm assembly with real authored industrial art and meaningful sightlines",
+    "preserve": [
+      "approved R3 112 m descent stair and continuous rails",
+      "existing route clearance/support and water containment",
+      "accepted R1/R2 presentation",
+      "safe return and physics/ritual",
+      "other accepted production traits"
+    ],
+    "narrowly_unlocked": [
+      "nonessential occluding R3 service/presentation elements only, after explicit impact analysis, exact preservation accounting and real-camera review"
+    ],
+    "forbidden": [
+      "unapproved moving bearing-contact structure",
+      "destroying or widening accepted stairs/rails",
+      "global cave/shaft rewrite for convenience",
+      "crude primitive-only production architecture",
+      "camera/FOV/scale compensation",
+      "automatic acceptance from checks"
+    ],
+    "latest_report": "Local report 2026-10-14 describes three failed collector-siting trials: sixth landing affects 22 bearing contacts; later north fails clearance; later east passes geometry but remains visually occluded, with diagnostic draw calls reportedly 253 to 642.",
+    "local_diagnostic_commit": "d2ab015fcf9047a1c5485ebadac3a768d16b2737",
+    "local_diagnostic_commit_verified_remote": false,
+    "no_pushed_nihei_branch_verified": true,
+    "followup": "Evidence-preserving research/architecture redesign first; fixed real renderer composition and short traversal; explicit user decision before implementation or R4 opening",
+    "gate_requires": "Artistic acceptance of an in-game Nihei chasm slice, verified structural/route safety, and independent safe integration."
+  }
 }
