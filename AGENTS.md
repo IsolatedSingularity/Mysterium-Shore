@@ -9,6 +9,8 @@ elements only after independently measured preservation and actual-camera
 review. Do not equate a safe collector relocation or numerical gate with
 artistic acceptance.
 
+**Latest Nihei design disposition:** the actual-game collector presentation is visually rejected even though historic tests passed. Read `docs/R3_NIHEI_ARCHITECTURE_RESET_2026_10_15.md` and the independent review of research commit `e8557f4` BEFORE any new chasm art task. That packet's fixed-C pressure nave is NOT approved; next proposed objective is a topology-first, design-only 3D composition study with unchanged protected route and real cameras. A research report saying “design ready” does not authorize building it.
+
 **Future numbering:** R4 whole-island atmospheric visuals; R5 mountain stairs,
 censored living brain/eye/heart discoveries and minimal contextual UI/title;
 R6 targeted premium horror audio; R7 Forward+ experiment; R8 creature rig;
