@@ -1,0 +1,71 @@
+{
+  "runtime_owner_source": {
+    "src/world/abyss_system.gd": {
+      "study_sha256": "114c5415b6097ef901af11d5bb4cb3e99be77ab1311cc6b8bef775f617237e50",
+      "base_git_blob_sha256": "b1a7d4fd7caacafddf13ea0eedaaaa7be8d91a878a1bd0e204d99b42f5ccf9e6",
+      "normalized_matches_base": true,
+      "root_sha256": "0b7d6e179b8d0f992129e0809346bcda9ffdc78f02fcfeafb9e9f93714d41024"
+    },
+    "src/world/descent_route.gd": {
+      "study_sha256": "232c68a26b442a80b8eacddd1abe13f7e487fb5d991f12c4781bcaa4391ca092",
+      "base_git_blob_sha256": "83de2590ac305f6abe339126888e15b5f399ee547e125875b391568cb93fdeae",
+      "normalized_matches_base": true,
+      "root_sha256": "232c68a26b442a80b8eacddd1abe13f7e487fb5d991f12c4781bcaa4391ca092"
+    },
+    "src/world/industrial_chasm.gd": {
+      "study_sha256": "d7191db0082da7c36e186ec9e209ab243d37fae81b3c2a76bb5a934bc0ebac45",
+      "base_git_blob_sha256": "d01e06c4dc0f672aee26e43270eaa8d8c79ce125c4542b12fdcaf326e08e3ba5",
+      "normalized_matches_base": true,
+      "root_sha256": "d01e06c4dc0f672aee26e43270eaa8d8c79ce125c4542b12fdcaf326e08e3ba5"
+    },
+    "src/world/collector_gallery.gd": {
+      "study_sha256": "e29f8d0ca2abe507b2c2d758eff2cfa3ee6730916d7083a3de7a14c9b364d9e1",
+      "base_git_blob_sha256": "dacf672f94ced33d157da069bd51844673cd44a4eddc8916dc2145b14e7b0cb8",
+      "normalized_matches_base": true,
+      "root_sha256": null
+    },
+    "src/world/ritual_breakoff.gd": {
+      "study_sha256": "b3e9a34bebf2092ddc29d370aacae488d64073d783060760fe65d2f65d82649f",
+      "base_git_blob_sha256": "b3da5329945b934826e01378a810c0889221f8a3e3e846cae68667cc8a4cbb7f",
+      "normalized_matches_base": true,
+      "root_sha256": "b3e9a34bebf2092ddc29d370aacae488d64073d783060760fe65d2f65d82649f"
+    },
+    "src/world/chasm_water_boundary.gd": {
+      "study_sha256": "2450d74f68374a050dbdc24a5f829845b7dce415f29d9db340f2e56cac05e2f5",
+      "base_git_blob_sha256": "3e2740375cd56cffdb9d69ec8fe94e5d4fc42daff22ecec0975977d8b87cbfbe",
+      "normalized_matches_base": true,
+      "root_sha256": "3e2740375cd56cffdb9d69ec8fe94e5d4fc42daff22ecec0975977d8b87cbfbe"
+    },
+    "src/world/red_sea_state.gd": {
+      "study_sha256": "77331538831f88820eae8c02d1086a17dfe3b2d415bc9e7fcca331682c33c638",
+      "base_git_blob_sha256": "8d3bedd1e7c60e0facabb91562361cf1a17dc010396f4ec99258e2b556fd9336",
+      "normalized_matches_base": true,
+      "root_sha256": "77331538831f88820eae8c02d1086a17dfe3b2d415bc9e7fcca331682c33c638"
+    },
+    "src/world/water_interface.gd": {
+      "study_sha256": "86f011e5a3f8bff3622b922b94e1f97c3a772623c67178a529b2a42a2ae5ecb4",
+      "base_git_blob_sha256": "22840ebccb782b922ac575c14ed3ef672eb78a02d8fdb1d9b261d37e3ed7861c",
+      "normalized_matches_base": true,
+      "root_sha256": "22840ebccb782b922ac575c14ed3ef672eb78a02d8fdb1d9b261d37e3ed7861c"
+    }
+  },
+  "installed": {
+    "source_commit": "bdd75a72df8954cec34034d2e9c0461a76130241",
+    "runtime": "industrial-chasm-prototype",
+    "exe_sha256": "648c7655ba4bae22f254efb2cd75d8928ddcc3ad32d30ddcacaba8122c98e464",
+    "receipt_sha256": "09a8fbaf0a46a78b1e878636e7ae856950e62f2395fec0b93f20241bbbd92502",
+    "root_bat_sha256": "7ce5af9974c5953c4603f0ee039421bec893f13d2a11bf680fa807fb7cfbf377"
+  },
+  "native_png_count": 72,
+  "native_dimensions": [
+    480,
+    270
+  ],
+  "still_camera_equivalence": true,
+  "unchanged_preserved_records_per_runtime": 1565,
+  "missing_html_local_links": [],
+  "python_syntax": "PASS",
+  "html_interaction": "NOT VERIFIED: browser local preview unavailable",
+  "artistic_status": "HOLD",
+  "fit_status": "HOLD: A and B contain documented conflicts"
+}

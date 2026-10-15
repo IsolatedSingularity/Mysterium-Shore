@@ -1,0 +1,756 @@
+{
+  "A": {
+    "parts": 36,
+    "conflicts": [
+      {
+        "part": "A_embedded_corbel_-14",
+        "role": "rock_bearing",
+        "route_indices_in_2_5m_expanded_OBB": [
+          542,
+          543,
+          544,
+          545,
+          546,
+          547,
+          548,
+          549,
+          550
+        ],
+        "protected_overlaps": [
+          {
+            "owner": "DescentRoute/ConcreteCollars",
+            "triangles_in_enclosing_box": 3
+          },
+          {
+            "owner": "DescentRoute/ConcreteCollars/ConcreteCollarsCollision/@CollisionShape3D@461",
+            "triangles_in_enclosing_box": 3
+          }
+        ]
+      },
+      {
+        "part": "A_embedded_corbel_3",
+        "role": "rock_bearing",
+        "route_indices_in_2_5m_expanded_OBB": [],
+        "protected_overlaps": [
+          {
+            "owner": "DescentRoute/ConcreteCollars",
+            "triangles_in_enclosing_box": 6
+          },
+          {
+            "owner": "DescentRoute/ConcreteCollars/ConcreteCollarsCollision/@CollisionShape3D@461",
+            "triangles_in_enclosing_box": 6
+          }
+        ]
+      },
+      {
+        "part": "A_embedded_corbel_17",
+        "role": "rock_bearing",
+        "route_indices_in_2_5m_expanded_OBB": [],
+        "protected_overlaps": [
+          {
+            "owner": "DescentRoute/ConcreteCollars",
+            "triangles_in_enclosing_box": 6
+          },
+          {
+            "owner": "DescentRoute/ConcreteCollars/ConcreteCollarsCollision/@CollisionShape3D@461",
+            "triangles_in_enclosing_box": 6
+          }
+        ]
+      }
+    ],
+    "disclaimer": "Exact triangle versus enclosing oriented-box SAT. Cylinders conservatively enclosed. Route is 2.5 m expanded OBB test, not capsule collision. New parts have no physics. Embedded rock-bearing ends intentionally enter rock; excavation untouched."
+  },
+  "B": {
+    "parts": 221,
+    "conflicts": [
+      {
+        "part": "B_rock_tie_1.48_14",
+        "role": "rock_bearing",
+        "route_indices_in_2_5m_expanded_OBB": [
+          108
+        ],
+        "protected_overlaps": [
+          {
+            "owner": "RitualBreakoff/Fracture_0_1",
+            "triangles_in_enclosing_box": 4
+          },
+          {
+            "owner": "RitualBreakoff/Fracture_0_2",
+            "triangles_in_enclosing_box": 4
+          }
+        ]
+      },
+      {
+        "part": "B_corbel_1.48_14",
+        "role": "rock_bearing",
+        "route_indices_in_2_5m_expanded_OBB": [
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118
+        ],
+        "protected_overlaps": [
+          {
+            "owner": "DescentRoute/@StaticBody3D@904/@CollisionShape3D@903",
+            "triangles_in_enclosing_box": 10
+          },
+          {
+            "owner": "DescentRoute/@StaticBody3D@906/@CollisionShape3D@905",
+            "triangles_in_enclosing_box": 10
+          },
+          {
+            "owner": "DescentRoute/@StaticBody3D@908/@CollisionShape3D@907",
+            "triangles_in_enclosing_box": 10
+          },
+          {
+            "owner": "DescentRoute/@StaticBody3D@910/@CollisionShape3D@909",
+            "triangles_in_enclosing_box": 12
+          },
+          {
+            "owner": "DescentRoute/@StaticBody3D@912/@CollisionShape3D@911",
+            "triangles_in_enclosing_box": 10
+          },
+          {
+            "owner": "DescentRoute/@StaticBody3D@914/@CollisionShape3D@913",
+            "triangles_in_enclosing_box": 12
+          },
+          {
+            "owner": "DescentRoute/@StaticBody3D@916/@CollisionShape3D@915",
+            "triangles_in_enclosing_box": 10
+          },
+          {
+            "owner": "DescentRoute/@StaticBody3D@918/@CollisionShape3D@917",
+            "triangles_in_enclosing_box": 12
+          },
+          {
+            "owner": "DescentRoute/@StaticBody3D@920/@CollisionShape3D@919",
+            "triangles_in_enclosing_box": 10
+          },
+          {
+            "owner": "DescentRoute/@StaticBody3D@922/@CollisionShape3D@921",
+            "triangles_in_enclosing_box": 12
+          },
+          {
+            "owner": "DescentRoute/@StaticBody3D@926/@CollisionShape3D@925",
+            "triangles_in_enclosing_box": 8
+          },
+          {
+            "owner": "DescentRoute/ContinuousGallery",
+            "triangles_in_enclosing_box": 41
+          },
+          {
+            "owner": "DescentRoute/GallerySupport",
+            "triangles_in_enclosing_box": 10
+          },
+          {
+            "owner": "DescentRoute/GallerySupport/GallerySupportCollision/@CollisionShape3D@3071",
+            "triangles_in_enclosing_box": 10
+          },
+          {
+            "owner": "DescentRoute/RailsGratingsAndCables",
+            "triangles_in_enclosing_box": 911
+          },
+          {
+            "owner": "RitualBreakoff/Fracture_0_1",
+            "triangles_in_enclosing_box": 5
+          },
+          {
+            "owner": "RitualBreakoff/Fracture_0_2",
+            "triangles_in_enclosing_box": 8
+          },
+          {
+            "owner": "RitualBreakoff/Fracture_0_3",
+            "triangles_in_enclosing_box": 10
+          }
+        ]
+      },
+      {
+        "part": "B_corbel_1.48_39",
+        "role": "rock_bearing",
+        "route_indices_in_2_5m_expanded_OBB": [],
+        "protected_overlaps": [
+          {
+            "owner": "DescentRoute/ConcreteCollars",
+            "triangles_in_enclosing_box": 2
+          },
+          {
+            "owner": "DescentRoute/ConcreteCollars/ConcreteCollarsCollision/@CollisionShape3D@461",
+            "triangles_in_enclosing_box": 2
+          }
+        ]
+      },
+      {
+        "part": "B_corbel_1.48_88",
+        "role": "rock_bearing",
+        "route_indices_in_2_5m_expanded_OBB": [],
+        "protected_overlaps": [
+          {
+            "owner": "DescentRoute/ConcreteCollars",
+            "triangles_in_enclosing_box": 4
+          },
+          {
+            "owner": "DescentRoute/ConcreteCollars/ConcreteCollarsCollision/@CollisionShape3D@461",
+            "triangles_in_enclosing_box": 4
+          }
+        ]
+      },
+      {
+        "part": "B_rock_tie_1.48_113",
+        "role": "rock_bearing",
+        "route_indices_in_2_5m_expanded_OBB": [],
+        "protected_overlaps": [
+          {
+            "owner": "DescentRoute/RedTidalBasin/RedWater",
+            "triangles_in_enclosing_box": 135
+          }
+        ]
+      },
+      {
+        "part": "B_corbel_1.48_113",
+        "role": "rock_bearing",
+        "route_indices_in_2_5m_expanded_OBB": [],
+        "protected_overlaps": [
+          {
+            "owner": "DescentRoute/RedTidalBasin/RedWater",
+            "triangles_in_enclosing_box": 66
+          },
+          {
+            "owner": "DescentRoute/RedTidalBasin/ChamberSedimentFill",
+            "triangles_in_enclosing_box": 21
+          },
+          {
+            "owner": "DescentRoute/RedTidalBasin/ChamberSedimentFill/ChamberSedimentFillCollision/@CollisionShape3D@3073",
+            "triangles_in_enclosing_box": 21
+          }
+        ]
+      },
+      {
+        "part": "B_corbel_1.98_39",
+        "role": "rock_bearing",
+        "route_indices_in_2_5m_expanded_OBB": [],
+        "protected_overlaps": [
+          {
+            "owner": "DescentRoute/ConcreteCollars",
+            "triangles_in_enclosing_box": 4
+          },
+          {
+            "owner": "DescentRoute/ConcreteCollars/ConcreteCollarsCollision/@CollisionShape3D@461",
+            "triangles_in_enclosing_box": 4
+          }
+        ]
+      },
+      {
+        "part": "B_corbel_1.98_88",
+        "role": "rock_bearing",
+        "route_indices_in_2_5m_expanded_OBB": [],
+        "protected_overlaps": [
+          {
+            "owner": "DescentRoute/ConcreteCollars",
+            "triangles_in_enclosing_box": 7
+          },
+          {
+            "owner": "DescentRoute/ConcreteCollars/ConcreteCollarsCollision/@CollisionShape3D@461",
+            "triangles_in_enclosing_box": 7
+          }
+        ]
+      },
+      {
+        "part": "B_rock_tie_1.98_113",
+        "role": "rock_bearing",
+        "route_indices_in_2_5m_expanded_OBB": [
+          624,
+          625,
+          626,
+          627,
+          628
+        ],
+        "protected_overlaps": [
+          {
+            "owner": "DescentRoute/RailsGratingsAndCables",
+            "triangles_in_enclosing_box": 15
+          },
+          {
+            "owner": "DescentRoute/RedTidalBasin/RedWater",
+            "triangles_in_enclosing_box": 136
+          }
+        ]
+      },
+      {
+        "part": "B_corbel_1.98_113",
+        "role": "rock_bearing",
+        "route_indices_in_2_5m_expanded_OBB": [],
+        "protected_overlaps": [
+          {
+            "owner": "DescentRoute/RedTidalBasin/RedWater",
+            "triangles_in_enclosing_box": 88
+          },
+          {
+            "owner": "DescentRoute/RedTidalBasin/ChamberSedimentFill",
+            "triangles_in_enclosing_box": 20
+          },
+          {
+            "owner": "DescentRoute/RedTidalBasin/ChamberSedimentFill/ChamberSedimentFillCollision/@CollisionShape3D@3073",
+            "triangles_in_enclosing_box": 20
+          }
+        ]
+      },
+      {
+        "part": "B_upper_service_crown0",
+        "role": "civil",
+        "route_indices_in_2_5m_expanded_OBB": [
+          127,
+          128,
+          129,
+          130,
+          131,
+          132
+        ],
+        "protected_overlaps": [
+          {
+            "owner": "DescentRoute/RailsGratingsAndCables",
+            "triangles_in_enclosing_box": 15
+          }
+        ]
+      },
+      {
+        "part": "B_upper_service_crown1",
+        "role": "civil",
+        "route_indices_in_2_5m_expanded_OBB": [
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138
+        ],
+        "protected_overlaps": [
+          {
+            "owner": "DescentRoute/@StaticBody3D@1003/@CollisionShape3D@1002",
+            "triangles_in_enclosing_box": 7
+          },
+          {
+            "owner": "DescentRoute/@StaticBody3D@1005/@CollisionShape3D@1004",
+            "triangles_in_enclosing_box": 10
+          },
+          {
+            "owner": "DescentRoute/@StaticBody3D@1009/@CollisionShape3D@1008",
+            "triangles_in_enclosing_box": 7
+          },
+          {
+            "owner": "DescentRoute/ContinuousGallery",
+            "triangles_in_enclosing_box": 22
+          },
+          {
+            "owner": "DescentRoute/GallerySupport",
+            "triangles_in_enclosing_box": 4
+          },
+          {
+            "owner": "DescentRoute/GallerySupport/GallerySupportCollision/@CollisionShape3D@3071",
+            "triangles_in_enclosing_box": 4
+          },
+          {
+            "owner": "DescentRoute/RailsGratingsAndCables",
+            "triangles_in_enclosing_box": 304
+          }
+        ]
+      },
+      {
+        "part": "B_upper_service_crown2",
+        "role": "civil",
+        "route_indices_in_2_5m_expanded_OBB": [
+          136,
+          137,
+          138,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145
+        ],
+        "protected_overlaps": [
+          {
+            "owner": "DescentRoute/@StaticBody3D@1017/@CollisionShape3D@1016",
+            "triangles_in_enclosing_box": 8
+          },
+          {
+            "owner": "DescentRoute/@StaticBody3D@1021/@CollisionShape3D@1020",
+            "triangles_in_enclosing_box": 12
+          },
+          {
+            "owner": "DescentRoute/@StaticBody3D@1023/@CollisionShape3D@1022",
+            "triangles_in_enclosing_box": 10
+          },
+          {
+            "owner": "DescentRoute/@StaticBody3D@1025/@CollisionShape3D@1024",
+            "triangles_in_enclosing_box": 12
+          },
+          {
+            "owner": "DescentRoute/@StaticBody3D@1027/@CollisionShape3D@1026",
+            "triangles_in_enclosing_box": 12
+          },
+          {
+            "owner": "DescentRoute/@StaticBody3D@1029/@CollisionShape3D@1028",
+            "triangles_in_enclosing_box": 12
+          },
+          {
+            "owner": "DescentRoute/@StaticBody3D@1031/@CollisionShape3D@1030",
+            "triangles_in_enclosing_box": 12
+          },
+          {
+            "owner": "DescentRoute/@StaticBody3D@1033/@CollisionShape3D@1032",
+            "triangles_in_enclosing_box": 10
+          },
+          {
+            "owner": "DescentRoute/GalleryLamp_141",
+            "triangles_in_enclosing_box": 10
+          },
+          {
+            "owner": "DescentRoute/@StaticBody3D@1036/@CollisionShape3D@1035",
+            "triangles_in_enclosing_box": 10
+          },
+          {
+            "owner": "DescentRoute/@StaticBody3D@1040/@CollisionShape3D@1039",
+            "triangles_in_enclosing_box": 10
+          },
+          {
+            "owner": "DescentRoute/ContinuousGallery",
+            "triangles_in_enclosing_box": 56
+          },
+          {
+            "owner": "DescentRoute/GallerySupport",
+            "triangles_in_enclosing_box": 12
+          },
+          {
+            "owner": "DescentRoute/GallerySupport/GallerySupportCollision/@CollisionShape3D@3071",
+            "triangles_in_enclosing_box": 12
+          },
+          {
+            "owner": "DescentRoute/RailsGratingsAndCables",
+            "triangles_in_enclosing_box": 1051
+          }
+        ]
+      },
+      {
+        "part": "B_upper_service_crown3",
+        "role": "civil",
+        "route_indices_in_2_5m_expanded_OBB": [
+          143,
+          144,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          155
+        ],
+        "protected_overlaps": [
+          {
+            "owner": "DescentRoute/@StaticBody3D@1046/@CollisionShape3D@1045",
+            "triangles_in_enclosing_box": 10
+          },
+          {
+            "owner": "DescentRoute/@StaticBody3D@1050/@CollisionShape3D@1049",
+            "triangles_in_enclosing_box": 12
+          },
+          {
+            "owner": "DescentRoute/@StaticBody3D@1054/@CollisionShape3D@1053",
+            "triangles_in_enclosing_box": 12
+          },
+          {
+            "owner": "DescentRoute/@StaticBody3D@1058/@CollisionShape3D@1057",
+            "triangles_in_enclosing_box": 12
+          },
+          {
+            "owner": "DescentRoute/@StaticBody3D@1060/@CollisionShape3D@1059",
+            "triangles_in_enclosing_box": 8
+          },
+          {
+            "owner": "DescentRoute/@StaticBody3D@1062/@CollisionShape3D@1061",
+            "triangles_in_enclosing_box": 10
+          },
+          {
+            "owner": "DescentRoute/@StaticBody3D@1064/@CollisionShape3D@1063",
+            "triangles_in_enclosing_box": 10
+          },
+          {
+            "owner": "DescentRoute/@StaticBody3D@1066/@CollisionShape3D@1065",
+            "triangles_in_enclosing_box": 10
+          },
+          {
+            "owner": "DescentRoute/@StaticBody3D@1068/@CollisionShape3D@1067",
+            "triangles_in_enclosing_box": 8
+          },
+          {
+            "owner": "DescentRoute/@StaticBody3D@1070/@CollisionShape3D@1069",
+            "triangles_in_enclosing_box": 7
+          },
+          {
+            "owner": "DescentRoute/ContinuousGallery",
+            "triangles_in_enclosing_box": 38
+          },
+          {
+            "owner": "DescentRoute/GallerySupport",
+            "triangles_in_enclosing_box": 9
+          },
+          {
+            "owner": "DescentRoute/GallerySupport/GallerySupportCollision/@CollisionShape3D@3071",
+            "triangles_in_enclosing_box": 9
+          },
+          {
+            "owner": "DescentRoute/RailsGratingsAndCables",
+            "triangles_in_enclosing_box": 484
+          }
+        ]
+      },
+      {
+        "part": "B_upper_service_crown4",
+        "role": "civil",
+        "route_indices_in_2_5m_expanded_OBB": [
+          151,
+          152,
+          153,
+          154,
+          155,
+          156,
+          157,
+          158,
+          159,
+          160
+        ],
+        "protected_overlaps": [
+          {
+            "owner": "DescentRoute/RailsGratingsAndCables",
+            "triangles_in_enclosing_box": 30
+          }
+        ]
+      },
+      {
+        "part": "B_upper_service_crown5",
+        "role": "civil",
+        "route_indices_in_2_5m_expanded_OBB": [
+          144,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151,
+          152
+        ],
+        "protected_overlaps": [
+          {
+            "owner": "DescentRoute/@StaticBody3D@1054/@CollisionShape3D@1053",
+            "triangles_in_enclosing_box": 10
+          },
+          {
+            "owner": "DescentRoute/@StaticBody3D@1058/@CollisionShape3D@1057",
+            "triangles_in_enclosing_box": 12
+          },
+          {
+            "owner": "DescentRoute/@StaticBody3D@1062/@CollisionShape3D@1061",
+            "triangles_in_enclosing_box": 10
+          },
+          {
+            "owner": "DescentRoute/@StaticBody3D@1066/@CollisionShape3D@1065",
+            "triangles_in_enclosing_box": 10
+          },
+          {
+            "owner": "DescentRoute/@StaticBody3D@1070/@CollisionShape3D@1069",
+            "triangles_in_enclosing_box": 7
+          },
+          {
+            "owner": "DescentRoute/ContinuousGallery",
+            "triangles_in_enclosing_box": 21
+          },
+          {
+            "owner": "DescentRoute/GallerySupport",
+            "triangles_in_enclosing_box": 6
+          },
+          {
+            "owner": "DescentRoute/GallerySupport/GallerySupportCollision/@CollisionShape3D@3071",
+            "triangles_in_enclosing_box": 6
+          },
+          {
+            "owner": "DescentRoute/RailsGratingsAndCables",
+            "triangles_in_enclosing_box": 220
+          }
+        ]
+      },
+      {
+        "part": "B_upper_service_crown6",
+        "role": "civil",
+        "route_indices_in_2_5m_expanded_OBB": [
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150
+        ],
+        "protected_overlaps": [
+          {
+            "owner": "DescentRoute/@StaticBody3D@1042/@CollisionShape3D@1041",
+            "triangles_in_enclosing_box": 10
+          },
+          {
+            "owner": "DescentRoute/@StaticBody3D@1046/@CollisionShape3D@1045",
+            "triangles_in_enclosing_box": 12
+          },
+          {
+            "owner": "DescentRoute/@StaticBody3D@1050/@CollisionShape3D@1049",
+            "triangles_in_enclosing_box": 12
+          },
+          {
+            "owner": "DescentRoute/@StaticBody3D@1054/@CollisionShape3D@1053",
+            "triangles_in_enclosing_box": 12
+          },
+          {
+            "owner": "DescentRoute/@StaticBody3D@1058/@CollisionShape3D@1057",
+            "triangles_in_enclosing_box": 12
+          },
+          {
+            "owner": "DescentRoute/@StaticBody3D@1062/@CollisionShape3D@1061",
+            "triangles_in_enclosing_box": 8
+          },
+          {
+            "owner": "DescentRoute/ContinuousGallery",
+            "triangles_in_enclosing_box": 42
+          },
+          {
+            "owner": "DescentRoute/GallerySupport",
+            "triangles_in_enclosing_box": 12
+          },
+          {
+            "owner": "DescentRoute/GallerySupport/GallerySupportCollision/@CollisionShape3D@3071",
+            "triangles_in_enclosing_box": 12
+          },
+          {
+            "owner": "DescentRoute/RailsGratingsAndCables",
+            "triangles_in_enclosing_box": 353
+          }
+        ]
+      },
+      {
+        "part": "B_upper_service_crown7",
+        "role": "civil",
+        "route_indices_in_2_5m_expanded_OBB": [
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          155,
+          156,
+          157,
+          158
+        ],
+        "protected_overlaps": [
+          {
+            "owner": "DescentRoute/@StaticBody3D@1068/@CollisionShape3D@1067",
+            "triangles_in_enclosing_box": 6
+          },
+          {
+            "owner": "DescentRoute/@StaticBody3D@1072/@CollisionShape3D@1071",
+            "triangles_in_enclosing_box": 10
+          },
+          {
+            "owner": "DescentRoute/RailsGratingsAndCables",
+            "triangles_in_enclosing_box": 87
+          }
+        ]
+      },
+      {
+        "part": "B_lower_manifold6",
+        "role": "civil",
+        "route_indices_in_2_5m_expanded_OBB": [
+          617,
+          618
+        ],
+        "protected_overlaps": [
+          {
+            "owner": "DescentRoute/RailsGratingsAndCables",
+            "triangles_in_enclosing_box": 3
+          }
+        ]
+      },
+      {
+        "part": "B_lower_manifold7",
+        "role": "civil",
+        "route_indices_in_2_5m_expanded_OBB": [
+          617,
+          618,
+          619,
+          620,
+          621,
+          622,
+          623,
+          624,
+          625,
+          626,
+          627
+        ],
+        "protected_overlaps": [
+          {
+            "owner": "DescentRoute/@StaticBody3D@2991/@CollisionShape3D@2990",
+            "triangles_in_enclosing_box": 10
+          },
+          {
+            "owner": "DescentRoute/@StaticBody3D@2993/@CollisionShape3D@2992",
+            "triangles_in_enclosing_box": 10
+          },
+          {
+            "owner": "DescentRoute/@StaticBody3D@2995/@CollisionShape3D@2994",
+            "triangles_in_enclosing_box": 7
+          },
+          {
+            "owner": "DescentRoute/@StaticBody3D@2997/@CollisionShape3D@2996",
+            "triangles_in_enclosing_box": 7
+          },
+          {
+            "owner": "DescentRoute/ContinuousGallery",
+            "triangles_in_enclosing_box": 24
+          },
+          {
+            "owner": "DescentRoute/GallerySupport",
+            "triangles_in_enclosing_box": 4
+          },
+          {
+            "owner": "DescentRoute/GallerySupport/GallerySupportCollision/@CollisionShape3D@3071",
+            "triangles_in_enclosing_box": 4
+          },
+          {
+            "owner": "DescentRoute/RailsGratingsAndCables",
+            "triangles_in_enclosing_box": 419
+          }
+        ]
+      }
+    ],
+    "disclaimer": "Exact triangle versus enclosing oriented-box SAT. Cylinders conservatively enclosed. Route is 2.5 m expanded OBB test, not capsule collision. New parts have no physics. Embedded rock-bearing ends intentionally enter rock; excavation untouched."
+  }
+}

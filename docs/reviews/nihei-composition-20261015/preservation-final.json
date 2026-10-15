@@ -1,0 +1,14 @@
+{
+  "root": {
+    "head_same": true,
+    "status_same": true,
+    "changed": [],
+    "added": []
+  },
+  "collector": {
+    "head_same": true,
+    "status_same": true,
+    "changed": [],
+    "added": []
+  }
+}

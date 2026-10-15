@@ -1,0 +1,52 @@
+{
+  "Existing": {
+    "frames": 609,
+    "complete": true,
+    "airborne_ticks": 0,
+    "trace_identical_to_existing": true,
+    "camera_mismatch_frame_count": 0,
+    "camera_mismatch_indices": [],
+    "duration_seconds": 40.6,
+    "limitations": "Scripted route-following ordinary input, fixed pitch per direction; noncolliding blockouts; no claim of whole-route safety or exact shader TIME/pixel equivalence."
+  },
+  "A": {
+    "frames": 609,
+    "complete": true,
+    "airborne_ticks": 0,
+    "trace_identical_to_existing": true,
+    "camera_mismatch_frame_count": 6,
+    "camera_mismatch_indices": [
+      249,
+      250,
+      251,
+      252,
+      253,
+      254
+    ],
+    "duration_seconds": 40.6,
+    "limitations": "Scripted route-following ordinary input, fixed pitch per direction; noncolliding blockouts; no claim of whole-route safety or exact shader TIME/pixel equivalence."
+  },
+  "B": {
+    "frames": 609,
+    "complete": true,
+    "airborne_ticks": 0,
+    "trace_identical_to_existing": true,
+    "camera_mismatch_frame_count": 12,
+    "camera_mismatch_indices": [
+      237,
+      238,
+      239,
+      240,
+      241,
+      242,
+      243,
+      244,
+      245,
+      246,
+      247,
+      248
+    ],
+    "duration_seconds": 40.6,
+    "limitations": "Scripted route-following ordinary input, fixed pitch per direction; noncolliding blockouts; no claim of whole-route safety or exact shader TIME/pixel equivalence."
+  }
+}
