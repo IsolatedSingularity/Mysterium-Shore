@@ -20,11 +20,13 @@ staircase/uncanny collectibles/minimalist UI, R6 targeted horror sound design,
 R7 Compatibility versus Forward+ experiment, R8 creature rig, R9 chase,
 R10 advanced spatial audio, R11 island expansion, R12 release.
 
-**Immediate research:** R4, R5 and R6 only. R7–R12 research is explicitly
-postponed to a later session, not forgotten. The user hopes to reach a
-resumable R6 checkpoint on 2026-10-15 before a hiatus; no calendar target
-overrides art approval, engineering safety, one-objective-per-pass or
-the Nihei pre-R4 gate.
+**Research-scope supersession, 2026-10-15:** Jeff now authorizes the R3–R6
+research audit and substantial research across the remaining roadmap, including
+R7–R12. The [research foundation](research/README.md) supersedes older research
+postponements in dated briefs, dossiers and coordination records. It does NOT
+open implementation phases, change their order, admit assets or accept art.
+No calendar target overrides art approval, engineering safety,
+one-objective-per-pass or the Nihei pre-R4 gate.
 
 ## Working rule
 
@@ -37,6 +39,12 @@ Suggested model effort is a budget guide:
 - **Astra High:** new spatial/visual architecture, difficult geometry, procedural animation, subtle rendering failures or independent review.
 - **Low:** mechanical cleanup after the design is already fixed.
 - Do not use Ultra/Max as the normal path.
+
+## Research foundation and consumption
+
+Read [docs/research/README.md](research/README.md) and the phase's linked dossier before substantial work. The [R3–R6 audit](research/deep-roadmap-20261015/AUDIT_R3_R6.md) retains the genuine source-level R4–R6 research while identifying unresolved spatial, ecological, asset and listening evidence. The new dossiers below extend the rest of the roadmap; they are implementation inputs, not implementation authorization.
+
+In the existing task packet, briefly identify the pinned source/accepted reference, research actually used, observed causal relationship, chosen method and credible rejected alternative, concrete design consequence, first player-visible proof and remaining uncertainty. A list of links is insufficient. Reuse valid findings rather than doing a superficial new search; recheck version-sensitive APIs, actual site geometry and asset rights/bytes when needed. For asset selection use the [asset/evidence register](research/deep-roadmap-20261015/ASSETS_EVIDENCE.md). SOURCE-READ, PREVIEW-INSPECTED, ARCHIVE-INSPECTED, IMPORTED/RENDERED/AUDITIONED and ARTISTICALLY ACCEPTED remain distinct states.
 
 ## Global artistic and production rules (2026-10-15)
 
@@ -173,6 +181,8 @@ Evidence:
 
 **Architectural successor, 2026-10-15: ARTISTIC HOLD.** The existing collector looks scattered, box-like and disconnected in actual chasm captures. The packet's C-envelope side-nave recommendation is **REVISE / not approved for implementation**; its visibility and budget numbers are proposed, not demonstrated. [R3 Nihei architecture reset](R3_NIHEI_ARCHITECTURE_RESET_2026_10_15.md) documents the source/occlusion analysis and next **design-only** gate: map the actual shaft, landings, collars, service roles and sightlines; compare two coherent macro-space compositions in true fixed game cameras; keep all blockout explicitly provisional. No further arbitrary asset placement, service hiding, cheap primitives masquerading as final, or R4 opening. This successor is separate from R3's scoped technical PASS.
 
+**Research extension:** [architecture and island topology](research/deep-roadmap-20261015/R3_R11_ARCHITECTURE_MAP.md) derives plant-wide flow, load and maintenance relationships from real cavern references. Survey the actual shaft before choosing another envelope; design supported conduits, unequal connected voids, civil thickness, working/lifting clearance and a coherent return view. A crane or factory facade is a component, not a solved hero. The [audit](research/deep-roadmap-20261015/AUDIT_R3_R6.md) preserves the diagnostic value of the C packet without approving its spatial conception. No complete suitable free pressure-cavern kit was verified; bounded custom hero authorship still waits for the user's topology choice.
+
 **Architectural candidate, 2026-10-12:** R3 opened from canonical `1133bcb`.
 `R3_ARCHITECTURE_2026_10_12.md` records the gallery framing, cable route and
 terminal connection candidate. REVISE pending USER VISUAL REVIEW; full technical
@@ -207,6 +217,8 @@ Evidence:
 
 **Required source and rationale:** [R4 atmosphere/water/material dossier](research/r4-r6-20261015/R4_ATMOSPHERE.md), with inspected water/interface/weather/fog owners, Godot 4.7 Compatibility documentation, established water and wet-surface techniques, asset provenance, comparative options and named acceptance views. This dossier is an input to the phase, **not** an admission or technical/artistic PASS. Research was completed on a separate documentation branch; phase authorization is still gated by the R3 Nihei successor.
 
+**Research extension:** [forest/coast/site processes](research/deep-roadmap-20261015/FOREST_COAST_SITE.md) connects exposure, substrate, drainage, saturation, wet films and material aging. Use those causes to place effects rather than adding independent global noise masks. The [renderer/physics dossier](research/deep-roadmap-20261015/R7_RENDERING_PHYSICS.md) adds exact-runtime depth canaries and preserves current Jolt/wave abstractions. Its R7 experiment remains later; reading it does not authorize a renderer or simulation migration.
+
 **Ocean AND red-chasm liquid must acquire genuine partial above-surface transmission.** The current `water.gdshader` and `red_tide.gdshader` retain six shared wave components and an opaque top to provide depth for `coastal_fog.gdshader`; `water_interface.gd` screen-transmits only the underside before the fog layer. Both surfaces currently lack the requested nearby above-surface visibility of actual submerged forms. First audit screen/depth render order and interface ownership, then evaluate physically motivated per-channel Beer–Lambert transmission/scatter over the **actual underwater ray segment**, with angle-dependent Fresnel, restrained micro-normal/refraction, broken highlights and deep-water extinction. The visible object must really be behind the surface, not a painted pseudo-transparency pattern. A naïve `ALPHA` write can break depth/fog, cause sorting artifacts and omit other transparents from screen copies; a second camera/buffer is an explicitly costed fallback, not the default. Preserve the accepted shared wave, rising red boundary, containment and camera-immersion timing. Immediate camera-based entry, repeated crossings, occluder edges and red-water swim/ritual are blocking optical checks. This belongs to **R4, not R3**.
 
 **Method shortlist:** retain existing coherent GPU waves and a low-frequency normal/detail split (GPU Gems water model); extend current 16-step world-space fog with smooth coast/hill/rim/gallery/basin envelopes rather than replacing it with unavailable native volumetrics; retain 1,400 pooled rain particles and the 96-instance impact/strike batches while improving windward shelter exposure, surface-typed impacts and bounded roof-drip/streak behavior. Wet materials need distinct absorption, roughness/film and normal response instead of one shiny or dark tint. At 480×270 favor broad readable edges and stable highlights, not subpixel glitter, billboard curtains or excessive screen effects.
@@ -218,7 +230,7 @@ Evidence:
 2. **R4-W2**: red-liquid above-surface translucency using only the accepted W1 optical ownership, with chasm floor/stairs and later heart visibility, deep murk, repeated crossing, rising-flood perimeter, cancellation and reset; do not copy the ocean's color/attenuation unchanged.
 3. **R4-M1**, **R4-R1**, **R4-F1**: separately review one rock/sand/asphalt wet junction, one genuine exposed-to-sheltered rain threshold, and one coast-to-rim moving fog bank/zone transition. No global roll-out before their representative visual decisions.
 
-**Visual gate:** matched real 480×270 and labelled 360p frames, identical camera and water/weather/fog clocks, short motion and underwater crossings, readable footing/landmarks and physically believable red/blue surfaces from above. **Engineering gate:** first minimum parser/import, shared surface/depth, foreground/transparent-order, collision/shelter and reset checks, then after visual approval route, flood seal, cancellation and target-machine performance; retain 16.67 ms p95 60-fps minimum distinct from the 6.94 ms 144-fps stretch. Stop after one candidate and at most one bounded correction for Jeff's artistic decision. Roll back optical, rain, fog and material passes separately; no renderer migration or R7 research.
+**Visual gate:** matched real 480×270 and labelled 360p frames, identical camera and water/weather/fog clocks, short motion and underwater crossings, readable footing/landmarks and physically believable red/blue surfaces from above. **Engineering gate:** first minimum parser/import, shared surface/depth, foreground/transparent-order, collision/shelter and reset checks, then after visual approval route, flood seal, cancellation and target-machine performance; retain 16.67 ms p95 60-fps minimum distinct from the 6.94 ms 144-fps stretch. Stop after one candidate and at most one bounded correction for Jeff's artistic decision. Roll back optical, rain, fog and material passes separately; no renderer migration or R7 implementation.
 
 **Primary objective:** make all currently explorable areas feel like one
 physically credible storm-soaked, decaying island. This is a VISUAL/ENVIRONMENTAL
@@ -266,6 +278,8 @@ a shader compiles or a renderer test reports success.
 ### Research-backed R5 execution and quality decisions (2026-10-15)
 
 **Required source:** [R5 forest/ascent, anatomical heroes and sparse interface dossier](research/r4-r6-20261015/R5_ASCENT_ITEMS_UI.md), with actual inspected `hill_route.gd`, `maritime_relics.gd`, `shore_exploration.gd`, anatomical asset leads, object-local censorship and technique comparisons. **No archive-verified photoreal organ was admitted by the research.**
+
+**Research extension:** [forest, coast and maintenance](research/deep-roadmap-20261015/FOREST_COAST_SITE.md) supplies the missing environmental causes: exposed edge versus sheltered canopy, gaps, nurse/deadwood relationships, wet hollows and maintained route margins. These are references for preserving and improving the existing forest, not approval of a new biome. Survey one switchback's support and runoff, place major plant layers conditionally on its real site, and show the maintenance/decay history through construction. Reject uniform tree scattering, a floating repeated stair ribbon and detail props used to conceal missing foundations. Inspect principal tree/organ candidates through the [asset register](research/deep-roadmap-20261015/ASSETS_EVIDENCE.md) before replication.
 
 **Forest:** preserve the existing liked generated timber treads/posts/stringers and concealed smooth footing; the problem is the global path's repeated rigid diagonals, high unsupported sections, absent continuous grasp rail and falls/retrace. Author one terrain-following switchback using realistic survey contours, landings, anchored stringers, continuous guards and local erosion/support at real scale. Prove safe ascent and descent, outside/inside edge, corners and return without hidden teleport or touching R3 chasm stair geometry. Do not swap the forest for a generic kit or restructure the whole island.
 
@@ -344,6 +358,8 @@ distract or mislead. Freeze accepted traits independently.
 
 **Required source:** [R6 targeted horror audio dossier](research/r4-r6-20261015/R6_SOUND_DESIGN.md), covering real recorded source identities/licensing, SOMA production methodology, SuperCollider NRT/DAW editing, state mapping and listening evidence. **No new recordings were auditioned or admitted by research.** This phase is sound-source craftsmanship, not R10 HRTF/SAF or a new DSP stack.
 
+**Research audit:** [R3–R6 findings](research/deep-roadmap-20261015/AUDIT_R3_R6.md) retain this production method but keep sand, multi-material rain, whispers and anatomical recordings as unresolved source work. Pitch ratios/sub-bass ranges are audition hypotheses, not quality targets. A filename or library preview does not establish material identity in the actual mix. The [R10 dossier](research/deep-roadmap-20261015/R10_SPATIAL_AUDIO.md) verifies that the separate Horror-Audio blind-localization gate remains pending; do not conflate R6 craft approval with spatial-backend acceptance.
+
 **Reuse the actual architecture:** `ambience_director.gd` owns buses, context, score and depth/shelter arbitration; `surface_footsteps.gd` already selects four recorded variations for six materials using contact, but **dedicated sand is absent** and concrete/aluminium ladder are proxies for road/steel. `horror_sound_design.scd` already has real SuperCollider formant/noise/inharmonic/low-frequency instruments. Keep the user's four selected score performances and all CC-BY footstep obligations. On separate remote `codex/aftermath-hydra-v6-duet` at `5ff70028d58b885caa1935cd8581b558ed26bfa2`, blue vocal decisions already depend on each head's intended phrase, measured effort, held tension and interruptions; do not replace them with an independent timer or assume that divergent branch is installed.
 
 **Production method:** derive material truth from field/contact/mic recordings of sliding stone/steel, drops, impacts, moving water, footsteps and wind, then layer selected dry transients with an irregular structural/biological body and carefully bounded 25–60 Hz weight **with audible harmonics**. Offline SuperCollider NRT (including appropriate controlled resonators/granular layers) and DAW take editing/mixing are preferred; preserve dry sources, stem hashes, timing, rights, processing settings and variation. Massive sound is a correlated onset, strained movement and decay into real silence, not continuous dark noise, generic one-shot packs, narrow-band oscillator tones or rhythmic loops. Do not peak-normalize whispers into foreground shouts.
@@ -407,6 +423,8 @@ the intended silence; user expressly accepts the audible result.
 
 **Suggested effort:** Astra Medium.
 
+**Required research:** [rendering experiment and physics boundaries](research/deep-roadmap-20261015/R7_RENDERING_PHYSICS.md). First compare feature-equivalent renderers, then one added fog/reflection feature. Validate exact-runtime depth reconstruction, screen-copy/transparent ordering, moving-light volumetric history and off-screen reflection failure. Preserve current Jolt, water clocks, scaled-space lighthouse and smooth route collision; no new fluid, ragdoll or large-world simulation is implied. Matched warmed frame-time evidence and native-resolution motion matter more than a feature list or average FPS.
+
 This is an **A/B experiment, not a migration**.
 
 Compare the same project/cameras under Compatibility and Forward+:
@@ -422,13 +440,15 @@ Investigate only features that matter here, especially volumetric FogVolume and 
 
 **Promotion gate:** Forward+ must produce a clear visual benefit in reviewed frames, introduce no unacceptable dithering/pixel-style regression, and remain compatible with the existing 144 fps stretch target in representative views on the target machine. Otherwise close the experiment and keep Compatibility.
 
-**Sequencing:** no Forward+ research or production migration in the immediate R4–R6 research sprint. Compare against R4's accepted Compatibility presentation, not an earlier/unfinished atmosphere candidate. Record promotion or rejection without forcing a renderer switch.
+**Sequencing:** R7 research is now available; experiment execution and production migration remain separately gated after R4–R6. Compare against R4's accepted Compatibility presentation, not an earlier/unfinished atmosphere candidate. Record promotion or rejection without forcing a renderer switch.
 
 ## R8 — Encounter asset admission and creature rig, phase 1
 
 **Primary objective:** establish a reusable encounter/character path, then improve the forest witness without turning it into a full enemy.
 
 **Suggested effort:** Astra High for the first rig/behavior design; Medium after the architecture is proven.
+
+**Required research:** [creature admission and constrained motion](research/deep-roadmap-20261015/R8_R9_CREATURE.md). The pinned witness source has tapered procedural limbs, no skeleton and a sinusoidal head correction, not a physical delayed response. Compare a legal anatomical/rig foundation with bounded custom proportion/material work; stock stylized art is not automatically suitable. Separate intention, pose and world-space contacts. Verify current SkeletonModifier/LookAt/TwoBoneIK ordering, limits and influence behavior. First prove one planted recognition/correction/hold sequence with neutral-lit deformation and real forest motion views. No chase, full active ragdoll or per-bone random flailing.
 
 Rules:
 - For ordinary recognizable assets such as humanoids, chairs, crates or mine props, search approved CC0/compatible sources before constructing crude primitives.
@@ -450,6 +470,8 @@ Witness phase 1:
 
 **Suggested effort:** Astra High.
 
+**Required research:** [R9 route/gait design](research/deep-roadmap-20261015/R8_R9_CREATURE.md). Begin with one authored corridor, turn and height transition. Keep collision/root motion, navigation, committed swing targets, world-locked stance contacts and pose solving separate. Navigation avoidance is not physical reachability; visible foot support may differ from the player's smooth stair ramp. Define bounded stopping, obstruction, interruption and recovery policies. Preserve one-time encounter semantics and the R8 planted rollback. No generic combat/death/save system or whole-island locomotion solver in the first sample.
+
 Use procedural foot targets/joint constraints and navigation appropriate to the authored spaces. Do not build a generic combat AI. The chase should preserve horror pacing and never require procedural legs to solve arbitrary terrain they were not designed for.
 
 **Exit gate:** selected route chase is stable and frightening in playtest; no obvious foot skating, impossible self-collisions or navigation thrash.
@@ -459,6 +481,8 @@ Use procedural foot targets/joint constraints and navigation appropriate to the 
 **Primary objective:** integrate genuine headphone localization only after Horror-Audio produces a perceptually convincing renderer.
 
 **Suggested effort:** High for the integration boundary; Medium afterward.
+
+**Required research:** [spatial audio boundary](research/deep-roadmap-20261015/R10_SPATIAL_AUDIO.md). Horror-Audio remote `102a922477e87c3e0f0115d5a7e3e4aa9fc8711b` records the latest blind proof's localization/externalization as pending; numerical and UI progress do not close it. After listener selection, compare one mono hero through a narrow native adapter against ordinary panning. Preserve stereo score/beds, prevent double spatialization/attenuation, verify coordinate conventions, buffering/latency and reset tails, and pin enabled library modules plus dataset rights. Steam Audio's SDK is a later propagation candidate, not a verified Godot integration. No new external campaign is authorized here.
 
 Order:
 1. Finish the blind SAF/HRTF listening decision in Horror-Audio.
@@ -477,6 +501,8 @@ Do not claim spatial success from stereo level differences alone.
 
 **Suggested effort:** Medium for established modules; High for a new traversal/encounter architecture.
 
+**Required research:** [architecture and island topology](research/deep-roadmap-20261015/R3_R11_ARCHITECTURE_MAP.md), with [site ecology/construction](research/deep-roadmap-20261015/FOREST_COAST_SITE.md) where relevant. Design one branch from the actual world graph, with discovery, functional history, orientation, entry/reveal/return and a distinct spatial/acoustic purpose. Prefer a bounded authored interior/terrain opening over a whole-world voxel migration when sufficient. Preserve water-state/route ownership and distinguish height-field ground from stacked cave/interior geometry. A near-origin lighthouse interior needs a reversible player/listener/state transition, not physical travel to the nominal giant distance. Blockout approval is not finished architecture.
+
 Candidate spaces: mines, service tunnels, buried chambers, elevated interiors, nearshore/underwater routes and eventually a lighthouse interior. A lighthouse interior may use a near-origin interior representation/transition while remaining fictionally the same lighthouse and island.
 
 Every new branch must declare:
@@ -494,6 +520,8 @@ No new islands, planets or generic level-select worlds.
 **Primary objective:** distribution correctness after the experience is worth packaging.
 
 **Suggested effort:** Astra Medium/Low.
+
+**Required research:** [release and resumption evidence](research/deep-roadmap-20261015/R12_RELEASE.md). Bind producing source, engine/templates, preset, included resources/native libraries and exported hashes; then verify the actual launcher and installed artifact when deployment is authorized. A PCK-only export, clean checkout or successful command is not a playable-installation proof. Audit dynamic resources, non-resource filters and shipped notices without broad asset deletion. Begin with a separate clean test location; preserve the installed build, accepted art and historical negative evidence. No late renderer/physics upgrade under packaging.
 
 Includes clean export, attribution, exact engine/runtime checks, resource/package audit, fresh QA evidence, performance views and launcher/export verification.
 

@@ -15,9 +15,20 @@ artistic acceptance.
 censored living brain/eye/heart discoveries and minimal contextual UI/title;
 R6 targeted premium horror audio; R7 Forward+ experiment; R8 creature rig;
 R9 chase; R10 headphone/HRTF spatial audio; R11 expansion; R12 release.
-**Research NOW ONLY R4–R6**, see docs/RESEARCH_BRIEF_R4_R6_2026_10_15.md.
-R7–R12 research explicitly deferred. User may pause after a reviewed R6
-checkpoint; record a precise resumption packet, do not force phase PASS.
+**Research scope supersession, 2026-10-15:** Jeff now authorizes substantial
+research across the remaining roadmap, including R7–R12, plus the R3–R6 audit.
+Read `docs/research/README.md` and the relevant dossier BEFORE substantial work.
+Older R4–R6-only research restrictions are historical; implementation gates and
+phase order remain unchanged. User may pause at a reviewed checkpoint; retain
+a precise resumption packet and do not force phase PASS.
+
+**Research must change the design:** in the existing task packet, briefly record
+which dossier/source was used, the observed causal relationship, the chosen and
+rejected approaches, the affected owner/geometry/material/state, the first
+player-visible proof and the remaining uncertainty. A URL inventory is not
+research consumption. Reuse valid findings; recheck exact-version APIs and
+asset rights/bytes where needed. Site-specific work still needs the actual
+terrain, source and cameras. The research index specifies evidence levels.
 
 Every significant component should support an implied single machine/flesh/
 lighthouse horror phenomenon with minimal exposition. Evidence-backed
