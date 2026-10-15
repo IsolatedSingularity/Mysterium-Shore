@@ -1,5 +1,29 @@
 # Working in Mysterium Shore
 
+**Current authority, 2026-10-15:** read docs/ROADMAP_DECISION_2026_10_15.md
+and docs/roadmap_status.json before any new task. R0–R3 technical PASS
+remains scoped; the **Nihei architectural successor is ARTISTIC HOLD and
+BLOCKS R4 implementation**. Protected R3 stairs/rails/collision/safety remain
+frozen. The user narrowly unlocks nonessential R3 occluding presentation
+elements only after independently measured preservation and actual-camera
+review. Do not equate a safe collector relocation or numerical gate with
+artistic acceptance.
+
+**Future numbering:** R4 whole-island atmospheric visuals; R5 mountain stairs,
+censored living brain/eye/heart discoveries and minimal contextual UI/title;
+R6 targeted premium horror audio; R7 Forward+ experiment; R8 creature rig;
+R9 chase; R10 headphone/HRTF spatial audio; R11 expansion; R12 release.
+**Research NOW ONLY R4–R6**, see docs/RESEARCH_BRIEF_R4_R6_2026_10_15.md.
+R7–R12 research explicitly deferred. User may pause after a reviewed R6
+checkpoint; record a precise resumption packet, do not force phase PASS.
+
+Every significant component should support an implied single machine/flesh/
+lighthouse horror phenomenon with minimal exposition. Evidence-backed
+professional assets and techniques first, real in-game visual/audio review,
+then correctness/performance checks. An explicitly authorized breadth-first
+sample is not automatically a phase exit.
+
+
 Start with `docs/ROADMAP.md`, then `MASTER_CONTEXT.md`, `docs/WORLD_DESIGN.md`,
 `docs/CONTRACTS.md` and `PROJECT_MAP.json`. Read only the owning source/tests for
 the current phase instead of bulk-reading assets, `.godot`, `.tools` or history.
