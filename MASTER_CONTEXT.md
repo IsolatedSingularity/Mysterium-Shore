@@ -1,3 +1,33 @@
+# CURRENT PRIORITY — 2026-10-15 SUPERSESSION
+
+Read docs/ROADMAP_DECISION_2026_10_15.md, docs/ROADMAP.md and
+docs/roadmap_status.json before using historical phase numbers below.
+The approved active sequencing is R4 atmosphere, R5 forest route / three
+uncanny organ pickups / sparse UI, R6 targeted horror sound, R7 Forward+
+A/B, R8 creature rig, R9 chase, R10 spatial/HRTF audio, R11 island
+expansion, R12 hardening. Deep research is NOW limited to R4–R6, with R7–R12
+research postponed. Preserve the requested hiatus/resumption plan.
+
+R3 technical PASS remains a scoped engineering disposition. Its Nihei
+megastucture artistic successor is HOLD and BLOCKS R4 production.
+Local collector-siting diagnostics dated 2026-10-14 were supplied by the
+user, not inspected from the browser: one trial threatens protected bearing
+contacts, one fails clearance, the third remains badly visually occluded,
+with reported draw-call rise. Local-only diagnostic d2ab015 is UNVERIFIED
+remotely. The only narrow unlock concerns nonessential obstructing
+presentation items; approved R3 stair/rail geometry, collision, water seal
+and traversability remain preserved. Require user acceptance of actual
+gameplay architectural sightlines before moving to R4 implementation.
+
+The horror should suggest ONE connected, unexplained machine/flesh/
+lighthouse phenomenon, not a disconnected props checklist. Use license-
+verified professional assets and established techniques before building,
+and stop after a representative real-renderer/user-reviewed hero slice.
+Historical material below is retained for provenance; dated phase
+numbering in it is NOT authoritative after this supersession.
+
+--- 
+
 # Current gate: R3 technical PASS; R4 NOT OPEN
 
 The authorized entrance repair closes the exact left-edge sprint return blocker.
