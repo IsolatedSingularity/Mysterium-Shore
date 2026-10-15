@@ -102,8 +102,8 @@
       "sha256": "54c3c76abaaf003b9068d375817856c1ae113ddbc1d42e26372311862f1b8940"
     },
     "check_packet.py": {
-      "bytes": 3651,
-      "sha256": "02297173d09cd1d50fc2420576713b03944d068d71bd1e2651d3ab3c7a9a51a1"
+      "bytes": 3687,
+      "sha256": "120cb988ebe8a2031785609cce3d501a7d78a296ccabb234f7100739cdcb4acc"
     },
     "copied-evidence.json": {
       "bytes": 9892,

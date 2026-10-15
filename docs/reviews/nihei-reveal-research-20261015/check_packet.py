@@ -47,7 +47,7 @@ checks['camera_execution']='not run; supplementary transforms only'
 
 prefix=HERE.relative_to(root).as_posix()+'/'
 def git(*args):return subprocess.check_output(['git','-C',str(root),'-c','core.whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol',*args]).decode().strip()
-names=set(git('diff','--name-only','HEAD').splitlines())|set(git('ls-files','--others','--exclude-standard').splitlines())
+names=set(git('diff','--name-only','63aa608f9a22f7d206b29caf70f3de867fe94b6e').splitlines())|set(git('ls-files','--others','--exclude-standard').splitlines())
 assert names and all(n.startswith(prefix) for n in names), sorted(names)
 checks['diff_scope']='only '+prefix
 for row in records:
