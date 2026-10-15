@@ -2,11 +2,27 @@
 
 This roadmap keeps Mysterium Shore small enough to finish and deep enough to reward repeated exploration. It is a sequencing contract, not a feature wishlist. `roadmap_status.json` records the active phase and is the machine-readable gate between chats.
 
-Current R3 gate: staircase structure approved; technical **PASS** after the local
-entrance repair. See [closure](R3_ENTRANCE_SEAM_REPAIR_2026_10_12.md)
-and [approved successor direction](ART_DIRECTION_ADDENDUM_2026_10_12.md).
-Neither this record nor R3 PASS automatically authorizes R4 or those
-successors. R4–R10 and their existing gates remain unchanged.
+Current gate, 2026-10-15: R0–R3 retain their recorded technical PASS and scoped
+artistic approvals, but the **Nihei-inspired chasm architectural successor to R3
+is ARTISTIC HOLD, and blocks authorization of R4 implementation**. Its three
+placement trials did not achieve both safety and convincing real-camera reveal.
+No local diagnostic commit or artwork is admitted by this documentation update.
+See [the 2026-10-15 decision](ROADMAP_DECISION_2026_10_15.md), the historical
+[R3 closure](R3_ENTRANCE_SEAM_REPAIR_2026_10_12.md) and
+[the earlier direction](ART_DIRECTION_ADDENDUM_2026_10_12.md).
+This 2026-10-15 supersession governs future ordering; historical descriptions
+inside R0–R3 remain as dated evidence, not current gates.
+
+**User-approved sequence from here:** R4 whole-island atmosphere, R5 forest
+staircase/uncanny collectibles/minimalist UI, R6 targeted horror sound design,
+R7 Compatibility versus Forward+ experiment, R8 creature rig, R9 chase,
+R10 advanced spatial audio, R11 island expansion, R12 release.
+
+**Immediate research:** R4, R5 and R6 only. R7–R12 research is explicitly
+postponed to a later session, not forgotten. The user hopes to reach a
+resumable R6 checkpoint on 2026-10-15 before a hiatus; no calendar target
+overrides art approval, engineering safety, one-objective-per-pass or
+the Nihei pre-R4 gate.
 
 ## Working rule
 
@@ -19,6 +35,35 @@ Suggested model effort is a budget guide:
 - **Astra High:** new spatial/visual architecture, difficult geometry, procedural animation, subtle rendering failures or independent review.
 - **Low:** mechanical cleanup after the design is already fixed.
 - Do not use Ultra/Max as the normal path.
+
+## Global artistic and production rules (2026-10-15)
+
+The intended experience is one implied machine–flesh–lighthouse phenomenon,
+with ambiguity and minimal exposition. Build tension through believable
+environmental cause/effect, scale, spatial transitions, restraint and silence,
+not generic horror props, a collectible checklist or explanatory lore.
+
+**Asset-first and research-first:** before building recognizable props, industrial
+assemblies, biological organs, stairs or machinery, inspect actual professional
+existing meshes/kits, PBR textures, trim sheets and materials. Check author, URL,
+exact downloadable version, compatible license, texture rights and attribution.
+Use proven construction/rendering/sound methods and Godot 4.7 documentation.
+Geometry generation suits continuous terrain, topology and bespoke connectors,
+not primitive placeholders passed off as finished architecture.
+
+**One representative slice before replication:** in each perceptual pass, state
+BASELINE, PRESERVE, MODIFY, FORBID, ACCEPTANCE VIEWS and STOP CONDITION.
+Show matched actual-renderer 270p/360p screenshots and short clips for animation;
+audio needs retained headphone-listening evidence. Tests measure engineering
+constraints, not horror or material quality. One candidate, at most one bounded
+artistic correction, then STOP for explicit user judgment. Freeze only the
+properties the user actually accepts.
+
+**No forced completion:** authorized breadth-first sampling can yield
+PROTOTYPE, APPROVED FOUNDATION or explicit DEFER without implying phase PASS.
+Continue to later work only if blocking gates have actually been met or the
+user expressly approves a scoped, nonblocking deferral. Keep positive and
+negative evidence and a resumption packet before any hiatus.
 
 ## R0 — Baseline consolidation and design contracts
 
@@ -152,9 +197,158 @@ Evidence:
 
 **Exit gate:** full descent and return are boringly reliable mechanically and still oppressive visually.
 
-## R4 — Forward+ rendering experiment
+## R4 — Whole-island atmosphere and material realism
 
-**Primary objective:** determine whether Forward+ materially improves fog/water/chasm presentation without sacrificing the established low-resolution aesthetic or target performance.
+**Primary objective:** make all currently explorable areas feel like one
+physically credible storm-soaked, decaying island. This is a VISUAL/ENVIRONMENTAL
+phase on the existing Godot Compatibility renderer, not R7's renderer test or
+R6's sound-design phase.
+
+**Suggested effort:** Astra High for initial water/atmosphere technique and
+visual judgments; Medium for bounded follow-ups.
+
+Research actual coastal storms, rain/wet-surface response, fog layering,
+underwater optics and strong published renderer examples before choosing effects.
+Work in small independent slices rather than replacing all systems together.
+
+- Ocean and red water: from above, nearby submerged forms must remain partially
+  legible with depth-dependent translucency, restrained moving highlights and
+  distortion while deeper water stays threateningly dark. Crossing the rendered
+  surface with the CAMERA should be immediate and stable, including repeated
+  crossings; reuse the established single water-state/optics ownership.
+- Rain: physically coherent distant streaks, nearby impacts, wet contact response,
+  camera/lens effects and shelter behavior. No indiscriminate rain deep in the chasm.
+- Fog/weather: coherent moving coastal banks, localized attenuation at chasm rim,
+  enclosed galleries and red basin, near-ground readability and oppressive scale.
+  Preserve the established pixel/dither character and focal silhouettes.
+- Materials: rock, rusted industrial metal, vegetation, road, sand, wetness and
+  water margins should have correct authored texture scale, roughness, geometry
+  transitions and believable response at walking distance.
+
+**PRESERVE:** approved R1/R2 art and ritual, R3 protected staircase/rails,
+route/collision, water physics/containment, 69-degree FOV, approved 0.80 coast
+dither and 480x270 presentation. Do not redesign architecture, collectibles,
+UI, audio or lighthouse behavior in this phase.
+
+**Initial proof:** before global roll-out, show one strong island coastal
+weather/material slice plus matched dry/sheltered/chasm/water-crossing views as
+applicable. Measure nearby foot visibility and performance; compare real
+motion captures. Human artistic approval precedes broad application.
+
+**Exit gate:** coherent atmosphere throughout all existing island zones, no
+black-tarp or pasted material effect, no boundary/shelter artefacts, accepted
+gameplay views and retained technical constraints. Do not mark PASS merely because
+a shader compiles or a renderer test reports success.
+
+## R5 — Forest ascent, uncanny collectibles and minimalist UI
+
+**Primary objective:** improve the player-scale journey, interaction legibility
+and memorable discoveries without adding a conventional HUD or formal menu.
+Split this milestone into independently reviewable forest-route, biological
+relic and interface/title candidates. Do not bundle them into one Codex pass.
+
+**Suggested effort:** Astra High for route composition and photorealistic hero
+assets; Medium for bounded UI/interaction implementation.
+
+Forest ascent: keep the existing individual wooden stair model/style where it
+already looks good, but revise the unnaturally rigid diagonal up-and-back
+route to trace plausible mountain contours and use credible hillside
+construction. Study real steep coastal paths, switchbacks, anchors, stringers,
+landings and handrails. Prevent routine edge falls and the current punitive
+fall-to-bottom retrace; do not hide a teleport or alter unrelated R3 chasm
+stairs. Add contextually justified local support/erosion/maintenance elements,
+not arbitrary dressing. Acceptance requires ordinary player ascent AND descent,
+edge/corner behavior and fixed on-foot screenshots.
+
+Three existing pickup roles receive new anatomical **hero objects**:
+- Near the shore, a clearly recognizable, oversized, subtly miscolored brain.
+- On the boat, an exposed photorealistic human eye with violent, irregular
+  searching gaze and pulsing. Do not encase it in glass or a radio.
+- At the bottom of the chasm, replace the entire monumental buried relic
+  silhouette with one gigantic living collectible heart that visibly contracts
+  and swells. The heart is the object itself, not a small item inside the
+  previous monolith.
+
+All three MUST retain deliberate, heavy **object-local moving dithering /
+uncanny censorship**, without making their silhouette unreadable or spreading
+the effect across the screen. Source professionally authored anatomy/material
+where compatible; do not promote crude primitives or smooth blobs as hero art.
+Support one discoverable pickup each, preserving existing interaction reach,
+ownership, ritual binding, flood timing, resets and progression; use restrained
+diegetic lighting rather than loot beacons. Audio beyond necessary provisional
+interaction feedback is assigned to R6.
+
+Interface: no opening movement tutorial, generic inventory screen, permanent
+HUD, settings menu, save/load system or conventional main/pause menu is
+authorized. Rework existing brief lower-screen hints to use small animated
+dither/flicker entrances and readable fades without visual clutter. A small
+floating font-consistent outlined/ASCII-style E cue appears only near a
+genuinely interactable and reachable object. Water/SPACE hints should be
+minimal, roughly 0.75–1 second once, not every boundary crossing. Preserve
+truthful obstruction feedback. Aesthetic inspiration may draw from
+Eclipsium's restraint, without copying proprietary interface art.
+
+Title treatment: produce TWO actual in-game renderer candidates, (A) giant
+spatial lettering integrated into the lighthouse scene and (B) transient
+cinematic flat title overlay, with a restrained onset sound concept. Compare
+composition and legibility; choose a recommended direction with user review.
+No conventional splash menu or delayed forced tutorial.
+
+**Exit gate:** forest path looks and traverses credibly; all three items are
+recognizable, disturbing, animated and visually accepted; interactions and
+ritual remain valid; sparse UI/title read naturally in actual play and do not
+distract or mislead. Freeze accepted traits independently.
+
+## R6 — Targeted horror audio craftsmanship
+
+**Primary objective:** close specifically identified acoustic gaps using
+convincing recorded/constructed sounds, intentional spatial cues and mix
+restraint before the later advanced R10 headphone-localization phase.
+Treat each source family as a separate bounded recording/design/listening pass.
+
+**Suggested effort:** Astra High for sound-source research and design, Medium
+for bounded integration and runtime verification.
+
+Priority sources:
+- Deep physically credible strain, sliding mass and articulation when the
+  principal lighthouse initially descends/turns to observe the player.
+- Stronger, deeper movement/state-correlated blue-aftermath lighthouse voices
+  and structural responses, not arbitrary one-shot noise.
+- Rain hitting road, soil, timber, metal and other context-appropriate ground
+  surfaces, with convincing close/remote and shelter transitions.
+- Material/contact-sensitive footsteps: asphalt road, sand, water/wading,
+  industrial steel steps, wooden forest stairs and grass. Real player contact
+  and motion must drive triggering, not raw movement input when blocked.
+- Natural wind beds shaped by open coast, hillside and enclosed spaces.
+- Chasm red-liquid drips, subtle slosh and intermittent resonance. At its
+  bottom, several distinct low-level whisper layers with independent timings,
+  varied proximity and long uncomfortable silent gaps, not a repetitive sample.
+
+The new brain, eye and heart merit individual animated near-field/collection
+sound signatures, matched to their actual biological motion and interaction.
+These may start as source/character design, then be finalized here after R5.
+
+**Audio source bar:** search inspectable professional free, no-signup compatible
+field recordings and established recording/synthesis methods before designing.
+Keep precise file/version/author/rights/provenance and preserve attribution.
+When authored synthesis is justified, use a proper toolchain (for example,
+SuperCollider), modulation and multiple spectral/material layers; never
+treat a seconds-long narrow-band Python tone or a generic bad sample as
+finished sound.
+
+Use existing spatial/audio-state ownership and restrained gain; R10 remains
+the separately gated HRTF/SAF integration, not automatically included.
+For each sound family, provide dry/reference samples, isolated listening
+stem, actual post-limiter in-game stereo capture, spectrum/clipping checks,
+event timing and subjective headphone review. Tests cannot declare scary audio.
+
+**Exit gate:** all identified hero and surface sounds are professionally
+convincing in gameplay, avoid tiresome loops and mask neither movement nor
+the intended silence; user expressly accepts the audible result.
+
+## R7 — Compatibility versus Forward+ rendering experiment
+
+**Primary objective:** AFTER R4–R6 are reviewed, determine whether Forward+ materially improves fog/water/chasm presentation without sacrificing the established low-resolution aesthetic or target performance.
 
 **Suggested effort:** Astra Medium.
 
@@ -173,24 +367,9 @@ Investigate only features that matter here, especially volumetric FogVolume and 
 
 **Promotion gate:** Forward+ must produce a clear visual benefit in reviewed frames, introduce no unacceptable dithering/pixel-style regression, and remain compatible with the existing 144 fps stretch target in representative views on the target machine. Otherwise close the experiment and keep Compatibility.
 
-## R5 — Water, fog and chasm material cohesion
+**Sequencing:** no Forward+ research or production migration in the immediate R4–R6 research sprint. Compare against R4's accepted Compatibility presentation, not an earlier/unfinished atmosphere candidate. Record promotion or rejection without forcing a renderer switch.
 
-**Primary objective:** make the existing world surfaces feel materially related and physically convincing.
-
-**Suggested effort:** Astra Medium.
-
-Work may include:
-- ocean/red-water shading and near-shore transitions,
-- fog zoning between coast, mouth, gallery, basin and future tunnels,
-- rock/metal/wetness scale consistency,
-- reflection/normal response,
-- artifact cleanup where procedural geometry meets authored props.
-
-Do not expand the map during this phase.
-
-**Exit gate:** key materials survive close inspection and transitions without “tarp”, pasted-texture or mismatched-scale impressions.
-
-## R6 — Encounter asset admission and creature rig, phase 1
+## R8 — Encounter asset admission and creature rig, phase 1
 
 **Primary objective:** establish a reusable encounter/character path, then improve the forest witness without turning it into a full enemy.
 
@@ -210,9 +389,9 @@ Witness phase 1:
 
 **Exit gate:** motion is unsettling, bounded, physically legible and does not look like random bone noise.
 
-## R7 — Creature locomotion/chase, phase 2
+## R9 — Creature locomotion/chase, phase 2
 
-**Primary objective:** only after R6 is accepted, allow the creature to locomote through selected island spaces after a deliberate trigger such as contact/close encounter.
+**Primary objective:** only after R8 is accepted, allow the creature to locomote through selected island spaces after a deliberate trigger such as contact/close encounter.
 
 **Suggested effort:** Astra High.
 
@@ -220,7 +399,7 @@ Use procedural foot targets/joint constraints and navigation appropriate to the 
 
 **Exit gate:** selected route chase is stable and frightening in playtest; no obvious foot skating, impossible self-collisions or navigation thrash.
 
-## R8 — Spatial audio hero-source integration
+## R10 — Spatial audio hero-source integration
 
 **Primary objective:** integrate genuine headphone localization only after Horror-Audio produces a perceptually convincing renderer.
 
@@ -237,7 +416,7 @@ Do not claim spatial success from stereo level differences alone.
 
 **Exit gate:** with eyes closed on the intended headphones, the listener can repeatedly localize the hero source well enough to justify production use.
 
-## R9 — Dense island expansion
+## R11 — Dense island expansion
 
 **Primary objective:** add depth to the same island without turning the project into a sprawling game.
 
@@ -255,13 +434,15 @@ Every new branch must declare:
 
 No new islands, planets or generic level-select worlds.
 
-## R10 — Release hardening
+## R12 — Release hardening
 
 **Primary objective:** distribution correctness after the experience is worth packaging.
 
 **Suggested effort:** Astra Medium/Low.
 
 Includes clean export, attribution, exact engine/runtime checks, resource/package audit, fresh QA evidence, performance views and launcher/export verification.
+
+**Hiatus preparation:** before a user-directed pause after R4–R6 or any later point, preserve a short accurate resumption packet: canonical and active remote SHAs, local/unpushed work reported but not verified by browser, installed build identity, accepted artistic traits, rejected candidates, open gates, QA limits, asset provenance, research deferred and exact next safe bounded objective. This does not imply R12 release closure.
 
 ## Moving between phases
 
