@@ -3,10 +3,13 @@
 These contracts prevent regression without freezing incidental implementation details. Prefer observable player behavior and approved rendered/audio evidence over private-field or exact-node-count assertions.
 
 These are regression requirements and phase-specific acceptance targets, not a claim
-that every target is already implemented. R0 establishes the baseline; C4 articulation
-and optical origin belong to R1, C5 wall-to-wall geometry to R2, C7 phase 1/2 to R6/R7,
-and production binaural integration to R8. Preserve existing behavior while those
-gates remain pending. `roadmap_status.json` alone records phase disposition.
+that every target is already implemented. Historical R0–R3 closure has scoped
+accepted traits; the R3 Nihei art successor separately blocks R4 implementation.
+Current R4 = atmospheric visual cohesion; R5 = forest stairs/organs/minimalist UI;
+R6 = targeted audio; R7 = Forward+ experiment; C7 creature phase 1/2 belong to
+R8/R9; production binaural/HRTF integration remains R10. R11 expands the island;
+R12 hardens release. See the 2026-10-15 roadmap decision for research/hiatus.
+`roadmap_status.json` alone records official phase disposition.
 
 ## C0 — Baseline and ownership
 
@@ -124,6 +127,29 @@ The existing 144 fps stretch target corresponds to p95 frame time <= 6.94 ms on 
 
 The existing benchmark emits `PERF_PASS` at p95 <=16.67 ms (60-fps minimum).
 That result alone does not establish the 144-fps target above. Record both explicitly.
+
+## C10 — Artistically coherent experience and provenance
+
+- The implied machine–flesh–lighthouse connection should be conveyed through
+  architectural cause/effect, biological materials, atmosphere and intentionally
+  restrained acoustic motifs. Do not explain everything with overt lore.
+- Search professional authored assets and established industry techniques before
+  constructing recognizable objects. Validate exact author, downloadable archive,
+  mesh/texture license, redistribution terms, scale, UV, imports and real in-game
+  appearance before admission. No asset or sound becomes accepted merely because
+  its marketplace preview looks good.
+- Important art choices require fixed **real-game-renderer** 270p/360p screenshots
+  and motion, with explicit user judgement; audio needs actual game listening,
+  not a numerical clipping check. Preserve positive/negative/rejected evidence.
+- A successful micro-slice, route test, prefab import or progress toward today's
+  target does not certify horror, artistic acceptance, phase closure or readiness
+  to expand. Keep one primary objective and at most one bounded art correction
+  per pass before returning for user review.
+- The R3 Nihei architectural successor remains a separate artistic HOLD
+  before R4 implementation. Adjust only independently justified nonessential
+  occlusion while keeping R3 stairs, rails, bearing/collision, and safety.
+- Before a hiatus, record accepted visual/audio traits, current source/build
+  identities, unresolved gates and next safe objective so another chat can resume.
 
 ## Change protocol
 
