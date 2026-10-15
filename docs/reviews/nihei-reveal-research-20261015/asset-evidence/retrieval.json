@@ -1,0 +1,90 @@
+{
+  "retrieved_utc": "2026-10-15T19:25:40.540650+00:00",
+  "authentication": "none; public HTTP requests",
+  "records": [
+    {
+      "url": "https://api.polyhaven.com/info/modular_factory_facade",
+      "resolved_url": "https://api.polyhaven.com/info/modular_factory_facade",
+      "status": 200,
+      "bytes": 1086,
+      "sha256": "7161e8d0e7c50d5575f802ff3579daa3610179c8d62b8ba2c7d5e069bdcf82c4"
+    },
+    {
+      "url": "https://api.polyhaven.com/files/modular_factory_facade",
+      "resolved_url": "https://api.polyhaven.com/files/modular_factory_facade",
+      "status": 200,
+      "bytes": 155257,
+      "sha256": "a51c971493c1399dedf19f85b85a880bd3ba5ae4e09d4dd3198e069bb00556dc"
+    },
+    {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/modular_factory_facade/modular_factory_facade_1k.gltf",
+      "resolved_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/modular_factory_facade/modular_factory_facade_1k.gltf",
+      "status": 200,
+      "bytes": 372666,
+      "sha256": "41ff58b722f9cb3e9db8bcacae3163946603ae99a1d42bb6f9045d7c4ec0f179"
+    },
+    {
+      "url": "https://api.polyhaven.com/info/overhead_crane",
+      "resolved_url": "https://api.polyhaven.com/info/overhead_crane",
+      "status": 200,
+      "bytes": 1047,
+      "sha256": "8940bef5100bd00c164581af8c99bf3d662c67e58e0b623a1a2195827a6f1a8a"
+    },
+    {
+      "url": "https://api.polyhaven.com/files/overhead_crane",
+      "resolved_url": "https://api.polyhaven.com/files/overhead_crane",
+      "status": 200,
+      "bytes": 62410,
+      "sha256": "8e7b4b7cf732588c3e2e27749b1eed7609c0409527aacdeada73bfaa501e519f"
+    },
+    {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/overhead_crane/overhead_crane_1k.gltf",
+      "resolved_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/overhead_crane/overhead_crane_1k.gltf",
+      "status": 200,
+      "bytes": 9310,
+      "sha256": "a1ed11c117f76b5cc2cce7489feed3091d7120cdca78380c4ff65cf269e479e0"
+    },
+    {
+      "url": "https://api.polyhaven.com/info/concrete_wall_007",
+      "resolved_url": "https://api.polyhaven.com/info/concrete_wall_007",
+      "status": 200,
+      "bytes": 1176,
+      "sha256": "487d01c79321933c3e30aa46468d41909a167e317b39d7df0e4ea2d27c3e6159"
+    },
+    {
+      "url": "https://api.polyhaven.com/files/concrete_wall_007",
+      "resolved_url": "https://api.polyhaven.com/files/concrete_wall_007",
+      "status": 200,
+      "bytes": 27558,
+      "sha256": "536f90dfbf730ca1220df3f5a3dbbaff8d16f870cafd2c4208f74dc8b4908490"
+    },
+    {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/gltf/1k/concrete_wall_007/concrete_wall_007_1k.gltf",
+      "resolved_url": "https://dl.polyhaven.org/file/ph-assets/Textures/gltf/1k/concrete_wall_007/concrete_wall_007_1k.gltf",
+      "status": 200,
+      "bytes": 2832,
+      "sha256": "6499a598f596d01c1200f806835fc3c36653e59aadbbb25815f4de0d24da7446"
+    },
+    {
+      "url": "https://api.polyhaven.com/info/rusty_metal_sheet",
+      "resolved_url": "https://api.polyhaven.com/info/rusty_metal_sheet",
+      "status": 200,
+      "bytes": 928,
+      "sha256": "0c03c5ae1144d38e50bf077781167e2587f149deac112487ad8b0ba4fead2b2f"
+    },
+    {
+      "url": "https://api.polyhaven.com/files/rusty_metal_sheet",
+      "resolved_url": "https://api.polyhaven.com/files/rusty_metal_sheet",
+      "status": 200,
+      "bytes": 34541,
+      "sha256": "a8034e5fbf91371bee9767c393285913dc46c2016297f58c52fe82704410c1ad"
+    },
+    {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/gltf/1k/rusty_metal_sheet/rusty_metal_sheet_1k.gltf",
+      "resolved_url": "https://dl.polyhaven.org/file/ph-assets/Textures/gltf/1k/rusty_metal_sheet/rusty_metal_sheet_1k.gltf",
+      "status": 200,
+      "bytes": 2821,
+      "sha256": "06ff79d25952e6cc8427d29b782353962c5ef817bd8b979552c2054997ddc68c"
+    }
+  ]
+}

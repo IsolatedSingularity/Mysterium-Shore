@@ -1,0 +1,658 @@
+[
+  {
+    "t": 0.75,
+    "target": "portal_center",
+    "u": 240.000030517578,
+    "v": 135.0,
+    "in_frustum": true,
+    "first_owner": "IndustrialInstallation/PressureBay00/Services1",
+    "distance": 28.5125827789307,
+    "world": [
+      76.6438293457031,
+      -72.0,
+      156.990737915039
+    ],
+    "first_at": [
+      30.1452980041504,
+      -78.9868392944336,
+      124.864051818848
+    ]
+  },
+  {
+    "t": 0.75,
+    "target": "portal_crown",
+    "u": 240.000030517578,
+    "v": 101.505043029785,
+    "in_frustum": true,
+    "first_owner": "IndustrialInstallation/PressureBay00/Services1",
+    "distance": 29.5879154205322,
+    "world": [
+      76.6438293457031,
+      -57.0,
+      156.990737915039
+    ],
+    "first_at": [
+      30.1775245666504,
+      -73.9705429077148,
+      124.886322021484
+    ]
+  },
+  {
+    "t": 0.75,
+    "target": "left_abutment",
+    "u": 213.104537963867,
+    "v": 133.157516479492,
+    "in_frustum": true,
+    "first_owner": "IndustrialInstallation/PressureBay00/Concrete",
+    "distance": 27.9441776275635,
+    "world": [
+      84.5981903076172,
+      -71.0,
+      148.005859375
+    ],
+    "first_at": [
+      31.5978469848633,
+      -78.8306884765625,
+      121.260162353516
+    ]
+  },
+  {
+    "t": 0.75,
+    "target": "right_abutment",
+    "u": 267.807037353516,
+    "v": 132.272109985352,
+    "in_frustum": true,
+    "first_owner": "IndustrialInstallation/CollectorTier02/Services2",
+    "distance": 65.502311706543,
+    "world": [
+      68.6894683837891,
+      -71.0,
+      165.975616455078
+    ],
+    "first_at": [
+      54.505443572998,
+      -73.6349105834961,
+      152.853424072266
+    ]
+  },
+  {
+    "t": 0.75,
+    "target": "housing",
+    "u": 242.486968994141,
+    "v": 149.896926879883,
+    "in_frustum": true,
+    "first_owner": "IndustrialInstallation/PressureBay00/Services1",
+    "distance": 28.482234954834,
+    "world": [
+      84.131233215332,
+      -78.0,
+      163.619369506836
+    ],
+    "first_at": [
+      30.0650901794434,
+      -81.1383056640625,
+      125.245658874512
+    ]
+  },
+  {
+    "t": 0.75,
+    "target": "front_elbow",
+    "u": 239.137069702148,
+    "v": 148.426666259766,
+    "in_frustum": true,
+    "first_owner": "IndustrialInstallation/PressureBay00/Services1",
+    "distance": 28.316614151001,
+    "world": [
+      74.3976058959961,
+      -78.0,
+      155.002151489258
+    ],
+    "first_at": [
+      30.1967086791992,
+      -80.9354629516602,
+      124.748718261719
+    ]
+  },
+  {
+    "t": 0.75,
+    "target": "crane",
+    "u": 242.879531860352,
+    "v": 125.996307373047,
+    "in_frustum": true,
+    "first_owner": "IndustrialInstallation/PressureBay00/Services1",
+    "distance": 28.8425769805908,
+    "world": [
+      85.6287155151367,
+      -66.0,
+      164.945098876953
+    ],
+    "first_at": [
+      30.0141563415527,
+      -77.6398696899414,
+      125.286773681641
+    ]
+  },
+  {
+    "t": 0.75,
+    "target": "left_foot",
+    "u": 212.523376464844,
+    "v": 167.451080322266,
+    "in_frustum": true,
+    "first_owner": "ExcavatedFacing",
+    "distance": 77.8204116821289,
+    "world": [
+      84.5981903076172,
+      -86.0,
+      148.005859375
+    ],
+    "first_at": [
+      76.2833862304688,
+      -85.6240158081055,
+      143.809936523438
+    ]
+  },
+  {
+    "t": 0.75,
+    "target": "right_foot",
+    "u": 268.4287109375,
+    "v": 167.734100341797,
+    "in_frustum": true,
+    "first_owner": "CollectorGallery/AuthoredAssembly/Civil",
+    "distance": 84.2980041503906,
+    "world": [
+      68.6894683837891,
+      -86.0,
+      165.975616455078
+    ],
+    "first_at": [
+      68.6894683837891,
+      -86.0,
+      165.975616455078
+    ]
+  },
+  {
+    "t": 0.78,
+    "target": "portal_center",
+    "u": 240.000015258789,
+    "v": 135.0,
+    "in_frustum": true,
+    "first_owner": "IndustrialInstallation/CollectorTier02/Services2",
+    "distance": 38.8870429992676,
+    "world": [
+      76.6438293457031,
+      -72.0,
+      156.990737915039
+    ],
+    "first_at": [
+      56.7226409912109,
+      -77.9026336669922,
+      139.354415893555
+    ]
+  },
+  {
+    "t": 0.78,
+    "target": "portal_crown",
+    "u": 240.000015258789,
+    "v": 93.5459289550781,
+    "in_frustum": true,
+    "first_owner": "CollectorGallery/AuthoredAssembly/Civil",
+    "distance": 69.8190994262695,
+    "world": [
+      76.6438293457031,
+      -57.0,
+      156.990737915039
+    ],
+    "first_at": [
+      75.8950958251953,
+      -57.4541549682617,
+      156.327880859375
+    ]
+  },
+  {
+    "t": 0.78,
+    "target": "left_abutment",
+    "u": 204.478210449219,
+    "v": 132.110122680664,
+    "in_frustum": true,
+    "first_owner": "IndustrialInstallation/CollectorTier02/Services2",
+    "distance": 39.980052947998,
+    "world": [
+      84.5981903076172,
+      -71.0,
+      148.005859375
+    ],
+    "first_at": [
+      61.6737976074219,
+      -77.2399978637695,
+      134.236587524414
+    ]
+  },
+  {
+    "t": 0.78,
+    "target": "right_abutment",
+    "u": 275.521820068359,
+    "v": 132.110107421875,
+    "in_frustum": true,
+    "first_owner": "IndustrialInstallation/PressureBay01/Services1",
+    "distance": 66.0218811035156,
+    "world": [
+      68.6894683837891,
+      -71.0,
+      165.975616455078
+    ],
+    "first_at": [
+      67.8400192260742,
+      -71.3222885131836,
+      164.886535644531
+    ]
+  },
+  {
+    "t": 0.78,
+    "target": "housing",
+    "u": 240.000015258789,
+    "v": 156.125244140625,
+    "in_frustum": true,
+    "first_owner": "CollectorGallery/AuthoredAssembly/PressureAssembly",
+    "distance": 64.2701797485352,
+    "world": [
+      84.131233215332,
+      -78.0,
+      163.619369506836
+    ],
+    "first_at": [
+      76.1220321655273,
+      -79.1941986083984,
+      156.528778076172
+    ]
+  },
+  {
+    "t": 0.78,
+    "target": "front_elbow",
+    "u": 240.000015258789,
+    "v": 151.522735595703,
+    "in_frustum": true,
+    "first_owner": "NONE",
+    "distance": "",
+    "world": [
+      74.3976058959961,
+      -78.0,
+      155.002151489258
+    ],
+    "first_at": []
+  },
+  {
+    "t": 0.78,
+    "target": "crane",
+    "u": 240.000015258789,
+    "v": 126.913757324219,
+    "in_frustum": true,
+    "first_owner": "NONE",
+    "distance": "",
+    "world": [
+      85.6287155151367,
+      -66.0,
+      164.945098876953
+    ],
+    "first_at": []
+  },
+  {
+    "t": 0.78,
+    "target": "left_foot",
+    "u": 202.649551391602,
+    "v": 177.541244506836,
+    "in_frustum": true,
+    "first_owner": "ExcavatedFacing",
+    "distance": 55.9430160522461,
+    "world": [
+      84.5981903076172,
+      -86.0,
+      148.005859375
+    ],
+    "first_at": [
+      76.2540893554688,
+      -86.0481643676758,
+      142.994079589844
+    ]
+  },
+  {
+    "t": 0.78,
+    "target": "right_foot",
+    "u": 277.350494384766,
+    "v": 177.541244506836,
+    "in_frustum": true,
+    "first_owner": "CollectorGallery/AuthoredAssembly/Civil",
+    "distance": 62.6495780944824,
+    "world": [
+      68.6894683837891,
+      -86.0,
+      165.975616455078
+    ],
+    "first_at": [
+      66.827766418457,
+      -86.0149765014648,
+      163.588745117188
+    ]
+  },
+  {
+    "t": 0.81,
+    "target": "portal_center",
+    "u": 239.999984741211,
+    "v": 135.0,
+    "in_frustum": true,
+    "first_owner": "NONE",
+    "distance": "",
+    "world": [
+      76.6438293457031,
+      -72.0,
+      156.990737915039
+    ],
+    "first_at": []
+  },
+  {
+    "t": 0.81,
+    "target": "portal_crown",
+    "u": 239.999984741211,
+    "v": 83.0607757568359,
+    "in_frustum": true,
+    "first_owner": "IndustrialInstallation/CollectorTier02/Services2",
+    "distance": 21.017749786377,
+    "world": [
+      76.6438293457031,
+      -57.0,
+      156.990737915039
+    ],
+    "first_at": [
+      59.0368766784668,
+      -76.953987121582,
+      136.694412231445
+    ]
+  },
+  {
+    "t": 0.81,
+    "target": "left_abutment",
+    "u": 189.220062255859,
+    "v": 128.541625976563,
+    "in_frustum": true,
+    "first_owner": "CollectorGallery/AuthoredAssembly/Civil",
+    "distance": 46.4571723937988,
+    "world": [
+      84.5981903076172,
+      -71.0,
+      148.005859375
+    ],
+    "first_at": [
+      83.7537536621094,
+      -71.4262771606445,
+      147.451080322266
+    ]
+  },
+  {
+    "t": 0.81,
+    "target": "right_abutment",
+    "u": 287.745788574219,
+    "v": 133.618865966797,
+    "in_frustum": true,
+    "first_owner": "IndustrialInstallation/PressureBay01/Services1",
+    "distance": 48.876766204834,
+    "world": [
+      68.6894683837891,
+      -71.0,
+      165.975616455078
+    ],
+    "first_at": [
+      68.0765762329102,
+      -71.5470581054688,
+      164.731842041016
+    ]
+  },
+  {
+    "t": 0.81,
+    "target": "housing",
+    "u": 235.23454284668,
+    "v": 168.597091674805,
+    "in_frustum": true,
+    "first_owner": "CollectorGallery/AuthoredAssembly/PressureAssembly",
+    "distance": 43.4538192749023,
+    "world": [
+      84.131233215332,
+      -78.0,
+      163.619369506836
+    ],
+    "first_at": [
+      76.6005859375,
+      -80.3924255371094,
+      155.355575561523
+    ]
+  },
+  {
+    "t": 0.81,
+    "target": "front_elbow",
+    "u": 241.835830688477,
+    "v": 155.834579467773,
+    "in_frustum": true,
+    "first_owner": "NONE",
+    "distance": "",
+    "world": [
+      74.3976058959961,
+      -78.0,
+      155.002151489258
+    ],
+    "first_at": []
+  },
+  {
+    "t": 0.81,
+    "target": "crane",
+    "u": 234.877639770508,
+    "v": 131.239868164063,
+    "in_frustum": true,
+    "first_owner": "NONE",
+    "distance": "",
+    "world": [
+      85.6287155151367,
+      -66.0,
+      164.945098876953
+    ],
+    "first_at": []
+  },
+  {
+    "t": 0.81,
+    "target": "left_foot",
+    "u": 182.230590820313,
+    "v": 195.290817260742,
+    "in_frustum": true,
+    "first_owner": "ExcavatedFacing",
+    "distance": 34.0006713867188,
+    "world": [
+      84.5981903076172,
+      -86.0,
+      148.005859375
+    ],
+    "first_at": [
+      76.3070373535156,
+      -86.7890777587891,
+      142.55876159668
+    ]
+  },
+  {
+    "t": 0.81,
+    "target": "right_foot",
+    "u": 293.874572753906,
+    "v": 196.519577026367,
+    "in_frustum": true,
+    "first_owner": "CollectorGallery/AuthoredAssembly/Civil",
+    "distance": 43.7318649291992,
+    "world": [
+      68.6894683837891,
+      -86.0,
+      165.975616455078
+    ],
+    "first_at": [
+      67.2567520141602,
+      -86.241096496582,
+      163.068130493164
+    ]
+  },
+  {
+    "t": 0.84,
+    "target": "portal_center",
+    "u": 240.0,
+    "v": 135.000015258789,
+    "in_frustum": true,
+    "first_owner": "NONE",
+    "distance": "",
+    "world": [
+      76.6438293457031,
+      -72.0,
+      156.990737915039
+    ],
+    "first_at": []
+  },
+  {
+    "t": 0.84,
+    "target": "portal_crown",
+    "u": 240.0,
+    "v": 82.5628662109375,
+    "in_frustum": true,
+    "first_owner": "CollectorGallery/AuthoredAssembly/Civil",
+    "distance": 40.3877716064453,
+    "world": [
+      76.6438293457031,
+      -57.0,
+      156.990737915039
+    ],
+    "first_at": [
+      76.1053237915039,
+      -58.6901664733887,
+      156.090393066406
+    ]
+  },
+  {
+    "t": 0.84,
+    "target": "left_abutment",
+    "u": 161.74543762207,
+    "v": 113.016983032227,
+    "in_frustum": true,
+    "first_owner": "CollectorGallery/AuthoredAssembly/Civil",
+    "distance": 29.6141948699951,
+    "world": [
+      84.5981903076172,
+      -71.0,
+      148.005859375
+    ],
+    "first_at": [
+      83.6862869262695,
+      -72.0329742431641,
+      147.527297973633
+    ]
+  },
+  {
+    "t": 0.84,
+    "target": "right_abutment",
+    "u": 306.08544921875,
+    "v": 145.144805908203,
+    "in_frustum": true,
+    "first_owner": "IndustrialInstallation/PressureBay01/Services1",
+    "distance": 34.0057106018066,
+    "world": [
+      68.6894683837891,
+      -71.0,
+      165.975616455078
+    ],
+    "first_at": [
+      68.5025634765625,
+      -72.1693420410156,
+      164.478958129883
+    ]
+  },
+  {
+    "t": 0.84,
+    "target": "housing",
+    "u": 222.277053833008,
+    "v": 198.900024414063,
+    "in_frustum": true,
+    "first_owner": "CollectorGallery/AuthoredAssembly/PressureAssembly",
+    "distance": 14.8029623031616,
+    "world": [
+      84.131233215332,
+      -78.0,
+      163.619369506836
+    ],
+    "first_at": [
+      73.1080932617188,
+      -86.7241973876953,
+      148.613967895508
+    ]
+  },
+  {
+    "t": 0.84,
+    "target": "front_elbow",
+    "u": 247.278244018555,
+    "v": 154.368423461914,
+    "in_frustum": true,
+    "first_owner": "NONE",
+    "distance": "",
+    "world": [
+      74.3976058959961,
+      -78.0,
+      155.002151489258
+    ],
+    "first_at": []
+  },
+  {
+    "t": 0.84,
+    "target": "crane",
+    "u": 223.471694946289,
+    "v": 150.771759033203,
+    "in_frustum": true,
+    "first_owner": "IndustrialInstallation/PressureBay01/Services2",
+    "distance": 36.0163230895996,
+    "world": [
+      85.6287155151367,
+      -66.0,
+      164.945098876953
+    ],
+    "first_at": [
+      82.1464996337891,
+      -70.5969390869141,
+      160.326202392578
+    ]
+  },
+  {
+    "t": 0.84,
+    "target": "left_foot",
+    "u": 118.146369934082,
+    "v": 217.206634521484,
+    "in_frustum": true,
+    "first_owner": "ExcavatedFacing",
+    "distance": 13.7201023101807,
+    "world": [
+      84.5981903076172,
+      -86.0,
+      148.005859375
+    ],
+    "first_at": [
+      76.7453384399414,
+      -88.8317413330078,
+      143.884689331055
+    ]
+  },
+  {
+    "t": 0.84,
+    "target": "right_foot",
+    "u": 334.699829101563,
+    "v": 240.027938842773,
+    "in_frustum": true,
+    "first_owner": "CollectorGallery/AuthoredAssembly/Civil",
+    "distance": 25.1178226470947,
+    "world": [
+      68.6894683837891,
+      -86.0,
+      165.975616455078
+    ],
+    "first_at": [
+      68.1941452026367,
+      -86.9864959716797,
+      162.009292602539
+    ]
+  }
+]

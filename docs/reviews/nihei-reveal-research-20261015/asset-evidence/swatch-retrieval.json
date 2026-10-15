@@ -1,0 +1,60 @@
+[
+  {
+    "asset": "modular_factory_facade",
+    "channel": "trim_01_diff",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_factory_facade/modular_factory_facade_trim_01_diff_1k.jpg",
+    "local": "modular_factory_facade-trim_01_diff-1k.jpg",
+    "sha256": "beff49832938c5493a4b5bbb82eeabd138c29c6523e5228e006f702859bbc87f",
+    "bytes": 617348,
+    "license": "CC0-1.0 asset source map; not site example render"
+  },
+  {
+    "asset": "overhead_crane",
+    "channel": "trim_diff",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/overhead_crane/overhead_crane_trim_diff_1k.jpg",
+    "local": "overhead_crane-trim_diff-1k.jpg",
+    "sha256": "280fe3810a52fd69468f8729012c343fedf9e0129fd5dffc865a0e35713a0e8c",
+    "bytes": 519408,
+    "license": "CC0-1.0 asset source map; not site example render"
+  },
+  {
+    "asset": "concrete_wall_007",
+    "channel": "Diffuse",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_wall_007/concrete_wall_007_diff_1k.jpg",
+    "local": "concrete_wall_007-Diffuse-1k.jpg",
+    "sha256": "1a5ff668a66e147d9fb795d8407ca67a144a1ca010779a5b8386137a4917a086",
+    "bytes": 654485,
+    "license": "CC0-1.0 asset source map; not site example render"
+  },
+  {
+    "asset": "rusty_metal_sheet",
+    "channel": "Diffuse",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_metal_sheet/rusty_metal_sheet_diff_1k.jpg",
+    "local": "rusty_metal_sheet-Diffuse-1k.jpg",
+    "sha256": "ecfacdea466b43162b63867b419576b7d35d34ea37c96969cf05e5a07faeb705",
+    "bytes": 793031,
+    "license": "CC0-1.0 asset source map; not site example render"
+  },
+  {
+    "asset": "Leaking015A",
+    "url": "https://ambientcg.com/get?file=Leaking015A_1K-PNG.zip",
+    "resolved": "https://acg-download.struffelproductions.com/file/ambientCG-Web/download/Leaking015A_ryMb9xSX/Leaking015A_1K-PNG.zip",
+    "local": "Leaking015A_1K-PNG.zip",
+    "sha256": "e81dcca0d780b2a97335032280a4ce08cae1c2b8647b8bb60123dc2077fa05eb",
+    "bytes": 2079933,
+    "archive_files": [
+      "Leaking015A_1K-PNG.usdc",
+      "Leaking015A_1K-PNG_Color.png",
+      "Leaking015A_1K-PNG_Displacement.png",
+      "Leaking015A_1K-PNG_Metalness.png",
+      "Leaking015A_1K-PNG_NormalDX.png",
+      "Leaking015A_1K-PNG_NormalGL.png",
+      "Leaking015A_1K-PNG_Roughness.png",
+      "Leaking015A_1K-PNG.blend",
+      "Leaking015A_1K-PNG.mtlx",
+      "Leaking015A_1K-PNG.tres",
+      "Leaking015A.png"
+    ],
+    "license": "CC0-1.0 per ambientCG license page"
+  }
+]

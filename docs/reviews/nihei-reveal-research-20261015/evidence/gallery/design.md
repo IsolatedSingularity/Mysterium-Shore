@@ -1,0 +1,21 @@
+# Collector gallery: bounded hybrid candidate
+
+BASELINE: a865f1caac1af1bfd30ef087e7b9f1ee9e8b2a03; Chasm V1 prototype, not accepted art. User request of 2026-10-14 authorizes custom Blender modeling and supersedes the prior sourcing gate. Current root guidance was read independently; its six modified files remain untouched.
+
+PRESERVE: R3 treads, supports, rails, routes, collars, water equations/state/ownership, breakoff panels, Hydra, lighthouse, atmosphere, 69 degree FOV and 480x270 Compatibility presentation. Zones chasm_rim/descent_gallery; C0/C1/C2/C3/C5/C6.
+
+MODIFY: one cavity centered at shaft angle 3.2 radians, between depths 55 and 90 m. Its shoulders are asymmetric, limited to angles 2.94..3.48. No route traverses this depth/angular rectangle; collars at 46..51.5 and 94..99.5 remain outside it. A 28 m radial recession at its center preserves the original 160-column, 5 m mesh grid used by collision and water. The water adapter must continue sampling the actual shared mesh. This changes local containment shape, not water behavior or numerical method.
+
+Authored plan: origin at radius 86 m, depth 86 m, X tangent, Blender Y into bedrock, Z up. A layered portal 26 m across and 30 m high receives a 24 m deep pressure hall. Large chamfered concrete abutments, thick recessed opening, panel courses and deep joints make the civil load path readable. A tapered pressure housing with bolted parting flanges, trunnion covers and reducing inlet/outlet rests on two saddles connected to concrete inertia blocks. Paired crane rails on pilasters and transverse bracing carry the unscaled 12.5 m Poly Haven crane. The crane services the housing; a narrow inspection platform and ladder remain human-sized and inaccessible. Pipe ends embed in the rear bulkhead and front lower pressure socket. Deliberate empty space above and beside the machine retains the shaft void.
+
+Research: actual Yokogao BLAME architectural panel inspected in browser: dominant planar walls, sparse thin crossings, seam-focused complexity, uninterrupted dark void. Original composition only, no panel imported. Actual Nant de Drance inlet-valve photo and crane hall inspected: massive bolted pressure interfaces, concrete inertia blocks, small service lines, crane runway on continuous wall corbels, overhead maintenance clearance. Dagachhu engineering text confirms bifurcator/penstock/inlet-valve/crane relationships. Axpo Limmern and AtkinsRealis John Hart pages retrieved as contextual references; images there not yet inspected. Existing R3 overview, V1 and rejected V2 comparison PNGs visually inspected. V2's unsupported-looking blank masses and void obstruction are specifically rejected references.
+
+Sources: https://www.yokogaomag.com/editorial/infinite-world-of-blame-manga ; https://www.nant-de-drance.ch/la-centrale ; https://www.andritz.com/hydro-en/hydronews/28/hy-news-28-10-dagachu-hydro ; https://www.axpo.com/ch/de/energy/generation-and-distribution/hydropower/limmern-pumped-storage-power-plant.html ; https://www.atkinsrealis.com/en/projects/john-hart-generating-station
+
+Modeling: editable Blender assemblies, extruded profiles, bevels, Boolean sockets, lathed pressure shells, ring flanges, gussets, UVs at physical texture density, CC0 concrete and corroded metal PBR maps. Runtime GLB avoids a Blender import dependency. Official Blender 4.5.14 LTS portable ZIP; SHA256 B9533D2397AC1984DB4466FB23A7A4649391CCA93F6E84209F9BCC60D071C8B9, executable 57FA1D294EA76448C3BEC84CA758CAF4629611330ABBA7DCF55BB0C56A0A15AB. https://download.blender.org/release/Blender4.5/ . Godot 4.7 glTF documentation inspected, backface culling enabled and authored transforms applied.
+
+FORBID: shaft-wide replacement, R3 edits, global lighting/fog/camera changes, installation replacement, push, merge, R4 promotion.
+
+ACCEPTANCE VIEWS: fixed rim, sixth R3 landing, lower staircase and cross-shaft; same transforms for fresh V1/candidate; authentic InputMap walk on existing route, staged start explicitly recorded. Historic images REFERENCE ONLY. Baseline cameras are frozen before modeling.
+
+STOP: one candidate, at most one bounded visual correction; human artistic review. PROTOTYPE - FOUNDATION ARTISTIC REVIEW PENDING.

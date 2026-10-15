@@ -1,0 +1,222 @@
+[
+  {
+    "source": "docs/reviews/collector-siting-20261014/README.md",
+    "copy": "evidence/siting/README.md",
+    "sha256": "b47c1188e5908156d8aa0d34855ed4aa77353c763b08f5831377134533e46d04"
+  },
+  {
+    "source": "docs/reviews/collector-siting-20261014/git-final.json",
+    "copy": "evidence/siting/git-final.json",
+    "sha256": "214799ea893137cb8b47b2bab73d789dbd665d3b8dbb08af66fbbfc0ee7f97f3"
+  },
+  {
+    "source": "docs/reviews/collector-siting-20261014/reproduction.md",
+    "copy": "evidence/siting/reproduction.md",
+    "sha256": "c45f50d507b7b73d2905655e17b071f1e52295d0fc44598595a685cf6dbbb112"
+  },
+  {
+    "source": "docs/reviews/collector-siting-20261014/approach-comparison.png",
+    "copy": "evidence/siting/approach-comparison.png",
+    "sha256": "bf5b0462a1cdd036b6df35fc2b10c1b258e6da54d4d5837c8febc16691a068c5"
+  },
+  {
+    "source": "docs/reviews/collector-siting-20261014/fixed-comparison.png",
+    "copy": "evidence/siting/fixed-comparison.png",
+    "sha256": "f64489c9199ca7fc4fe7791f9f5a0c0ed99d8b1babe631342fa033e3a7ba6cbe"
+  },
+  {
+    "source": "docs/reviews/collector-siting-20261014/siting-comparison.png",
+    "copy": "evidence/siting/siting-comparison.png",
+    "sha256": "a60529b99830bc11e963475fa878408ecf664cca4b9d4932d2559df29560266f"
+  },
+  {
+    "source": "docs/reviews/collector-siting-20261014/walking-comparison.mp4",
+    "copy": "evidence/siting/walking-comparison.mp4",
+    "sha256": "72b4a05e8f5bbb43b1893ca4bbdb85deb588e51cc2e9d1ebc04ddd7715bce16a"
+  },
+  {
+    "source": "docs/reviews/collector-siting-20261014/mesh-evidence.zip",
+    "copy": "evidence/siting/mesh-evidence.zip",
+    "sha256": "e3155dff4ae0040f04f14014b391b57f44117291aa1a7c892ea6a384faed8c23"
+  },
+  {
+    "source": "docs/reviews/collector-siting-20261014/oriented/comparison.json",
+    "copy": "evidence/siting/oriented/comparison.json",
+    "sha256": "5a5568c50b45d66db1b77cc44cb3375c7ad5be711e84638739ca3b4448c1c83d"
+  },
+  {
+    "source": "docs/reviews/collector-siting-20261014/oriented/clearance.json",
+    "copy": "evidence/siting/oriented/clearance.json",
+    "sha256": "302bd1fb5b627d9d6ac1f7bf31f89b8dc2eeecf4a5b480fddbd985d623ce31dc"
+  },
+  {
+    "source": "docs/reviews/collector-siting-20261014/oriented/geometry.json",
+    "copy": "evidence/siting/oriented/geometry.json",
+    "sha256": "a72d937b0b9488f2cf0913d1610ddfb547214cd483ae0068df2a8d04abb5a8a6"
+  },
+  {
+    "source": "docs/reviews/collector-siting-20261014/preflight/comparison.json",
+    "copy": "evidence/siting/preflight/comparison.json",
+    "sha256": "9472bb777355577d5ba0745ba9b319c106721b0c2bacadbacc439243c404d6ba"
+  },
+  {
+    "source": "docs/reviews/collector-siting-20261014/preflight/clearance.json",
+    "copy": "evidence/siting/preflight/clearance.json",
+    "sha256": "6ec842bbb47a24afd294647b91756957f387c63a0b003f9d300e0df0fc9a6b9c"
+  },
+  {
+    "source": "docs/reviews/collector-siting-20261014/fixed-before/manifest.json",
+    "copy": "evidence/siting/fixed-before/manifest.json",
+    "sha256": "1034fd6f42e741dd6fe28dc49cb1448bc6c49f0d959ca3579e7d3717faa53f1a"
+  },
+  {
+    "source": "docs/reviews/collector-siting-20261014/fixed-preview/manifest.json",
+    "copy": "evidence/siting/fixed-preview/manifest.json",
+    "sha256": "a8a19c665573b71279d517e5a92eabe9e77c4ecf494c4c73592b812f7310bda8"
+  },
+  {
+    "source": "docs/reviews/collector-siting-20261014/motion-before/manifest.json",
+    "copy": "evidence/siting/motion-before/manifest.json",
+    "sha256": "d606db67914e6a5b96ca3369f9bfbacb093e8173ddfeeeb910dcb42c04ef956d"
+  },
+  {
+    "source": "docs/reviews/collector-siting-20261014/motion-preview/manifest.json",
+    "copy": "evidence/siting/motion-preview/manifest.json",
+    "sha256": "7f760c4a25dbb9c2522a190ad9566bf54a2646f917b1455bef1958b723f09c09"
+  },
+  {
+    "source": "docs/reviews/collector-siting-20261014/verification.json",
+    "copy": "evidence/siting/verification.json",
+    "sha256": "9f1201d970ca59a4a1832fb8a62476f4d0e13b8912de03bca33d460aadb46d46"
+  },
+  {
+    "source": "docs/reviews/collector-siting-20261014/r3.json",
+    "copy": "evidence/siting/r3.json",
+    "sha256": "09ad2896162d91f2a54524d4aac6b402a7db2b4e0968a5c0ab260b579c17bbcd"
+  },
+  {
+    "source": "docs/reviews/collector-siting-20261014/water.json",
+    "copy": "evidence/siting/water.json",
+    "sha256": "3a49f23fd2aa5e8ff9cd610df8a95e8b772262c13a165c7998ae3d69fe02c429"
+  },
+  {
+    "source": "docs/reviews/collector-reveal-20261014/README.md",
+    "copy": "evidence/reveal/README.md",
+    "sha256": "8ffb0124b740ef53095f00bcba5686e290d16559ed11419bcf8d12866a974cd9"
+  },
+  {
+    "source": "docs/reviews/collector-reveal-20261014/git-final.json",
+    "copy": "evidence/reveal/git-final.json",
+    "sha256": "73d4e3a92b973630fbe388f723dcc262ae6b61da6f7670db3337955e7dafd53f"
+  },
+  {
+    "source": "docs/reviews/collector-reveal-20261014/occlusion-diagnostics.png",
+    "copy": "evidence/reveal/occlusion-diagnostics.png",
+    "sha256": "2b577f6086719c9b189f4bb561433dba49b6c8794f55528db1e71180100dc680"
+  },
+  {
+    "source": "docs/reviews/collector-reveal-20261014/protected-section.png",
+    "copy": "evidence/reveal/protected-section.png",
+    "sha256": "91fbbd9cf6936d79c5b948f4a5919896c1e1e6c2bba901d63fbd24413a40cf50"
+  },
+  {
+    "source": "docs/reviews/collector-reveal-20261014/section-and-mask.json",
+    "copy": "evidence/reveal/section-and-mask.json",
+    "sha256": "7f3fa8a0911c7554e05d22fe84b67915230349c62b9996848aaefdcc2d4d41b5"
+  },
+  {
+    "source": "docs/reviews/collector-gallery-20261014/README.md",
+    "copy": "evidence/gallery/README.md",
+    "sha256": "76d8aad597093fe1d6e4514f48e02669510d14a3b40f8067775d751a8babb35c"
+  },
+  {
+    "source": "docs/reviews/collector-gallery-20261014/git-final.json",
+    "copy": "evidence/gallery/git-final.json",
+    "sha256": "3a34bdf1b5767a2e2f771fbad820d80806f919c8c13fa4fbf944f082ece603ab"
+  },
+  {
+    "source": "docs/reviews/collector-gallery-20261014/design.md",
+    "copy": "evidence/gallery/design.md",
+    "sha256": "b18a53e66e66fb899bfd5f12421908a0d5ce3e8285c7bf0c53746b103ee4dfb6"
+  },
+  {
+    "source": "docs/reviews/collector-gallery-20261014/model-inspection-NOT-GAMEPLAY.png",
+    "copy": "evidence/gallery/model-inspection-NOT-GAMEPLAY.png",
+    "sha256": "2ad10710288347abe532a954a0eac51d42030388f998e4f82b3f013dbf573bf4"
+  },
+  {
+    "source": "src/world/collector_gallery.gd",
+    "copy": "evidence/source/src/world/collector_gallery.gd.txt",
+    "sha256": "e29f8d0ca2abe507b2c2d758eff2cfa3ee6730916d7083a3de7a14c9b364d9e1"
+  },
+  {
+    "source": "src/world/industrial_chasm.gd",
+    "copy": "evidence/source/src/world/industrial_chasm.gd.txt",
+    "sha256": "d7191db0082da7c36e186ec9e209ab243d37fae81b3c2a76bb5a934bc0ebac45"
+  },
+  {
+    "source": "src/world/descent_route.gd",
+    "copy": "evidence/source/src/world/descent_route.gd.txt",
+    "sha256": "232c68a26b442a80b8eacddd1abe13f7e487fb5d991f12c4781bcaa4391ca092"
+  },
+  {
+    "source": "src/world/abyss_system.gd",
+    "copy": "evidence/source/src/world/abyss_system.gd.txt",
+    "sha256": "114c5415b6097ef901af11d5bb4cb3e99be77ab1311cc6b8bef775f617237e50"
+  },
+  {
+    "source": "tests/integration/collector_gallery_siting.gd",
+    "copy": "evidence/source/tests/integration/collector_gallery_siting.gd.txt",
+    "sha256": "486f47b35e492f6bde75b2df203ce562908975d506daf59869e6ffe7f5cf2113"
+  },
+  {
+    "source": "tests/integration/collector_gallery_siting_oriented.gd",
+    "copy": "evidence/source/tests/integration/collector_gallery_siting_oriented.gd.txt",
+    "sha256": "16c07d9794ee50af126175448f4c3d493003fcdb392d2bdd7e5a4803726e35bd"
+  },
+  {
+    "source": "tests/integration/collector_gallery_siting_walk.gd",
+    "copy": "evidence/source/tests/integration/collector_gallery_siting_walk.gd.txt",
+    "sha256": "fc622ad9a5d40c9fca33a6342d1a925292b2273bf63fb20225196fbb81de53bd"
+  },
+  {
+    "source": "tests/integration/collector_gallery_sightlines.gd",
+    "copy": "evidence/source/tests/integration/collector_gallery_sightlines.gd.txt",
+    "sha256": "7c25b366495dc599a2606a82e764075243a6b8f90537c4b0dc1a62b1b0739962"
+  },
+  {
+    "source": "tests/integration/collector_gallery_protection.gd",
+    "copy": "evidence/source/tests/integration/collector_gallery_protection.gd.txt",
+    "sha256": "8c04cc5c96a92e4c05ea08c2bf6ac84715f9a1921b61a47a11af59f104eda868"
+  },
+  {
+    "source": "tools/qa/collector_siting_clearance.py",
+    "copy": "evidence/source/tools/qa/collector_siting_clearance.py.txt",
+    "sha256": "ad3cb142537da98de0295cd9675186e1f07617b6070bcb68a9534151a7db5066"
+  },
+  {
+    "source": "art_source/collector_gallery/PROVENANCE.json",
+    "copy": "evidence/source/art_source/collector_gallery/PROVENANCE.json.txt",
+    "sha256": "3f8dbbef5f5d409f00da11a9bcc7754691ab8e07ff99dce4760834f83dd01dc8"
+  },
+  {
+    "source": "src/audio/industrial_acoustics.gd",
+    "copy": "evidence/source/src/audio/industrial_acoustics.gd.txt",
+    "sha256": "957809c27c5b1fe401b777dd825b0b7ae06c9f70309f60b18019d107a82faae1"
+  },
+  {
+    "source": "tests/integration/industrial_clearance.gd",
+    "copy": "evidence/source/tests/integration/industrial_clearance.gd.txt",
+    "sha256": "6d0ce46d1386cba6b58e1a80ed1749c19ccb80bf7e77c3b14987e42ae47875e8"
+  },
+  {
+    "source": "docs/reviews/collector-siting-20261014/fixed-preview/approach-0.780.png",
+    "copy": "evidence/siting/approach-0.780.png",
+    "sha256": "68b1f6156283137a58783a255ffc0c4b3423c02dac39cc62180ec34e9706b68d"
+  },
+  {
+    "source": "docs/reviews/collector-siting-20261014/fixed-preview/approach-0.810.png",
+    "copy": "evidence/siting/approach-0.810.png",
+    "sha256": "f08bde058a9c32f4cad2e1352a6db93fdd5ca95c17ed15a9e549e3b011ee8389"
+  }
+]

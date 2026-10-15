@@ -1,0 +1,11 @@
+{
+  "exe_sha256": "648c7655ba4bae22f254efb2cd75d8928ddcc3ad32d30ddcacaba8122c98e464",
+  "launcher_sha256": "7ce5af9974c5953c4603f0ee039421bec893f13d2a11bf680fa807fb7cfbf377",
+  "receipt_sha256": "09a8fbaf0a46a78b1e878636e7ae856950e62f2395fec0b93f20241bbbd92502",
+  "receipt_source_commit": "bdd75a72df8954cec34034d2e9c0461a76130241",
+  "receipt_runtime": "industrial-chasm-prototype",
+  "receipt_hash_matches_current_file": true,
+  "exe_launched": false,
+  "embedded_source_freshly_probed": false,
+  "note": "File hash and receipt read only. No root BAT or packaged probe run."
+}

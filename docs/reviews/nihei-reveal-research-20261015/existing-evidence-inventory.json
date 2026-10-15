@@ -1,0 +1,682 @@
+{
+  "docs/reviews/collector-gallery-20261014/baseline/01-shaft-rim.png": {
+    "bytes": 116718,
+    "sha256": "f53c3e0d9d6b4b9349dd93a066599bb59824682007dde814cbb9a3a498f17870"
+  },
+  "docs/reviews/collector-gallery-20261014/baseline/02-r3-landing-repeat.png": {
+    "bytes": 162284,
+    "sha256": "7c5eb08f96d891f1b06d0db9a383b3f80bc023ecdb3ad3e69468f311911da1d6"
+  },
+  "docs/reviews/collector-gallery-20261014/baseline/02-r3-landing.png": {
+    "bytes": 162284,
+    "sha256": "7c5eb08f96d891f1b06d0db9a383b3f80bc023ecdb3ad3e69468f311911da1d6"
+  },
+  "docs/reviews/collector-gallery-20261014/baseline/03-lower-stair.png": {
+    "bytes": 130228,
+    "sha256": "b8961d629645243f206c17544f98f2520981d1eb33b824e7dddeafd7169317ab"
+  },
+  "docs/reviews/collector-gallery-20261014/baseline/04-cross-shaft.png": {
+    "bytes": 150071,
+    "sha256": "9bddb540af97e2750c6561007e0c644eca6a9ab0ab85f6e76ed86704eaaaa7b7"
+  },
+  "docs/reviews/collector-gallery-20261014/baseline/manifest.json": {
+    "bytes": 3244,
+    "sha256": "0f0d1d23fa5f6f0821dbc8cc41e68cc8a8e57bf5aa08fdb18407e0ef1952fc56"
+  },
+  "docs/reviews/collector-gallery-20261014/baseline-fixed/01-shaft-rim.png": {
+    "bytes": 116718,
+    "sha256": "f53c3e0d9d6b4b9349dd93a066599bb59824682007dde814cbb9a3a498f17870"
+  },
+  "docs/reviews/collector-gallery-20261014/baseline-fixed/02-r3-landing-repeat.png": {
+    "bytes": 84965,
+    "sha256": "08957dd3efb6bfba3a2c02d881302cec393e37595041b55fb60c6414386c3219"
+  },
+  "docs/reviews/collector-gallery-20261014/baseline-fixed/02-r3-landing.png": {
+    "bytes": 84965,
+    "sha256": "08957dd3efb6bfba3a2c02d881302cec393e37595041b55fb60c6414386c3219"
+  },
+  "docs/reviews/collector-gallery-20261014/baseline-fixed/03-lower-stair.png": {
+    "bytes": 133910,
+    "sha256": "ca0dfe3e2ba49ba7c4ab21ab5c8ad82e9b0df7f5f767e89900fa205b2b84f915"
+  },
+  "docs/reviews/collector-gallery-20261014/baseline-fixed/04-cross-shaft.png": {
+    "bytes": 170297,
+    "sha256": "e37afc7dbe721969dd203b6c3049be8ba188fc0be0488bc0a869d1c26817da87"
+  },
+  "docs/reviews/collector-gallery-20261014/baseline-fixed/manifest.json": {
+    "bytes": 3253,
+    "sha256": "bfc07481f56a5c99f58f2fb5feb90864b5c2d515b6f27cf7a313835aede2d7d2"
+  },
+  "docs/reviews/collector-gallery-20261014/baseline-fixed.log": {
+    "bytes": 218,
+    "sha256": "586591d3f0d764b3b4e361bcc1b01fb72ceea7336a81d28c3381e1cbb694c117"
+  },
+  "docs/reviews/collector-gallery-20261014/baseline-import.log": {
+    "bytes": 46174,
+    "sha256": "2d538c104194d8107750916e63274e3e66951fbc8ad8a70505f9967e7f16dbbc"
+  },
+  "docs/reviews/collector-gallery-20261014/baseline-protected.json": {
+    "bytes": 196319,
+    "sha256": "365e74bca984d0e0d3710e19381ad2e64cd9142b80a574f9e365beeb193421b7"
+  },
+  "docs/reviews/collector-gallery-20261014/baseline-protected.log": {
+    "bytes": 123,
+    "sha256": "abf09f723f7c783a4202a2474122f667fe2d38cb7f9f232073988d5e4c0dd6b5"
+  },
+  "docs/reviews/collector-gallery-20261014/baseline-safety.json": {
+    "bytes": 1110,
+    "sha256": "1228e6f16ce0f9e22f6ab273394deeeff89090262aab4a1c055c7c7d662eb288"
+  },
+  "docs/reviews/collector-gallery-20261014/baseline-safety.log": {
+    "bytes": 118,
+    "sha256": "ddde1f192c6d6d924a422dbd0df8df8614793831c461684ba5ae7c888882496c"
+  },
+  "docs/reviews/collector-gallery-20261014/baseline-views.log": {
+    "bytes": 218,
+    "sha256": "586591d3f0d764b3b4e361bcc1b01fb72ceea7336a81d28c3381e1cbb694c117"
+  },
+  "docs/reviews/collector-gallery-20261014/camera-setup.md": {
+    "bytes": 546,
+    "sha256": "57cf1903ae5a6f4b2f5c64b69bb45b199dcbf8d24dabd03d01d08ed692d837c7"
+  },
+  "docs/reviews/collector-gallery-20261014/candidate/01-shaft-rim.png": {
+    "bytes": 116961,
+    "sha256": "d52144193942cd226af7ca9794289482168c8857d05f3c6f122d9f5756fbb811"
+  },
+  "docs/reviews/collector-gallery-20261014/candidate/02-r3-landing-repeat.png": {
+    "bytes": 85091,
+    "sha256": "b2d03ca890f2b89976dced10165eef7254aaff6608f4aa3fc7e72d5829c25dbd"
+  },
+  "docs/reviews/collector-gallery-20261014/candidate/02-r3-landing.png": {
+    "bytes": 85102,
+    "sha256": "031eb273c8a7425e27b0a5a7709c0d76edbd5408e99c1d618e2db601dfd3330a"
+  },
+  "docs/reviews/collector-gallery-20261014/candidate/03-lower-stair.png": {
+    "bytes": 134306,
+    "sha256": "83ce05a0d739a4ad9f1c1f0bcba99bf713522cb1b23ff9e93f86ee90aea0745e"
+  },
+  "docs/reviews/collector-gallery-20261014/candidate/04-cross-shaft.png": {
+    "bytes": 172073,
+    "sha256": "29067b80234d00bf7c3110703aff2aa5c3a6aacad1fea026ac6a0820cc4cf79d"
+  },
+  "docs/reviews/collector-gallery-20261014/candidate/manifest.json": {
+    "bytes": 3284,
+    "sha256": "6a49e19441c8d4ccf586ce43dd22ba14cb1919fc7df71f864236b40029588f45"
+  },
+  "docs/reviews/collector-gallery-20261014/candidate-import.log": {
+    "bytes": 2310,
+    "sha256": "cc9272f185e7a12726346d4485efdd14d0b7cd7d7d021e2a82a6faad75c28d35"
+  },
+  "docs/reviews/collector-gallery-20261014/candidate-safety.json": {
+    "bytes": 1110,
+    "sha256": "292213a9d50df906e412a7d1c25dc98391adbc66d488c9ee772a894feeadb497"
+  },
+  "docs/reviews/collector-gallery-20261014/candidate-safety.log": {
+    "bytes": 118,
+    "sha256": "ddde1f192c6d6d924a422dbd0df8df8614793831c461684ba5ae7c888882496c"
+  },
+  "docs/reviews/collector-gallery-20261014/candidate-views.log": {
+    "bytes": 218,
+    "sha256": "586591d3f0d764b3b4e361bcc1b01fb72ceea7336a81d28c3381e1cbb694c117"
+  },
+  "docs/reviews/collector-gallery-20261014/candidate-water.json": {
+    "bytes": 1786,
+    "sha256": "48b2e69fab343964ed7ae1333f7da0c60740765d94ba5b8dfd86d6939ecee7d2"
+  },
+  "docs/reviews/collector-gallery-20261014/candidate-water.log": {
+    "bytes": 1505,
+    "sha256": "956709a84ce5113b28606555aa5a37c216dccffdcdf3d33d118e497efe4acbb4"
+  },
+  "docs/reviews/collector-gallery-20261014/corrected/01-shaft-rim.png": {
+    "bytes": 117037,
+    "sha256": "d088948a28011d50cefdc622763c39741f95ef73575d10c743032bc155e33a88"
+  },
+  "docs/reviews/collector-gallery-20261014/corrected/02-r3-landing-repeat.png": {
+    "bytes": 84916,
+    "sha256": "0586e7741ccecd5b640d102eed967a3b3d2d77bf51a6e906b2789ab030e786e0"
+  },
+  "docs/reviews/collector-gallery-20261014/corrected/02-r3-landing.png": {
+    "bytes": 84907,
+    "sha256": "234a5c8313017b7d9eab914539d4c16da4011ce365fedec87af51dba2c5fe611"
+  },
+  "docs/reviews/collector-gallery-20261014/corrected/03-lower-stair.png": {
+    "bytes": 134282,
+    "sha256": "5159c05b0de399bda212158eee9224a1034340034bc96c33c12e47c49d2fbb35"
+  },
+  "docs/reviews/collector-gallery-20261014/corrected/04-cross-shaft.png": {
+    "bytes": 171609,
+    "sha256": "af2a89d868660448e6913ea48f5d3e2e41ff65e7d2894fbeb43eedb00b905b51"
+  },
+  "docs/reviews/collector-gallery-20261014/corrected/manifest.json": {
+    "bytes": 3293,
+    "sha256": "1da58e130f304c223dea83bcfabf57be9f33918c71a95ff975ca793b271a88e3"
+  },
+  "docs/reviews/collector-gallery-20261014/corrected-import.log": {
+    "bytes": 5514,
+    "sha256": "94db4f3a1c79ea295287485d35f0cdb9fc0a1071d6a7d6a8343193a02699c1e2"
+  },
+  "docs/reviews/collector-gallery-20261014/corrected-protected.json": {
+    "bytes": 196525,
+    "sha256": "f20d7e13dc05e1dcfac8da4fa3528f4cecac2ce2d33fc9589b90fa7c1641c3f2"
+  },
+  "docs/reviews/collector-gallery-20261014/corrected-protected.log": {
+    "bytes": 123,
+    "sha256": "abf09f723f7c783a4202a2474122f667fe2d38cb7f9f232073988d5e4c0dd6b5"
+  },
+  "docs/reviews/collector-gallery-20261014/corrected-views.log": {
+    "bytes": 218,
+    "sha256": "586591d3f0d764b3b4e361bcc1b01fb72ceea7336a81d28c3381e1cbb694c117"
+  },
+  "docs/reviews/collector-gallery-20261014/corrected-water.json": {
+    "bytes": 1791,
+    "sha256": "3a49f23fd2aa5e8ff9cd610df8a95e8b772262c13a165c7998ae3d69fe02c429"
+  },
+  "docs/reviews/collector-gallery-20261014/corrected-water.log": {
+    "bytes": 1175,
+    "sha256": "07c476e9109948d745d117162792f5e6229e077db96127c88407237aad36b988"
+  },
+  "docs/reviews/collector-gallery-20261014/design.md": {
+    "bytes": 4233,
+    "sha256": "b18a53e66e66fb899bfd5f12421908a0d5ce3e8285c7bf0c53746b103ee4dfb6"
+  },
+  "docs/reviews/collector-gallery-20261014/gameplay-comparison.png": {
+    "bytes": 457815,
+    "sha256": "29951ab8d38488ad36584d650ec6a71c63ac5855c95c2f03ec448f1a967cd55e"
+  },
+  "docs/reviews/collector-gallery-20261014/git-final.json": {
+    "bytes": 16018,
+    "sha256": "3a34bdf1b5767a2e2f771fbad820d80806f919c8c13fa4fbf944f082ece603ab"
+  },
+  "docs/reviews/collector-gallery-20261014/installed-final.txt": {
+    "bytes": 135,
+    "sha256": "fd86612aeeac29267d01e6e4ac8cd5a4402453a1a497299aad7b1204a4bad8e1"
+  },
+  "docs/reviews/collector-gallery-20261014/installed-hydra.txt": {
+    "bytes": 882,
+    "sha256": "1d069162e2e0606a80c17e6a837b39ed8ba444f07628b678a7de55f0d65b8e55"
+  },
+  "docs/reviews/collector-gallery-20261014/installed-verifier.txt": {
+    "bytes": 135,
+    "sha256": "fd86612aeeac29267d01e6e4ac8cd5a4402453a1a497299aad7b1204a4bad8e1"
+  },
+  "docs/reviews/collector-gallery-20261014/model-inspection-NOT-GAMEPLAY.png": {
+    "bytes": 893221,
+    "sha256": "2ad10710288347abe532a954a0eac51d42030388f998e4f82b3f013dbf573bf4"
+  },
+  "docs/reviews/collector-gallery-20261014/model-inspection.log": {
+    "bytes": 52828,
+    "sha256": "20fbfbe8152880fdb08a88e74df61b9fd9d1d54b19288d5fdfa8eba6342c2502"
+  },
+  "docs/reviews/collector-gallery-20261014/modeling-corrected.log": {
+    "bytes": 2765,
+    "sha256": "baa78cd4618f86f18c16f547f224285daabdf9fceef2d1f36a60e3daf7a79987"
+  },
+  "docs/reviews/collector-gallery-20261014/modeling-first.json": {
+    "bytes": 1382,
+    "sha256": "7acdb703ea65557c6bd32739205b62ff957f181342ee0d690e728a24fe1912a6"
+  },
+  "docs/reviews/collector-gallery-20261014/modeling.json": {
+    "bytes": 1382,
+    "sha256": "4815511806573b0a2f528e5e4c61386df0c683bd92a743c0a2a6310ef1bb4bea"
+  },
+  "docs/reviews/collector-gallery-20261014/modeling.log": {
+    "bytes": 2766,
+    "sha256": "6e6aceebb0a813f52c6d23233d67020313f01b89e2534d41ead22d49f91eb7ca"
+  },
+  "docs/reviews/collector-gallery-20261014/one-correction.md": {
+    "bytes": 1257,
+    "sha256": "557b1bc3b7cc1066bc63c34664fa682f4a018fc3cf8ddaaa102c69115b2d3675"
+  },
+  "docs/reviews/collector-gallery-20261014/README.md": {
+    "bytes": 9562,
+    "sha256": "76d8aad597093fe1d6e4514f48e02669510d14a3b40f8067775d751a8babb35c"
+  },
+  "docs/reviews/collector-gallery-20261014/review-source.ps1": {
+    "bytes": 287,
+    "sha256": "6a8bfb1c204445286aeeb9c184ae82313da0f66c5cde00dbd45c2cd9baee60ae"
+  },
+  "docs/reviews/collector-gallery-20261014/root-start-files.json": {
+    "bytes": 10356,
+    "sha256": "963a1863f08f9f195da98cd73f0fdf0db8fac4ab6a8423022ea13e120dfc1e29"
+  },
+  "docs/reviews/collector-gallery-20261014/root-start-status.txt": {
+    "bytes": 3526,
+    "sha256": "8fd0cc666683c53df92b1c67e0a0530634a14dd27a91b5a3215cc48e0f68ad9d"
+  },
+  "docs/reviews/collector-gallery-20261014/runtime-source.json": {
+    "bytes": 32694,
+    "sha256": "7759e9bb9c157c59f6f7977ea5a588ae3a64498977933467f2b9f517479029b3"
+  },
+  "docs/reviews/collector-gallery-20261014/verification-summary.json": {
+    "bytes": 2052,
+    "sha256": "c3186adca77aaf6a1cb567164602ee7e3672c5000e29749794d6d43997dad9f8"
+  },
+  "docs/reviews/collector-gallery-20261014/walking-manifest.json": {
+    "bytes": 122810,
+    "sha256": "e7f6c941f069cd36ad7c3d502d7a17c97b619afcee563b5e6769ee28ee425473"
+  },
+  "docs/reviews/collector-gallery-20261014/walking-samples.png": {
+    "bytes": 763759,
+    "sha256": "bd525d4bbd16fd7423afef523166630fc86e74f150fc36011be8219f1f43cd0a"
+  },
+  "docs/reviews/collector-gallery-20261014/walking.log": {
+    "bytes": 295,
+    "sha256": "f072367c1a7fbf09ab3847b070c7431f018f32bf297f8c337a0f7d3bcadd88b9"
+  },
+  "docs/reviews/collector-gallery-20261014/walking.mp4": {
+    "bytes": 4432123,
+    "sha256": "20ad36fc254e5d85e2d7ef541d6101dd681dc79a56904af6ddf8437dce61292f"
+  },
+  "docs/reviews/collector-gallery-20261014/worktree-precommit-status.txt": {
+    "bytes": 16495,
+    "sha256": "60280d3db4f0ba60712667f8b419e8b60fbedccd4b1828e04012580d58b5c58e"
+  },
+  "docs/reviews/collector-reveal-20261014/baseline.json": {
+    "bytes": 245233,
+    "sha256": "5ef4b6a140a00d9f030a25c3238f3ab518bc945707b27890c7adf20a8de2a74d"
+  },
+  "docs/reviews/collector-reveal-20261014/diagnosis-before/DIAGNOSTIC-no-services-or-R3.png": {
+    "bytes": 93695,
+    "sha256": "2c635e4538ffe1a24f8a080e5a3ee26ffc3694eaae5d0a65accdb1fdabea1d94"
+  },
+  "docs/reviews/collector-reveal-20261014/diagnosis-before/DIAGNOSTIC-no-V1-services.png": {
+    "bytes": 84834,
+    "sha256": "36a5da5b501083865f63047fdfc94e3c470cd63566144fad85e79b695fc529c7"
+  },
+  "docs/reviews/collector-reveal-20261014/diagnosis-before/landing-production.png": {
+    "bytes": 84915,
+    "sha256": "00d086081d9673ce61231ffa9faa077eb98ede1f6d28d6111f55e6b95c0ef945"
+  },
+  "docs/reviews/collector-reveal-20261014/diagnosis-before/manifest.json": {
+    "bytes": 1546,
+    "sha256": "30bf1fb9a32a9fe5c480b083dc39bcbf07600df15f6be05222af766106cbb581"
+  },
+  "docs/reviews/collector-reveal-20261014/diagnosis-before/sightlines.json": {
+    "bytes": 27076,
+    "sha256": "9bf1f0579049f0548a08ab918e9bc88813a9a3e12feca361390836248e65de43"
+  },
+  "docs/reviews/collector-reveal-20261014/diagnosis-before.log": {
+    "bytes": 218,
+    "sha256": "586591d3f0d764b3b4e361bcc1b01fb72ceea7336a81d28c3381e1cbb694c117"
+  },
+  "docs/reviews/collector-reveal-20261014/diagnostic-walking.mp4": {
+    "bytes": 3161406,
+    "sha256": "16988d8931b779fe8b6624aef1e8a1a6ccffcdbb49b32b84e9d1dcbded1ae362"
+  },
+  "docs/reviews/collector-reveal-20261014/git-final.json": {
+    "bytes": 14037,
+    "sha256": "73d4e3a92b973630fbe388f723dcc262ae6b61da6f7670db3337955e7dafd53f"
+  },
+  "docs/reviews/collector-reveal-20261014/import-check.txt": {
+    "bytes": 82791,
+    "sha256": "eacf304e6b19f769af15a70660c1107b7e4a274e99217242402b12833ac8431a"
+  },
+  "docs/reviews/collector-reveal-20261014/import.log": {
+    "bytes": 82791,
+    "sha256": "eacf304e6b19f769af15a70660c1107b7e4a274e99217242402b12833ac8431a"
+  },
+  "docs/reviews/collector-reveal-20261014/occlusion-diagnostics.png": {
+    "bytes": 272306,
+    "sha256": "2b577f6086719c9b189f4bb561433dba49b6c8794f55528db1e71180100dc680"
+  },
+  "docs/reviews/collector-reveal-20261014/protected-coverage.png": {
+    "bytes": 11526,
+    "sha256": "83005c5f8bbef90d3e878cbfaf9bcddf552cd3df5cbabc55b2e439aefe452e0d"
+  },
+  "docs/reviews/collector-reveal-20261014/protected-section.png": {
+    "bytes": 31794,
+    "sha256": "91fbbd9cf6936d79c5b948f4a5919896c1e1e6c2bba901d63fbd24413a40cf50"
+  },
+  "docs/reviews/collector-reveal-20261014/protected.json": {
+    "bytes": 196525,
+    "sha256": "f20d7e13dc05e1dcfac8da4fa3528f4cecac2ce2d33fc9589b90fa7c1641c3f2"
+  },
+  "docs/reviews/collector-reveal-20261014/protected.log": {
+    "bytes": 123,
+    "sha256": "abf09f723f7c783a4202a2474122f667fe2d38cb7f9f232073988d5e4c0dd6b5"
+  },
+  "docs/reviews/collector-reveal-20261014/r3.json": {
+    "bytes": 1110,
+    "sha256": "09ad2896162d91f2a54524d4aac6b402a7db2b4e0968a5c0ab260b579c17bbcd"
+  },
+  "docs/reviews/collector-reveal-20261014/r3.log": {
+    "bytes": 118,
+    "sha256": "ddde1f192c6d6d924a422dbd0df8df8614793831c461684ba5ae7c888882496c"
+  },
+  "docs/reviews/collector-reveal-20261014/README.md": {
+    "bytes": 5658,
+    "sha256": "8ffb0124b740ef53095f00bcba5686e290d16559ed11419bcf8d12866a974cd9"
+  },
+  "docs/reviews/collector-reveal-20261014/section-and-mask.json": {
+    "bytes": 140096,
+    "sha256": "7f3fa8a0911c7554e05d22fe84b67915230349c62b9996848aaefdcc2d4d41b5"
+  },
+  "docs/reviews/collector-reveal-20261014/section.log": {
+    "bytes": 123,
+    "sha256": "43ba69a5764389faccc771c71004309aaf8908531f6a9894e3c92c0672b2c587"
+  },
+  "docs/reviews/collector-reveal-20261014/verification.json": {
+    "bytes": 1027,
+    "sha256": "77352a090ff148ce1ba01a25677925c14f86cdb4e5372a60cccffdc2a5091728"
+  },
+  "docs/reviews/collector-reveal-20261014/walk.log": {
+    "bytes": 309,
+    "sha256": "9dab4d104ba5072e6678045d44fcf02c06f4768757f184710895c970f0b00451"
+  },
+  "docs/reviews/collector-reveal-20261014/walking-manifest.json": {
+    "bytes": 94193,
+    "sha256": "401f5e35970fdbf2572e75cfaa452c985a6afbb8f52a82661eeb1165f77d07e5"
+  },
+  "docs/reviews/collector-reveal-20261014/walking-samples.png": {
+    "bytes": 735599,
+    "sha256": "f6e22504fa0e758510ea8e1a8493b92e8b43267c7021c4186b79f02ccd5509ee"
+  },
+  "docs/reviews/collector-reveal-20261014/water.json": {
+    "bytes": 1791,
+    "sha256": "3a49f23fd2aa5e8ff9cd610df8a95e8b772262c13a165c7998ae3d69fe02c429"
+  },
+  "docs/reviews/collector-reveal-20261014/water.log": {
+    "bytes": 1175,
+    "sha256": "07c476e9109948d745d117162792f5e6229e077db96127c88407237aad36b988"
+  },
+  "docs/reviews/collector-siting-20261014/approach-comparison.png": {
+    "bytes": 621291,
+    "sha256": "bf5b0462a1cdd036b6df35fc2b10c1b258e6da54d4d5837c8febc16691a068c5"
+  },
+  "docs/reviews/collector-siting-20261014/fixed-before/01-shaft-rim.png": {
+    "bytes": 117094,
+    "sha256": "82d549d6d29abae6e3946d6c607cbdda0fce7dcd7b500ad3ab13cd91e74d0891"
+  },
+  "docs/reviews/collector-siting-20261014/fixed-before/02-r3-landing.png": {
+    "bytes": 84946,
+    "sha256": "59e1639e8f656e4354f1cf05d8ce071579aa1039eea2563ad1715235bf361c6e"
+  },
+  "docs/reviews/collector-siting-20261014/fixed-before/03-lower-stair.png": {
+    "bytes": 134225,
+    "sha256": "935bd5df426b3a336b87fa77e5fdb829ebb052a09d18b4bbeb1dfea0351b73ad"
+  },
+  "docs/reviews/collector-siting-20261014/fixed-before/04-cross-shaft.png": {
+    "bytes": 171565,
+    "sha256": "94ba0ccea7f72337f57587f6884d733a48bc6c11991bbcca4393c1babc7fc0bd"
+  },
+  "docs/reviews/collector-siting-20261014/fixed-before/approach-0.750.png": {
+    "bytes": 147996,
+    "sha256": "9cbdf62bccb5725e63e20850e1a15f8733366f9792d151e7923e5c786c5f94c7"
+  },
+  "docs/reviews/collector-siting-20261014/fixed-before/approach-0.780.png": {
+    "bytes": 125780,
+    "sha256": "797c1b1dea10d8533d383a5077e1a05b5c70c11d1ef013358067054644ee6b41"
+  },
+  "docs/reviews/collector-siting-20261014/fixed-before/approach-0.810.png": {
+    "bytes": 146338,
+    "sha256": "8063b40bd4b51d482647ca7057abdcc961cad2e1c45f99b03b06173a2af9fcdf"
+  },
+  "docs/reviews/collector-siting-20261014/fixed-before/approach-0.840.png": {
+    "bytes": 154802,
+    "sha256": "87e1cf2f09bd4e692c81fef404cf7414e91c034ed08b6a27b83641a43445b459"
+  },
+  "docs/reviews/collector-siting-20261014/fixed-before/manifest.json": {
+    "bytes": 4387,
+    "sha256": "1034fd6f42e741dd6fe28dc49cb1448bc6c49f0d959ca3579e7d3717faa53f1a"
+  },
+  "docs/reviews/collector-siting-20261014/fixed-before.log": {
+    "bytes": 215,
+    "sha256": "3b5c30e85ea63a5c2d7b51fe1d7831953790152833cb74b410bdfa2921a15d59"
+  },
+  "docs/reviews/collector-siting-20261014/fixed-comparison.png": {
+    "bytes": 465080,
+    "sha256": "f64489c9199ca7fc4fe7791f9f5a0c0ed99d8b1babe631342fa033e3a7ba6cbe"
+  },
+  "docs/reviews/collector-siting-20261014/fixed-preview/01-shaft-rim.png": {
+    "bytes": 116580,
+    "sha256": "7cab77a4cd0b45d8c1474926683972294978051b74f690285bb666ec1f96ea62"
+  },
+  "docs/reviews/collector-siting-20261014/fixed-preview/02-r3-landing.png": {
+    "bytes": 84969,
+    "sha256": "9839a189f0fdba0548b0202aa4617fa00637097fda8cd40b89f85aba3f9ac956"
+  },
+  "docs/reviews/collector-siting-20261014/fixed-preview/03-lower-stair.png": {
+    "bytes": 134285,
+    "sha256": "fca7359e57882c3d2850d1e32d005b098daecff6a04c4581a4f2014de3c77489"
+  },
+  "docs/reviews/collector-siting-20261014/fixed-preview/04-cross-shaft.png": {
+    "bytes": 170575,
+    "sha256": "a1780fb57e47ce25d799df7e7042566ad6fa21dddff717c4d2e02986d5abdc4f"
+  },
+  "docs/reviews/collector-siting-20261014/fixed-preview/approach-0.750.png": {
+    "bytes": 149262,
+    "sha256": "b83a942a743ca012e7c87008844d44a113d6402b33159333ada821a6afd484da"
+  },
+  "docs/reviews/collector-siting-20261014/fixed-preview/approach-0.780.png": {
+    "bytes": 125427,
+    "sha256": "68b1f6156283137a58783a255ffc0c4b3423c02dac39cc62180ec34e9706b68d"
+  },
+  "docs/reviews/collector-siting-20261014/fixed-preview/approach-0.810.png": {
+    "bytes": 142914,
+    "sha256": "f08bde058a9c32f4cad2e1352a6db93fdd5ca95c17ed15a9e549e3b011ee8389"
+  },
+  "docs/reviews/collector-siting-20261014/fixed-preview/approach-0.840.png": {
+    "bytes": 139136,
+    "sha256": "49e63d8fab5cffbedb0ab0460d08f128a3327b886a09fa762d8821337b4a49a6"
+  },
+  "docs/reviews/collector-siting-20261014/fixed-preview/manifest.json": {
+    "bytes": 4388,
+    "sha256": "a8a19c665573b71279d517e5a92eabe9e77c4ecf494c4c73592b812f7310bda8"
+  },
+  "docs/reviews/collector-siting-20261014/fixed-preview.log": {
+    "bytes": 215,
+    "sha256": "3b5c30e85ea63a5c2d7b51fe1d7831953790152833cb74b410bdfa2921a15d59"
+  },
+  "docs/reviews/collector-siting-20261014/git-final.json": {
+    "bytes": 11209,
+    "sha256": "214799ea893137cb8b47b2bab73d789dbd665d3b8dbb08af66fbbfc0ee7f97f3"
+  },
+  "docs/reviews/collector-siting-20261014/import.log": {
+    "bytes": 55295,
+    "sha256": "b411230f884a1f467efc1577f68e3c2b73adc66fc9ad6a3422eccfa6b9ba8504"
+  },
+  "docs/reviews/collector-siting-20261014/installed-rendered-probe.log": {
+    "bytes": 596,
+    "sha256": "3eb8a36d77bd6ebec9766a33ba8ca805b0b937c7c248843d27f7426d497b9567"
+  },
+  "docs/reviews/collector-siting-20261014/mesh-evidence.zip": {
+    "bytes": 13128439,
+    "sha256": "e3155dff4ae0040f04f14014b391b57f44117291aa1a7c892ea6a384faed8c23"
+  },
+  "docs/reviews/collector-siting-20261014/motion-before/manifest.json": {
+    "bytes": 338750,
+    "sha256": "d606db67914e6a5b96ca3369f9bfbacb093e8173ddfeeeb910dcb42c04ef956d"
+  },
+  "docs/reviews/collector-siting-20261014/motion-before.log": {
+    "bytes": 307,
+    "sha256": "b5cb4e6e01ffd066f5c70d826deda885a67667b9f9e304848725c855477361c4"
+  },
+  "docs/reviews/collector-siting-20261014/motion-preview/manifest.json": {
+    "bytes": 338747,
+    "sha256": "7f760c4a25dbb9c2522a190ad9566bf54a2646f917b1455bef1958b723f09c09"
+  },
+  "docs/reviews/collector-siting-20261014/motion-preview.log": {
+    "bytes": 307,
+    "sha256": "b5cb4e6e01ffd066f5c70d826deda885a67667b9f9e304848725c855477361c4"
+  },
+  "docs/reviews/collector-siting-20261014/oriented/C-oriented-0.750.png": {
+    "bytes": 148660,
+    "sha256": "e6d20ddec0907f330a82faa48acec741a22f56eaf719ebfcba9af98ed22a4a88"
+  },
+  "docs/reviews/collector-siting-20261014/oriented/C-oriented-0.780.png": {
+    "bytes": 125916,
+    "sha256": "7d411d717a6ccc93dd8696174d76cbb0353ef874e6e7d13fda7816fa8a71bb5f"
+  },
+  "docs/reviews/collector-siting-20261014/oriented/C-oriented-0.810.png": {
+    "bytes": 141783,
+    "sha256": "86185fa10fbc9f1d100ccb9a45507c5e06f0458bf9d01f1465d2bde092b1e0e9"
+  },
+  "docs/reviews/collector-siting-20261014/oriented/C-oriented-0.840.png": {
+    "bytes": 139511,
+    "sha256": "67b9b523c6a55f6c6f2fe663a4d279a888d408dc0551d5036ffeda03a28fccac"
+  },
+  "docs/reviews/collector-siting-20261014/oriented/clearance.json": {
+    "bytes": 674,
+    "sha256": "302bd1fb5b627d9d6ac1f7bf31f89b8dc2eeecf4a5b480fddbd985d623ce31dc"
+  },
+  "docs/reviews/collector-siting-20261014/oriented/comparison.json": {
+    "bytes": 34917,
+    "sha256": "5a5568c50b45d66db1b77cc44cb3375c7ad5be711e84638739ca3b4448c1c83d"
+  },
+  "docs/reviews/collector-siting-20261014/oriented/geometry.json": {
+    "bytes": 350325,
+    "sha256": "a72d937b0b9488f2cf0913d1610ddfb547214cd483ae0068df2a8d04abb5a8a6"
+  },
+  "docs/reviews/collector-siting-20261014/oriented.log": {
+    "bytes": 358,
+    "sha256": "fbc22ad0904e81088863fbb991809a35a3bd28f2f858bf8efaa70db5d789e9a3"
+  },
+  "docs/reviews/collector-siting-20261014/packet-hashes.json": {
+    "bytes": 7197,
+    "sha256": "cad17740ea4b059d8b18ba2e6adff2653542a40cc64612477094c7d8247c8b1d"
+  },
+  "docs/reviews/collector-siting-20261014/preflight/A-tangent-sixth-0.355.png": {
+    "bytes": 142708,
+    "sha256": "7ea4b4bdee0d143428dfaebf1c1caac0e5fc9a2be4670782237d7f3d7cf86040"
+  },
+  "docs/reviews/collector-siting-20261014/preflight/A-tangent-sixth-0.370.png": {
+    "bytes": 144992,
+    "sha256": "dd8d8521b6c859a7011645772492454a499d1ebf3150c05e2093d42e1f41c07f"
+  },
+  "docs/reviews/collector-siting-20261014/preflight/A-tangent-sixth-0.385.png": {
+    "bytes": 144352,
+    "sha256": "15ac39df47a0df22badd4bef5bc715da3889ae4a0b8d15fc533cbf669e01f37f"
+  },
+  "docs/reviews/collector-siting-20261014/preflight/B-late-north-0.700.png": {
+    "bytes": 121304,
+    "sha256": "d2d8e1aaa14da0865ca4f8bd4399209cfe74b2f8108645f93b00e543ae497929"
+  },
+  "docs/reviews/collector-siting-20261014/preflight/B-late-north-0.730.png": {
+    "bytes": 134822,
+    "sha256": "8dc9a94909f2f20fb95496f8ba7be180778a8f4881362c0c096d2af7a7edb468"
+  },
+  "docs/reviews/collector-siting-20261014/preflight/B-late-north-0.760.png": {
+    "bytes": 135058,
+    "sha256": "187e1df1493306cbe80079503584c173856fb9f540433964543035464f7a5eb8"
+  },
+  "docs/reviews/collector-siting-20261014/preflight/B-late-north-0.790.png": {
+    "bytes": 122616,
+    "sha256": "e71baeed951849e2fec02661abc0f95b3c1130c1acea7aeea8515916bf71751a"
+  },
+  "docs/reviews/collector-siting-20261014/preflight/C-late-east-0.750.png": {
+    "bytes": 148347,
+    "sha256": "550db8c36fca9e591d943ceea8be0f3e3b177e0c08d6a0d574bb3905ead17811"
+  },
+  "docs/reviews/collector-siting-20261014/preflight/C-late-east-0.780.png": {
+    "bytes": 124440,
+    "sha256": "01188e33e6d79774fd80836d6e1edfbac2bd0fb7a94905678463325050e86a58"
+  },
+  "docs/reviews/collector-siting-20261014/preflight/C-late-east-0.810.png": {
+    "bytes": 144026,
+    "sha256": "886721e5a6827cdebe026538758c166ea8b56a24276707374628615e6dc41c85"
+  },
+  "docs/reviews/collector-siting-20261014/preflight/C-late-east-0.840.png": {
+    "bytes": 127254,
+    "sha256": "3972e27c80c989eb7ecc44eb48b53f6ecc84e075d565b0895bf452567eae7dad"
+  },
+  "docs/reviews/collector-siting-20261014/preflight/clearance.json": {
+    "bytes": 18182,
+    "sha256": "6ec842bbb47a24afd294647b91756957f387c63a0b003f9d300e0df0fc9a6b9c"
+  },
+  "docs/reviews/collector-siting-20261014/preflight/comparison.json": {
+    "bytes": 123971,
+    "sha256": "9472bb777355577d5ba0745ba9b319c106721b0c2bacadbacc439243c404d6ba"
+  },
+  "docs/reviews/collector-siting-20261014/preflight/geometry.json": {
+    "bytes": 350325,
+    "sha256": "a72d937b0b9488f2cf0913d1610ddfb547214cd483ae0068df2a8d04abb5a8a6"
+  },
+  "docs/reviews/collector-siting-20261014/preflight.log": {
+    "bytes": 596,
+    "sha256": "efac0475f619f74d5d7c6cbf35297aaa6a02bd382bc51bd23efbe9fcc18087fa"
+  },
+  "docs/reviews/collector-siting-20261014/prior-walk-01.png": {
+    "bytes": 178491,
+    "sha256": "d0ac3d7fb9222111be76bbdde025271c3b7aff22a29c2c3c899fa63c1bb158e7"
+  },
+  "docs/reviews/collector-siting-20261014/prior-walk-02.png": {
+    "bytes": 176180,
+    "sha256": "b0c5c95ec71139e03968afd3a856c552a717f2a7c248b2b1bc734dbdaf0b5492"
+  },
+  "docs/reviews/collector-siting-20261014/prior-walk-03.png": {
+    "bytes": 180523,
+    "sha256": "e6b77d574c5d2f8d50beda98883606bfca3c7514dfb7ed5e9ddd2c068c24b3c4"
+  },
+  "docs/reviews/collector-siting-20261014/prior-walk-04.png": {
+    "bytes": 189851,
+    "sha256": "4d4e616b6fb53d91396eaa37620cb1d0de1d09df792a7f24a3db06c91b80cffa"
+  },
+  "docs/reviews/collector-siting-20261014/prior-walk-05.png": {
+    "bytes": 179056,
+    "sha256": "2dadaa7004f59fab379f003c4aea6990100fbc9c159a885874d01020fa73b513"
+  },
+  "docs/reviews/collector-siting-20261014/prior-walk-06.png": {
+    "bytes": 160372,
+    "sha256": "275e60cc51b6c1ef974708b8880dd6b88c4c0629b634f75a5187131860009b33"
+  },
+  "docs/reviews/collector-siting-20261014/protected.json": {
+    "bytes": 196525,
+    "sha256": "f20d7e13dc05e1dcfac8da4fa3528f4cecac2ce2d33fc9589b90fa7c1641c3f2"
+  },
+  "docs/reviews/collector-siting-20261014/protected.log": {
+    "bytes": 120,
+    "sha256": "b4810903118e2a711b4c4e12b681a1a71c4429717e090b867ab3dbb8f9bcac47"
+  },
+  "docs/reviews/collector-siting-20261014/r3.json": {
+    "bytes": 1110,
+    "sha256": "09ad2896162d91f2a54524d4aac6b402a7db2b4e0968a5c0ab260b579c17bbcd"
+  },
+  "docs/reviews/collector-siting-20261014/r3.log": {
+    "bytes": 115,
+    "sha256": "b87f6a02f78372a875a5c4add5ecb67fc1df0bfa67fa0875c8674083060e8938"
+  },
+  "docs/reviews/collector-siting-20261014/README.md": {
+    "bytes": 7308,
+    "sha256": "b47c1188e5908156d8aa0d34855ed4aa77353c763b08f5831377134533e46d04"
+  },
+  "docs/reviews/collector-siting-20261014/remote-refs.txt": {
+    "bytes": 2263,
+    "sha256": "64104b552e4d3d129f84fd347645a6a8d54603b7afce53097cd9ff587c09cc8f"
+  },
+  "docs/reviews/collector-siting-20261014/reproduction.md": {
+    "bytes": 3203,
+    "sha256": "c45f50d507b7b73d2905655e17b071f1e52295d0fc44598595a685cf6dbbb112"
+  },
+  "docs/reviews/collector-siting-20261014/siting-comparison.png": {
+    "bytes": 395548,
+    "sha256": "a60529b99830bc11e963475fa878408ecf664cca4b9d4932d2559df29560266f"
+  },
+  "docs/reviews/collector-siting-20261014/start.json": {
+    "bytes": 487711,
+    "sha256": "1268417552952f98c2e9be7927833821accbee03a3f45fd470ca944b82bcfbc5"
+  },
+  "docs/reviews/collector-siting-20261014/verification.json": {
+    "bytes": 1372,
+    "sha256": "9f1201d970ca59a4a1832fb8a62476f4d0e13b8912de03bca33d460aadb46d46"
+  },
+  "docs/reviews/collector-siting-20261014/walking-comparison.mp4": {
+    "bytes": 6062347,
+    "sha256": "72b4a05e8f5bbb43b1893ca4bbdb85deb588e51cc2e9d1ebc04ddd7715bce16a"
+  },
+  "docs/reviews/collector-siting-20261014/walking-preview.mp4": {
+    "bytes": 3012896,
+    "sha256": "46fe9997f2f710449e1dc67c009d119b6043d4f890e6695d3aff0db8794e04ec"
+  },
+  "docs/reviews/collector-siting-20261014/walking-samples.png": {
+    "bytes": 1134827,
+    "sha256": "156bfb419b8b3fe972579b8acda44a4e6676f1237d5c01c9e974693dc4879af8"
+  },
+  "docs/reviews/collector-siting-20261014/water.json": {
+    "bytes": 1791,
+    "sha256": "3a49f23fd2aa5e8ff9cd610df8a95e8b772262c13a165c7998ae3d69fe02c429"
+  },
+  "docs/reviews/collector-siting-20261014/water.log": {
+    "bytes": 1167,
+    "sha256": "81e61cedaa4633c547865c521232d2dc3e04befdf531296af98699d12ec789f9"
+  }
+}

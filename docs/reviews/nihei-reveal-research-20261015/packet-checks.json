@@ -1,0 +1,14 @@
+{
+  "unchanged_raw_copies": 44,
+  "parsed_json_files": 39,
+  "parsed_svg_files": 3,
+  "local_links_checked": 60,
+  "proposed_camera_bases_orthonormal_right_handed": 2,
+  "camera_execution": "not run; supplementary transforms only",
+  "diff_scope": "only docs/reviews/nihei-reveal-research-20261015/",
+  "staged_raw_copy_hashes_match": 44,
+  "git_diff_check": "PASS (working tree and index; cr-at-eol recognizes preserved Windows line endings)",
+  "browser_visual_review": "viewer and all three diagrams inspected; SVG closure and label overlap corrected",
+  "runtime_qa": "not run; documentation-only task",
+  "result": "PASS"
+}

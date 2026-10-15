@@ -1,0 +1,18 @@
+{
+  "root": {
+    "head_unchanged": true,
+    "branch_unchanged": true,
+    "status_unchanged": true,
+    "checked_files": 1817,
+    "changed_or_missing": [],
+    "added": []
+  },
+  "collector": {
+    "head_unchanged": true,
+    "branch_unchanged": true,
+    "status_unchanged": true,
+    "checked_files": 2030,
+    "changed_or_missing": [],
+    "added": []
+  }
+}
