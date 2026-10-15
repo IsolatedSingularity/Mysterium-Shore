@@ -19,6 +19,8 @@ presentation items; approved R3 stair/rail geometry, collision, water seal
 and traversability remain preserved. Require user acceptance of actual
 gameplay architectural sightlines before moving to R4 implementation.
 
+**Later October 15 independent review:** the pushed `codex/r3-nihei-reveal-research` at `e8557f45596292f4ce40ea42655f4cd8b3e6922e` is a documentation/evidence packet, not a remote Nihei implementation. The browser inspected its source snapshots and actual-game screenshots and agrees with Jeff that the bare collector and repetitive services do not form believable monumental architecture. The C-envelope pressure nave remains a design hypothesis, NOT approval. Read `docs/R3_NIHEI_ARCHITECTURE_RESET_2026_10_15.md` before a new spatial-art pass. R4–R6 research is incorporated under each actual `docs/ROADMAP.md` phase, with detailed dossiers in `docs/research/r4-r6-20261015/`. **R4 includes real above-surface translucency for both ocean and red liquid** with fog/depth/camera-entry preservation; R4 remains blocked until Nihei art review and separate authorization.
+
 The horror should suggest ONE connected, unexplained machine/flesh/
 lighthouse phenomenon, not a disconnected props checklist. Use license-
 verified professional assets and established techniques before building,
