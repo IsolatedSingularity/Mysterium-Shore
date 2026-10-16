@@ -7,6 +7,10 @@ uniform vec3 rust_pebble : source_color = vec3(0.24,0.145,0.105);
 uniform float sea_clock=0.0;
 uniform float wind_strength=0.65;
 uniform vec4 waves[6];
+uniform sampler2D sand_albedo : source_color,filter_linear_mipmap,repeat_enable;
+uniform float weather_saturation=0.65;
+uniform float weather_film=0.35;
+uniform float weather_clock=0.0;
 #include "res://shaders/environment/coastal_surf.gdshaderinc"
 varying vec3 world_position;
 float hash21(vec2 p) { return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
@@ -56,7 +60,11 @@ void fragment() {
 	residue*=smoothstep(0.28,0.72,lace)*near_detail;
 	color=mix(color,vec3(0.46,0.54,0.55),residue*0.70);
 	EMISSION=vec3(0.08,0.10,0.11)*residue;
-	ALBEDO = color;
+	float sand=exp(-pow((p.y-28.0)/9.0,2.0))*smoothstep(-3.0,-1.0,world_position.y);
+	vec3 sand_color=texture(sand_albedo,p/2.0).rgb*vec3(0.68,0.73,0.76);
+	color=mix(color,sand_color,sand*0.55);
+	ALBEDO = color*(1.0-weather_saturation*0.14*(1.0-wet));
 	ROUGHNESS = mix(mix(0.96,0.60,damp),0.24,wet);
+	ROUGHNESS=mix(ROUGHNESS,max(0.82,ROUGHNESS),sand*(1.0-wet));
 	SPECULAR = mix(mix(0.10,0.26,damp),0.50,wet);
 }

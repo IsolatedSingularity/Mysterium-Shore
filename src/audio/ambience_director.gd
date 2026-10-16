@@ -51,6 +51,9 @@ var _ritual_siren_started := false
 var _vocals := preload("res://src/audio/hydra_vocals.gd").new()
 var _interference := preload("res://src/audio/hydra_interference.gd").new()
 var _flood_flow: AudioStreamPlayer
+var _weather_state: Dictionary = {}
+var _wind_filter: AudioEffectLowPassFilter
+var _rain_filter: AudioEffectLowPassFilter
 
 func _ready() -> void:
 	_build_buses()
@@ -193,7 +196,25 @@ func _process(delta: float) -> void:
 		_shelter = smoothstep(0.0,35.0,-player.position.y)
 		_underwater.volume_db=lerpf(-70.0,-13.0,smoothstep(0.02,0.55,player.underwater_depth))
 		_water_filter.cutoff_hz=lerpf(14000.0,1800.0 if _ritual_age>=0.0 else 850.0,smoothstep(0.0,1.2,player.underwater_depth))
-		_rain.volume_db = lerpf(-16.0,-10.0,_rain_intensity)-_shelter*15.0-_score.presence*3.0
+		_mix_weather(delta)
+
+func update_atmosphere(state: Dictionary) -> void:
+	_weather_state=state
+	_rain_intensity=float(state.rain_intensity)
+
+func _mix_weather(delta: float) -> void:
+	if _weather_state.is_empty(): return
+	var exposure: float=_weather_state.rain_exposure
+	var wind: float=_weather_state.wind_strength
+	var shelter := 1.0-exposure
+	var canopy: float=1.0 if _weather_state.region=="forest" else 0.0
+	var rain_db: float=lerpf(-30.0,-11.0,pow(_rain_intensity,0.65))-shelter*19.0-_score.presence*3.0
+	var wind_db: float=lerpf(-34.0,-18.0,wind)+linear_to_db(maxf(0.04,float(_weather_state.wind_exposure)))-_score.presence*2.0
+	var response := 1.0-exp(-delta*4.0)
+	_rain.volume_db=lerpf(_rain.volume_db,rain_db,response)
+	_wind.volume_db=lerpf(_wind.volume_db,wind_db,response)
+	_wind_filter.cutoff_hz=lerpf(_wind_filter.cutoff_hz,lerpf(9000.0,1600.0,shelter)*lerpf(1.0,0.60,canopy),response)
+	_rain_filter.cutoff_hz=lerpf(_rain_filter.cutoff_hz,lerpf(12000.0,2100.0,shelter),response)
 
 func update_weather(wind_strength: float, rain_intensity: float) -> void:
 	_rain_intensity = clampf(rain_intensity, 0.0, 1.0)
@@ -260,6 +281,16 @@ func _build_buses() -> void:
 			AudioServer.set_bus_name(AudioServer.bus_count - 1, label)
 	for label in ["Rain","Wind","Shore","Hollow","Maritime","ChasmFoley"]:
 		AudioServer.set_bus_send(AudioServer.get_bus_index(label),"Environment")
+	for label in ["Rain","Wind"]:
+		var bus := AudioServer.get_bus_index(label)
+		var filter: AudioEffectLowPassFilter
+		if AudioServer.get_bus_effect_count(bus)==0:
+			filter=AudioEffectLowPassFilter.new()
+			filter.cutoff_hz=12000.0
+			AudioServer.add_bus_effect(bus,filter)
+		else: filter=AudioServer.get_bus_effect(bus,0) as AudioEffectLowPassFilter
+		if label=="Rain": _rain_filter=filter
+		else: _wind_filter=filter
 	var bed := AudioServer.get_bus_index("Environment")
 	if AudioServer.get_bus_effect_count(bed)==0:
 		_bed_gain=AudioEffectAmplify.new()

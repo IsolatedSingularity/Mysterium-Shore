@@ -5,11 +5,19 @@ uniform vec4 tint : source_color = vec4(0.44,0.55,0.60,1.0);
 uniform float wind_strength = 0.42;
 uniform vec2 wind_direction = vec2(-0.7,0.2);
 uniform float sway_scale = 1.0;
+uniform float weather_clock = 0.0;
+uniform float gust = 0.0;
+uniform float plant_height = 8.0;
 varying vec3 world_position;
 void vertex() {
 	world_position=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz;
-	float height=clamp(VERTEX.y*0.12,0.0,1.0);
-	VERTEX.xz += wind_direction*sin(TIME*1.3+world_position.x*0.19+world_position.z*0.13)*height*height*wind_strength*0.065*sway_scale;
+	float height=clamp(VERTEX.y/max(plant_height,0.1),0.0,1.0);
+	float phase=dot(MODEL_MATRIX[3].xz,vec2(0.19,0.13));
+	float crown=sin(weather_clock*0.67+phase)*0.10+gust*0.22;
+	float branch=sin(weather_clock*2.2+phase*1.7+VERTEX.y*0.8)*0.035;
+	vec2 local_wind=(inverse(mat3(MODEL_MATRIX))*vec3(wind_direction.x,0.0,wind_direction.y)).xz;
+	// World wind transformed to each differently rotated authored instance.
+	VERTEX.xz += local_wind*(crown*height*height+branch*height*height*height)*wind_strength*sway_scale;
 }
 void fragment() {
 	vec4 tex=texture(albedo_texture,UV);

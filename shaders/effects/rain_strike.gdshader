@@ -7,7 +7,7 @@ varying float fall_time;
 void vertex() {
 	age = impact_clock-INSTANCE_CUSTOM.r;
 	fall_time = INSTANCE_CUSTOM.g;
-	vec3 direction = normalize(fall_direction);
+	vec3 direction = INSTANCE_CUSTOM.b<0.0 ? vec3(0.0,-1.0,0.0) : normalize(fall_direction);
 	vec3 center = MODEL_MATRIX[3].xyz-direction*max(0.0,fall_time-age)*27.0;
 	vec3 axis = normalize(mat3(VIEW_MATRIX)*direction);
 	vec3 across = normalize(cross(axis,vec3(0.0,0.0,1.0)));

@@ -111,6 +111,18 @@ fades and per-asset peak gain. Exact source hashes and edits are in
 
 Used: unscaled overhead crane and 1K concrete/corroded-steel PBR maps in `assets/models/collector_gallery/collector_gallery.glb`. Crane placement/batching and material tint/UV scale adapted. CC0 permits modification and redistribution; attribution is not required. Full source, author roles, exact downloads, hashes, revisions and emitted imports: `art_source/collector_gallery/PROVENANCE.json` and `vendor/admission-downloads.json`. Research imagery is not a game asset.
 
+## R4-B material sampling, 2026-10-16, unaccepted and not installed
+
+- **Asphalt 02** and **Wood Planks Grey**, by Rob Tuytel, Poly Haven.
+  https://polyhaven.com/a/asphalt_02 and https://polyhaven.com/a/wood_planks_grey .
+  CC0-1.0, https://polyhaven.com/license . Six 1K JPG diffuse, OpenGL normal and
+  roughness maps retrieved 2026-10-16. Source dimensions are 3 m and 1.5 m.
+  Source preview photographs are not included. Exact URLs, authors, API metadata,
+  MD5 download verification and SHA256 contents are retained in
+  `assets/textures/environment/r4b/provenance.json`. Mipmaps are enabled; the
+  normal imports are tagged as normal maps. Rights verification does not confer
+  artistic admission. The existing admitted rock and damp-sand maps are reused.
+
 ## Old B integrated trial, 2026-10-15, unaccepted and not installed
 
 - **Modular Industrial Pipes 01** by Jorge Camacho:

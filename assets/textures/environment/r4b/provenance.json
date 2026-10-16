@@ -1,0 +1,135 @@
+{
+  "retrieved": "2026-10-16",
+  "license": "CC0-1.0",
+  "license_url": "https://polyhaven.com/license",
+  "status": "REVIEW / UNACCEPTED",
+  "assets": {
+    "asphalt_02": {
+      "source": "https://polyhaven.com/a/asphalt_02",
+      "info": {
+        "scale": "3M x 3M",
+        "type": 1,
+        "date_published": 1596694249,
+        "name": "Asphalt 02",
+        "old_id": 274,
+        "categories": [
+          "terrain",
+          "road",
+          "man made",
+          "outdoor",
+          "floor"
+        ],
+        "authors": {
+          "Rob Tuytel": "All"
+        },
+        "sponsors": [
+          "26820710"
+        ],
+        "dimensions": [
+          3000.000238418579,
+          3000
+        ],
+        "max_resolution": [
+          8192,
+          8192
+        ],
+        "files_hash": "2839a331f389f6ad1e30a78f24db58369d92f742",
+        "tags": [
+          "asphalt",
+          "cracked",
+          "flat",
+          "road",
+          "asphalt road",
+          "tarmac road",
+          "gritty",
+          "weathered",
+          "grey",
+          "cracking",
+          "tar",
+          "cracks"
+        ],
+        "description": "Free 8K texture of weathered grey asphalt: gritty coarse aggregate, subtle tar cracks, rough matte surface with uneven wear.",
+        "category_id": "ae6df066-2cbf-5772-9092-3cd86ed6394e",
+        "category": "Asphalt & Bitumen/Asphalt/Cracked Asphalt",
+        "attributes": {
+          "surface_use": "floor",
+          "condition": [
+            "weathered",
+            "cracked"
+          ],
+          "origin": "man_made",
+          "setting": "outdoor"
+        },
+        "img_version": "6af3d04c",
+        "download_count": 397112,
+        "thumbnail_url": "https://cdn.polyhaven.com/asset_img/thumbs/asphalt_02.png?width=256&height=256&format=webp&v=6af3d04c"
+      },
+      "maps": {
+        "asphalt_02_diff_1k.jpg": "1aa5ce99f58a625c71d48cfc3e68b65ca85ccb00f39e045c0a928608a0ea25ed",
+        "asphalt_02_nor_gl_1k.jpg": "42a1c381b53204e83a982db2864479a30bc127bbdeebb1006f8ee51bff099df3",
+        "asphalt_02_rough_1k.jpg": "70ba3edc65525eb4dc366cf010ca7ae0bd34e0251ff0225c2dad627a873d0712"
+      }
+    },
+    "wood_planks_grey": {
+      "source": "https://polyhaven.com/a/wood_planks_grey",
+      "info": {
+        "type": 1,
+        "tags": [
+          "planks",
+          "worn",
+          "old",
+          "grey",
+          "flat",
+          "seaside",
+          "costal",
+          "ocean",
+          "dirty",
+          "discolored",
+          "cabin"
+        ],
+        "name": "Wood Planks Grey",
+        "categories": [
+          "floor",
+          "wall",
+          "wood",
+          "outdoor",
+          "man made"
+        ],
+        "authors": {
+          "Rob Tuytel": "All"
+        },
+        "date_published": 1632182400,
+        "staging": null,
+        "dimensions": [
+          1500,
+          1500.0001192092896
+        ],
+        "max_resolution": [
+          8192,
+          8192
+        ],
+        "files_hash": "957dc541af3903b0c3f586ddf67fc3899bed42f5",
+        "description": "Free 8K texture of weathered grey wood planks - faded grain, salt-streaked discoloration, dirt speckles and tight seams; rough, matte, worn surface.",
+        "category_id": "30ac2613-5076-5364-b4da-130117ad592d",
+        "category": "Wood/Boards & Planks/Weathered Planks",
+        "attributes": {
+          "surface_use": "floor",
+          "condition": [
+            "weathered",
+            "worn"
+          ],
+          "origin": "man_made",
+          "setting": "outdoor"
+        },
+        "img_version": "06995b46",
+        "download_count": 121827,
+        "thumbnail_url": "https://cdn.polyhaven.com/asset_img/thumbs/wood_planks_grey.png?width=256&height=256&format=webp&v=06995b46"
+      },
+      "maps": {
+        "wood_planks_grey_diff_1k.jpg": "d758be23e8fe7bfbd73bc4ab257cfd59406e1835f6557c12a67cd4fdb15de0d8",
+        "wood_planks_grey_nor_gl_1k.jpg": "5e570e57d688b016b217b9e8e0592f9a8b3364406e22bf6cd775da990452bdb6",
+        "wood_planks_grey_rough_1k.jpg": "ef640502cec94bd2b6500e252891a778a7a721be16b5536d4efc9fe4d99b12aa"
+      }
+    }
+  }
+}

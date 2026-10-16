@@ -2,6 +2,8 @@ shader_type spatial;
 render_mode unshaded, cull_disabled, depth_draw_never;
 uniform float opacity = 0.24;
 uniform vec3 fall_direction = vec3(-0.2,-1.0,0.0);
+uniform sampler2D cover_height : filter_nearest,repeat_disable;
+uniform vec2 cover_origin = vec2(0.0);
 varying vec3 world_position;
 float road(float z) { return sin(z*0.031)*4.3+sin(z*0.078+0.6)*1.15; }
 float surface(float x,float z) {
@@ -26,6 +28,12 @@ void vertex() {
 	POSITION=PROJECTION_MATRIX*vec4(vertex_view,1.0);
 }
 void fragment() {
+	vec2 grid=(world_position.xz-cover_origin)/3.0;
+	if(any(lessThan(grid,vec2(0.0))) || any(greaterThan(grid,vec2(16.0)))) discard;
+	ivec2 cell=ivec2(clamp(floor(grid),vec2(0.0),vec2(15.0)));
+	float roof=max(max(texelFetch(cover_height,cell,0).r,texelFetch(cover_height,cell+ivec2(1,0),0).r),
+		max(texelFetch(cover_height,cell+ivec2(0,1),0).r,texelFetch(cover_height,cell+ivec2(1,1),0).r));
+	if(world_position.y<roof+0.12) discard;
 	float edge=142.0+smoothstep(9.0,50.0,abs(world_position.x))*(sin(world_position.x*0.043)*11.0+sin(world_position.x*0.117)*3.0);
 	if(world_position.z<edge && world_position.y<surface(world_position.x,world_position.z)) { discard; }
 	float line=1.0-smoothstep(0.12,0.5,abs(UV.x-0.5));

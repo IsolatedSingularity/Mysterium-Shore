@@ -30,6 +30,7 @@ var _performance_samples: Array[float] = []
 var _arguments: Array[String] = []
 var _test_quitting := false
 var _qa_daylight := -1.0
+var atmosphere_ready := false
 
 func _ready() -> void:
 	if FileAccess.file_exists("res://build_identity.json"):
@@ -69,10 +70,12 @@ func _ready() -> void:
 	add_child(industrial_audio); industrial_audio.configure(self)
 	var developer := preload("res://src/systems/developer_state.gd").new()
 	add_child(developer); developer.configure(self)
+	RenderingServer.frame_pre_draw.connect(_sync_camera_presentation)
+	await preload("res://src/systems/atmosphere_warmup.gd").run(self)
+	atmosphere_ready=true
 	_configure_qa_modes()
 	_handle_smoke_test()
 	_handle_qa_capture()
-	RenderingServer.frame_pre_draw.connect(_sync_camera_presentation)
 
 func _sync_camera_presentation() -> void:
 	if _player==null or _post_material==null: return
