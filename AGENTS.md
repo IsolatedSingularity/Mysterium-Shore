@@ -17,6 +17,8 @@ Older R4–R6-only research restrictions are historical; implementation gates an
 phase order remain unchanged. User may pause at a reviewed checkpoint; retain
 a precise resumption packet and do not force phase PASS.
 
+**Browser pre-handoff consultation requirement:** BEFORE drafting a Codex handoff for each `Rn-A` and `Rn-B` (especially R4-B, R5-A/B and R6-A/B), inspect current branch/code and relevant researched dossiers/performance/asset leads, ask Jeff up to THREE meaningful clarifying questions, give concrete optional alternatives/risks and wait for his decisions. This is a browser planning/review step, NOT an additional implementation half or a reason to fragment Astra High's tasks. Read `docs/research/r4-r6-20261015/R4B_R5_R6_BROWSER_CONSULTATION_20261015.md` for the current R4-B requirements and acoustic-scoping investigation. Respect Jeff's ability to waive questions.
+
 **Research must change the design:** in the existing task packet, briefly record
 which dossier/source was used, the observed causal relationship, the chosen and
 rejected approaches, the affected owner/geometry/material/state, the first
