@@ -380,7 +380,7 @@
   "current_workflow": {
     "objective": "Main consolidation, runtime preserving",
     "integration_authority": "main",
-    "status": "VALIDATING",
+    "status": "CONVERGED",
     "receipt": "docs/MAIN_CONSOLIDATION_2026_10_16.md",
     "runtime_source": "62b8e08a73742c7e4c6c0ff1046d95c30bea3875",
     "producing_identity": "5936698516fd7645ba7adae09bcf3ec50ddc1805",
@@ -393,6 +393,8 @@
     ],
     "architecture": "Nihei REJECTED; retry/elevator design only AFTER R6 and design review; preserve stairs and dependencies",
     "R5_implementation_authorized": false,
-    "integration_is_artistic_acceptance": false
+    "integration_is_artistic_acceptance": false,
+    "integration_commit": "ca96dcd6805121805b56722f8cac4c1b1ba694bf",
+    "final_receipt_is_documentation_only": true
   }
 }

@@ -38,7 +38,7 @@ and stop after a representative real-renderer/user-reviewed hero slice.
 Historical material below is retained for provenance; dated phase
 numbering in it is NOT authoritative after this supersession.
 
---- 
+---
 
 # Current objective: asset-first industrial chasm revision, 2026-10-14
 

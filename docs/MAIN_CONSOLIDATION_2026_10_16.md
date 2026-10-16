@@ -1,6 +1,6 @@
 # Main consolidation, 2026-10-16
 
-Status: PREPARED; root transition and remote push pending. This is deterministic runtime-preserving integration, not phase closure or artistic approval.
+Status: CONVERGED. Root is on `main`; integration commit `ca96dcd` was pushed non-forced to remote main. This final receipt/status update is a documentation-only descendant, not a build-producing commit. This is deterministic runtime-preserving integration, not phase closure or artistic approval.
 
 ## Authority and runtime
 
@@ -28,4 +28,6 @@ Actual root BAT baseline Hydra and integrated-chasm probes passed (17 collision 
 
 Rollback: retain the installed EXE unchanged. Recover original root on its preserved branch using the saved index, separate patches and exact `root-files` copies, with absence records and original `status.z`; do this only in an owned checkout. The bundle preserves all original refs/local-only history. Existing deployment rollback at `artifacts/recovery/pre-r4a-install-20261015` also remains untouched. Do not reset newer main or overwrite another worker to roll back.
 
-Disposition: pending final root/remote convergence; artistic holds remain REVISE/DEFER as stated. Handoff: Codex, GPT-6 (configured effort not exposed), SAME CHAT for consolidation; subsequent implementation requires its own scoped authorization.
+Final checks: actual root BAT Hydra and integrated-chasm probes PASS; bounded ordinary normal startup exits 0 with no engine/script errors. Root runtime verifier PASS. Recovery files and installed backups reverified. Final protected rehash: 224/224 files and both archives match exactly. Checkout line endings were restored to exact protected hashes for 43 text files. One pre-existing ignored 965-byte Godot import temporary (`assets/models/props/roadside/Textures/colormap.png.import~RF1759470c.TMP`, dated October 12) was identified as import metadata and preserved twice with matching SHA256 in recovery, then moved out of the runtime inventory. No asset was deleted. Root tracked content is clean; pre-existing untracked owner files remain or are preserved in `displaced-untracked` where checkout paths collided.
+
+Disposition: PASS consolidation only; artistic holds remain REVISE/DEFER as stated. Handoff: Codex, GPT-6 (configured effort not exposed), SAME CHAT for consolidation; subsequent implementation requires its own scoped authorization.
