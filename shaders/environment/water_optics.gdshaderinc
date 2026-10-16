@@ -10,7 +10,17 @@ vec3 water_transmission(vec2 uv,vec3 surface_view,vec3 normal_view,mat4 inverse_
  vec3 behind=opaque_view_position(shifted,inverse_projection);
  // A foreground rock/rail must never be pulled into the submerged image.
  if(-behind.z < -surface_view.z+0.03) { shifted=uv; behind=opaque_view_position(uv,inverse_projection); }
- float water_path=clamp(length(behind)-length(surface_view),0.0,160.0);
+ // Intersect the shifted eye ray with the local surface tangent, rather than
+ // subtracting distances on two different rays at grazing angles.
+ vec3 ray=normalize(behind);
+ vec3 tangent=normalize(cross(dFdx(surface_view),dFdy(surface_view)));
+ float denominator=dot(ray,tangent);
+ float interface_distance=length(surface_view);
+ if(abs(denominator)>0.02) interface_distance=dot(surface_view,tangent)/denominator;
+ if(interface_distance<0.0 || interface_distance>length(behind)) {
+  shifted=uv; behind=opaque_view_position(uv,inverse_projection); interface_distance=length(surface_view);
+ }
+ float water_path=clamp(length(behind)-interface_distance,0.0,160.0);
  vec3 transmission=exp(-extinction*water_path);
  return texture(interface_scene,shifted).rgb*transmission+scatter*(vec3(1.0)-transmission);
 }

@@ -15,13 +15,19 @@ vec4 integrate_air_fog(vec3 camera_position,vec3 ray,float scene_distance) {
 	float span = max(0.0,length_to_surface-2.0);
 	float optical_depth = 0.0;
 	vec3 scatter=vec3(0.0);
+	float from_shaft=(1.0-smoothstep(-80.0,-20.0,camera_position.y))
+		*(1.0-smoothstep(108.0,120.0,length(camera_position.xz-vec2(0.0,196.0))));
+	float upward_clearance=mix(1.0,0.55,smoothstep(0.20,0.80,ray.y));
+	upward_clearance*=mix(1.0,0.28,smoothstep(400.0,900.0,scene_distance)*smoothstep(0.025,0.30,ray.y));
+
+	vec3 drift=vec3(fog_clock*0.65,0.0,fog_clock*0.27);
 	// Quadratic spacing resolves nearby world-space wisps without screen grain.
 	for (int i=0;i<16;i++) {
 		float a=float(i)/16.0, b=float(i+1)/16.0;
 		float step_length=(b*b-a*a)*span;
 		float along = 2.0 + span*(a*a+b*b)*0.5;
 		vec3 p = camera_position + ray*along;
-		vec3 drift=vec3(fog_clock*0.65,0.0,fog_clock*0.27);
+		if(camera_submerged>0.5 && p.y<camera_waterline) continue;
 		float bank=cloud((p-drift)*vec3(0.044,0.07,0.044));
 		float detail=cloud((p+drift*0.35)*0.17);
 		float mass=smoothstep(0.20,0.77,bank*0.82+detail*0.18);
@@ -29,10 +35,6 @@ vec4 integrate_air_fog(vec3 camera_position,vec3 ray,float scene_distance) {
 		float shaft=(1.0-smoothstep(-30.0,-5.0,p.y))*0.035;
 		// Looking up through the excavation should reveal the approaching crown.
 		// A full coastal bank was reading as an opaque white ceiling from below.
-		float from_shaft=(1.0-smoothstep(-80.0,-20.0,camera_position.y))
-			*(1.0-smoothstep(108.0,120.0,length(camera_position.xz-vec2(0.0,196.0))));
-		float upward_clearance=mix(1.0,0.55,smoothstep(0.20,0.80,ray.y));
-		upward_clearance*=mix(1.0,0.28,smoothstep(400.0,900.0,scene_distance)*smoothstep(0.025,0.30,ray.y));
 		float extinction=upward_clearance*(coast*(0.20+mass*2.4)+shaft)*density*step_length*mix(1.0,0.22,from_shaft);
 		// The local tangent waterline bounds air while submerged; water extinction is separate.
 		extinction*=mix(1.0,step(camera_waterline,p.y),camera_submerged);

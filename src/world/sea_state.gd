@@ -14,7 +14,9 @@ static func height(at: Vector3, clock: float, wind: float) -> float:
 	for wave in WAVES:
 		var speed := sqrt(9.81*Vector2(wave.x,wave.y).length())
 		var phase: float = at.x*wave.x+at.z*wave.y-clock*speed+wave.w
-		value += (sin(phase)+0.16*sin(phase*2.0))*wave.z*gain
+		var envelope := 0.9+0.22*cos((at.x*wave.x+at.z*wave.y)*0.23-clock*speed*0.115+wave.w)
+		var macro_gain := 1.35 if wave.z>=0.3 else 1.0
+		value += (sin(phase)-0.22*cos(phase*2.0))*wave.z*gain*envelope*macro_gain
 	return value+surf_height(at,clock,wind)
 
 ## Local coastal break only; deep-water boat swell and red-water waves are unchanged.

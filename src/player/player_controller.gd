@@ -177,6 +177,13 @@ func _physics_process(delta: float) -> void:
 	if is_swimming:
 		# Hold to surface; releasing sinks slowly, even without horizontal input.
 		var rise := minf(2.6,(sea_y-0.12-global_position.y)*7.0) if stroke else -0.65
+		if stroke and not in_red_region:
+			# Track the same moving wave along the swimmer's path. Feedback alone
+			# lagged behind the steeper crests; no camera offset or teleport is used.
+			var step := maxf(delta,0.001)
+			var next_at := global_position+Vector3(velocity.x,0,velocity.z)*step
+			var surface_velocity := (ShoreSeaState.height(next_at,_ocean._clock+step,_ocean._wind)-sea_y)/step
+			rise=clampf(surface_velocity+(sea_y-0.12-global_position.y)*7.0,-2.6,2.6)
 		if in_red_region and forced_upflow>0.0:
 			# Feed forward the shared mean-surface velocity; clearance feedback
 			# still bounds transport near waves and collision remains authoritative.

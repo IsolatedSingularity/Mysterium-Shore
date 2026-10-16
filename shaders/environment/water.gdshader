@@ -1,9 +1,5 @@
 shader_type spatial;
-#ifdef WATER_UNDERSIDE
-render_mode depth_draw_never, cull_front;
-#else
-render_mode cull_back, fog_disabled;
-#endif
+render_mode depth_draw_never, cull_disabled, fog_disabled;
 uniform vec3 deep_color : source_color = vec3(0.006,0.026,0.046);
 uniform vec3 mid_color : source_color = vec3(0.028,0.102,0.142);
 uniform vec3 foam_tint : source_color = vec3(0.46,0.57,0.59);
@@ -21,6 +17,8 @@ varying vec3 world_position;
 varying float crest;
 varying float beach;
 varying vec2 water_slope;
+varying vec4 water_air;
+varying vec4 water_exit_air;
 float road(float z) { return sin(z*0.031)*4.3+sin(z*0.078+0.6)*1.15; }
 float hash_water(vec2 p) { return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
 float noise_water(vec2 p) {
@@ -37,8 +35,12 @@ void vertex() {
 	for(int i=0;i<6;i++) {
 		vec4 w=waves[i];
 		float phase=dot(p.xz,w.xy)-sea_clock*sqrt(9.81*length(w.xy))+w.w;
-		wave+=(sin(phase)+0.16*sin(phase*2.0))*w.z*gain;
-		slope+=(cos(phase)+0.32*cos(phase*2.0))*w.z*gain*w.xy;
+		float group_phase=dot(p.xz,w.xy)*0.23-sea_clock*sqrt(9.81*length(w.xy))*0.115+w.w;
+		float envelope=0.9+0.22*cos(group_phase);
+		float amplitude=w.z*gain*(w.z>=0.3?1.35:1.0);
+		float shape=sin(phase)-0.22*cos(2.0*phase);
+		wave+=shape*amplitude*envelope;
+		slope+=((cos(phase)+0.44*sin(2.0*phase))*envelope-shape*0.0506*sin(group_phase))*amplitude*w.xy;
 	}
 	float surf=surf_height(p.xz,sea_clock,wind_strength);
 	slope+=vec2(surf_height(p.xz+vec2(0.08,0),sea_clock,wind_strength)-surf,surf_height(p.xz+vec2(0,0.08),sea_clock,wind_strength)-surf)/0.08;
@@ -48,6 +50,13 @@ void vertex() {
 	water_slope=slope;
 	crest=wave;
 	world_position = (MODEL_MATRIX * vec4(VERTEX,1.0)).xyz;
+	water_air=integrate_air_fog(CAMERA_POSITION_WORLD,normalize(world_position-CAMERA_POSITION_WORLD),distance(world_position,CAMERA_POSITION_WORLD));
+	water_exit_air=vec4(0.0);
+	if(camera_submerged>0.5) water_exit_air=integrate_air_fog(world_position,normalize(world_position-CAMERA_POSITION_WORLD),240.0);
+	// Preserve projected surface coverage inside the eye near plane without changing the camera.
+	vec4 projected=PROJECTION_MATRIX*MODELVIEW_MATRIX*vec4(VERTEX,1.0);
+	projected.z=max(projected.z,-projected.w+0.00001);
+	POSITION=projected;
 }
 void fragment() {
 	vec3 p = world_position;
@@ -93,10 +102,10 @@ void fragment() {
 	float silver=pow(max(dot(water_normal,half_vector),0.0),72.0)*fresnel*(1.0-foam);
 	float lure = exp(-dot(p.xz-vec2(-26.0,28.0),p.xz-vec2(-26.0,28.0))/12.0);
 	EMISSION = vec3(0.14,0.19,0.24)*silver+body*0.12+vec3(0.025,0.12,0.065)*lure_active*lure*(0.7+0.3*sin(TIME*1.1));
-	#ifndef WATER_UNDERSIDE
+	if (FRONT_FACING) {
  vec3 through=water_transmission(SCREEN_UV,VERTEX,NORMAL,INV_PROJECTION_MATRIX,vec3(0.22,0.075,0.048),vec3(0.012,0.052,0.068));
  float optical_fresnel=0.02+0.98*pow(1.0-clamp(dot(NORMAL,VIEW),0.0,1.0),5.0);
- vec4 air=integrate_air_fog(CAMERA_POSITION_WORLD,normalize(p-CAMERA_POSITION_WORLD),distance(p,CAMERA_POSITION_WORLD));
+ vec4 air=water_air;
  float surface_foam=clamp(foam,0.0,0.85);
  // Low-cost reflected coastal haze supplements the engine sky radiance.
  // This is a homogeneous distant-air approximation, not local SSR.
@@ -106,8 +115,8 @@ void fragment() {
  EMISSION=(through*(1.0-optical_fresnel)*(1.0-surface_foam)+reflected_haze*optical_fresnel*(1.0-surface_foam)+EMISSION+foam_tint*surface_foam*0.20)*(1.0-air.a)+air.rgb;
  ALBEDO*=surface_foam*(1.0-air.a);
  SPECULAR*=1.0-air.a;
- #endif
-	#ifdef WATER_UNDERSIDE
+ }
+	{
 	// Underside transmission reads the same opaque scene copy;
 	// transparent beam/fog are composited later. No surface discard underwater.
 	if (!FRONT_FACING) {
@@ -123,9 +132,14 @@ void fragment() {
 		// Reject refraction samples crossing a foreground opaque edge.
 		if (length(behind.xyz)<length(VERTEX)) uv=SCREEN_UV;
 		vec3 transmitted=texture(interface_scene,uv).rgb*vec3(0.69,0.86,0.90);
+		transmitted=transmitted*(1.0-water_exit_air.a)+water_exit_air.rgb;
 		EMISSION=mix(transmitted,ALBEDO*0.30+EMISSION*0.25,boundary);
+		float eye_path=length(VERTEX);
+		vec3 attenuation=exp(-vec3(0.10,0.035,0.025)*min(eye_path,48.0));
+		EMISSION=EMISSION*attenuation+vec3(0.012,0.04,0.055)*(vec3(1.0)-attenuation);
+		EMISSION=EMISSION*(1.0-water_air.a)+water_air.rgb;
 		ALBEDO=vec3(0.0); SPECULAR=0.0;
 	}
-	#endif
+	}
 
 }

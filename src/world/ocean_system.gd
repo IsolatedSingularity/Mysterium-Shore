@@ -79,6 +79,7 @@ func _make_ocean_mesh() -> ArrayMesh:
 			ShoreGeometry.add_triangle(st, a, c, b)
 			ShoreGeometry.add_triangle(st, b, c, d)
 	st.generate_normals()
+	st.index()
 	return st.commit()
 
 func _ocean_z(v: float) -> float:

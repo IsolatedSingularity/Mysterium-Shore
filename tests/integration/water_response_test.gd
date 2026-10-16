@@ -37,8 +37,10 @@ func run() -> void:
 	var basin := game.get_node("ShoreWorld/Abyss/DescentRoute/RedTidalBasin")
 	basin._sync_water_surface()
 	var water: ShaderMaterial=basin.get_node("RedWater").material_override
-	for parameter in ["rise","sea_clock","disturbance_age","agitation","waves"]:
-		check(water.get_shader_parameter(parameter)==water.next_pass.get_shader_parameter(parameter),"underside shares "+parameter)
+	check(water.next_pass==null and "cull_disabled" in water.shader.code,"both faces share one material")
+	var expected_water={"rise":ShoreRedSeaState.rise,"sea_clock":game.get_node("ShoreWorld/Ocean")._clock,"disturbance_age":-1.0,"agitation":ShoreRedSeaState.agitation,"waves":PackedVector4Array(ShoreSeaState.WAVES)}
+	for parameter in expected_water:
+		check(water.get_shader_parameter(parameter)==expected_water[parameter],"both faces share physical "+parameter)
 	check(absf(game.get_node("ShoreWorld/LighthouseLandmark").finale_pressure-lerpf(0.3,1.0,smoothstep(1.25,17.0,8)))<0.000001,"authorized pressure timing")
 	var breakoff := game.get_node("ShoreWorld/Abyss/RitualBreakoff")
 	var lighthouse := game.get_node("ShoreWorld/LighthouseLandmark") as ShoreLighthouse

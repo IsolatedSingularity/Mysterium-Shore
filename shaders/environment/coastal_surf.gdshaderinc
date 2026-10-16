@@ -22,7 +22,8 @@ float ocean_height(vec2 p,float clock,float wind,vec4 components[6]) {
  for(int i=0;i<6;i++) {
   vec4 w=components[i];
   float phase=dot(p,w.xy)-clock*sqrt(9.81*length(w.xy))+w.w;
-  value+=(sin(phase)+0.16*sin(2.0*phase))*w.z*gain;
+  float envelope=0.9+0.22*cos(dot(p,w.xy)*0.23-clock*sqrt(9.81*length(w.xy))*0.115+w.w);
+  value+=(sin(phase)-0.22*cos(2.0*phase))*w.z*gain*envelope*(w.z>=0.3?1.35:1.0);
  }
  return value+surf_height(p,clock,wind);
 }

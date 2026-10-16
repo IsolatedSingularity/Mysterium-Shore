@@ -28,7 +28,7 @@ void fragment() {
 		displacement+=bead*body*0.004+vec2(sin(q.y*190.0)*0.001,0.0)*tail;
 		glint+=(1.0-smoothstep(0.035,0.15,abs(d-0.82)))*max(0.0,-bead.y)*drop.w*0.055;
 	}
-	float submerged=mix(smoothstep(0.0,0.3,underwater_depth),camera_immersion,red_water);
+	float submerged=mix(float(underwater_depth>0.0),camera_immersion,red_water);
 	displacement+=vec2(sin(uv.y*19.0+TIME*1.7),cos(uv.x*17.0-TIME*1.3))*0.0025*submerged;
 	vec2 sample_uv=clamp(uv+displacement,vec2(0.004),vec2(0.996));
 	vec3 color=texture(screen_texture,sample_uv).rgb;

@@ -11,7 +11,7 @@ func run() -> void:
 	var instance := MeshInstance3D.new(); viewport.add_child(instance); instance.extra_cull_margin=16384
 	var code := FileAccess.get_file_as_string("res://shaders/environment/water.gdshader").split("void fragment()")[0]
 	code=code.replace("shader_type spatial;","shader_type spatial;\nvarying float qa_ok;\nvarying float qa_error;")
-	code=code.replace("render_mode cull_back, fog_disabled;","render_mode unshaded, cull_disabled, fog_disabled;")
+	code=code.replace("render_mode depth_draw_never, cull_disabled, fog_disabled;","render_mode unshaded, cull_disabled, fog_disabled;")
 	var end := code.rfind("}")
 	code=code.left(end)+"\nqa_error=world_position.y-UV2.y;qa_ok=abs(qa_error)<0.001?1.0:0.0;\nPOSITION=vec4(UV.x,UV.y,0,1);\n}\nvoid fragment(){ALBEDO=vec3(1.0-qa_ok,qa_ok,clamp(abs(qa_error),0.0,1.0));}\n"
 	var shader := Shader.new(); shader.code=code

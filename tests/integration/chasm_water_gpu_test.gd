@@ -19,7 +19,7 @@ func run() -> void:
 	# Execute the PRODUCTION vertex body, then compare its displaced XYZ before
 	# sending each tested vertex to an isolated raster cell for green/red readback.
 	code=code.replace("shader_type spatial;","shader_type spatial;\nvarying float qa_ok;")
-	code=code.replace("render_mode cull_back, fog_disabled;","render_mode unshaded, cull_disabled, fog_disabled;")
+	code=code.replace("render_mode depth_draw_never, cull_disabled, fog_disabled;","render_mode unshaded, cull_disabled, fog_disabled;")
 	code=code.replace("render_mode depth_draw_never, cull_front, fog_disabled;","render_mode unshaded, cull_disabled, fog_disabled;")
 	if OS.get_environment("SHORE_TEST_UNDERSIDE")=="1": code="#define WATER_UNDERSIDE\n"+code
 	var end := code.rfind("}")
