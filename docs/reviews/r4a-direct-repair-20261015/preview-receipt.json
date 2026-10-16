@@ -1,0 +1,9 @@
+{
+  "source_commit": "e98969834eff7cdc79e3473d41b346a4099b22f7",
+  "exe_sha256": "a04e1e84fa9a93a002ef290ca47eec3c283266866fc8c09074fc8837f1942ca9",
+  "source_receipt_sha256": "d40508b0ddbf896bb3af82ace8a031bb3965bd469a4173a3c27e8c49d7872220",
+  "normal_exe_sha256": "bc98581a52a0fe72221c3c63e0cf5f5c48d32b0d3eb3f02ea23349a0bf46dcb2",
+  "normal_bat_sha256": "d1e7275140195a4c4ec41b53234d26949c5f5dcb23eaf2e91aa8706ae1c9238a",
+  "normal_manifest_sha256": "f5545e516624a656388795de59156b906ef8e61d5d5f6f364092f66f7a00da91",
+  "rollback": "Normal installation unchanged; close this separate preview and use Launch_Mysterium_Shore.bat. Source rollback is isolated baseline 62b8e08."
+}

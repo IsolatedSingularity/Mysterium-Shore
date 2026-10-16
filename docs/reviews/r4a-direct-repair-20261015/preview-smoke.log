@@ -1,0 +1,13 @@
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+BUILD_IDENTITY {
+  "source_commit": "e98969834eff7cdc79e3473d41b346a4099b22f7",
+  "runtime": "R4A DIRECT REPAIR PREVIEW",
+  "status": "HOLD / REVIEW REQUIRED / NOT NORMAL INSTALL",
+  "preserved_installed_exe_sha256": "bc98581a52a0fe72221c3c63e0cf5f5c48d32b0d3eb3f02ea23349a0bf46dcb2",
+  "integration_base": "ea8ce4dd687535701927480d1ae5bcb6312d231c",
+  "runtime_inventory_sha256": "7da975e83d31d16c7fd04efbb8b8e65d87b069a2570af31c231baa2464f9a5a3"
+}
+
+R3_OLD_B_INTEGRATED_REVIEW UNACCEPTED HOLD: maintenance access incomplete
+SMOKE_PASS player=grounded systems=5 resource_cache=76

@@ -1,0 +1,1 @@
+Initial standalone BAT smoke timed out at pause because its Windows PowerShell environment could not resolve Get-FileHash. Direct captured retry confirmed the error. Replaced it with the existing Read-Sha256 .NET routine; standalone BAT smoke then passed. No normal launcher changed.

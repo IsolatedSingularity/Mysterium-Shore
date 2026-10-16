@@ -1,0 +1,68 @@
+worktree C:/Users/hunkb/OneDrive/Documents/Embryo/Shore
+HEAD a865f1caac1af1bfd30ef087e7b9f1ee9e8b2a03
+branch refs/heads/codex/aftermath-hydra-v6-duet
+
+worktree C:/Users/hunkb/.codex/worktrees/nihei-collector-gallery/Shore
+HEAD d2ab015fcf9047a1c5485ebadac3a768d16b2737
+branch refs/heads/codex/nihei-collector-gallery
+
+worktree C:/Users/hunkb/.codex/worktrees/r4-a-baseline-evidence/Shore
+HEAD 5125b26ec39f55f3fbaf802022939b7ada93cb25
+detached
+
+worktree C:/Users/hunkb/.codex/worktrees/r4-a-water-optics/Shore
+HEAD 5936698516fd7645ba7adae09bcf3ec50ddc1805
+branch refs/heads/codex/r4-a-water-optics-20261015
+
+worktree C:/Users/hunkb/.codex/worktrees/r4a-direct-repair/Shore
+HEAD e98969834eff7cdc79e3473d41b346a4099b22f7
+branch refs/heads/codex/r4a-direct-repair-20261015
+
+worktree C:/Users/hunkb/OneDrive/Documents/Embryo/Shore/artifacts/hydra-v2-reference
+HEAD d6898538fc37648cf75aca3dd02112dfa26f6672
+detached
+
+worktree C:/Users/hunkb/OneDrive/Documents/Embryo/Shore/artifacts/hydra-v3-worktree
+HEAD d562765c7932e27d80d3b7bca1ab8b717f834d37
+branch refs/heads/codex/aftermath-hydra-personas
+
+worktree C:/Users/hunkb/OneDrive/Documents/Embryo/Shore/artifacts/hydra-v4-worktree
+HEAD 375d9d73e3e78bd05724042e6b92e5d9982e8075
+branch refs/heads/codex/aftermath-hydra-v4-performance
+
+worktree C:/Users/hunkb/OneDrive/Documents/Embryo/Shore/artifacts/hydra-v5-worktree
+HEAD 428e0271cda5deb7e9bee07ca019ddeaa0c0ac4b
+branch refs/heads/codex/aftermath-hydra-v5-agency
+
+worktree C:/Users/hunkb/OneDrive/Documents/Embryo/Shore/artifacts/hydra-v6-worktree
+HEAD 8c0881d364a3265a0f0846dd9f02467e75dbb4d8
+detached
+
+worktree C:/Users/hunkb/OneDrive/Documents/Embryo/Shore/artifacts/hydra-worktree
+HEAD d6898538fc37648cf75aca3dd02112dfa26f6672
+branch refs/heads/codex/aftermath-hydra-revision
+
+worktree C:/Users/hunkb/OneDrive/Documents/Embryo/Shore/artifacts/nihei-composition-study
+HEAD 0f9abe18382e8dddfcb8797fe3d00d478895b8cd
+branch refs/heads/codex/r3-nihei-composition-study
+
+worktree C:/Users/hunkb/OneDrive/Documents/Embryo/Shore/artifacts/nihei-reveal-research
+HEAD e8557f45596292f4ce40ea42655f4cd8b3e6922e
+branch refs/heads/codex/r3-nihei-reveal-research
+
+worktree C:/Users/hunkb/OneDrive/Documents/Embryo/Shore/artifacts/nihei-valve-court
+HEAD 50a6c9f73d36ea753e2ab5ff50fef64fb10e02a8
+branch refs/heads/codex/r3-valve-court-prototype-20261015
+
+worktree C:/Users/hunkb/OneDrive/Documents/Embryo/Shore/artifacts/r3-court-interface
+HEAD 5633e1293b100fff538939fddf24ae18193e2113
+branch refs/heads/codex/r3-court-interface-20261015
+
+worktree C:/Users/hunkb/OneDrive/Documents/Embryo/Shore/artifacts/r3-old-b-integrated
+HEAD 562833e3f1a9e642ff25fa6eb392f7555ae083e0
+branch refs/heads/codex/r3-old-b-integrated-20261015
+
+worktree C:/Users/hunkb/OneDrive/Documents/Embryo/Shore/artifacts/r3-old-b-publication
+HEAD 7b4d85fc1e48e35333f3a416fd06142c4005259a
+branch refs/heads/codex/r3-old-b-review-evidence-20261015
+

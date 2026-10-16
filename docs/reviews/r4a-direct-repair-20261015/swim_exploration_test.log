@@ -1,0 +1,8 @@
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+ERROR: SWIM_FAIL swimming camera clips water or floats too high
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/integration/swim_exploration_test.gd:18)
+       [1] _run (res://tests/integration/swim_exploration_test.gd:59)
+SWIM_FAIL swim_frames=1761 camera_gap=0.16..0.89 signals=2 exit=dry
