@@ -1,0 +1,7 @@
+{
+  "views": 18,
+  "differences": [],
+  "clock_policy": "Inherited fixed TIME; ocean/weather 48 s. Same shot order. No hero-based camera or fog change.",
+  "renderer": "gl_compatibility",
+  "source": "Fresh old-B and final candidate; identical inherited shot order at fixed60. Shader TIME has the inherited limitation; no claim of cross-driver pixel determinism."
+}

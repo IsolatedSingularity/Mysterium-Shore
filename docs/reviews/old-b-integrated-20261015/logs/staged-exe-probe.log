@@ -1,0 +1,15 @@
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+OpenGL API 3.3.0 Core Profile Context 25.20.32.03.251128 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon(TM) 860M Graphics
+
+BUILD_IDENTITY {
+  "source_commit": "ea8ce4dd687535701927480d1ae5bcb6312d231c",
+  "runtime": "r3-old-b-integrated-trial",
+  "status": "REVIEW / UNACCEPTED / HOLD",
+  "engine": "4.7.1.stable.official.a13da4feb",
+  "model_sha256": "d479301406741324244e9b561e4bfa5d7da602ab89af6f1cf344afc2d00e22a7",
+  "runtime_inventory_sha256": "6028ac4f6e984dd725206515f158b903bac07d8a3d478f6a04f2a16799f559bb",
+  "root_scene": "res://scenes/prototypes/old_b_integrated.tscn"
+}
+R3_OLD_B_INTEGRATED_REVIEW UNACCEPTED HOLD: maintenance access incomplete
+ERROR: Package probe needs a fresh OLD_B_PACKAGE_OUT directory
+   at: push_error (core/variant/variant_utility.cpp:1023)

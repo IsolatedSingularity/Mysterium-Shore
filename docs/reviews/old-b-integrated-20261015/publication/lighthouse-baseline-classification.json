@@ -1,0 +1,12 @@
+{
+  "file": "src/world/lighthouse_system.gd",
+  "baseline_commit": "0f9abe18382e8dddfcb8797fe3d00d478895b8cd",
+  "candidate_commit": "ea8ce4dd687535701927480d1ae5bcb6312d231c",
+  "baseline_git_blob": "8351fae67582a8bec2f1663d0f73a67b42e7f8d6",
+  "candidate_git_blob": "8351fae67582a8bec2f1663d0f73a67b42e7f8d6",
+  "identical_git_bytes": true,
+  "sha256_git_bytes": "80cbf64862f251732682edfea5371f276f78b1fe2184e21cb816b8e9b10ad7c0",
+  "lines": 580,
+  "limit": 520,
+  "classification": "Pre-existing static-validation failure against untouched OLD B trial baseline. Not fixed, suppressed, or claimed passed. No new test run for publication."
+}

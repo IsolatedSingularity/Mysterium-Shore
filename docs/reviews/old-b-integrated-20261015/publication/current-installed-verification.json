@@ -1,0 +1,10 @@
+{
+  "source_commit": "ea8ce4dd687535701927480d1ae5bcb6312d231c",
+  "exe_sha256": "88972ca97c282740f5f6f4c487f6f69ebdd482fc4baaf8ef5d0fcd67fd4be02f",
+  "manifest_sha256": "d0a19a93651a160c87031f6561fece585050e3aaa9ed93bc9a914112e8cec18e",
+  "launcher_sha256": "5bca8a21721368391b1d52e32481f2a34c0de3dc7eb85543cbc0c26a933497da",
+  "verifier_sha256": "6b92aa2b3267fd520f13a5374bfc1c018c303fa5c56388cc6d2978732fab74a0",
+  "nomination_sha256": "69fd146e35e424f3386e0b0e2b407cc192e8562f932d1f9c25a242003a46dd5e",
+  "runtime_or_installation_invoked_for_publication": false,
+  "verification": "Read-only current installed receipt, file hashes, nominated-source verifier; prior actual BAT evidence retained."
+}

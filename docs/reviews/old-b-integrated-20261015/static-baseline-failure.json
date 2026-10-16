@@ -1,0 +1,8 @@
+{
+  "file": "src/world/lighthouse_system.gd",
+  "baseline_lines": 580,
+  "current_lines": 580,
+  "normalized_bytes_equal": true,
+  "threshold": 520,
+  "action": "No unrelated refactor or threshold change. Existing validator failure retained."
+}

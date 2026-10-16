@@ -1,0 +1,27 @@
+[
+  {
+    "case": "valid external nominated source",
+    "returncode": 0,
+    "output": "REVIEW / UNACCEPTED / HOLD: fixture SHA256=faac5a97102eab6e16298d559c70aa03b81eaf93724308a63becf0533da231a3\nNominated source: C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\r3-old-b-integrated\\artifacts\\qa\\old-b-integrated\\verifier-contract\\source"
+  },
+  {
+    "case": "changed nominated source",
+    "returncode": 1,
+    "output": "Nominated source changed: src/example.gd"
+  },
+  {
+    "case": "added runtime file",
+    "returncode": 1,
+    "output": "Nominated runtime inventory changed."
+  },
+  {
+    "case": "changed executable",
+    "returncode": 1,
+    "output": "Installed EXE SHA256 does not match nominated build receipt."
+  },
+  {
+    "case": "changed receipt",
+    "returncode": 1,
+    "output": "Receipt differs from explicitly nominated preview."
+  }
+]

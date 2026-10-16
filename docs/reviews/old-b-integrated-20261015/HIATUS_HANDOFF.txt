@@ -1,0 +1,64 @@
+MYSTERIUM SHORE R3 HIATUS HANDOFF
+
+Codex / GPT-6 family; exact model identifier and reasoning effort not exposed.
+SAME CHAT for review. Browser owns canonical decisions. No new chat dispatched.
+
+DISPOSITION: REVISE current phase / HOLD. One candidate and ONE artistic correction
+are exhausted. Do not refine, expand, open R4, merge or push without new direction.
+Installed does not mean accepted. Jeff must review the actual candidate.
+
+WORKTREE
+C:\Users\hunkb\OneDrive\Documents\Embryo\Shore\artifacts\r3-old-b-integrated
+Branch codex/r3-old-b-integrated-20261015
+Runtime/source ea8ce4dd687535701927480d1ae5bcb6312d231c
+The latest branch HEAD may contain evidence/documentation only.
+
+REVIEW
+Normal launcher:
+C:\Users\hunkb\OneDrive\Documents\Embryo\Shore\Launch_Mysterium_Shore.bat
+Chamber entry through the same launcher:
+Launch_Mysterium_Shore.bat -- --review-drowned-chamber
+F8 remains the existing route entry control. Default spawn remains the road.
+Packet: docs/reviews/old-b-integrated-20261015/review.html
+Read README.md, installed-identity.json and installed-parity.json first.
+
+KNOWN FAILURES
+Machine is still marginal/cropped in ordinary views. No staircase-to-maintenance
+link exists. Internal ledge/ladder continuity does not satisfy personnel access.
+No protected geometry was changed to make room. Access-gap distance is a bounds
+proxy, not a traversability certification. Keep first/rejected captures intact.
+
+ROLLBACK (only if Jeff requests rejection/restoration)
+Close the game. From the candidate worktree run:
+python tools/release/old_b_integrated_release.py rollback
+Then verify from the ROOT:
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/Verify-InstalledBuild.ps1
+
+Rollback verifies installed hashes before replacing anything, and refuses newer
+or user-modified state. It restores prior EXE, receipt, main BAT, verifier and
+chamber wrapper. It removes only this nomination. It never changes a Git branch,
+source owner, other worktree or user modification. Backups are under:
+C:\Users\hunkb\OneDrive\Documents\Embryo\Shore\artifacts\recovery\old-b-integrated-20261015
+Do not run installation again over this backup. No rollback was executed.
+
+INSTALLED PROBE REPRODUCTION
+Use a fresh output directory, not any existing evidence path:
+$env:OLD_B_PACKAGE_OUT='C:\Users\hunkb\OneDrive\Documents\Embryo\Shore\artifacts\new-r3-exe-probe'
+.\Launch_Mysterium_Shore.bat --windowed --resolution 480x270 --fixed-fps 60 -- --verify-old-b-integrated
+This is explicitly staged diagnostic evidence, not an ordinary walk.
+
+PRESERVATION
+Root branch/dirty files and three other worktrees remain untouched except the
+three authorized root launcher changes. New-worktree import metadata and generated
+UIDs remain unstaged; they are not changes to the other workers' files. Root
+launcher changes are intentionally unstaged. Local commits exist only on the new
+branch. No push/canonical merge. Installed receipt binds the isolated source;
+changing that source requires a new explicit export and nomination.
+
+ROADMAP HELD
+R4: ocean AND red-liquid depth-dependent translucency, rain, fog, island materials.
+R5: forest ascent, censored giant brain/eye/heart, sparse UI.
+R6: targeted premium horror sound.
+R7: Compatibility versus Forward+ experiment, not audio.
+All remain unopened by this pass. Hydra remains foundation-frozen; chasm visuals
+remain unaccepted. No audio editing or subjective listening occurred.

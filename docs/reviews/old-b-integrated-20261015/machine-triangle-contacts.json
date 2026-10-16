@@ -1,0 +1,773 @@
+{
+  "method": "Nearest actual pressure-shell triangle to each saddle inner edge vertex in authored metre coordinates. Negative signed offset is interference, positive is separation. Body and saddle use no bevel at contact.",
+  "saddles": [
+    {
+      "part": "FittedSaddle_-3.8_0",
+      "inner_edge_measurements": [
+        {
+          "distance_m": 0.014243867248296738,
+          "signed_normal_offset_m": -0.0142438671173295
+        },
+        {
+          "distance_m": 0.014248303137719631,
+          "signed_normal_offset_m": -0.014248302992200479
+        },
+        {
+          "distance_m": 0.014259884133934975,
+          "signed_normal_offset_m": -0.014259883664635709
+        },
+        {
+          "distance_m": 0.014264201745390892,
+          "signed_normal_offset_m": -0.01426420157076791
+        }
+      ]
+    },
+    {
+      "part": "FittedSaddle_-3.8_1",
+      "inner_edge_measurements": [
+        {
+          "distance_m": 0.014248303137719631,
+          "signed_normal_offset_m": -0.014248302992200479
+        },
+        {
+          "distance_m": 0.014232469722628593,
+          "signed_normal_offset_m": -0.014232469053240493
+        },
+        {
+          "distance_m": 0.014264201745390892,
+          "signed_normal_offset_m": -0.01426420157076791
+        },
+        {
+          "distance_m": 0.014266446232795715,
+          "signed_normal_offset_m": -0.014266445476096123
+        }
+      ]
+    },
+    {
+      "part": "FittedSaddle_-3.8_10",
+      "inner_edge_measurements": [
+        {
+          "distance_m": 0.014260360971093178,
+          "signed_normal_offset_m": -0.014260360272601247
+        },
+        {
+          "distance_m": 0.014261296018958092,
+          "signed_normal_offset_m": -0.014261294156312943
+        },
+        {
+          "distance_m": 0.014252407476305962,
+          "signed_normal_offset_m": -0.014252406544983387
+        },
+        {
+          "distance_m": 0.014249052852392197,
+          "signed_normal_offset_m": -0.014249051455408335
+        }
+      ]
+    },
+    {
+      "part": "FittedSaddle_-3.8_11",
+      "inner_edge_measurements": [
+        {
+          "distance_m": 0.014261296018958092,
+          "signed_normal_offset_m": -0.014261294156312943
+        },
+        {
+          "distance_m": 0.01424389984458685,
+          "signed_normal_offset_m": -0.014243898447602987
+        },
+        {
+          "distance_m": 0.014249052852392197,
+          "signed_normal_offset_m": -0.014249051455408335
+        },
+        {
+          "distance_m": 0.014258716255426407,
+          "signed_normal_offset_m": -0.01425871578976512
+        }
+      ]
+    },
+    {
+      "part": "FittedSaddle_-3.8_12",
+      "inner_edge_measurements": [
+        {
+          "distance_m": 0.01424389984458685,
+          "signed_normal_offset_m": -0.014243898447602987
+        },
+        {
+          "distance_m": 0.014270469546318054,
+          "signed_normal_offset_m": -0.014270470710471272
+        },
+        {
+          "distance_m": 0.014258716255426407,
+          "signed_normal_offset_m": -0.01425871578976512
+        },
+        {
+          "distance_m": 0.014249121770262718,
+          "signed_normal_offset_m": -0.014249121770262718
+        }
+      ]
+    },
+    {
+      "part": "FittedSaddle_-3.8_13",
+      "inner_edge_measurements": [
+        {
+          "distance_m": 0.014270469546318054,
+          "signed_normal_offset_m": -0.014270470710471272
+        },
+        {
+          "distance_m": 0.014255315065383911,
+          "signed_normal_offset_m": -0.01425531436689198
+        },
+        {
+          "distance_m": 0.014249121770262718,
+          "signed_normal_offset_m": -0.014249121770262718
+        },
+        {
+          "distance_m": 0.014257756061851978,
+          "signed_normal_offset_m": -0.014257756061851978
+        }
+      ]
+    },
+    {
+      "part": "FittedSaddle_-3.8_14",
+      "inner_edge_measurements": [
+        {
+          "distance_m": 0.014255315065383911,
+          "signed_normal_offset_m": -0.01425531436689198
+        },
+        {
+          "distance_m": 0.01425456814467907,
+          "signed_normal_offset_m": -0.014254567737225443
+        },
+        {
+          "distance_m": 0.014257756061851978,
+          "signed_normal_offset_m": -0.014257756061851978
+        },
+        {
+          "distance_m": 0.014256251975893974,
+          "signed_normal_offset_m": -0.01425625110277906
+        }
+      ]
+    },
+    {
+      "part": "FittedSaddle_-3.8_15",
+      "inner_edge_measurements": [
+        {
+          "distance_m": 0.01425456814467907,
+          "signed_normal_offset_m": -0.014254567737225443
+        },
+        {
+          "distance_m": 0.014251915737986565,
+          "signed_normal_offset_m": -0.014251914933993248
+        },
+        {
+          "distance_m": 0.014256251975893974,
+          "signed_normal_offset_m": -0.01425625110277906
+        },
+        {
+          "distance_m": 0.014251915737986565,
+          "signed_normal_offset_m": -0.014251914730266435
+        }
+      ]
+    },
+    {
+      "part": "FittedSaddle_-3.8_2",
+      "inner_edge_measurements": [
+        {
+          "distance_m": 0.014232469722628593,
+          "signed_normal_offset_m": -0.014232469053240493
+        },
+        {
+          "distance_m": 0.014257419854402542,
+          "signed_normal_offset_m": -0.014257419446948916
+        },
+        {
+          "distance_m": 0.014266446232795715,
+          "signed_normal_offset_m": -0.014266445476096123
+        },
+        {
+          "distance_m": 0.014258712530136108,
+          "signed_normal_offset_m": -0.01425871325773187
+        }
+      ]
+    },
+    {
+      "part": "FittedSaddle_-3.8_3",
+      "inner_edge_measurements": [
+        {
+          "distance_m": 0.014257419854402542,
+          "signed_normal_offset_m": -0.014257419446948916
+        },
+        {
+          "distance_m": 0.014242008328437805,
+          "signed_normal_offset_m": -0.014242004428524524
+        },
+        {
+          "distance_m": 0.014258712530136108,
+          "signed_normal_offset_m": -0.01425871325773187
+        },
+        {
+          "distance_m": 0.014258521609008312,
+          "signed_normal_offset_m": -0.01425852085230872
+        }
+      ]
+    },
+    {
+      "part": "FittedSaddle_-3.8_4",
+      "inner_edge_measurements": [
+        {
+          "distance_m": 0.014242008328437805,
+          "signed_normal_offset_m": -0.014242004428524524
+        },
+        {
+          "distance_m": 0.014251084998250008,
+          "signed_normal_offset_m": -0.014251085696741939
+        },
+        {
+          "distance_m": 0.014258521609008312,
+          "signed_normal_offset_m": -0.01425852085230872
+        },
+        {
+          "distance_m": 0.014257680624723434,
+          "signed_normal_offset_m": -0.014257678994908929
+        }
+      ]
+    },
+    {
+      "part": "FittedSaddle_-3.8_5",
+      "inner_edge_measurements": [
+        {
+          "distance_m": 0.014251084998250008,
+          "signed_normal_offset_m": -0.014251085696741939
+        },
+        {
+          "distance_m": 0.014248911291360855,
+          "signed_normal_offset_m": -0.014248908613808453
+        },
+        {
+          "distance_m": 0.014257680624723434,
+          "signed_normal_offset_m": -0.014257678994908929
+        },
+        {
+          "distance_m": 0.014255745336413383,
+          "signed_normal_offset_m": -0.01425574452150613
+        }
+      ]
+    },
+    {
+      "part": "FittedSaddle_-3.8_6",
+      "inner_edge_measurements": [
+        {
+          "distance_m": 0.014248911291360855,
+          "signed_normal_offset_m": -0.014248908613808453
+        },
+        {
+          "distance_m": 0.014251395128667355,
+          "signed_normal_offset_m": -0.014251394692109898
+        },
+        {
+          "distance_m": 0.014255745336413383,
+          "signed_normal_offset_m": -0.01425574452150613
+        },
+        {
+          "distance_m": 0.01425652951002121,
+          "signed_normal_offset_m": -0.014256528578698635
+        }
+      ]
+    },
+    {
+      "part": "FittedSaddle_-3.8_7",
+      "inner_edge_measurements": [
+        {
+          "distance_m": 0.014251395128667355,
+          "signed_normal_offset_m": -0.014251394692109898
+        },
+        {
+          "distance_m": 0.014255133457481861,
+          "signed_normal_offset_m": -0.014255127411161084
+        },
+        {
+          "distance_m": 0.01425652951002121,
+          "signed_normal_offset_m": -0.014256528578698635
+        },
+        {
+          "distance_m": 0.014256440103054047,
+          "signed_normal_offset_m": -0.014256436997332589
+        }
+      ]
+    },
+    {
+      "part": "FittedSaddle_-3.8_8",
+      "inner_edge_measurements": [
+        {
+          "distance_m": 0.014255133457481861,
+          "signed_normal_offset_m": -0.014255127411161084
+        },
+        {
+          "distance_m": 0.014251433312892914,
+          "signed_normal_offset_m": -0.014251429034629837
+        },
+        {
+          "distance_m": 0.014256440103054047,
+          "signed_normal_offset_m": -0.014256436997332589
+        },
+        {
+          "distance_m": 0.014251244254410267,
+          "signed_normal_offset_m": -0.014251243730541319
+        }
+      ]
+    },
+    {
+      "part": "FittedSaddle_-3.8_9",
+      "inner_edge_measurements": [
+        {
+          "distance_m": 0.014251433312892914,
+          "signed_normal_offset_m": -0.014251429034629837
+        },
+        {
+          "distance_m": 0.014260360971093178,
+          "signed_normal_offset_m": -0.014260360272601247
+        },
+        {
+          "distance_m": 0.014251244254410267,
+          "signed_normal_offset_m": -0.014251243730541319
+        },
+        {
+          "distance_m": 0.014252407476305962,
+          "signed_normal_offset_m": -0.014252406544983387
+        }
+      ]
+    },
+    {
+      "part": "FittedSaddle_3.8_0",
+      "inner_edge_measurements": [
+        {
+          "distance_m": 0.013961443677544594,
+          "signed_normal_offset_m": -0.013961442544314195
+        },
+        {
+          "distance_m": 0.013948430307209492,
+          "signed_normal_offset_m": -0.013948427455034107
+        },
+        {
+          "distance_m": 0.013974670320749283,
+          "signed_normal_offset_m": -0.013974670118841459
+        },
+        {
+          "distance_m": 0.013960408046841621,
+          "signed_normal_offset_m": -0.01396040734834969
+        }
+      ]
+    },
+    {
+      "part": "FittedSaddle_3.8_1",
+      "inner_edge_measurements": [
+        {
+          "distance_m": 0.013948430307209492,
+          "signed_normal_offset_m": -0.013948427455034107
+        },
+        {
+          "distance_m": 0.0139565235003829,
+          "signed_normal_offset_m": -0.013956522103399038
+        },
+        {
+          "distance_m": 0.013960408046841621,
+          "signed_normal_offset_m": -0.01396040734834969
+        },
+        {
+          "distance_m": 0.013978833332657814,
+          "signed_normal_offset_m": -0.013978831237182021
+        }
+      ]
+    },
+    {
+      "part": "FittedSaddle_3.8_10",
+      "inner_edge_measurements": [
+        {
+          "distance_m": 0.01397152990102768,
+          "signed_normal_offset_m": -0.01397152803838253
+        },
+        {
+          "distance_m": 0.01397646963596344,
+          "signed_normal_offset_m": -0.013976465328596532
+        },
+        {
+          "distance_m": 0.013962778262794018,
+          "signed_normal_offset_m": -0.013962777331471443
+        },
+        {
+          "distance_m": 0.013962313532829285,
+          "signed_normal_offset_m": -0.013962312950752676
+        }
+      ]
+    },
+    {
+      "part": "FittedSaddle_3.8_11",
+      "inner_edge_measurements": [
+        {
+          "distance_m": 0.01397646963596344,
+          "signed_normal_offset_m": -0.013976465328596532
+        },
+        {
+          "distance_m": 0.013978943228721619,
+          "signed_normal_offset_m": -0.013978943054098636
+        },
+        {
+          "distance_m": 0.013962313532829285,
+          "signed_normal_offset_m": -0.013962312950752676
+        },
+        {
+          "distance_m": 0.013962926343083382,
+          "signed_normal_offset_m": -0.01396292430581525
+        }
+      ]
+    },
+    {
+      "part": "FittedSaddle_3.8_12",
+      "inner_edge_measurements": [
+        {
+          "distance_m": 0.013978943228721619,
+          "signed_normal_offset_m": -0.013978943054098636
+        },
+        {
+          "distance_m": 0.013969729654490948,
+          "signed_normal_offset_m": -0.013969729072414339
+        },
+        {
+          "distance_m": 0.013962926343083382,
+          "signed_normal_offset_m": -0.01396292430581525
+        },
+        {
+          "distance_m": 0.013947254978120327,
+          "signed_normal_offset_m": -0.01394725451245904
+        }
+      ]
+    },
+    {
+      "part": "FittedSaddle_3.8_13",
+      "inner_edge_measurements": [
+        {
+          "distance_m": 0.013969729654490948,
+          "signed_normal_offset_m": -0.013969729072414339
+        },
+        {
+          "distance_m": 0.01395566388964653,
+          "signed_normal_offset_m": -0.013955662143416703
+        },
+        {
+          "distance_m": 0.013947254978120327,
+          "signed_normal_offset_m": -0.01394725451245904
+        },
+        {
+          "distance_m": 0.013956323266029358,
+          "signed_normal_offset_m": -0.01395632151979953
+        }
+      ]
+    },
+    {
+      "part": "FittedSaddle_3.8_14",
+      "inner_edge_measurements": [
+        {
+          "distance_m": 0.01395566388964653,
+          "signed_normal_offset_m": -0.013955662143416703
+        },
+        {
+          "distance_m": 0.013968338258564472,
+          "signed_normal_offset_m": -0.013968335260869935
+        },
+        {
+          "distance_m": 0.013956323266029358,
+          "signed_normal_offset_m": -0.01395632151979953
+        },
+        {
+          "distance_m": 0.013938870280981064,
+          "signed_normal_offset_m": -0.013938866351963952
+        }
+      ]
+    },
+    {
+      "part": "FittedSaddle_3.8_15",
+      "inner_edge_measurements": [
+        {
+          "distance_m": 0.013968338258564472,
+          "signed_normal_offset_m": -0.013968335260869935
+        },
+        {
+          "distance_m": 0.013966827653348446,
+          "signed_normal_offset_m": -0.013966826600153581
+        },
+        {
+          "distance_m": 0.013938870280981064,
+          "signed_normal_offset_m": -0.013938866351963952
+        },
+        {
+          "distance_m": 0.013966827653348446,
+          "signed_normal_offset_m": -0.013966826600153581
+        }
+      ]
+    },
+    {
+      "part": "FittedSaddle_3.8_2",
+      "inner_edge_measurements": [
+        {
+          "distance_m": 0.0139565235003829,
+          "signed_normal_offset_m": -0.013956522103399038
+        },
+        {
+          "distance_m": 0.013960670679807663,
+          "signed_normal_offset_m": -0.013960668817162514
+        },
+        {
+          "distance_m": 0.013978833332657814,
+          "signed_normal_offset_m": -0.013978831237182021
+        },
+        {
+          "distance_m": 0.01395703200250864,
+          "signed_normal_offset_m": -0.013957030605524778
+        }
+      ]
+    },
+    {
+      "part": "FittedSaddle_3.8_3",
+      "inner_edge_measurements": [
+        {
+          "distance_m": 0.013960670679807663,
+          "signed_normal_offset_m": -0.013960668817162514
+        },
+        {
+          "distance_m": 0.013962266966700554,
+          "signed_normal_offset_m": -0.013962265336886048
+        },
+        {
+          "distance_m": 0.01395703200250864,
+          "signed_normal_offset_m": -0.013957030605524778
+        },
+        {
+          "distance_m": 0.013962266966700554,
+          "signed_normal_offset_m": -0.013962265336886048
+        }
+      ]
+    },
+    {
+      "part": "FittedSaddle_3.8_4",
+      "inner_edge_measurements": [
+        {
+          "distance_m": 0.013962266966700554,
+          "signed_normal_offset_m": -0.013962265336886048
+        },
+        {
+          "distance_m": 0.013965994119644165,
+          "signed_normal_offset_m": -0.013965991791337729
+        },
+        {
+          "distance_m": 0.013962266966700554,
+          "signed_normal_offset_m": -0.013962265336886048
+        },
+        {
+          "distance_m": 0.013965994119644165,
+          "signed_normal_offset_m": -0.013965991791337729
+        }
+      ]
+    },
+    {
+      "part": "FittedSaddle_3.8_5",
+      "inner_edge_measurements": [
+        {
+          "distance_m": 0.013965994119644165,
+          "signed_normal_offset_m": -0.013965991791337729
+        },
+        {
+          "distance_m": 0.013962453231215477,
+          "signed_normal_offset_m": -0.01396245346404612
+        },
+        {
+          "distance_m": 0.013965994119644165,
+          "signed_normal_offset_m": -0.013965991791337729
+        },
+        {
+          "distance_m": 0.013969148509204388,
+          "signed_normal_offset_m": -0.013969149673357606
+        }
+      ]
+    },
+    {
+      "part": "FittedSaddle_3.8_6",
+      "inner_edge_measurements": [
+        {
+          "distance_m": 0.013962453231215477,
+          "signed_normal_offset_m": -0.01396245346404612
+        },
+        {
+          "distance_m": 0.013960170559585094,
+          "signed_normal_offset_m": -0.013960166768811177
+        },
+        {
+          "distance_m": 0.013969148509204388,
+          "signed_normal_offset_m": -0.013969149673357606
+        },
+        {
+          "distance_m": 0.013958141207695007,
+          "signed_normal_offset_m": -0.013958140276372433
+        }
+      ]
+    },
+    {
+      "part": "FittedSaddle_3.8_7",
+      "inner_edge_measurements": [
+        {
+          "distance_m": 0.013960170559585094,
+          "signed_normal_offset_m": -0.013960166768811177
+        },
+        {
+          "distance_m": 0.013964285142719746,
+          "signed_normal_offset_m": -0.013964284366807078
+        },
+        {
+          "distance_m": 0.013958141207695007,
+          "signed_normal_offset_m": -0.013958140276372433
+        },
+        {
+          "distance_m": 0.013964159414172173,
+          "signed_normal_offset_m": -0.013964153627512133
+        }
+      ]
+    },
+    {
+      "part": "FittedSaddle_3.8_8",
+      "inner_edge_measurements": [
+        {
+          "distance_m": 0.013964285142719746,
+          "signed_normal_offset_m": -0.013964284366807078
+        },
+        {
+          "distance_m": 0.013963928446173668,
+          "signed_normal_offset_m": -0.013963927165605128
+        },
+        {
+          "distance_m": 0.013964159414172173,
+          "signed_normal_offset_m": -0.013964153627512133
+        },
+        {
+          "distance_m": 0.013954554684460163,
+          "signed_normal_offset_m": -0.013954554102383554
+        }
+      ]
+    },
+    {
+      "part": "FittedSaddle_3.8_9",
+      "inner_edge_measurements": [
+        {
+          "distance_m": 0.013963928446173668,
+          "signed_normal_offset_m": -0.013963927165605128
+        },
+        {
+          "distance_m": 0.01397152990102768,
+          "signed_normal_offset_m": -0.01397152803838253
+        },
+        {
+          "distance_m": 0.013954554684460163,
+          "signed_normal_offset_m": -0.013954554102383554
+        },
+        {
+          "distance_m": 0.013962778262794018,
+          "signed_normal_offset_m": -0.013962777331471443
+        }
+      ]
+    }
+  ],
+  "max_distance_m": 0.014270469546318054,
+  "materials": [
+    {
+      "name": "Court_CastPressureIron_2m",
+      "textures": [
+        {
+          "file": "//..\\collector_gallery\\vendor\\rusty_metal_sheet\\Diffuse.jpg",
+          "colorspace": "sRGB"
+        },
+        {
+          "file": "//..\\collector_gallery\\vendor\\rusty_metal_sheet\\Rough.jpg",
+          "colorspace": "Non-Color"
+        },
+        {
+          "file": "//..\\collector_gallery\\vendor\\rusty_metal_sheet\\nor_gl.jpg",
+          "colorspace": "Non-Color"
+        }
+      ]
+    },
+    {
+      "name": "Court_FadedOchre",
+      "textures": []
+    },
+    {
+      "name": "Court_FormedConcrete_2p16m",
+      "textures": [
+        {
+          "file": "//..\\collector_gallery\\vendor\\concrete_wall_007\\Diffuse.jpg",
+          "colorspace": "sRGB"
+        },
+        {
+          "file": "//..\\collector_gallery\\vendor\\concrete_wall_007\\Rough.jpg",
+          "colorspace": "Non-Color"
+        },
+        {
+          "file": "//..\\collector_gallery\\vendor\\concrete_wall_007\\nor_gl.jpg",
+          "colorspace": "Non-Color"
+        }
+      ]
+    },
+    {
+      "name": "Court_MachinedSteel",
+      "textures": []
+    },
+    {
+      "name": "Court_WeatheredSteel_2m",
+      "textures": [
+        {
+          "file": "//..\\collector_gallery\\vendor\\rusty_metal_sheet\\Diffuse.jpg",
+          "colorspace": "sRGB"
+        },
+        {
+          "file": "//..\\collector_gallery\\vendor\\rusty_metal_sheet\\Rough.jpg",
+          "colorspace": "Non-Color"
+        },
+        {
+          "file": "//..\\collector_gallery\\vendor\\rusty_metal_sheet\\nor_gl.jpg",
+          "colorspace": "Non-Color"
+        }
+      ]
+    },
+    {
+      "name": "modular_industrial_pipes_01_group01",
+      "textures": [
+        {
+          "file": "//vendor\\modular_industrial_pipes_01\\textures\\modular_industrial_pipes_01_group01_diff_1k.jpg",
+          "colorspace": "sRGB"
+        },
+        {
+          "file": "//vendor\\modular_industrial_pipes_01\\textures\\modular_industrial_pipes_01_group01_arm_1k.jpg",
+          "colorspace": "Non-Color"
+        },
+        {
+          "file": "//vendor\\modular_industrial_pipes_01\\textures\\modular_industrial_pipes_01_group01_nor_gl_1k.jpg",
+          "colorspace": "Non-Color"
+        }
+      ]
+    },
+    {
+      "name": "modular_industrial_pipes_01_group02",
+      "textures": [
+        {
+          "file": "//vendor\\modular_industrial_pipes_01\\textures\\modular_industrial_pipes_01_group02_diff_1k.jpg",
+          "colorspace": "sRGB"
+        },
+        {
+          "file": "//vendor\\modular_industrial_pipes_01\\textures\\modular_industrial_pipes_01_group02_arm_1k.jpg",
+          "colorspace": "Non-Color"
+        },
+        {
+          "file": "//vendor\\modular_industrial_pipes_01\\textures\\modular_industrial_pipes_01_group02_nor_gl_1k.jpg",
+          "colorspace": "Non-Color"
+        }
+      ]
+    }
+  ]
+}

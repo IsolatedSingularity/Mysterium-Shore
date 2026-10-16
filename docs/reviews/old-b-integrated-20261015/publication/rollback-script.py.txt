@@ -1,0 +1,49 @@
+"""Local nominated preview installation and guarded rollback. No Git operations."""
+from pathlib import Path
+import hashlib,json,shutil,sys,subprocess
+R=Path(__file__).resolve().parents[2];ROOT=R.parents[1]
+Q=R/'artifacts/qa/old-b-integrated';BACK=ROOT/'artifacts/recovery/old-b-integrated-20261015';RELEASE=ROOT/'artifacts/releases/windows'
+OLD='648c7655ba4bae22f254efb2cd75d8928ddcc3ad32d30ddcacaba8122c98e464'
+FILES=['Launch_Mysterium_Shore.bat','tools/Verify-InstalledBuild.ps1','Launch_Drowned_Chamber_Review.bat','artifacts/releases/windows/MysteriumShore.exe','artifacts/releases/windows/build-manifest.json']
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def write(p,value):p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(value,indent=2),encoding='utf-8')
+def guarded_restore():
+ receipt=json.loads((BACK/'rollback-receipt.json').read_text())
+ for p,h in receipt['installed_files'].items():
+  f=ROOT/p;assert (sha(f) if f.is_file() else None)==h,('Newer/user change; stop rollback',p)
+ for p,h in receipt['previous_files'].items():assert sha(BACK/'previous'/p)==h,p
+ for p in receipt['previous_files']:
+  target=ROOT/p;target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(BACK/'previous'/p,target)
+ (RELEASE/'active-preview.json').unlink()
+ print('Restored prior V1 executable, receipt, launcher, verifier and chamber wrapper; source trees unchanged.')
+def install():
+ assert ROOT.name=='Shore' and R.parent==ROOT/'artifacts'
+ assert sha(RELEASE/'MysteriumShore.exe')==OLD,'Installed EXE changed since audit'
+ assert not (RELEASE/'active-preview.json').exists(),'Another nomination exists'
+ initial=json.loads((R/'docs/reviews/old-b-integrated-20261015/preservation-start.json').read_text())[str(ROOT)]['files']
+ for p in FILES[:3]:assert sha(ROOT/p)==initial[p],('User launcher change',p)
+ staged=R/'artifacts/releases/windows/MysteriumShore.exe'
+ probe=json.loads((Q/'staged-exe-probe/manifest.json').read_text());assert probe['pass'] and probe['collision_meshes']==17
+ source=json.loads((Q/'export-source-receipt.json').read_text())
+ assert json.loads(probe['identity'])==source['embedded_identity']
+ for group in ['runtime_files','configuration_files']:
+  for p,h in source[group].items():assert sha(R/p)==h,('Export source changed',p)
+ BACK.mkdir(exist_ok=False)
+ previous={}
+ for p in FILES:
+  dest=BACK/'previous'/p;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(ROOT/p,dest);previous[p]=sha(dest);assert previous[p]==sha(ROOT/p)
+ manifest=dict(source,schema=2,sha256=sha(staged),branch='codex/r3-old-b-integrated-20261015',runtime='r3-old-b-integrated-trial',status='REVIEW / UNACCEPTED / HOLD',canonical='9ff104303091cc69119d3c4fca4bb26f2d6fb4e6',authority='eadb468ed01eb3d83a95e93fc6545b1b43d13392',rollback=str(BACK),old_exe_sha256=OLD)
+ write(Q/'installed-manifest-prepared.json',manifest)
+ # Backups are complete before replacing the single installed executable.
+ temp=RELEASE/'MysteriumShore.next.exe';assert not temp.exists();shutil.copy2(staged,temp);assert sha(temp)==manifest['sha256'];temp.replace(RELEASE/'MysteriumShore.exe')
+ shutil.copy2(Q/'installed-manifest-prepared.json',RELEASE/'build-manifest.json')
+ write(RELEASE/'active-preview.json',{'source_commit':manifest['source_commit'],'receipt_sha256':sha(RELEASE/'build-manifest.json'),'status':manifest['status']})
+ for p in FILES[:2]:shutil.copy2(R/p,ROOT/p)
+ (ROOT/FILES[2]).unlink() # Explicitly authorized obsolete wrapper; preserved above.
+ installed={p:(sha(ROOT/p) if (ROOT/p).is_file() else None) for p in FILES+['artifacts/releases/windows/active-preview.json']}
+ write(BACK/'rollback-receipt.json',{'previous_files':previous,'installed_files':installed,'source_commit':manifest['source_commit']})
+ write(Q/'installation.json',{'previous_files':previous,'installed_files':installed,'rollback':str(BACK),'source_commit':manifest['source_commit'],'exe_sha256':manifest['sha256']})
+ print('Installed REVIEW / UNACCEPTED / HOLD',manifest['source_commit'],manifest['sha256']);print('Rollback',BACK)
+if __name__=='__main__':
+ assert len(sys.argv)==2 and sys.argv[1] in ['install','rollback']
+ install() if sys.argv[1]=='install' else guarded_restore()

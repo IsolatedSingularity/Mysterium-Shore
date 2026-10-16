@@ -1,0 +1,63 @@
+ Launch_Drowned_Chamber_Review.bat                  |     3 -
+ Launch_Mysterium_Shore.bat                         |     4 +-
+ THIRD_PARTY_NOTICES.md                             |    14 +
+ art_source/old_b_integrated/.gitattributes         |     1 +
+ art_source/old_b_integrated/.gitignore             |     1 +
+ art_source/old_b_integrated/DESIGN.md              |    45 +
+ art_source/old_b_integrated/PROVENANCE.json        |   244 +
+ .../old_b_integrated/authored-inventory.json       | 22082 +++++
+ .../old_b_integrated/collision-convex-parts.json   | 81582 +++++++++++++++++++
+ art_source/old_b_integrated/fixtures.json          |    26 +
+ art_source/old_b_integrated/flow-connections.json  |   752 +
+ art_source/old_b_integrated/machine-contacts.json  |    30 +
+ art_source/old_b_integrated/old_b_integrated.blend |   Bin 0 -> 12792342 bytes
+ art_source/old_b_integrated/rock-contacts.json     |   226 +
+ .../vendor/modular_industrial_pipes_01/files.json  |     1 +
+ .../vendor/modular_industrial_pipes_01/info.json   |     1 +
+ .../modular_industrial_pipes_01/inspection.json    |   146 +
+ .../modular_industrial_pipes_01/license.html       |    78 +
+ .../modular_industrial_pipes_01.bin                |   Bin 0 -> 515160 bytes
+ .../modular_industrial_pipes_01_1k.gltf            |   780 +
+ .../modular_industrial_pipes_01/retrieval.json     |    50 +
+ .../modular_industrial_pipes_01_group01_arm_1k.jpg |   Bin 0 -> 860825 bytes
+ ...modular_industrial_pipes_01_group01_diff_1k.jpg |   Bin 0 -> 553576 bytes
+ ...dular_industrial_pipes_01_group01_nor_gl_1k.jpg |   Bin 0 -> 674568 bytes
+ .../modular_industrial_pipes_01_group02_arm_1k.jpg |   Bin 0 -> 898932 bytes
+ ...modular_industrial_pipes_01_group02_diff_1k.jpg |   Bin 0 -> 580676 bytes
+ ...dular_industrial_pipes_01_group02_nor_gl_1k.jpg |   Bin 0 -> 725187 bytes
+ assets/models/old_b_integrated/fixtures.json       |    26 +
+ .../models/old_b_integrated/old_b_integrated.glb   |   Bin 0 -> 12761188 bytes
+ .../old_b_integrated/old_b_integrated.glb.import   |    45 +
+ .../old_b_integrated/old_b_integrated_Diffuse.jpg  |   Bin 0 -> 654485 bytes
+ .../old_b_integrated_Diffuse.jpg.import            |    43 +
+ .../old_b_integrated_Diffuse_4.jpg                 |   Bin 0 -> 793031 bytes
+ .../old_b_integrated_Diffuse_4.jpg.import          |    43 +
+ .../old_b_integrated/old_b_integrated_Rough.png    |   Bin 0 -> 961271 bytes
+ .../old_b_integrated_Rough.png.import              |    43 +
+ .../old_b_integrated/old_b_integrated_Rough_5.png  |   Bin 0 -> 1032726 bytes
+ .../old_b_integrated_Rough_5.png.import            |    43 +
+ ..._modular_industrial_pipes_01_group02_arm_1k.jpg |   Bin 0 -> 898932 bytes
+ ...r_industrial_pipes_01_group02_arm_1k.jpg.import |    43 +
+ ...modular_industrial_pipes_01_group02_diff_1k.jpg |   Bin 0 -> 580676 bytes
+ ..._industrial_pipes_01_group02_diff_1k.jpg.import |    43 +
+ ...dular_industrial_pipes_01_group02_nor_gl_1k.jpg |   Bin 0 -> 725187 bytes
+ ...ndustrial_pipes_01_group02_nor_gl_1k.jpg.import |    43 +
+ .../old_b_integrated/old_b_integrated_nor_gl.jpg   |   Bin 0 -> 602349 bytes
+ .../old_b_integrated_nor_gl.jpg.import             |    43 +
+ .../old_b_integrated/old_b_integrated_nor_gl_3.jpg |   Bin 0 -> 409291 bytes
+ .../old_b_integrated_nor_gl_3.jpg.import           |    43 +
+ export_presets.cfg                                 |     4 +-
+ project.godot                                      |     2 +-
+ scenes/prototypes/old_b_integrated.tscn            |     9 +
+ src/systems/old_b_integrated_probe.gd              |    46 +
+ src/systems/old_b_integrated_probe.gd.uid          |     1 +
+ src/world/old_b_integrated.gd                      |    33 +
+ src/world/old_b_integrated.gd.uid                  |     1 +
+ src/world/old_b_integrated_preview_install.gd      |    15 +
+ tools/Verify-InstalledBuild.ps1                    |    35 +-
+ tools/assets/model_old_b_integrated.py             |   290 +
+ tools/qa/audit_old_b_integrated.py                 |    17 +
+ tools/qa/inspect_old_b_integrated.py               |    22 +
+ tools/qa/package_old_b_integrated.py               |    53 +
+ tools/qa/provenance_old_b_integrated.py            |    10 +
+ 62 files changed, 107040 insertions(+), 22 deletions(-)

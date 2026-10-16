@@ -1,0 +1,14 @@
+[
+  {
+    "label": "ordinary-start",
+    "command": "cmd.exe /d /s /c \"\"C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\Launch_Mysterium_Shore.bat\" --windowed --resolution 480x270 --fixed-fps 60 -- --smoke-test\"",
+    "returncode": 0,
+    "smoke_pass": true
+  },
+  {
+    "label": "chamber-entry",
+    "command": "cmd.exe /d /s /c \"\"C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\Launch_Mysterium_Shore.bat\" --windowed --resolution 480x270 --fixed-fps 60 -- --review-drowned-chamber --smoke-test\"",
+    "returncode": 0,
+    "smoke_pass": true
+  }
+]

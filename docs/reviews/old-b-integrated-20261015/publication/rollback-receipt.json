@@ -1,0 +1,18 @@
+{
+  "previous_files": {
+    "Launch_Mysterium_Shore.bat": "7ce5af9974c5953c4603f0ee039421bec893f13d2a11bf680fa807fb7cfbf377",
+    "tools/Verify-InstalledBuild.ps1": "61490bbca6a8b3ecd42092e61e9f3c62f5115910506fc51f973651a3c88e1bd3",
+    "Launch_Drowned_Chamber_Review.bat": "748a7f9220f61b9e63045cefec88da45bb2b002c72909e57246905c7d622cfb6",
+    "artifacts/releases/windows/MysteriumShore.exe": "648c7655ba4bae22f254efb2cd75d8928ddcc3ad32d30ddcacaba8122c98e464",
+    "artifacts/releases/windows/build-manifest.json": "09a8fbaf0a46a78b1e878636e7ae856950e62f2395fec0b93f20241bbbd92502"
+  },
+  "installed_files": {
+    "Launch_Mysterium_Shore.bat": "5bca8a21721368391b1d52e32481f2a34c0de3dc7eb85543cbc0c26a933497da",
+    "tools/Verify-InstalledBuild.ps1": "6b92aa2b3267fd520f13a5374bfc1c018c303fa5c56388cc6d2978732fab74a0",
+    "Launch_Drowned_Chamber_Review.bat": null,
+    "artifacts/releases/windows/MysteriumShore.exe": "88972ca97c282740f5f6f4c487f6f69ebdd482fc4baaf8ef5d0fcd67fd4be02f",
+    "artifacts/releases/windows/build-manifest.json": "d0a19a93651a160c87031f6561fece585050e3aaa9ed93bc9a914112e8cec18e",
+    "artifacts/releases/windows/active-preview.json": "69fd146e35e424f3386e0b0e2b407cc192e8562f932d1f9c25a242003a46dd5e"
+  },
+  "source_commit": "ea8ce4dd687535701927480d1ae5bcb6312d231c"
+}

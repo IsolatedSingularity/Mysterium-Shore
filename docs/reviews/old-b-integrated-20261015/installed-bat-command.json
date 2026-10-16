@@ -1,0 +1,5 @@
+{
+  "command": "cmd.exe /d /s /c \"\"C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\Launch_Mysterium_Shore.bat\" --windowed --resolution 480x270 --fixed-fps 60 -- --verify-old-b-integrated\"",
+  "returncode": 0,
+  "launcher": "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\Launch_Mysterium_Shore.bat"
+}

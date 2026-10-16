@@ -1,0 +1,68 @@
+{
+  "hardware": "AMD Radeon 860M",
+  "renderer": "Godot 4.7.1 Compatibility",
+  "resolution": [
+    480,
+    270
+  ],
+  "method": "Sequential oldB then candidate. No fixed FPS, 60 warmup then 120 wall-clock frames per named view. No concurrent capture/check process. Desktop/VSync and sample-order effects remain; bounded evidence, not broad performance closure.",
+  "views": [
+    {
+      "view": "forward-0.750",
+      "oldB": {
+        "draw_calls": 277.0,
+        "primitives": 1579994.0,
+        "median_ms": 5.12,
+        "p95_ms": 6.221,
+        "minimum_60fps_p95": true,
+        "stretch_144fps_p95": true
+      },
+      "candidate": {
+        "draw_calls": 178.0,
+        "primitives": 1624554.0,
+        "median_ms": 5.1025,
+        "p95_ms": 5.791,
+        "minimum_60fps_p95": true,
+        "stretch_144fps_p95": true
+      }
+    },
+    {
+      "view": "forward-0.810",
+      "oldB": {
+        "draw_calls": 334.0,
+        "primitives": 1526518.0,
+        "median_ms": 4.2005,
+        "p95_ms": 4.866,
+        "minimum_60fps_p95": true,
+        "stretch_144fps_p95": true
+      },
+      "candidate": {
+        "draw_calls": 220.0,
+        "primitives": 1586922.0,
+        "median_ms": 4.382,
+        "p95_ms": 5.043,
+        "minimum_60fps_p95": true,
+        "stretch_144fps_p95": true
+      }
+    },
+    {
+      "view": "return-0.940",
+      "oldB": {
+        "draw_calls": 608.0,
+        "primitives": 1798240.0,
+        "median_ms": 6.729,
+        "p95_ms": 8.122,
+        "minimum_60fps_p95": true,
+        "stretch_144fps_p95": false
+      },
+      "candidate": {
+        "draw_calls": 589.0,
+        "primitives": 1875680.0,
+        "median_ms": 7.1855,
+        "p95_ms": 8.609,
+        "minimum_60fps_p95": true,
+        "stretch_144fps_p95": false
+      }
+    }
+  ]
+}

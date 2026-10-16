@@ -1,0 +1,30 @@
+{
+  "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore": {
+    "head": "a865f1caac1af1bfd30ef087e7b9f1ee9e8b2a03",
+    "head_same": true,
+    "status_same": true,
+    "checked_files": 1817,
+    "changed_or_missing": []
+  },
+  "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\nihei-composition-study": {
+    "head": "0f9abe18382e8dddfcb8797fe3d00d478895b8cd",
+    "head_same": true,
+    "status_same": true,
+    "checked_files": 2175,
+    "changed_or_missing": []
+  },
+  "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\nihei-valve-court": {
+    "head": "50a6c9f73d36ea753e2ab5ff50fef64fb10e02a8",
+    "head_same": true,
+    "status_same": true,
+    "checked_files": 2366,
+    "changed_or_missing": []
+  },
+  "C:\\Users\\hunkb\\.codex\\worktrees\\nihei-collector-gallery\\Shore": {
+    "head": "d2ab015fcf9047a1c5485ebadac3a768d16b2737",
+    "head_same": true,
+    "status_same": true,
+    "checked_files": 2030,
+    "changed_or_missing": []
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "frames": [
+    {
+      "draw_calls": 300.0,
+      "eye": "[X: (-0.768221, 0.0, 0.640184), Y: (-0.00836, 0.999915, -0.010032), Z: (-0.64013, -0.013059, -0.768156), O: (52.0, -83.51, 177.0)]",
+      "far": 240000.0,
+      "file": "DIAGNOSTIC-rock-civil-machine.png",
+      "floor": true,
+      "fov": 69.0,
+      "near": 0.159999996423721,
+      "origin": [
+        52.0,
+        -83.5100021362305,
+        177.0
+      ],
+      "physics_tick": 42,
+      "position": "(52.0, -84.15, 177.0)",
+      "primitives": 1650516.0
+    },
+    {
+      "draw_calls": 224.0,
+      "eye": "[X: (-0.658505, 0.0, 0.752577), Y: (0.104465, 0.990319, 0.091407), Z: (-0.745291, 0.13881, -0.65213), O: (57.0, -81.51, 199.0)]",
+      "far": 240000.0,
+      "file": "DIAGNOSTIC-saddle.png",
+      "floor": true,
+      "fov": 69.0,
+      "near": 0.159999996423721,
+      "origin": [
+        57.0,
+        -81.5100021362305,
+        199.0
+      ],
+      "physics_tick": 54,
+      "position": "(57.0, -82.15, 199.0)",
+      "primitives": 1388164.0
+    }
+  ],
+  "imported": [],
+  "mode": "oldB",
+  "policy": "Off-route diagnostic only. Fixed camera pair; no gameplay-visibility or player-access claim."
+}

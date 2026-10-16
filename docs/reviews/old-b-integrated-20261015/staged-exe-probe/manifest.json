@@ -1,0 +1,61 @@
+{
+  "clock_policy": "Fresh matching source and EXE probe, fixed60, same order; staged camera, ocean/weather48. Not a pixel-determinism claim or ordinary walk.",
+  "collision_meshes": 17,
+  "engine": {
+    "build": "official",
+    "hash": "a13da4feb8d8aefc283c3763d33a2f170a18d541",
+    "hex": 263937,
+    "major": 4,
+    "minor": 7,
+    "patch": 1,
+    "status": "stable",
+    "string": "4.7.1-stable (official)",
+    "timestamp": 0
+  },
+  "executable": "C:/Users/hunkb/OneDrive/Documents/Embryo/Shore/artifacts/r3-old-b-integrated/artifacts/releases/windows/MysteriumShore.exe",
+  "frames": [
+    {
+      "eye": "[X: (-0.755379, 0.0, 0.655288), Y: (-0.243223, 0.928565, -0.280374), Z: (-0.608477, -0.37117, -0.701419), O: (47.97979, -89.485, 123.9484)]",
+      "far": 240000.0,
+      "file": "approach-0.810.png",
+      "fov": 69.0,
+      "near": 0.159999996423721,
+      "physics_tick": 42,
+      "position": "(47.97979, -90.125, 123.9484)",
+      "size": [
+        480,
+        270
+      ]
+    },
+    {
+      "eye": "[X: (-0.53913, 0.0, 0.842222), Y: (0.146256, 0.984807, 0.093622), Z: (-0.829426, 0.173654, -0.530939), O: (47.97979, -89.485, 123.9484)]",
+      "far": 240000.0,
+      "file": "forward-0.810.png",
+      "fov": 69.0,
+      "near": 0.159999996423721,
+      "physics_tick": 54,
+      "position": "(47.97979, -90.125, 123.9484)",
+      "size": [
+        480,
+        270
+      ]
+    },
+    {
+      "eye": "[X: (0.98347, 0.0, 0.181074), Y: (-0.031444, 0.984807, 0.170784), Z: (-0.178323, -0.173654, 0.968527), O: (85.15916, -103.805, 206.2149)]",
+      "far": 240000.0,
+      "file": "return-0.940.png",
+      "fov": 69.0,
+      "near": 0.159999996423721,
+      "physics_tick": 66,
+      "position": "(85.15916, -104.445, 206.2149)",
+      "size": [
+        480,
+        270
+      ]
+    }
+  ],
+  "identity": "{\r\n  \"source_commit\": \"ea8ce4dd687535701927480d1ae5bcb6312d231c\",\r\n  \"runtime\": \"r3-old-b-integrated-trial\",\r\n  \"status\": \"REVIEW / UNACCEPTED / HOLD\",\r\n  \"engine\": \"4.7.1.stable.official.a13da4feb\",\r\n  \"model_sha256\": \"d479301406741324244e9b561e4bfa5d7da602ab89af6f1cf344afc2d00e22a7\",\r\n  \"runtime_inventory_sha256\": \"6028ac4f6e984dd725206515f158b903bac07d8a3d478f6a04f2a16799f559bb\",\r\n  \"root_scene\": \"res://scenes/prototypes/old_b_integrated.tscn\"\r\n}",
+  "pass": true,
+  "renderer": "gl_compatibility",
+  "status": "REVIEW / UNACCEPTED / HOLD"
+}

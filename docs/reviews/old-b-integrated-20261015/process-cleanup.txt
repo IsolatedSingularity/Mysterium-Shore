@@ -1,0 +1,1 @@
+Final CIM query: no Godot or MysteriumShore.exe process with an executable path under the Shore workspace remained. All graphical source, staged, installed and smoke probes completed. The headless frame_post_draw probe was identified and explicitly stopped.

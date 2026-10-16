@@ -1,0 +1,59 @@
+Extensions: writing cache failed ([WinError 5] Access is denied: 'C:\\Users\\hunkb\\AppData\\Roaming\\Blender Foundation').
+17:47:44 | INFO: Data are loaded, start creating Blender stuff
+17:47:44 | INFO: Blender create Mesh node Mesh
+17:47:44 | INFO: Blender create Mesh node Mesh.001
+17:47:44 | INFO: Blender create Mesh node Mesh.002
+17:47:44 | INFO: Blender create Mesh node Mesh.004
+17:47:44 | INFO: Blender create Mesh node Mesh.005
+17:47:44 | INFO: Blender create Mesh node Mesh.006
+17:47:44 | INFO: Blender create Mesh node Mesh.007
+17:47:44 | INFO: Blender create Mesh node Mesh.011
+17:47:44 | INFO: glTF import finished in 0.06s
+Info: Packed 6 file(s)
+Info: Saved as "old_b_integrated.blend"
+Warning: No mesh data to join
+INFO Draco mesh compression is available, use library at C:\Users\hunkb\OneDrive\Documents\Embryo\Shore\.tools\blender\blender-4.5.14-windows-x64\4.5\scripts\addons_core\io_scene_gltf2\extern_draco.dll
+17:47:46 | INFO: Starting glTF 2.0 export
+17:47:46 | INFO: Extracting primitive: Spine_1.48_00.001
+17:47:46 | INFO: Primitives created: 1
+17:47:46 | INFO: Extracting primitive: Spine_1.48_04.001
+17:47:46 | INFO: Primitives created: 1
+17:47:46 | INFO: Extracting primitive: Spine_1.48_10.001
+17:47:46 | INFO: Primitives created: 1
+17:47:46 | INFO: Extracting primitive: Spine_1.48_16.001
+17:47:46 | INFO: Primitives created: 1
+17:47:46 | INFO: Extracting primitive: Spine_1.48_22.001
+17:47:46 | INFO: Primitives created: 1
+17:47:46 | INFO: Extracting primitive: KeyedWeb_1.48_121.001
+17:47:46 | INFO: Primitives created: 1
+17:47:46 | INFO: Extracting primitive: RearLedgeGuard0rail0.001
+17:47:46 | INFO: Primitives created: 1
+17:47:46 | INFO: Extracting primitive: RearLedgeGuard0post0.001
+17:47:46 | INFO: Primitives created: 1
+17:47:46 | INFO: Extracting primitive: UpperGuard0rail0.001
+17:47:46 | INFO: Primitives created: 1
+17:47:46 | INFO: Extracting primitive: UpperGuard0post0.001
+17:47:46 | INFO: Primitives created: 1
+17:47:46 | INFO: Extracting primitive: CastPressureShell.001
+17:47:46 | INFO: Primitives created: 1
+17:47:46 | INFO: Extracting primitive: CastingFlange-5.001
+17:47:46 | INFO: Primitives created: 1
+17:47:46 | INFO: Extracting primitive: FittedSaddle_-3.8_0.001
+17:47:46 | INFO: Primitives created: 1
+17:47:46 | INFO: Extracting primitive: IntakePressureSeat1.001
+17:47:46 | INFO: Primitives created: 1
+17:47:46 | INFO: Extracting primitive: OutletPressureSeat1.001
+17:47:46 | INFO: Primitives created: 1
+17:47:46 | INFO: Extracting primitive: MaintenanceStringer-3.001
+17:47:46 | INFO: Primitives created: 1
+17:47:46 | INFO: Extracting primitive: InspectionGuardrail0.001
+17:47:46 | INFO: Primitives created: 1
+17:47:46 | INFO: Extracting primitive: Mesh.003
+17:47:46 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+17:47:46 | INFO: Primitives created: 1
+17:47:46 | INFO: Finished glTF 2.0 export in 0.6607060432434082 s
+
+OLD_B_EXPORT 466 parts 18 batches 127896 triangles
+Blender 4.5.14 LTS (hash 62c1db4208e8 built 2026-09-15 01:33:49)
+
+Blender quit

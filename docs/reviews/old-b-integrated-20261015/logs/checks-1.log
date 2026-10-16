@@ -1,0 +1,12 @@
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+SCRIPT ERROR: Parse Error: Cannot infer the type of "material" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://src/world/old_b_integrated.gd:28)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+   at: GDScript::reload (res://tests/integration/old_b_integrated_checks.gd:0)
+ERROR: Failed to load script "res://tests/integration/old_b_integrated_checks.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+   at: run (res://tests/integration/old_b_integrated_checks.gd:20)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/integration/old_b_integrated_checks.gd:20)

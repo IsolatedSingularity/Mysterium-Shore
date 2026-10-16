@@ -1,0 +1,11 @@
+{
+  "canonical_parent": "9ff104303091cc69119d3c4fca4bb26f2d6fb4e6",
+  "original_evidence_commit": "562833e3f1a9e642ff25fa6eb392f7555ae083e0",
+  "installed_source_commit": "ea8ce4dd687535701927480d1ae5bcb6312d231c",
+  "original_branch": "codex/r3-old-b-integrated-20261015",
+  "publication_branch": "codex/r3-old-b-review-evidence-20261015",
+  "original_packet_files": 238,
+  "publication_policy": "Single documentation-only commit based on canonical, no candidate runtime ancestry or executable publication. All original packet bytes retained. Added publication index and provenance snapshots only. R3 ARTISTIC HOLD; R4 BLOCKED.",
+  "access": "Private repository; authorized GitHub access required. Commit-pinned links are immutable.",
+  "handoff": "Browser independent review; Codex GPT-6 family, exact model/effort not exposed; SAME CHAT for publication follow-up."
+}

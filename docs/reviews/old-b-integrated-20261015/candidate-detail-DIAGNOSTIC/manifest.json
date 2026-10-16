@@ -1,0 +1,178 @@
+{
+  "frames": [
+    {
+      "draw_calls": 221.0,
+      "eye": "[X: (-0.768221, 0.0, 0.640184), Y: (-0.00836, 0.999915, -0.010032), Z: (-0.64013, -0.013059, -0.768156), O: (52.0, -83.51, 177.0)]",
+      "far": 240000.0,
+      "file": "DIAGNOSTIC-rock-civil-machine.png",
+      "floor": true,
+      "fov": 69.0,
+      "near": 0.159999996423721,
+      "origin": [
+        52.0,
+        -83.5100021362305,
+        177.0
+      ],
+      "physics_tick": 42,
+      "position": "(52.0, -84.15, 177.0)",
+      "primitives": 1799758.0
+    },
+    {
+      "draw_calls": 200.0,
+      "eye": "[X: (-0.658505, 0.0, 0.752577), Y: (0.104465, 0.990319, 0.091407), Z: (-0.745291, 0.13881, -0.65213), O: (57.0, -81.51, 199.0)]",
+      "far": 240000.0,
+      "file": "DIAGNOSTIC-saddle.png",
+      "floor": true,
+      "fov": 69.0,
+      "near": 0.159999996423721,
+      "origin": [
+        57.0,
+        -81.5100021362305,
+        199.0
+      ],
+      "physics_tick": 54,
+      "position": "(57.0, -82.15, 199.0)",
+      "primitives": 1597296.0
+    }
+  ],
+  "imported": [
+    {
+      "node": "/root/MysteriumShore/ShoreWorld/Abyss/OldBIntegrated/old_b_integrated/Civil_-1_Court_FormedConcrete_2p16m",
+      "normals": 3072,
+      "surface": 0,
+      "tangents": 12288,
+      "uvs": 3072,
+      "vertices": 3072
+    },
+    {
+      "node": "/root/MysteriumShore/ShoreWorld/Abyss/OldBIntegrated/old_b_integrated/Civil_-2_Court_FormedConcrete_2p16m",
+      "normals": 15996,
+      "surface": 0,
+      "tangents": 63984,
+      "uvs": 15996,
+      "vertices": 15996
+    },
+    {
+      "node": "/root/MysteriumShore/ShoreWorld/Abyss/OldBIntegrated/old_b_integrated/Civil_-3_Court_FormedConcrete_2p16m",
+      "normals": 19968,
+      "surface": 0,
+      "tangents": 79872,
+      "uvs": 19968,
+      "vertices": 19968
+    },
+    {
+      "node": "/root/MysteriumShore/ShoreWorld/Abyss/OldBIntegrated/old_b_integrated/Civil_-4_Court_FormedConcrete_2p16m",
+      "normals": 18432,
+      "surface": 0,
+      "tangents": 73728,
+      "uvs": 18432,
+      "vertices": 18432
+    },
+    {
+      "node": "/root/MysteriumShore/ShoreWorld/Abyss/OldBIntegrated/old_b_integrated/Civil_-5_Court_FormedConcrete_2p16m",
+      "normals": 5244,
+      "surface": 0,
+      "tangents": 20976,
+      "uvs": 5244,
+      "vertices": 5244
+    },
+    {
+      "node": "/root/MysteriumShore/ShoreWorld/Abyss/OldBIntegrated/old_b_integrated/Civil_-4_Court_FadedOchre",
+      "normals": 6360,
+      "surface": 0,
+      "tangents": 25440,
+      "uvs": 6360,
+      "vertices": 6360
+    },
+    {
+      "node": "/root/MysteriumShore/ShoreWorld/Abyss/OldBIntegrated/old_b_integrated/Civil_-4_Court_WeatheredSteel_2m",
+      "normals": 17440,
+      "surface": 0,
+      "tangents": 69760,
+      "uvs": 17440,
+      "vertices": 17440
+    },
+    {
+      "node": "/root/MysteriumShore/ShoreWorld/Abyss/OldBIntegrated/old_b_integrated/Civil_-2_Court_FadedOchre",
+      "normals": 7032,
+      "surface": 0,
+      "tangents": 28128,
+      "uvs": 7032,
+      "vertices": 7032
+    },
+    {
+      "node": "/root/MysteriumShore/ShoreWorld/Abyss/OldBIntegrated/old_b_integrated/Civil_-2_Court_WeatheredSteel_2m",
+      "normals": 13080,
+      "surface": 0,
+      "tangents": 52320,
+      "uvs": 13080,
+      "vertices": 13080
+    },
+    {
+      "node": "/root/MysteriumShore/ShoreWorld/Abyss/OldBIntegrated/old_b_integrated/Pressure_-4_Court_CastPressureIron_2m",
+      "normals": 5829,
+      "surface": 0,
+      "tangents": 23316,
+      "uvs": 5829,
+      "vertices": 5829
+    },
+    {
+      "node": "/root/MysteriumShore/ShoreWorld/Abyss/OldBIntegrated/old_b_integrated/Pressure_-4_Court_MachinedSteel",
+      "normals": 19394,
+      "surface": 0,
+      "tangents": 77576,
+      "uvs": 19394,
+      "vertices": 19394
+    },
+    {
+      "node": "/root/MysteriumShore/ShoreWorld/Abyss/OldBIntegrated/old_b_integrated/Pressure_-4_Court_WeatheredSteel_2m",
+      "normals": 2438,
+      "surface": 0,
+      "tangents": 9752,
+      "uvs": 2438,
+      "vertices": 2438
+    },
+    {
+      "node": "/root/MysteriumShore/ShoreWorld/Abyss/OldBIntegrated/old_b_integrated/Pressure_-3_Court_FormedConcrete_2p16m",
+      "normals": 1152,
+      "surface": 0,
+      "tangents": 4608,
+      "uvs": 1152,
+      "vertices": 1152
+    },
+    {
+      "node": "/root/MysteriumShore/ShoreWorld/Abyss/OldBIntegrated/old_b_integrated/Pressure_-4_Court_FormedConcrete_2p16m",
+      "normals": 1152,
+      "surface": 0,
+      "tangents": 4608,
+      "uvs": 1152,
+      "vertices": 1152
+    },
+    {
+      "node": "/root/MysteriumShore/ShoreWorld/Abyss/OldBIntegrated/old_b_integrated/Maintenance_-4_Court_WeatheredSteel_2m",
+      "normals": 21948,
+      "surface": 0,
+      "tangents": 87792,
+      "uvs": 21948,
+      "vertices": 21948
+    },
+    {
+      "node": "/root/MysteriumShore/ShoreWorld/Abyss/OldBIntegrated/old_b_integrated/Maintenance_-4_Court_FadedOchre",
+      "normals": 1560,
+      "surface": 0,
+      "tangents": 6240,
+      "uvs": 1560,
+      "vertices": 1560
+    },
+    {
+      "node": "/root/MysteriumShore/ShoreWorld/Abyss/OldBIntegrated/old_b_integrated/Maintenance_-4_modular_industrial_pipes_01_group02",
+      "normals": 6166,
+      "surface": 0,
+      "tangents": 24664,
+      "uvs": 6166,
+      "vertices": 6166
+    }
+  ],
+  "mode": "candidate",
+  "policy": "Off-route diagnostic only. Fixed camera pair; no gameplay-visibility or player-access claim."
+}

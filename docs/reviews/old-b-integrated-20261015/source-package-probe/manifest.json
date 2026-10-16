@@ -1,0 +1,61 @@
+{
+  "clock_policy": "Fresh matching source and EXE probe, fixed60, same order; staged camera, ocean/weather48. Not a pixel-determinism claim or ordinary walk.",
+  "collision_meshes": 17,
+  "engine": {
+    "build": "official",
+    "hash": "a13da4feb8d8aefc283c3763d33a2f170a18d541",
+    "hex": 263937,
+    "major": 4,
+    "minor": 7,
+    "patch": 1,
+    "status": "stable",
+    "string": "4.7.1-stable (official)",
+    "timestamp": 0
+  },
+  "executable": "C:/Users/hunkb/OneDrive/Documents/Embryo/Shore/.tools/godot/Godot_v4.7.1-stable_win64.exe",
+  "frames": [
+    {
+      "eye": "[X: (-0.755379, 0.0, 0.655288), Y: (-0.243223, 0.928565, -0.280374), Z: (-0.608477, -0.37117, -0.701419), O: (47.97979, -89.485, 123.9484)]",
+      "far": 240000.0,
+      "file": "approach-0.810.png",
+      "fov": 69.0,
+      "near": 0.159999996423721,
+      "physics_tick": 42,
+      "position": "(47.97979, -90.125, 123.9484)",
+      "size": [
+        480,
+        270
+      ]
+    },
+    {
+      "eye": "[X: (-0.53913, 0.0, 0.842222), Y: (0.146256, 0.984807, 0.093622), Z: (-0.829426, 0.173654, -0.530939), O: (47.97979, -89.485, 123.9484)]",
+      "far": 240000.0,
+      "file": "forward-0.810.png",
+      "fov": 69.0,
+      "near": 0.159999996423721,
+      "physics_tick": 54,
+      "position": "(47.97979, -90.125, 123.9484)",
+      "size": [
+        480,
+        270
+      ]
+    },
+    {
+      "eye": "[X: (0.98347, 0.0, 0.181074), Y: (-0.031444, 0.984807, 0.170784), Z: (-0.178323, -0.173654, 0.968527), O: (85.15916, -103.805, 206.2149)]",
+      "far": 240000.0,
+      "file": "return-0.940.png",
+      "fov": 69.0,
+      "near": 0.159999996423721,
+      "physics_tick": 66,
+      "position": "(85.15916, -104.445, 206.2149)",
+      "size": [
+        480,
+        270
+      ]
+    }
+  ],
+  "identity": "source checkout",
+  "pass": true,
+  "renderer": "gl_compatibility",
+  "status": "REVIEW / UNACCEPTED / HOLD"
+}

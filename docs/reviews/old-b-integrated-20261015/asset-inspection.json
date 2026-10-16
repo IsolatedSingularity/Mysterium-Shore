@@ -1,0 +1,23 @@
+{
+  "glb_sha256": "d479301406741324244e9b561e4bfa5d7da602ab89af6f1cf344afc2d00e22a7",
+  "glb_bytes": 12761188,
+  "mesh_count": 17,
+  "primitives": 17,
+  "all_normals": true,
+  "all_uv": true,
+  "all_tangents": false,
+  "material_names": [
+    "Court_FormedConcrete_2p16m",
+    "Court_FadedOchre",
+    "Court_WeatheredSteel_2m",
+    "Court_CastPressureIron_2m",
+    "Court_MachinedSteel",
+    "modular_industrial_pipes_01_group02"
+  ],
+  "meters_per_repeat": {
+    "concrete": 2.16,
+    "steel": 2
+  },
+  "selected_kit": "Modular Industrial Pipes 01; pipe08 native-scale valve, source UVs retained",
+  "rights": "CC0; source and six maps retained with provider MD5 and SHA256. Original source geometry, no source scripts executed."
+}

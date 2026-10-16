@@ -1,0 +1,21 @@
+{
+  "pass": true,
+  "comparisons": [
+    {
+      "view": "approach-0.810.png",
+      "frames_equal": true,
+      "pixel_equal": true
+    },
+    {
+      "view": "forward-0.810.png",
+      "frames_equal": true,
+      "pixel_equal": true
+    },
+    {
+      "view": "return-0.940.png",
+      "frames_equal": true,
+      "pixel_equal": true
+    }
+  ],
+  "limitation": "Exact pixels observed for these three fresh source/default-scene and normal-BAT captures on this device. Not generalized determinism. Packaged probe and historical 18-view study use different staging timelines."
+}

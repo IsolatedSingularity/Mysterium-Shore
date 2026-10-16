@@ -1,0 +1,26 @@
+{
+  "comparisons": [
+    {
+      "view": "approach-0.810.png",
+      "camera_values_equal": true,
+      "old_physics_tick": 114,
+      "installed_physics_tick": 42,
+      "clock_comparable": false
+    },
+    {
+      "view": "forward-0.810.png",
+      "camera_values_equal": true,
+      "old_physics_tick": 198,
+      "installed_physics_tick": 54,
+      "clock_comparable": false
+    },
+    {
+      "view": "return-0.940.png",
+      "camera_values_equal": true,
+      "old_physics_tick": 234,
+      "installed_physics_tick": 66,
+      "clock_comparable": false
+    }
+  ],
+  "qualification": "Matching camera pose/lens does not imply matching capture timeline; preserve the original manifests. Eighteen matched oldB/source stills and three fresh source/EXE parity captures are distinct protocols."
+}
