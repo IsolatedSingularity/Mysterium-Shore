@@ -1,6 +1,6 @@
 # Working in Mysterium Shore
 
-**Latest authority, 2026-10-15:** read `docs/R3_NIHEI_SCOPED_DEFERRAL_R4_R6_2026_10_15.md` and `docs/roadmap_status.json` before any task. R0–R3 technical PASS remains scoped; the Nihei architectural successor remains **ARTISTIC HOLD**. Jeff expressly defers its blocking effect **only for isolated, reviewable R4–R6 sampling**, beginning with **R4-W1**. Full phase authorization, R3 artistic acceptance, production integration and deployment are NOT granted. Protect all accepted R3 stairs/rails/collision/bearings/water, R1/R2 art and the installed unaccepted R3 review EXE. Earlier categorical pre-R4 blocking language is historical outside this narrow exception.
+**Latest authority, 2026-10-15:** read `docs/R3_NIHEI_SCOPED_DEFERRAL_R4_R6_2026_10_15.md` and `docs/roadmap_status.json` before any task. R0–R3 technical PASS remains scoped; the Nihei architectural successor remains **ARTISTIC HOLD**. Jeff expressly defers its blocking effect **only for isolated, reviewable R4–R6 sampling**, beginning with **R4-A (BOTH ocean and red-water transmission in ONE Astra High pass)**. Full phase authorization, R3 artistic acceptance, production integration and deployment are NOT granted. Protect all accepted R3 stairs/rails/collision/bearings/water, R1/R2 art and the installed unaccepted R3 review EXE. Earlier categorical pre-R4 blocking language is historical outside this narrow exception.
 
 **Earlier October 15 OLD B decision (historical, candidate exhausted):** Jeff prefers OLD B's shaft-integrated silhouette over the later pale valve court, not its final art. The one integrated trial is published as evidence on `codex/r3-old-b-review-evidence-20261015@7b4d85f` and remains REVISE/HOLD for hidden machinery and disconnected maintenance access; a newer local repair reportedly failed. The latest scoped R4–R6 deferral supersedes its categorical R4 block, without reopening R3 revisions.
 
@@ -38,9 +38,7 @@ the current phase instead of bulk-reading assets, `.godot`, `.tools` or history.
 For any perceptual/hybrid edit, also read `docs/VISUAL_WORKFLOW.md`; asset admission
 uses `docs/ASSET_STRATEGY.md`. Baseline records live under `docs/visual_baselines/`.
 
-- Work on **one primary roadmap objective at a time**. Do not bundle unrelated
-  lighthouse, flood, stairs, creature, renderer and audio work merely because a
-  strong model is available. Complete the current phase gate before starting the next.
+- **At most TWO substantive implementation handoffs per roadmap phase R**, named A and B. Use Astra High to own an ambitious coherent half-phase outcome; do not split ocean and red water into separate model sessions or create many letter-number microtasks. Individual concerns and internal experiments remain acceptance criteria within a half, not extra Codex prompts. Keep unrelated phases separate and stop after at most one bounded artistic correction per half for user review. Full phase PASS and canonical integration remain independently gated.
 - Inspect the known-good baseline and relevant files before editing. Preserve
   user-owned changes and existing behavior outside the objective.
 - Identify the affected zone(s) in `docs/world_layout.json` and the relevant
