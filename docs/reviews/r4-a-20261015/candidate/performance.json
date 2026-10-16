@@ -1,0 +1,40 @@
+{
+  "capture": "Staged cameras in actual game. High-water state is explicitly staged; not a full input-driven ritual run.",
+  "device": "AMD Radeon(TM) 860M Graphics",
+  "frames": [
+    {
+      "draw_calls_max": 692,
+      "draw_calls_median": 686,
+      "median_ms": 5.274,
+      "minimum_60fps": true,
+      "p95_ms": 10.908,
+      "samples": 240,
+      "stretch_144fps": false,
+      "view": "shore"
+    },
+    {
+      "draw_calls_max": 493,
+      "draw_calls_median": 489,
+      "median_ms": 5.081,
+      "minimum_60fps": true,
+      "p95_ms": 7.012,
+      "samples": 240,
+      "stretch_144fps": false,
+      "view": "boat"
+    },
+    {
+      "draw_calls_max": 215,
+      "draw_calls_median": 215,
+      "median_ms": 3.588,
+      "minimum_60fps": true,
+      "p95_ms": 5.28,
+      "samples": 240,
+      "stretch_144fps": true,
+      "view": "red-stairs"
+    }
+  ],
+  "mode": "performance",
+  "passed": true,
+  "renderer": "gl_compatibility",
+  "source": ""
+}
