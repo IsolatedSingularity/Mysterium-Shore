@@ -31,8 +31,14 @@ var _arguments: Array[String] = []
 var _test_quitting := false
 var _qa_daylight := -1.0
 var atmosphere_ready := false
+var atmosphere_startup_report: Dictionary = {}
+var _startup: Node
+var _startup_mode: ProcessMode
+var _startup_audio: Array = []
 
 func _ready() -> void:
+	_startup_mode=process_mode
+	process_mode=Node.PROCESS_MODE_DISABLED
 	if FileAccess.file_exists("res://build_identity.json"):
 		print("BUILD_IDENTITY ",FileAccess.get_file_as_string("res://build_identity.json"))
 	_arguments = preload("res://src/systems/developer_state.gd").collect_arguments()
@@ -70,8 +76,28 @@ func _ready() -> void:
 	add_child(industrial_audio); industrial_audio.configure(self)
 	var developer := preload("res://src/systems/developer_state.gd").new()
 	add_child(developer); developer.configure(self)
+	# play() after ENTER_TREE can bypass automatic pause in Godot 4.7.1.
+	for voice in find_children("*","AudioStreamPlayer",true,false)+find_children("*","AudioStreamPlayer3D",true,false):
+		_startup_audio.append([voice,voice.stream_paused])
+		voice.stream_paused=true
+	_start_atmosphere.call_deferred()
+
+func _start_atmosphere() -> void:
+	if _test_quitting or not is_inside_tree():return
+	_startup=preload("res://src/systems/atmosphere_warmup.gd").new()
+	_startup.name="AtmosphereStartup"
+	_startup.game=self;_startup.previous_mode=_startup_mode
+	_startup.completed.connect(_atmosphere_completed)
+	add_child(_startup)
+
+func _atmosphere_completed(success: bool) -> void:
+	atmosphere_startup_report=_startup.report.duplicate(true)
+	_startup=null
+	if _test_quitting:return
+	if not success:
+		push_error("Atmosphere startup failed: "+str(atmosphere_startup_report.get("reason")))
+		_quit_cleanly(2);return
 	RenderingServer.frame_pre_draw.connect(_sync_camera_presentation)
-	await preload("res://src/systems/atmosphere_warmup.gd").run(self)
 	atmosphere_ready=true
 	_configure_qa_modes()
 	_handle_smoke_test()
@@ -458,6 +484,7 @@ func _quit_cleanly(exit_code: int) -> void:
 	if _test_quitting:
 		return
 	_test_quitting = true
+	if is_instance_valid(_startup):_startup.cancel()
 	for tween in get_tree().get_processed_tweens():
 		tween.kill()
 	for child in get_children():
