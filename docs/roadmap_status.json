@@ -38,11 +38,11 @@
   "phase_baseline": "1133bcbca6ab3b2333178669849ccc15a8dd66b0",
   "next_phase": "R4",
   "next_phase_authorized": false,
-  "next_phase_state": "R4-A DIRECT REPAIR AUTHORIZED IN EXISTING CODEX CHAT — ARTISTIC HOLD; R4-B NOT DISPATCHED; R3 NIHEI ARTISTIC HOLD",
+  "next_phase_state": "R4-A REPAIR REJECTED / ARTISTIC HOLD; R4-B AWAITS USER DEFERRAL; R3 NIHEI ARTISTIC HOLD",
   "next_phase_allowed_when": "Full R4 phase opening requires separate explicit authorization and independent integration/art/safety review; R3 Nihei acceptance remains pending unless later explicitly waived for that broader purpose. The documented 2026-10-15 exception authorizes isolated R4–R6 samples ONLY, starting with R4-W1. next_phase_authorized=false refers to FULL phase opening.",
   "blocking_issues": [],
   "review_report": "docs/R3_ENTRANCE_SEAM_REPAIR_2026_10_12.md",
-  "disposition": "2026-10-15: Jeff reports he has since updated the local BAT/EXE to the R4-A candidate (Hydra preserved by local account, not independently verified); ocean now perceptually better but red water too similar, ordinary walking suffers intermittent stutter and substantial GPU/fan load. User explicitly chooses targeted R4-A same-chat repair first, wind-driven coastal chop and coherent shoreline, with stable visually smooth 60-fps minimum while aiming for 144-fps stretch. R4-B still not dispatched. ~50 GB disk cleanup begins with read-only attribution, no deletion. Prior R3 Nihei artistic HOLD remains.",
+  "disposition": "2026-10-16 independent Browser: repair branch 65691b4 reviewed. Red-stair visibility/macro wave changes are real but water crossing band remains conspicuous and rejected. Focused checks reported pass; warmed walking p95 worsens to 10.314ms versus installed 9.472ms, first-process 134–139ms stalls untraced. Normal installed R4-A+Hydra unchanged. R4-B not dispatched pending explicit scoped optical debt deferral or strict hold. Root storage 52.969GB logical, 3.415GB identified conditional cleanup candidates, no deletion approved. R3 Nihei artistic HOLD retained.",
   "accepted_R2_record": {
     "decision": "docs/visual_baselines/r2-integrated-approved-20261012/decision.json",
     "report": "docs/R2_TECHNICAL_CLOSURE_2026_10_12.md",
@@ -211,7 +211,7 @@
       "R6"
     ],
     "first_authorized_objective": "R4-A",
-    "next_task_authorized": true,
+    "next_task_authorized": false,
     "full_R4_phase_open": false,
     "blanket_phase_pass_or_canonical_integration": false,
     "further_tasks_need_individual_bounded_dispatch_and_human_review": true,
@@ -276,6 +276,21 @@
       "storage": "Reported ~50GB local clone, read-only disk census approved, deletion NOT authorized",
       "repair_dispatch": "SAME CHAT for same R4-A direct repair, one candidate plus at most one bounded artistic correction, stop for Jeff",
       "R4_B": "NOT DISPATCHED pending successful independently reviewed A correction"
+    },
+    "R4_A_repair_review": {
+      "date": "2026-10-16",
+      "document": "docs/R4_A_REJECTED_REPAIR_STORAGE_REVIEW_2026_10_16.md",
+      "repair_branch_head": "65691b4a954b587ec4d547c91e91b8a5bcb486c5",
+      "repair_runtime_source": "e98969834eff7cdc79e3473d41b346a4099b22f7",
+      "reconstructed_installed_integration_source": "62b8e08a73742c7e4c6c0ff1046d95c30bea3875",
+      "reported_installed_exe_sha256": "bc98581a52a0fe72221c3c63e0cf5f5c48d32b0d3eb3f02ea23349a0bf46dcb2",
+      "repair_preview_sha256": "a04e1e84fa9a93a002ef290ca47eec3c283266866fc8c09074fc8837f1942ca9",
+      "artistic": "REJECTED due to broad dark band crossing; R4-A still HOLD",
+      "technical": "Focused physical checks reported PASS, warmed p95 mostly <16.67ms but walking worsened; 134–139ms first-use stalls unexplained",
+      "B": "NOT DISPATCHED until Jeff explicit nonblocking A deferral or strict A gate decision",
+      "storage_logical_bytes": 52969029418,
+      "cleanup_conditional_candidates_bytes": 3415294831,
+      "cleanup_approved": false
     }
   }
 }
