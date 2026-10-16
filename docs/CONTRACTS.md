@@ -4,7 +4,7 @@ These contracts prevent regression without freezing incidental implementation de
 
 These are regression requirements and phase-specific acceptance targets, not a claim
 that every target is already implemented. Historical R0–R3 closure has scoped
-accepted traits; the R3 Nihei art successor separately blocks R4 implementation.
+accepted traits; the R3 Nihei art successor remains ARTISTIC HOLD. The [2026-10-15 scoped deferral](R3_NIHEI_SCOPED_DEFERRAL_R4_R6_2026_10_15.md) permits isolated R4–R6 samples (starting with R4-W1) without lifting that artistic HOLD or authorizing full R4 rollout.
 Current R4 = atmospheric visual cohesion; R5 = forest stairs/organs/minimalist UI;
 R6 = targeted audio; R7 = Forward+ experiment; C7 creature phase 1/2 belong to
 R8/R9; production binaural/HRTF integration remains R10. R11 expands the island;
@@ -145,9 +145,7 @@ That result alone does not establish the 144-fps target above. Record both expli
   target does not certify horror, artistic acceptance, phase closure or readiness
   to expand. Keep one primary objective and at most one bounded art correction
   per pass before returning for user review.
-- The R3 Nihei architectural successor remains a separate artistic HOLD
-  before R4 implementation. Adjust only independently justified nonessential
-  occlusion while keeping R3 stairs, rails, bearing/collision, and safety.
+- The R3 Nihei architectural successor remains ARTISTIC HOLD. Its earlier categorical R4 block is deferred **only for isolated R4–R6 samples** under the linked user decision; no phase PASS, architectural acceptance, runtime integration or install follows. Preserve R3 stairs, rails, bearing/collision, water and safety. Unaccepted occluder alterations are not part of R4-W1.
 - Before a hiatus, record accepted visual/audio traits, current source/build
   identities, unresolved gates and next safe objective so another chat can resume.
 
