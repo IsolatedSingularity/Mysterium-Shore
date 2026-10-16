@@ -4,6 +4,10 @@ uniform vec3 dry_stone : source_color = vec3(0.22,0.27,0.28);
 uniform vec3 damp_stone : source_color = vec3(0.045,0.09,0.115);
 uniform vec3 pale_pebble : source_color = vec3(0.40,0.44,0.42);
 uniform vec3 rust_pebble : source_color = vec3(0.24,0.145,0.105);
+uniform float sea_clock=0.0;
+uniform float wind_strength=0.65;
+uniform vec4 waves[6];
+#include "res://shaders/environment/coastal_surf.gdshaderinc"
 varying vec3 world_position;
 float hash21(vec2 p) { return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
 void vertex() { world_position = (MODEL_MATRIX * vec4(VERTEX,1.0)).xyz; }
@@ -33,7 +37,26 @@ void fragment() {
 	color = mix(color,grain,pebble*near_detail*0.65);
 	color += vec3(0.075,0.08,0.10)*rim*near_detail*damp;
 	color *= 0.92 + 0.08 * sin(p.y*0.08+p.x*0.22);
+	// Finite recent high-water history: retreat leaves a draining wet film.
+	float wet=0.0;
+	float fresh=0.0;
+	float current_water=-10.0;
+	if(world_position.y>-5.5 && world_position.y<-2.0) {
+	 current_water=ocean_height(p,sea_clock,wind_strength,waves);
+	 for(int i=0;i<5;i++) {
+	  float age=float(i)*1.2;
+	  float reached=ocean_height(p,sea_clock-age,wind_strength,waves)-world_position.y;
+	  wet=max(wet,smoothstep(-0.06,0.10,reached)*exp(-age*0.22));
+	  fresh=max(fresh,smoothstep(-0.03,0.06,reached)*exp(-age*1.1));
+	 }
+	}
+	color*=mix(1.0,0.66,wet);
+	float residue=fresh*smoothstep(-0.04,0.10,world_position.y-current_water);
+	float lace=hash21(floor(p*3.0));
+	residue*=smoothstep(0.28,0.72,lace)*near_detail;
+	color=mix(color,vec3(0.46,0.54,0.55),residue*0.70);
+	EMISSION=vec3(0.08,0.10,0.11)*residue;
 	ALBEDO = color;
-	ROUGHNESS = mix(0.96,0.60,damp);
-	SPECULAR = mix(0.10,0.26,damp);
+	ROUGHNESS = mix(mix(0.96,0.60,damp),0.24,wet);
+	SPECULAR = mix(mix(0.10,0.26,damp),0.50,wet);
 }

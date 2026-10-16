@@ -14,6 +14,13 @@ var _rain: AudioStreamPlayer
 var _wind: AudioStreamPlayer
 var _surf: AudioStreamPlayer3D
 var _siren: AudioStreamPlayer3D
+var _surf_voices: Array[AudioStreamPlayer3D] = []
+var _acoustic_clock := 0.0
+var _siren_obstruction := 0.0
+var _siren_obstruction_target := 0.0
+var _coast_enclosure := 0.0
+var _siren_filter: AudioEffectLowPassFilter
+var _siren_room: AudioEffectReverb
 var _metal: AudioStreamPlayer3D
 var _clock := 0.0
 var _next_siren := 7.0
@@ -78,7 +85,14 @@ func _ready() -> void:
 	_surf = _spatial("ShoreWash", "res://assets/audio/ambience/shore.mp3", Vector3(-30,-3,25), -13.0, 70.0, "Shore", true)
 	# Preserve spatial falloff without amplifying a swimmer's nearby wash above
 	# the weather bed's headroom (unit_size otherwise boosts close listeners).
-	_surf.max_db=-6.0
+	_surf.max_db=-12.0
+	var contacts: Array=get_parent().get_node("ShoreWorld/Ocean/CoastalContacts").contacts
+	for i in contacts.size():
+		var voice := _surf if i==0 else _spatial("ShoreWash%d"%i,"res://assets/audio/ambience/shore.mp3",contacts[i].position,-22.0,14.0,"Shore",true)
+		voice.position=contacts[i].position; voice.unit_size=14.0; voice.max_distance=100.0
+		voice.max_db=-12.0; voice.panning_strength=0.65
+		voice.play(fmod(float(i)*3.71,voice.stream.get_length()))
+		_surf_voices.append(voice)
 	_siren = _spatial("DistantCivilDefence", SIREN_PATH, Vector3(-250,40,650), -60.0, 600.0, "Maritime", false)
 	_metal = _spatial("LooseGuardrail", "res://assets/audio/vehicles/engine_tick.wav", Vector3(-6,1,28), -26.0, 24.0, "Hollow", false)
 	_score = preload("res://src/audio/context_score.gd").new()
@@ -123,7 +137,7 @@ func _process(delta: float) -> void:
 	if _siren_age >= 0.0:
 		_siren_age += delta
 		var envelope := smoothstep(0.0, 3.5, _siren_age) * (1.0 - smoothstep(12.0, 18.0, _siren_age))
-		_siren.volume_db = linear_to_db(maxf(0.0001, envelope)) - 17.0 - _score.presence*3.0 - _shelter*(5.0 if _ritual_age>=0.0 else 18.0)
+		_siren.volume_db = linear_to_db(maxf(0.0001, envelope)) - (17.0 if _ritual_age>=0 else 23.0) - _score.presence*3.0 - _shelter*(5.0 if _ritual_age>=0.0 else 18.0) - _siren_obstruction*8.0
 		_siren.pitch_scale = 1.08 + sin(_clock*0.7)*0.024 + sin(_clock*4.7)*0.006
 		if _siren_age >= 18.0:
 			_siren.stop()
@@ -131,14 +145,16 @@ func _process(delta: float) -> void:
 	if _clock >= _next_metal:
 		_metal.play()
 		_next_metal = _clock + 13.0 + sin(_clock) * 4.0
-	# The surf follows the listener along the coast while staying seaward.
+	# Fixed shoreline sources swell with the shared physical wave state.
 	var player := get_parent().get_node_or_null("Player") as Node3D
 	if player != null:
-		_surf.position.z = minf(player.position.z, 125.0)
+		_update_coastal_sound(delta,player)
 		var lighthouse := get_parent().get_node("ShoreWorld/LighthouseLandmark") as ShoreLighthouse
 		var bearing := (lighthouse._curve_point(ShoreLighthouse.CROWN_T)-player.global_position).normalized()
-		_siren.global_position=player.global_position+bearing*260.0
-		_surf.volume_db = -17.0 - _influence * 5.0 - _score.presence*2.0
+		# Fixed offshore proxy for a scaled-space landmark, rather than a source
+		# attached to the listener. Ritual articulation retains its existing bearing.
+		_siren.global_position=player.global_position+bearing*260.0 if _ritual_age>=0 else Vector3(-580,45,400)
+
 		_metal.position.z = minf(player.position.z + 6.0, 137.0)
 		var alarm_distance := player.position.distance_to(_alarm.position)
 		if alarm_distance < 8.0 and _alarm_armed and _ritual_age<0.0 and _clock>=_warning_until:
@@ -266,8 +282,8 @@ func _build_buses() -> void:
 	if AudioServer.get_bus_effect_count(distant) == 0:
 		var distortion := AudioEffectDistortion.new()
 		distortion.mode = AudioEffectDistortion.MODE_ATAN
-		distortion.drive = 0.78
-		distortion.pre_gain = 9.0
+		distortion.drive = 0.25
+		distortion.pre_gain = 3.0
 		distortion.post_gain = -7.0
 		AudioServer.add_bus_effect(distant,distortion)
 		var filter := AudioEffectLowPassFilter.new()
@@ -278,6 +294,8 @@ func _build_buses() -> void:
 		reverb.wet = 0.24
 		reverb.dry = 0.78
 		AudioServer.add_bus_effect(distant, reverb)
+	_siren_filter=AudioServer.get_bus_effect(distant,1) as AudioEffectLowPassFilter
+	_siren_room=AudioServer.get_bus_effect(distant,2) as AudioEffectReverb
 	var master := AudioServer.get_bus_index("Master")
 	var protected := false
 	for index in AudioServer.get_bus_effect_count(master):
@@ -307,3 +325,27 @@ func set_ritual_mix(age: float) -> void:
 	if beginning:
 		_siren.stop(); _siren_age=-1.0
 		_alarm.stop(); _alarm_age=-1.0
+
+## Focused source occlusion and local enclosure, not a global propagation engine.
+func _update_coastal_sound(delta: float,player: Node3D) -> void:
+	var contacts: Array=get_parent().get_node("ShoreWorld/Ocean/CoastalContacts").contacts
+	for i in _surf_voices.size():
+		var target: float=-23.0+float(contacts[i].strength)*9.0-_influence*8.0-_score.presence*2.0
+		_surf_voices[i].volume_db=lerpf(_surf_voices[i].volume_db,target,1.0-exp(-delta*4.0))
+	_siren_obstruction=lerpf(_siren_obstruction,_siren_obstruction_target,1.0-exp(-delta*3.0))
+	_siren_filter.cutoff_hz=lerpf(1500.0,650.0,_siren_obstruction)
+	_siren_room.wet=lerpf(_siren_room.wet,0.06+_coast_enclosure*0.18,1.0-exp(-delta*2.0))
+	_siren_room.dry=0.92
+	_acoustic_clock+=delta
+	if _acoustic_clock<0.25: return
+	_acoustic_clock=0.0
+	var eye: Camera3D=player.get_node("FirstPersonCamera")
+	var space := get_world_3d().direct_space_state
+	var query := PhysicsRayQueryParameters3D.create(eye.global_position,_siren.global_position)
+	query.exclude=[player.get_rid()]
+	_siren_obstruction_target=0.0 if space.intersect_ray(query).is_empty() else 1.0
+	var blocked := 0
+	for direction in [Vector3.LEFT,Vector3.RIGHT,Vector3.FORWARD,Vector3.UP]:
+		query.to=eye.global_position+direction*24.0
+		if not space.intersect_ray(query).is_empty(): blocked+=1
+	_coast_enclosure=float(blocked)/4.0

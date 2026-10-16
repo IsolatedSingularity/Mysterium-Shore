@@ -1,7 +1,9 @@
 extends RefCounted
-## One shader source/mesh/height owner, two face-specific passes. The top stays
-## opaque so fog still reads its depth. Only the underside reads screen color.
+## Two face-specific screen-reading passes share the mesh and physical state.
+## Underside precedes underwater fog. Top replaces dry fog with its own exact
+## eye-to-interface air segment, using the same integrator.
 static func attach(top: ShaderMaterial) -> void:
+	top.render_priority=-90 # After air fog (-100); no alpha sorting shortcut.
 	var underside := ShaderMaterial.new()
 	var shader := Shader.new()
 	shader.code="#define WATER_UNDERSIDE\n"+top.shader.code
