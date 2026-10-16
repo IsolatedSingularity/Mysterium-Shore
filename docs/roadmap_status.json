@@ -42,7 +42,7 @@
   "next_phase_allowed_when": "R3 technical PASS AND explicit human acceptance of the Nihei R3 artistic successor in actual game views AND bounded structural/route safety PASS AND independent integration/branch verification AND separate R4 authorization. PASS alone never bypasses this gate.",
   "blocking_issues": [],
   "review_report": "docs/R3_ENTRANCE_SEAM_REPAIR_2026_10_12.md",
-  "disposition": "R3 retains scoped technical PASS. Current Nihei art PROTOTYPE is rejected as disconnected; the pushed 2026-10-15 design packet is research only, not an approved C-nave build. R3 artistic HOLD still blocks R4. Jeff authorized the R3-R6 research audit and deep remaining-roadmap research, now integrated through docs/research/README.md and ROADMAP.md. No gameplay, asset admission, new artistic approval or phase opening.",
+  "disposition": "Scoped R3 technical PASS retained; Nihei successor ARTISTIC HOLD. Jeff prefers OLD B directional composition, not its blockout acceptance. One bounded rock-integrated art and single fresh-review-launch pass authorized; R4 optics follows only after user and engineering gates.",
   "accepted_R2_record": {
     "decision": "docs/visual_baselines/r2-integrated-approved-20261012/decision.json",
     "report": "docs/R2_TECHNICAL_CLOSURE_2026_10_12.md",
@@ -169,12 +169,15 @@
     "local_diagnostic_commit": "d2ab015fcf9047a1c5485ebadac3a768d16b2737",
     "local_diagnostic_commit_verified_remote": false,
     "no_pushed_nihei_branch_verified": false,
-    "followup": "DESIGN-ONLY topology-first chasm atlas and two visibly coherent macro-composition alternatives using fixed actual-game route cameras; preserve ALL R3 protected geometry. No new finished architecture until explicit user choice. R4 phase NOT OPEN.",
+    "followup": "Authorized one bounded OLD B-derived rock-integrated hero-court/connection/material/lighting revision with protected geometry preserved, real-game evidence and one verified review EXE installation via Launch_Mysterium_Shore.bat (other root review BAT retired only after dependency check). Must stop for human visual/gameplay approval. R4 NOT OPEN.",
     "gate_requires": "Artistic acceptance of an in-game Nihei chasm slice, verified structural/route safety, and independent safe integration.",
     "nihei_research_branch": "codex/r3-nihei-reveal-research",
     "nihei_research_head": "e8557f45596292f4ce40ea42655f4cd8b3e6922e",
     "nihei_research_only": true,
-    "latest_user_art_judgment": "REVISE architectural conception, not a fourth asset/position Hail Mary; user has NOT selected the proposed pressure-nave composition or accepted the existing Nihei visuals.",
-    "review_document": "docs/R3_NIHEI_ARCHITECTURE_RESET_2026_10_15.md"
+    "latest_user_art_judgment": "2026-10-15: Jeff selects OLD B's overall shaft-integrated silhouette as the preferred spatial direction over the later local valve court; NOT accepted finished art. One last revised candidate must integrate masonry/structural supports, stairs and machinery into actual rock-wall/collar-safe geometry, with truthful contact, lighting and high-quality professional materials. Actual review launch must use fresh verified nominated candidate EXE through ONE normal BAT.",
+    "review_document": "docs/R3_OLD_B_INTEGRATED_TRIAL_2026_10_15.md",
+    "preferred_concept_reference": "codex/r3-nihei-composition-evidence-20261015@0f9abe18382e8dddfcb8797fe3d00d478895b8cd OLD B / PROTOTYPE REFERENCE ONLY",
+    "local_failed_valve_candidate_report": "codex/r3-valve-court-prototype-20261015@50a6c9f73d36ea753e2ab5ff50fef64fb10e02a8, LOCAL ONLY / REMOTE UNVERIFIED",
+    "one_launcher_review_authorized": true
   }
 }
