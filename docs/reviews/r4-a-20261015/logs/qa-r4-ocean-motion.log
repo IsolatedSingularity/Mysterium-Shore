@@ -1,0 +1,12 @@
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+OpenGL API 3.3.0 Core Profile Context 25.20.32.03.251128 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon(TM) 860M Graphics
+
+Movie Maker mode enabled, recording movie in 480×270 @ 30 FPS...
+R4_RUNTIME_PASS mode=ocean
+--------------------------------------------------------------------------------
+Done recording movie at path: C:/Users/hunkb/.codex/worktrees/r4-a-water-optics/Shore/artifacts/qa/r4-a/ocean.avi
+670 frames at 30 FPS (movie length: 00:00:22:10), recorded in 00:00:13 (169% of real-time speed).
+CPU render time: 1.07 seconds (average: 1.59 ms/frame)
+GPU render time: 3.32 seconds (average: 4.95 ms/frame)
+Encoding time: 1.25 seconds (average: 1.86 ms/frame)
+--------------------------------------------------------------------------------

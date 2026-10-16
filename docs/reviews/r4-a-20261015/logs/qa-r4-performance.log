@@ -1,0 +1,7 @@
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+OpenGL API 3.3.0 Core Profile Context 25.20.32.03.251128 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon(TM) 860M Graphics
+
+R4_PERF { "view": "shore", "p95_ms": 10.908, "median_ms": 5.274, "draw_calls_median": 686, "draw_calls_max": 692, "samples": 240, "minimum_60fps": true, "stretch_144fps": false }
+R4_PERF { "view": "boat", "p95_ms": 7.012, "median_ms": 5.081, "draw_calls_median": 489, "draw_calls_max": 493, "samples": 240, "minimum_60fps": true, "stretch_144fps": false }
+R4_PERF { "view": "red-stairs", "p95_ms": 5.28, "median_ms": 3.588, "draw_calls_median": 215, "draw_calls_max": 215, "samples": 240, "minimum_60fps": true, "stretch_144fps": true }
+R4_RUNTIME_PASS mode=performance
