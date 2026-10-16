@@ -38,11 +38,11 @@
   "phase_baseline": "1133bcbca6ab3b2333178669849ccc15a8dd66b0",
   "next_phase": "R4",
   "next_phase_authorized": false,
-  "next_phase_state": "R4-A PUSHED BUT ARTISTIC HOLD / REVISE — R4-B NOT DISPATCHED; R3 NIHEI ARTISTIC HOLD",
+  "next_phase_state": "R4-A DIRECT REPAIR AUTHORIZED IN EXISTING CODEX CHAT — ARTISTIC HOLD; R4-B NOT DISPATCHED; R3 NIHEI ARTISTIC HOLD",
   "next_phase_allowed_when": "Full R4 phase opening requires separate explicit authorization and independent integration/art/safety review; R3 Nihei acceptance remains pending unless later explicitly waived for that broader purpose. The documented 2026-10-15 exception authorizes isolated R4–R6 samples ONLY, starting with R4-W1. next_phase_authorized=false refers to FULL phase opening.",
   "blocking_issues": [],
   "review_report": "docs/R3_ENTRANCE_SEAM_REPAIR_2026_10_12.md",
-  "disposition": "2026-10-15: independent GitHub source/staged-image R4-A review, user dissatisfaction, and local playback identity uncertainty. R4-A shows limited true transmitted submerged red geometry but remains flat/opaque from above, has source 0.3m ocean immersion fade and unresolved sharp crossing band; artistic HOLD. Reported focused mechanical tests passed; no installed R4A build. R4-B not yet dispatched; further R4 work requires a new scope decision. R3 Nihei artistic HOLD retained.",
+  "disposition": "2026-10-15: Jeff reports he has since updated the local BAT/EXE to the R4-A candidate (Hydra preserved by local account, not independently verified); ocean now perceptually better but red water too similar, ordinary walking suffers intermittent stutter and substantial GPU/fan load. User explicitly chooses targeted R4-A same-chat repair first, wind-driven coastal chop and coherent shoreline, with stable visually smooth 60-fps minimum while aiming for 144-fps stretch. R4-B still not dispatched. ~50 GB disk cleanup begins with read-only attribution, no deletion. Prior R3 Nihei artistic HOLD remains.",
   "accepted_R2_record": {
     "decision": "docs/visual_baselines/r2-integrated-approved-20261012/decision.json",
     "report": "docs/R2_TECHNICAL_CLOSURE_2026_10_12.md",
@@ -211,7 +211,7 @@
       "R6"
     ],
     "first_authorized_objective": "R4-A",
-    "next_task_authorized": false,
+    "next_task_authorized": true,
     "full_R4_phase_open": false,
     "blanket_phase_pass_or_canonical_integration": false,
     "further_tasks_need_individual_bounded_dispatch_and_human_review": true,
@@ -262,6 +262,20 @@
         "Shore interaction not coast-wide coherent"
       ],
       "next_task": "Await Jeff's preference for direct A repair or B combined; source-identify actual reviewed executable, no automatic installation or third autonomous candidate."
+    },
+    "authorized_next_direct_task": "R4-A focused repair and measured motion/thermal-friendly performance characterization in SAME Codex chat; no third roadmap half.",
+    "local_installation_update_reported": "Jeff states newer local BAT and EXE were updated, ocean improved and Hydra preserved; actual launcher target, producing source/hash and Hydra inclusions pending independent Codex verification.",
+    "R4_A_repair_scope": {
+      "user_approval_date": "2026-10-15",
+      "authority_document": "docs/R4_A_POST_INSTALL_PERFORMANCE_REPAIR_2026_10_15.md",
+      "preferred_wave_character": "Dark wind-driven visible coastal chop with connected breaker trains; preserve improved ocean traits only as user-reviewed direction",
+      "red_water": "Still largely unchanged in actual user perception; requires meaningful shallow transmission and scene legibility without bright red glass",
+      "transition": "Instant at render-camera wave crossing; fix 0.3m fade and near-plane band",
+      "performance": "No repeatable gameplay stutter; stable 60fps minimum plus frame pacing/p99/p99.9 and fan/power symptom diagnostics; aim 144 fps stretch without expensive brute-force simulation",
+      "current_installed": "Reported modified by Codex after previous remote review; runtime/Hydra hash unverified from Browser",
+      "storage": "Reported ~50GB local clone, read-only disk census approved, deletion NOT authorized",
+      "repair_dispatch": "SAME CHAT for same R4-A direct repair, one candidate plus at most one bounded artistic correction, stop for Jeff",
+      "R4_B": "NOT DISPATCHED pending successful independently reviewed A correction"
     }
   }
 }
