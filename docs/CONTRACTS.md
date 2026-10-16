@@ -4,7 +4,7 @@ These contracts prevent regression without freezing incidental implementation de
 
 These are regression requirements and phase-specific acceptance targets, not a claim
 that every target is already implemented. Historical R0–R3 closure has scoped
-accepted traits; the R3 Nihei art successor remains ARTISTIC HOLD. The [2026-10-15 scoped deferral](R3_NIHEI_SCOPED_DEFERRAL_R4_R6_2026_10_15.md) permits isolated R4–R6 samples (starting with R4-W1) without lifting that artistic HOLD or authorizing full R4 rollout.
+accepted traits; the R3 Nihei art successor remains ARTISTIC HOLD. The [2026-10-15 scoped deferral](R3_NIHEI_SCOPED_DEFERRAL_R4_R6_2026_10_15.md) permits isolated R4–R6 samples (starting with R4-A, BOTH ocean and red-water optics in one pass) without lifting that artistic HOLD or authorizing full R4 rollout.
 Current R4 = atmospheric visual cohesion; R5 = forest stairs/organs/minimalist UI;
 R6 = targeted audio; R7 = Forward+ experiment; C7 creature phase 1/2 belong to
 R8/R9; production binaural/HRTF integration remains R10. R11 expands the island;
