@@ -210,6 +210,9 @@ Evidence:
 
 ## R4 — Whole-island atmosphere and material realism
 
+**Independent latest review (2026-10-16):** Pushed direct repair `65691b4` (runtime `e989698` built on integrated R4-A+Hydra source `62b8e08`) remains **ARTISTIC REJECT / R4-A REVISE**. Shallow red stair visibility modestly improves but repeated sea crossings retain a wide dark horizontal band. Warm 60fps sample gates pass, walking p95 is slightly worse and 134–139ms first-use stalls remain unexplained. The installed original R4-A+Hydra build is unchanged. [Review, evidence, 52.97GB storage audit and conditional 3.415GB cleanup candidates](R4_A_REJECTED_REPAIR_STORAGE_REVIEW_2026_10_16.md). **R4-B NOT DISPATCHED:** Jeff must explicitly defer remaining A optical/cold-start debt for isolated B sampling, or keep the strict A gate. No canonical merge, install or deletion authorized.
+
+
 **Post-install user judgment, 2026-10-15 (later than earlier remote-only assessment):** Jeff has had Codex update local review launcher/EXE and reports Hydra preserved; exact installed producing hash/identity is **not independently available** to Browser. The revised ocean now looks *better*, but occasional actual walking stutter, high fan/GPU load, persistent low-relief distant water, weak red-water visual change, remaining immersion bands and limited shore realism keep **R4-A ARTISTIC HOLD / REVISE**. Jeff authorizes **one SAME-CHAT focused R4-A repair** prioritizing dark wind-driven macro chop and breakers, true shallow transmission, instant render-camera immersion, and measured **motion frame pacing** with 60-fps hard minimum and 144-fps stretch. Read [new repair scope, measured source hazards, read-only 50 GB disk audit gate](R4_A_POST_INSTALL_PERFORMANCE_REPAIR_2026_10_15.md). This is direct A continuation, not a third A/B phase or R4-B dispatch. No unapproved install, branch merge, destructive cleanup or unrelated refactor.
 
 
