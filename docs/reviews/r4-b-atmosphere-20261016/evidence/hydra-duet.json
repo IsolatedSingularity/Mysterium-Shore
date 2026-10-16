@@ -1,0 +1,1605 @@
+{
+  "checks": 17,
+  "failures": [],
+  "passed": true,
+  "runs": [
+    {
+      "actions": [
+        {
+          "arrest": true,
+          "escape": true,
+          "pull": true,
+          "regard": true,
+          "snap": true,
+          "stare": true
+        },
+        {
+          "arrest": true,
+          "avert": true,
+          "brace": true,
+          "distress": true,
+          "escape": true,
+          "recoil": true,
+          "search": true,
+          "stare": true
+        }
+      ],
+      "causes": [
+        {
+          "considered_memory": 8,
+          "initial": 1,
+          "other_release": 2,
+          "other_resistance": 2,
+          "player_motion": 1
+        },
+        {
+          "considered_memory": 6,
+          "initial": 2,
+          "other_acceleration": 3,
+          "other_release": 2
+        }
+      ],
+      "final": {
+        "active": true,
+        "age": 90.0000000000177,
+        "angular_speed": [
+          0.00250001694075763,
+          0.00869456864893436
+        ],
+        "braking": [
+          0.00640971679240465,
+          0.0607210211455822
+        ],
+        "breath": [
+          0.0,
+          -0.499751031398773
+        ],
+        "clamp_hits": [
+          314,
+          0
+        ],
+        "effort": [
+          0.119528792798519,
+          0.257767707109451
+        ],
+        "event_age": 90.0000000000177,
+        "event_id": 0,
+        "growth": 1.0,
+        "growth_age": 86.2000000000147,
+        "head_kick": -0.0623764134943485,
+        "head_light": [
+          0.0,
+          1.25
+        ],
+        "head_response": [
+          -0.0623764134943485,
+          0.084088072180748
+        ],
+        "head_strain": [
+          0.0623764134943485,
+          0.084088072180748
+        ],
+        "held_tension": [
+          0.109774455428123,
+          0.109774455428123
+        ],
+        "joint_velocity": [
+          0.0,
+          0.0841440036892891,
+          0.0509888492524624,
+          0.0301439538598061,
+          0.0174730326980352,
+          0.00996949709951878,
+          0.00561704766005278,
+          0.00313382153399289
+        ],
+        "joints": [
+          0.0,
+          0.0446224138140678,
+          0.00936114508658648,
+          -0.0166029967367649,
+          -0.0357366614043713,
+          -0.0493916049599648,
+          -0.0583914071321487,
+          -0.0633726641535759
+        ],
+        "junction_strain": 0.0198810038901866,
+        "junction_twist": 0.00830892659723759,
+        "lateral_joints": [
+          0.183287620544434,
+          0.179044127464294,
+          0.24730521440506,
+          0.271808505058289,
+          0.287603974342346,
+          0.293198496103287,
+          0.287890583276749,
+          0.271869987249374
+        ],
+        "light": 0.0,
+        "next_event": 23.308333333333,
+        "opening": true,
+        "opposition": -0.110007121413946,
+        "performance_stage": "living",
+        "personas": {
+          "drive": [
+            -0.0963782370090485,
+            0.148082032799721
+          ],
+          "gaze_error": [
+            0.0,
+            0.0
+          ],
+          "heads": [
+            {
+              "age": 3.09999999999999,
+              "agitation": 0.815666769202369,
+              "aim_residual": [
+                0.0,
+                0.0
+              ],
+              "attention_angles": [
+                0.909540116786957,
+                0.159999996423721
+              ],
+              "attention_kind": "elsewhere",
+              "body_aim": [
+                0.0,
+                0.0
+              ],
+              "burst_rest": 10.0501666666672,
+              "crown_achieved": [
+                0.0,
+                0.0
+              ],
+              "crown_requested": [
+                0.0,
+                0.0
+              ],
+              "curiosity": 0.746458333333294,
+              "decision_cause": "considered_memory",
+              "dwell": 13.2099418640137,
+              "fatigue": 0.569874999999953,
+              "ignored_events": 4,
+              "load_memory": 0.133802696635705,
+              "optical": 2,
+              "personality": "hunter",
+              "previous": "regard",
+              "reaction_cause": "",
+              "reaction_count": 3,
+              "reaction_delay": -1.42858014901479,
+              "refractory": 8.09900000000039,
+              "remembered_player": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "resentment": 1.0,
+              "rng_state": "4608030645935647929",
+              "senses": {
+                "arrest": false,
+                "distress": 0.0,
+                "looking": 0.0,
+                "motion": 0.0903833014664103,
+                "release": 0.00709622446447611,
+                "strain": 0.109406426548958,
+                "voice": 0,
+                "voice_strength": 0.0
+              },
+              "state": "arrest",
+              "steer_pitch": 0.0,
+              "threat": 0.692535707938944,
+              "transitions": 23,
+              "unclamped_crown": [
+                0.0,
+                0.0
+              ],
+              "vocal_age": 17.208333333333,
+              "vocal_intent": "silent",
+              "vocal_serial": 11,
+              "vocal_strength": 0.0
+            },
+            {
+              "age": 0.899999999999999,
+              "agitation": 0.402407801259953,
+              "aim_residual": [
+                0.0,
+                0.0
+              ],
+              "attention_angles": [
+                -1.11898374557495,
+                0.159999996423721
+              ],
+              "attention_kind": "player",
+              "body_aim": [
+                0.0,
+                0.0
+              ],
+              "burst_rest": 10.8000000000004,
+              "crown_achieved": [
+                0.0,
+                0.0
+              ],
+              "crown_requested": [
+                0.0,
+                0.0
+              ],
+              "curiosity": 0.124000000000001,
+              "decision_cause": "considered_memory",
+              "dwell": 5.83228302001953,
+              "fatigue": 0.238499999999999,
+              "ignored_events": 1,
+              "load_memory": 0.133802696635705,
+              "optical": 3,
+              "personality": "withdrawn",
+              "previous": "recoil",
+              "reaction_cause": "",
+              "reaction_count": 5,
+              "reaction_delay": -0.000599622726438518,
+              "refractory": 1.79999999999987,
+              "remembered_player": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "resentment": 1.0,
+              "rng_state": "-2716245690062797018",
+              "senses": {
+                "arrest": true,
+                "distress": 0.0,
+                "looking": 0.0,
+                "motion": 0.0260918271320579,
+                "release": 0.00709622446447611,
+                "strain": 0.109406426548958,
+                "voice": 0,
+                "voice_strength": 0.0
+              },
+              "state": "stare",
+              "steer_pitch": 0.0,
+              "threat": 0.523489675737237,
+              "transitions": 22,
+              "unclamped_crown": [
+                0.0,
+                0.0
+              ],
+              "vocal_age": 7.20000000000015,
+              "vocal_intent": "silent",
+              "vocal_serial": 10,
+              "vocal_strength": 0.0
+            }
+          ],
+          "last_stationary": 39.9999999999984,
+          "optical_age": [
+            3.09999990463257,
+            0.899999976158142
+          ],
+          "optics": [
+            2,
+            3
+          ],
+          "previous": [
+            "regard",
+            "recoil"
+          ],
+          "speed": 0.0,
+          "state_age": [
+            3.09999990463257,
+            0.899999976158142
+          ],
+          "states": [
+            "arrest",
+            "stare"
+          ],
+          "static_edges": [
+            4,
+            4
+          ],
+          "static_release": [
+            11.1083335876465,
+            0.899999976158142
+          ],
+          "stationary": 44.9999999999981,
+          "turn": [
+            0.273750305175781,
+            0.0148495929315686
+          ]
+        },
+        "release_effort": [
+          0.0068635824136436,
+          0.0068635824136436
+        ],
+        "requested": [
+          [
+            [
+              0.0,
+              0.183287635445595
+            ],
+            [
+              0.0162017997354269,
+              0.234111279249191
+            ],
+            [
+              -0.00812514405697584,
+              0.247305333614349
+            ],
+            [
+              -0.0273204110562801,
+              0.271808594465256
+            ],
+            [
+              -0.042269267141819,
+              0.287604093551636
+            ],
+            [
+              -0.0533487200737,
+              0.293198585510254
+            ],
+            [
+              -0.0607733316719532,
+              0.287890702486038
+            ],
+            [
+              -0.0647977814078331,
+              0.271870106458664
+            ]
+          ],
+          [
+            [
+              0.0125015852972865,
+              -0.0306207556277514
+            ],
+            [
+              0.0481389835476875,
+              -0.0354420803487301
+            ],
+            [
+              0.101118311285973,
+              -0.0342064164578915
+            ],
+            [
+              0.161101341247559,
+              -0.0168609991669655
+            ],
+            [
+              0.108382508158684,
+              -0.00616489164531231
+            ]
+          ]
+        ],
+        "secondary_joints": [
+          -0.0305801834911108,
+          0.00844855792820454,
+          0.0583851188421249,
+          0.113039053976536,
+          0.0789790749549866
+        ],
+        "secondary_lateral": [
+          0.0294895581901073,
+          0.0121301421895623,
+          0.00492049055173993,
+          0.00914111454039812,
+          0.0103301098570228
+        ],
+        "shared_load": 0.0505904982291339,
+        "shared_twist": -0.0462626379683579,
+        "signal_tick": 990,
+        "static": 0.0887217298150063,
+        "static_envelope": [
+          0.0,
+          0.0
+        ],
+        "strain": 0.0633726641535759
+      },
+      "seed": 711,
+      "static_black_seconds": 20.5999999999995,
+      "transitions": [
+        {
+          "cause": "initial",
+          "head": 0,
+          "senses": {
+            "arrest": true,
+            "distress": 0.0,
+            "looking": 0.0,
+            "motion": 0.0675013236751946,
+            "release": 0.018558856099844,
+            "strain": 0.0429809913039207,
+            "voice": 0,
+            "voice_strength": 0.0
+          },
+          "state": "stare",
+          "time": 16.308333333333
+        },
+        {
+          "cause": "initial",
+          "head": 1,
+          "senses": {
+            "arrest": true,
+            "distress": 0.0,
+            "looking": 0.0,
+            "motion": 0.0687887852278222,
+            "release": 0.018558856099844,
+            "strain": 0.0429809913039207,
+            "voice": 0,
+            "voice_strength": 0.0
+          },
+          "state": "search",
+          "time": 16.308333333333
+        },
+        {
+          "cause": "initial",
+          "head": 1,
+          "senses": {
+            "arrest": false,
+            "distress": 0.0,
+            "looking": 0.0,
+            "motion": 0.0890059220256752,
+            "release": 0.000000459945567854447,
+            "strain": 0.643008470535278,
+            "voice": 0,
+            "voice_strength": 0.0
+          },
+          "state": "brace",
+          "time": 19.8083333333329
+        },
+        {
+          "cause": "considered_memory",
+          "head": 0,
+          "senses": {
+            "arrest": false,
+            "distress": 0.0,
+            "looking": 0.0,
+            "motion": 0.0717223514763427,
+            "release": 0.000638591416645795,
+            "strain": 0.758153676986694,
+            "voice": 0,
+            "voice_strength": 0.0
+          },
+          "state": "arrest",
+          "time": 23.2999999999993
+        },
+        {
+          "cause": "considered_memory",
+          "head": 1,
+          "senses": {
+            "arrest": true,
+            "distress": 0.0,
+            "looking": 0.0,
+            "motion": 0.00315857441220078,
+            "release": 0.00429311627522111,
+            "strain": 0.698251962661743,
+            "voice": 0,
+            "voice_strength": 0.0
+          },
+          "state": "distress",
+          "time": 27.9666666666657
+        },
+        {
+          "cause": "other_release",
+          "head": 1,
+          "senses": {
+            "arrest": true,
+            "distress": 0.0,
+            "looking": 0.0,
+            "motion": 0.0347676954387614,
+            "release": 0.0173482727259398,
+            "strain": 0.0621575228869915,
+            "voice": 0,
+            "voice_strength": 0.0
+          },
+          "state": "avert",
+          "time": 33.4333333333321
+        },
+        {
+          "cause": "considered_memory",
+          "head": 0,
+          "senses": {
+            "arrest": false,
+            "distress": 0.0,
+            "looking": 0.0,
+            "motion": 0.414985761807552,
+            "release": 0.0100533273071051,
+            "strain": 0.599017858505249,
+            "voice": 0,
+            "voice_strength": 0.0
+          },
+          "state": "stare",
+          "time": 35.233333333332
+        },
+        {
+          "cause": "other_release",
+          "head": 0,
+          "senses": {
+            "arrest": false,
+            "distress": 0.0,
+            "looking": 0.0,
+            "motion": 0.0393743305923377,
+            "release": 0.0000213823677768232,
+            "strain": 0.617769777774811,
+            "voice": 0,
+            "voice_strength": 0.0
+          },
+          "state": "regard",
+          "time": 37.7416666666652
+        },
+        {
+          "cause": "player_motion",
+          "head": 0,
+          "senses": {
+            "arrest": false,
+            "distress": 0.0,
+            "looking": 0.0,
+            "motion": 0.0305521128701014,
+            "release": 0.00943032279610634,
+            "strain": 0.293852150440216,
+            "voice": 0,
+            "voice_strength": 0.0
+          },
+          "state": "snap",
+          "time": 40.7499999999983
+        },
+        {
+          "cause": "considered_memory",
+          "head": 1,
+          "senses": {
+            "arrest": false,
+            "distress": 0.99890273809433,
+            "looking": 0.0,
+            "motion": 0.433851714492452,
+            "release": 0.0000410567954531871,
+            "strain": 0.873319268226624,
+            "voice": 0,
+            "voice_strength": 0.0
+          },
+          "state": "search",
+          "time": 42.9333333333315
+        },
+        {
+          "cause": "other_acceleration",
+          "head": 1,
+          "senses": {
+            "arrest": false,
+            "distress": 0.578362226486206,
+            "looking": 0.0,
+            "motion": 0.411863550391103,
+            "release": 0.0468943901360035,
+            "strain": 0.136046811938286,
+            "voice": 0,
+            "voice_strength": 0.0
+          },
+          "state": "arrest",
+          "time": 45.8166666666647
+        },
+        {
+          "cause": "considered_memory",
+          "head": 0,
+          "senses": {
+            "arrest": true,
+            "distress": 0.0,
+            "looking": 0.0,
+            "motion": 0.0668781368272437,
+            "release": 0.00451567117124796,
+            "strain": 0.0507607236504555,
+            "voice": 0,
+            "voice_strength": 0.0
+          },
+          "state": "stare",
+          "time": 46.549999999998
+        },
+        {
+          "cause": "other_resistance",
+          "head": 0,
+          "senses": {
+            "arrest": true,
+            "distress": 0.0,
+            "looking": 0.0,
+            "motion": 0.00671758928118673,
+            "release": 0.00584921007975936,
+            "strain": 0.661196947097778,
+            "voice": 0,
+            "voice_strength": 0.0
+          },
+          "state": "pull",
+          "time": 51.633333333331
+        },
+        {
+          "cause": "considered_memory",
+          "head": 1,
+          "senses": {
+            "arrest": false,
+            "distress": 0.0,
+            "looking": 0.0,
+            "motion": 0.294401527371381,
+            "release": 0.00000034258877690263,
+            "strain": 0.538696348667145,
+            "voice": 0,
+            "voice_strength": 0.0
+          },
+          "state": "escape",
+          "time": 55.3166666666642
+        },
+        {
+          "cause": "other_release",
+          "head": 1,
+          "senses": {
+            "arrest": false,
+            "distress": 0.0,
+            "looking": 0.0,
+            "motion": 0.0250690160058217,
+            "release": 0.0000086173122326727,
+            "strain": 0.8805291056633,
+            "voice": 0,
+            "voice_strength": 0.0
+          },
+          "state": "arrest",
+          "time": 57.8249999999974
+        },
+        {
+          "cause": "other_resistance",
+          "head": 0,
+          "senses": {
+            "arrest": true,
+            "distress": 0.0,
+            "looking": 0.0,
+            "motion": 0.21174288849903,
+            "release": 0.00782395340502262,
+            "strain": 0.871308445930481,
+            "voice": 0,
+            "voice_strength": 0.0
+          },
+          "state": "escape",
+          "time": 58.241666666664
+        },
+        {
+          "cause": "considered_memory",
+          "head": 0,
+          "senses": {
+            "arrest": true,
+            "distress": 0.0,
+            "looking": 0.0,
+            "motion": 0.00499298561651835,
+            "release": 0.00590530224144459,
+            "strain": 0.707778692245483,
+            "voice": 0,
+            "voice_strength": 0.0
+          },
+          "state": "regard",
+          "time": 64.3416666666639
+        },
+        {
+          "cause": "considered_memory",
+          "head": 1,
+          "senses": {
+            "arrest": false,
+            "distress": 0.0,
+            "looking": 0.0,
+            "motion": 0.0942904122209889,
+            "release": 0.0000140162928801146,
+            "strain": 0.0702854618430138,
+            "voice": 0,
+            "voice_strength": 0.0
+          },
+          "state": "search",
+          "time": 67.3249999999996
+        },
+        {
+          "cause": "considered_memory",
+          "head": 0,
+          "senses": {
+            "arrest": false,
+            "distress": 0.0,
+            "looking": 0.0,
+            "motion": 0.0787784607955215,
+            "release": 0.00441020866855979,
+            "strain": 0.137601852416992,
+            "voice": 0,
+            "voice_strength": 0.0
+          },
+          "state": "pull",
+          "time": 68.5333333333339
+        },
+        {
+          "cause": "other_acceleration",
+          "head": 1,
+          "senses": {
+            "arrest": false,
+            "distress": 0.0,
+            "looking": 0.0,
+            "motion": 0.157152252286666,
+            "release": 0.000169503604411148,
+            "strain": 0.199546068906784,
+            "voice": 0,
+            "voice_strength": 0.0
+          },
+          "state": "arrest",
+          "time": 70.3583333333354
+        },
+        {
+          "cause": "considered_memory",
+          "head": 0,
+          "senses": {
+            "arrest": true,
+            "distress": 0.0,
+            "looking": 0.0,
+            "motion": 0.0470356077696435,
+            "release": 0.000000750941637761571,
+            "strain": 0.622924745082855,
+            "voice": 0,
+            "voice_strength": 0.0
+          },
+          "state": "escape",
+          "time": 72.7916666666707
+        },
+        {
+          "cause": "considered_memory",
+          "head": 0,
+          "senses": {
+            "arrest": true,
+            "distress": 0.0,
+            "looking": 0.0,
+            "motion": 0.0271654038333396,
+            "release": 0.0112269250676036,
+            "strain": 0.728059649467468,
+            "voice": 0,
+            "voice_strength": 0.0
+          },
+          "state": "regard",
+          "time": 78.8916666666755
+        },
+        {
+          "cause": "considered_memory",
+          "head": 1,
+          "senses": {
+            "arrest": false,
+            "distress": 0.0,
+            "looking": 0.0,
+            "motion": 0.0773506893057111,
+            "release": 0.0305205211043358,
+            "strain": 0.133329436182976,
+            "voice": 0,
+            "voice_strength": 0.0
+          },
+          "state": "brace",
+          "time": 79.858333333343
+        },
+        {
+          "cause": "other_release",
+          "head": 0,
+          "senses": {
+            "arrest": false,
+            "distress": 0.0,
+            "looking": 0.0,
+            "motion": 0.253439000736003,
+            "release": 0.00171560503076762,
+            "strain": 0.2433080971241,
+            "voice": 0,
+            "voice_strength": 0.0
+          },
+          "state": "regard",
+          "time": 81.4000000000108
+        },
+        {
+          "cause": "other_acceleration",
+          "head": 1,
+          "senses": {
+            "arrest": false,
+            "distress": 0.0,
+            "looking": 0.0,
+            "motion": 0.0672134467248358,
+            "release": 0.0000063440734265896,
+            "strain": 0.271364748477936,
+            "voice": 0,
+            "voice_strength": 0.0
+          },
+          "state": "recoil",
+          "time": 82.800000000012
+        },
+        {
+          "cause": "considered_memory",
+          "head": 0,
+          "senses": {
+            "arrest": false,
+            "distress": 0.306183636188507,
+            "looking": 0.0,
+            "motion": 0.251945731224762,
+            "release": 0.000788592034950852,
+            "strain": 0.0579782724380493,
+            "voice": 0,
+            "voice_strength": 0.0
+          },
+          "state": "arrest",
+          "time": 86.9000000000152
+        },
+        {
+          "cause": "considered_memory",
+          "head": 1,
+          "senses": {
+            "arrest": true,
+            "distress": 0.0,
+            "looking": 0.0,
+            "motion": 0.0123048914019354,
+            "release": 0.0189512204378843,
+            "strain": 0.277581125497818,
+            "voice": 0,
+            "voice_strength": 0.0
+          },
+          "state": "stare",
+          "time": 89.100000000017
+        }
+      ]
+    },
+    {
+      "actions": [
+        {
+          "approach": true,
+          "arrest": true,
+          "escape": true,
+          "pull": true,
+          "regard": true,
+          "snap": true,
+          "stare": true
+        },
+        {
+          "arrest": true,
+          "avert": true,
+          "brace": true,
+          "distress": true,
+          "rebound": true,
+          "search": true
+        }
+      ],
+      "causes": [
+        {
+          "considered_memory": 6,
+          "initial": 1,
+          "other_acceleration": 1,
+          "other_release": 1,
+          "other_resistance": 3
+        },
+        {
+          "considered_memory": 5,
+          "initial": 2,
+          "other_acceleration": 2,
+          "other_release": 3
+        }
+      ],
+      "final": {
+        "active": true,
+        "age": 90.0000000000177,
+        "angular_speed": [
+          0.028843067586422,
+          0.00881871022284031
+        ],
+        "braking": [
+          0.000450120103778318,
+          0.0314990244805813
+        ],
+        "breath": [
+          0.438568770885468,
+          -0.0439780913293362
+        ],
+        "clamp_hits": [
+          0,
+          0
+        ],
+        "effort": [
+          0.398020476102829,
+          0.262575268745422
+        ],
+        "event_age": 90.0000000000177,
+        "event_id": 0,
+        "growth": 1.0,
+        "growth_age": 86.2000000000147,
+        "head_kick": 0.1619912981987,
+        "head_light": [
+          1.25,
+          0.592556297779083
+        ],
+        "head_response": [
+          0.1619912981987,
+          0.698760569095612
+        ],
+        "head_strain": [
+          0.1619912981987,
+          0.698760569095612
+        ],
+        "held_tension": [
+          0.116133600473404,
+          0.116133600473404
+        ],
+        "joint_velocity": [
+          0.0,
+          0.0302423052489758,
+          0.188871502876282,
+          0.302100479602814,
+          0.364431917667389,
+          0.371175050735474,
+          0.323457300662994,
+          0.228676527738571
+        ],
+        "joints": [
+          0.0,
+          0.68763142824173,
+          0.686848700046539,
+          0.630593001842499,
+          0.524915039539337,
+          0.38965579867363,
+          0.252072542905808,
+          0.139470979571342
+        ],
+        "junction_strain": 0.780463487580419,
+        "junction_twist": 0.00101177464239299,
+        "lateral_joints": [
+          -0.205811098217964,
+          -0.323112785816193,
+          -0.31184384226799,
+          -0.281672120094299,
+          -0.223115175962448,
+          -0.148485764861107,
+          -0.0735864639282227,
+          -0.0139763792976737
+        ],
+        "light": 1.25,
+        "next_event": 23.308333333333,
+        "opening": true,
+        "opposition": -0.196512539684773,
+        "performance_stage": "living",
+        "personas": {
+          "drive": [
+            0.290680736303329,
+            0.727375268936157
+          ],
+          "gaze_error": [
+            0.0,
+            0.0
+          ],
+          "heads": [
+            {
+              "age": 3.09999999999999,
+              "agitation": 1.0,
+              "aim_residual": [
+                0.0,
+                0.0
+              ],
+              "attention_angles": [
+                1.34021639823914,
+                0.159999996423721
+              ],
+              "attention_kind": "player",
+              "body_aim": [
+                0.0,
+                0.0
+              ],
+              "burst_rest": 3.39066666666746,
+              "crown_achieved": [
+                0.0,
+                0.0
+              ],
+              "crown_requested": [
+                0.0,
+                0.0
+              ],
+              "curiosity": 0.55895833333332,
+              "decision_cause": "other_resistance",
+              "dwell": 7.5,
+              "fatigue": 0.466791666666675,
+              "ignored_events": 1,
+              "load_memory": 0.190083610238406,
+              "optical": 3,
+              "personality": "hunter",
+              "previous": "stare",
+              "reaction_cause": "",
+              "reaction_count": 5,
+              "reaction_delay": -0.00464705626169724,
+              "refractory": 8.64233333333353,
+              "remembered_player": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "resentment": 1.0,
+              "rng_state": "-4214706248086438125",
+              "senses": {
+                "arrest": false,
+                "distress": 0.265835464000702,
+                "looking": 0.0,
+                "motion": 0.0931768779428653,
+                "release": 0.0494889616966248,
+                "strain": 0.118118271231651,
+                "voice": 0,
+                "voice_strength": 0.0
+              },
+              "state": "pull",
+              "steer_pitch": 0.0,
+              "threat": 0.860857893680206,
+              "transitions": 21,
+              "unclamped_crown": [
+                0.0,
+                0.0
+              ],
+              "vocal_age": 3.09999999999999,
+              "vocal_intent": "strain",
+              "vocal_serial": 12,
+              "vocal_strength": 0.790083610238406
+            },
+            {
+              "age": 4.57500000000002,
+              "agitation": 1.0,
+              "aim_residual": [
+                0.0,
+                0.0
+              ],
+              "attention_angles": [
+                -1.06564033031464,
+                0.159999996423721
+              ],
+              "attention_kind": "elsewhere",
+              "body_aim": [
+                0.0,
+                0.0
+              ],
+              "burst_rest": 13.4250000000003,
+              "crown_achieved": [
+                0.0,
+                0.0
+              ],
+              "crown_requested": [
+                0.0,
+                0.0
+              ],
+              "curiosity": 0.0,
+              "decision_cause": "other_release",
+              "dwell": 6.5,
+              "fatigue": 0.182999999999999,
+              "ignored_events": 2,
+              "load_memory": 0.190083610238406,
+              "optical": 0,
+              "personality": "withdrawn",
+              "previous": "search",
+              "reaction_cause": "",
+              "reaction_count": 5,
+              "reaction_delay": -1.46346644560496,
+              "refractory": 4.42499999999988,
+              "remembered_player": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "resentment": 1.0,
+              "rng_state": "-2709766013850710968",
+              "senses": {
+                "arrest": false,
+                "distress": 0.0,
+                "looking": 0.0,
+                "motion": 0.300299162872329,
+                "release": 0.0494889616966248,
+                "strain": 0.118118271231651,
+                "voice": 0,
+                "voice_strength": 0.0
+              },
+              "state": "rebound",
+              "steer_pitch": 0.0,
+              "threat": 0.360316194704611,
+              "transitions": 21,
+              "unclamped_crown": [
+                0.0,
+                0.0
+              ],
+              "vocal_age": 4.57500000000002,
+              "vocal_intent": "protest",
+              "vocal_serial": 11,
+              "vocal_strength": 0.0
+            }
+          ],
+          "last_stationary": 39.9999999999984,
+          "optical_age": [
+            17.625,
+            4.57499980926514
+          ],
+          "optics": [
+            3,
+            0
+          ],
+          "previous": [
+            "stare",
+            "search"
+          ],
+          "speed": 0.0,
+          "state_age": [
+            3.09999990463257,
+            4.57499980926514
+          ],
+          "states": [
+            "pull",
+            "rebound"
+          ],
+          "static_edges": [
+            4,
+            4
+          ],
+          "static_release": [
+            17.625,
+            29.5083332061768
+          ],
+          "stationary": 44.9999999999981,
+          "turn": [
+            -0.305747121572495,
+            -0.578568398952484
+          ]
+        },
+        "release_effort": [
+          0.0494991764426231,
+          0.0494991764426231
+        ],
+        "requested": [
+          [
+            [
+              0.493465662002563,
+              -0.241140857338905
+            ],
+            [
+              0.677793085575104,
+              -0.336729496717453
+            ],
+            [
+              0.719470381736755,
+              -0.353467166423798
+            ],
+            [
+              0.690681934356689,
+              -0.331936419010162
+            ],
+            [
+              0.598605275154114,
+              -0.276287019252777
+            ],
+            [
+              0.464088141918182,
+              -0.198292434215546
+            ],
+            [
+              0.316304564476013,
+              -0.114354282617569
+            ],
+            [
+              0.185502052307129,
+              -0.0414396598935127
+            ]
+          ],
+          [
+            [
+              0.402603089809418,
+              -0.337263733148575
+            ],
+            [
+              0.565097153186798,
+              -0.471001416444778
+            ],
+            [
+              0.686279118061066,
+              -0.570514380931854
+            ],
+            [
+              0.735215544700623,
+              -0.610394418239594
+            ],
+            [
+              0.699443936347961,
+              -0.580417692661285
+            ]
+          ]
+        ],
+        "secondary_joints": [
+          0.359136551618576,
+          0.54176664352417,
+          0.673289179801941,
+          0.727249801158905,
+          0.693733036518097
+        ],
+        "secondary_lateral": [
+          -0.344327300786972,
+          -0.464536309242249,
+          -0.565527141094208,
+          -0.609617054462433,
+          -0.588162064552307
+        ],
+        "shared_load": 0.0123546071144796,
+        "shared_twist": -0.0260516267811879,
+        "signal_tick": 990,
+        "static": 0.962683999538422,
+        "static_envelope": [
+          0.0,
+          0.632917761802673
+        ],
+        "strain": 0.68763142824173
+      },
+      "seed": 1907,
+      "static_black_seconds": 6.8166666666668,
+      "transitions": [
+        {
+          "cause": "initial",
+          "head": 0,
+          "senses": {
+            "arrest": true,
+            "distress": 0.0,
+            "looking": 0.0,
+            "motion": 0.0678002705770349,
+            "release": 0.0187003146857023,
+            "strain": 0.0430455505847931,
+            "voice": 0,
+            "voice_strength": 0.0
+          },
+          "state": "stare",
+          "time": 16.308333333333
+        },
+        {
+          "cause": "initial",
+          "head": 1,
+          "senses": {
+            "arrest": true,
+            "distress": 0.0,
+            "looking": 0.0,
+            "motion": 0.0676770215598173,
+            "release": 0.0187003146857023,
+            "strain": 0.0430455505847931,
+            "voice": 0,
+            "voice_strength": 0.0
+          },
+          "state": "search",
+          "time": 16.308333333333
+        },
+        {
+          "cause": "initial",
+          "head": 1,
+          "senses": {
+            "arrest": false,
+            "distress": 0.0,
+            "looking": 0.0,
+            "motion": 0.0890059511315949,
+            "release": 0.000000460905170029946,
+            "strain": 0.64300799369812,
+            "voice": 0,
+            "voice_strength": 0.0
+          },
+          "state": "brace",
+          "time": 19.8083333333329
+        },
+        {
+          "cause": "other_resistance",
+          "head": 0,
+          "senses": {
+            "arrest": false,
+            "distress": 0.0,
+            "looking": 0.0,
+            "motion": 0.346258069905303,
+            "release": 0.00322284572757781,
+            "strain": 0.721711039543152,
+            "voice": 0,
+            "voice_strength": 0.0
+          },
+          "state": "pull",
+          "time": 21.8416666666661
+        },
+        {
+          "cause": "other_acceleration",
+          "head": 1,
+          "senses": {
+            "arrest": false,
+            "distress": 0.0,
+            "looking": 0.0,
+            "motion": 0.140090206892616,
+            "release": 0.000743113167118281,
+            "strain": 0.365760058164597,
+            "voice": 0,
+            "voice_strength": 0.0
+          },
+          "state": "avert",
+          "time": 23.5333333333326
+        },
+        {
+          "cause": "considered_memory",
+          "head": 0,
+          "senses": {
+            "arrest": false,
+            "distress": 0.0,
+            "looking": 0.0,
+            "motion": 0.0236103873900805,
+            "release": 0.00104722799733281,
+            "strain": 0.925746083259583,
+            "voice": 0,
+            "voice_strength": 0.0
+          },
+          "state": "approach",
+          "time": 29.3416666666656
+        },
+        {
+          "cause": "considered_memory",
+          "head": 1,
+          "senses": {
+            "arrest": false,
+            "distress": 0.0,
+            "looking": 0.0,
+            "motion": 0.250299054112448,
+            "release": 0.000000346269729334381,
+            "strain": 0.643779695034027,
+            "voice": 0,
+            "voice_strength": 0.0
+          },
+          "state": "distress",
+          "time": 33.0333333333321
+        },
+        {
+          "cause": "other_acceleration",
+          "head": 0,
+          "senses": {
+            "arrest": false,
+            "distress": 0.907472789287567,
+            "looking": 0.0,
+            "motion": 0.339450505736916,
+            "release": 0.0197213497012854,
+            "strain": 0.524614334106445,
+            "voice": 0,
+            "voice_strength": 0.0
+          },
+          "state": "snap",
+          "time": 33.7833333333321
+        },
+        {
+          "cause": "other_release",
+          "head": 1,
+          "senses": {
+            "arrest": false,
+            "distress": 0.831502497196198,
+            "looking": 0.0,
+            "motion": 0.521122826680784,
+            "release": 0.0197917055338621,
+            "strain": 0.376802742481232,
+            "voice": 0,
+            "voice_strength": 0.0
+          },
+          "state": "arrest",
+          "time": 38.2583333333318
+        },
+        {
+          "cause": "considered_memory",
+          "head": 0,
+          "senses": {
+            "arrest": true,
+            "distress": 0.0,
+            "looking": 0.0,
+            "motion": 0.0408979745563396,
+            "release": 0.0261356122791767,
+            "strain": 0.396813035011292,
+            "voice": 0,
+            "voice_strength": 0.0
+          },
+          "state": "arrest",
+          "time": 39.5833333333317
+        },
+        {
+          "cause": "considered_memory",
+          "head": 1,
+          "senses": {
+            "arrest": true,
+            "distress": 0.0,
+            "looking": 0.0,
+            "motion": 0.000000444763659263322,
+            "release": 0.000000124763531061944,
+            "strain": 0.371860384941101,
+            "voice": 0,
+            "voice_strength": 0.0
+          },
+          "state": "brace",
+          "time": 47.7583333333313
+        },
+        {
+          "cause": "considered_memory",
+          "head": 0,
+          "senses": {
+            "arrest": false,
+            "distress": 0.0,
+            "looking": 0.0,
+            "motion": 0.0181890084159022,
+            "release": 0.000322807725751773,
+            "strain": 0.264945030212402,
+            "voice": 0,
+            "voice_strength": 0.0
+          },
+          "state": "stare",
+          "time": 53.1166666666643
+        },
+        {
+          "cause": "considered_memory",
+          "head": 1,
+          "senses": {
+            "arrest": false,
+            "distress": 0.0,
+            "looking": 0.0,
+            "motion": 0.058748271320278,
+            "release": 0.000321184779750183,
+            "strain": 0.841032385826111,
+            "voice": 0,
+            "voice_strength": 0.0
+          },
+          "state": "distress",
+          "time": 57.9833333333307
+        },
+        {
+          "cause": "other_resistance",
+          "head": 0,
+          "senses": {
+            "arrest": false,
+            "distress": 0.969266295433044,
+            "looking": 0.0,
+            "motion": 1.14190432261494,
+            "release": 0.118076138198376,
+            "strain": 0.554585576057434,
+            "voice": 0,
+            "voice_strength": 0.0
+          },
+          "state": "snap",
+          "time": 58.3583333333307
+        },
+        {
+          "cause": "other_release",
+          "head": 1,
+          "senses": {
+            "arrest": false,
+            "distress": 0.99705296754837,
+            "looking": 0.0,
+            "motion": 0.371369726083571,
+            "release": 0.000207350050914101,
+            "strain": 0.842872321605682,
+            "voice": 0,
+            "voice_strength": 0.0
+          },
+          "state": "arrest",
+          "time": 60.4916666666639
+        },
+        {
+          "cause": "considered_memory",
+          "head": 0,
+          "senses": {
+            "arrest": true,
+            "distress": 0.0,
+            "looking": 0.0,
+            "motion": 0.0147293951138784,
+            "release": 0.0000315614488499705,
+            "strain": 0.162652924656868,
+            "voice": 0,
+            "voice_strength": 0.0
+          },
+          "state": "pull",
+          "time": 65.8583333333318
+        },
+        {
+          "cause": "considered_memory",
+          "head": 0,
+          "senses": {
+            "arrest": true,
+            "distress": 0.0,
+            "looking": 0.0,
+            "motion": 0.0570563248007654,
+            "release": 0.00000000182844817064876,
+            "strain": 0.751245856285095,
+            "voice": 0,
+            "voice_strength": 0.0
+          },
+          "state": "escape",
+          "time": 69.8666666666683
+        },
+        {
+          "cause": "considered_memory",
+          "head": 1,
+          "senses": {
+            "arrest": false,
+            "distress": 0.905451834201813,
+            "looking": 0.0,
+            "motion": 1.71749360025045,
+            "release": 0.340579509735107,
+            "strain": 0.63776171207428,
+            "voice": 0,
+            "voice_strength": 0.0
+          },
+          "state": "brace",
+          "time": 69.9916666666684
+        },
+        {
+          "cause": "other_release",
+          "head": 0,
+          "senses": {
+            "arrest": false,
+            "distress": 0.0,
+            "looking": 0.0,
+            "motion": 0.280395196069105,
+            "release": 0.0310408510267735,
+            "strain": 0.241802230477333,
+            "voice": 0,
+            "voice_strength": 0.0
+          },
+          "state": "regard",
+          "time": 72.3750000000037
+        },
+        {
+          "cause": "other_acceleration",
+          "head": 1,
+          "senses": {
+            "arrest": false,
+            "distress": 0.0,
+            "looking": 0.0,
+            "motion": 0.0673649236332327,
+            "release": 0.00548297399654984,
+            "strain": 0.307318866252899,
+            "voice": 0,
+            "voice_strength": 0.0
+          },
+          "state": "arrest",
+          "time": 73.4166666666712
+        },
+        {
+          "cause": "considered_memory",
+          "head": 0,
+          "senses": {
+            "arrest": true,
+            "distress": 0.0,
+            "looking": 0.0,
+            "motion": 0.00632288087147402,
+            "release": 0.0000000383748819388074,
+            "strain": 0.295176476240158,
+            "voice": 0,
+            "voice_strength": 0.0
+          },
+          "state": "stare",
+          "time": 77.875000000008
+        },
+        {
+          "cause": "considered_memory",
+          "head": 1,
+          "senses": {
+            "arrest": false,
+            "distress": 0.0,
+            "looking": 0.0,
+            "motion": 0.0379218045177725,
+            "release": 0.00541548989713192,
+            "strain": 0.81474906206131,
+            "voice": 0,
+            "voice_strength": 0.0
+          },
+          "state": "search",
+          "time": 82.9166666666787
+        },
+        {
+          "cause": "other_release",
+          "head": 1,
+          "senses": {
+            "arrest": false,
+            "distress": 0.0,
+            "looking": 0.0,
+            "motion": 0.0816622656232281,
+            "release": 0.0175665747374296,
+            "strain": 0.539447784423828,
+            "voice": 0,
+            "voice_strength": 0.0
+          },
+          "state": "rebound",
+          "time": 85.4250000000141
+        },
+        {
+          "cause": "other_resistance",
+          "head": 0,
+          "senses": {
+            "arrest": false,
+            "distress": 0.583579838275909,
+            "looking": 0.0,
+            "motion": 0.390455059787665,
+            "release": 0.000796266482211649,
+            "strain": 0.322201907634735,
+            "voice": 0,
+            "voice_strength": 0.0
+          },
+          "state": "pull",
+          "time": 86.9000000000152
+        }
+      ]
+    }
+  ],
+  "scope": "Controller evidence only. No renderer or listening claim. Fixed sensory inputs; actual audio onsets are external observations."
+}

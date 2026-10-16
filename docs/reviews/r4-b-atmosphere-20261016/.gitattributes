@@ -1,0 +1,2 @@
+# Preserve diagnostic and manifest bytes across checkout newline policies.
+* -text

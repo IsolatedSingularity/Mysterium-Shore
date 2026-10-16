@@ -1,0 +1,820 @@
+{
+  "intended": {
+    "native_sha256": "4165a40ca7a93ef357cdb00be056c7977e594782b8071259ea8db1d4e6f498d5",
+    "native_local_path": "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\r4-b-atmosphere-20261016\\artifacts\\qa\\r4b\\media-intended-integrated\\native.avi",
+    "probe": {
+      "streams": [
+        {
+          "index": 0,
+          "codec_name": "mjpeg",
+          "codec_long_name": "Motion JPEG",
+          "profile": "Baseline",
+          "codec_type": "video",
+          "codec_tag_string": "MJPG",
+          "codec_tag": "0x47504a4d",
+          "width": 480,
+          "height": 270,
+          "coded_width": 480,
+          "coded_height": 270,
+          "has_b_frames": 0,
+          "sample_aspect_ratio": "1:1",
+          "display_aspect_ratio": "16:9",
+          "pix_fmt": "yuvj420p",
+          "level": -99,
+          "color_range": "pc",
+          "color_space": "bt470bg",
+          "chroma_location": "center",
+          "r_frame_rate": "30/1",
+          "avg_frame_rate": "30/1",
+          "time_base": "1/30",
+          "start_pts": 0,
+          "start_time": "0.000000",
+          "duration_ts": 2301,
+          "duration": "76.700000",
+          "bit_rate": "2547578",
+          "bits_per_raw_sample": "8",
+          "nb_frames": "2301",
+          "disposition": {
+            "default": 0,
+            "dub": 0,
+            "original": 0,
+            "comment": 0,
+            "lyrics": 0,
+            "karaoke": 0,
+            "forced": 0,
+            "hearing_impaired": 0,
+            "visual_impaired": 0,
+            "clean_effects": 0,
+            "attached_pic": 0,
+            "timed_thumbnails": 0,
+            "non_diegetic": 0,
+            "captions": 0,
+            "descriptions": 0,
+            "metadata": 0,
+            "dependent": 0,
+            "still_image": 0,
+            "multilayer": 0
+          }
+        },
+        {
+          "index": 1,
+          "codec_name": "pcm_s16le",
+          "codec_long_name": "PCM signed 16-bit little-endian",
+          "codec_type": "audio",
+          "codec_tag_string": "[1][0][0][0]",
+          "codec_tag": "0x0001",
+          "sample_fmt": "s16",
+          "sample_rate": "48000",
+          "channels": 2,
+          "bits_per_sample": 16,
+          "initial_padding": 0,
+          "r_frame_rate": "0/0",
+          "avg_frame_rate": "0/0",
+          "time_base": "1/48000",
+          "start_pts": 0,
+          "start_time": "0.000000",
+          "bit_rate": "1536000",
+          "nb_frames": "3681600",
+          "disposition": {
+            "default": 0,
+            "dub": 0,
+            "original": 0,
+            "comment": 0,
+            "lyrics": 0,
+            "karaoke": 0,
+            "forced": 0,
+            "hearing_impaired": 0,
+            "visual_impaired": 0,
+            "clean_effects": 0,
+            "attached_pic": 0,
+            "timed_thumbnails": 0,
+            "non_diegetic": 0,
+            "captions": 0,
+            "descriptions": 0,
+            "metadata": 0,
+            "dependent": 0,
+            "still_image": 0,
+            "multilayer": 0
+          }
+        }
+      ],
+      "format": {
+        "filename": "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\r4-b-atmosphere-20261016\\artifacts\\qa\\r4b\\media-intended-integrated\\native.avi",
+        "nb_streams": 2,
+        "nb_programs": 0,
+        "nb_stream_groups": 0,
+        "format_name": "avi",
+        "format_long_name": "AVI (Audio Video Interleaved)",
+        "start_time": "0.000000",
+        "duration": "76.700000",
+        "size": "39251478",
+        "bit_rate": "4094026",
+        "probe_score": 100
+      }
+    },
+    "signal": {
+      "peak_dbfs": -5.075,
+      "rms_dbfs": -26.924,
+      "full_scale_samples": 0
+    },
+    "chapters": [
+      {
+        "chapter": "coast-squall",
+        "start_s": 2.933333333333333,
+        "duration_s": 16,
+        "signal": {
+          "peak_dbfs": -17.998,
+          "rms_dbfs": -36.904,
+          "full_scale_samples": 0
+        },
+        "rain_exposure_range": [
+          1.0,
+          1.0
+        ],
+        "rain_range": [
+          0.791189013000401,
+          0.92816850638072
+        ],
+        "wind_range": [
+          0.670191587441932,
+          0.923691557320641
+        ],
+        "rain_source_db_range": [
+          -13.0357055664063,
+          -10.4597578048706
+        ],
+        "wind_source_db_range": [
+          -23.9097423553467,
+          -19.2051372528076
+        ],
+        "start_position": "(-20.0, 0.4, 28.0)",
+        "end_position": "(-20.0, 0.4, 28.0)"
+      },
+      {
+        "chapter": "coast-lull",
+        "start_s": 18.9,
+        "duration_s": 8,
+        "signal": {
+          "peak_dbfs": -19.53,
+          "rms_dbfs": -40.062,
+          "full_scale_samples": 0
+        },
+        "rain_exposure_range": [
+          1.0,
+          1.0
+        ],
+        "rain_range": [
+          0.120143394539518,
+          0.782287623976322
+        ],
+        "wind_range": [
+          0.200122591652265,
+          0.705786429785842
+        ],
+        "rain_source_db_range": [
+          -25.2012023925781,
+          -13.0038328170776
+        ],
+        "wind_source_db_range": [
+          -30.7938842773438,
+          -21.9033260345459
+        ],
+        "start_position": "(-20.0, 0.4, 28.0)",
+        "end_position": "(-20.0, 0.4, 28.0)"
+      },
+      {
+        "chapter": "material-contact",
+        "start_s": 26.9,
+        "duration_s": 6,
+        "signal": {
+          "peak_dbfs": -27.747,
+          "rms_dbfs": -45.383,
+          "full_scale_samples": 0
+        },
+        "rain_exposure_range": [
+          1.0,
+          1.0
+        ],
+        "rain_range": [
+          0.190010451799225,
+          0.928033320966309
+        ],
+        "wind_range": [
+          0.260317327772254,
+          0.923599389992619
+        ],
+        "rain_source_db_range": [
+          -25.0024890899658,
+          -11.8981313705444
+        ],
+        "wind_source_db_range": [
+          -30.6783142089844,
+          -19.2097454071045
+        ],
+        "start_position": "(2.520579, 2.7, 18.0)",
+        "end_position": "(2.520579, 2.7, 18.0)"
+      },
+      {
+        "chapter": "forest-walk",
+        "start_s": 32.9,
+        "duration_s": 8,
+        "signal": {
+          "peak_dbfs": -22.171,
+          "rms_dbfs": -39.277,
+          "full_scale_samples": 0
+        },
+        "rain_exposure_range": [
+          1.0,
+          1.0
+        ],
+        "rain_range": [
+          0.900931808773646,
+          0.97997737627688
+        ],
+        "wind_range": [
+          0.86369709852753,
+          0.999952027247001
+        ],
+        "rain_source_db_range": [
+          -12.3161058425903,
+          -11.2487487792969
+        ],
+        "wind_source_db_range": [
+          -24.095308303833,
+          -20.3183555603027
+        ],
+        "start_position": "(31.28196, 29.09018, 68.01334)",
+        "end_position": "(37.56219, 28.38723, 96.09913)"
+      },
+      {
+        "chapter": "hill",
+        "start_s": 40.9,
+        "duration_s": 6,
+        "signal": {
+          "peak_dbfs": -33.126,
+          "rms_dbfs": -48.647,
+          "full_scale_samples": 0
+        },
+        "rain_exposure_range": [
+          1.0,
+          1.0
+        ],
+        "rain_range": [
+          0.922565474250123,
+          0.979999214629034
+        ],
+        "wind_range": [
+          0.87690113558915,
+          0.999998312552799
+        ],
+        "rain_source_db_range": [
+          -11.9643955230713,
+          -11.2479028701782
+        ],
+        "wind_source_db_range": [
+          -25.1485748291016,
+          -18.0000877380371
+        ],
+        "start_position": "(55.13288, 41.14543, 83.0)",
+        "end_position": "(55.13288, 41.14543, 83.0)"
+      },
+      {
+        "chapter": "rim",
+        "start_s": 46.9,
+        "duration_s": 8,
+        "signal": {
+          "peak_dbfs": -33.15,
+          "rms_dbfs": -51.311,
+          "full_scale_samples": 0
+        },
+        "rain_exposure_range": [
+          1.0,
+          1.0
+        ],
+        "rain_range": [
+          0.888902774620426,
+          0.968006933627025
+        ],
+        "wind_range": [
+          0.841880780329573,
+          0.964517705524646
+        ],
+        "rain_source_db_range": [
+          -12.333046913147,
+          -11.3325185775757
+        ],
+        "wind_source_db_range": [
+          -20.3558311462402,
+          -18.4431438446045
+        ],
+        "start_position": "(-4.99216, 0.85, 139.0)",
+        "end_position": "(-4.99216, 0.85, 139.0)"
+      },
+      {
+        "chapter": "gallery-walk",
+        "start_s": 54.9,
+        "duration_s": 8,
+        "signal": {
+          "peak_dbfs": -16.007,
+          "rms_dbfs": -38.06,
+          "full_scale_samples": 0
+        },
+        "rain_exposure_range": [
+          4.3596e-28,
+          1.0
+        ],
+        "rain_range": [
+          0.861101538132024,
+          0.928184227423173
+        ],
+        "wind_range": [
+          0.783961537767165,
+          0.923717140464942
+        ],
+        "rain_source_db_range": [
+          -34.3330459594727,
+          -12.7408084869385
+        ],
+        "wind_source_db_range": [
+          -47.7079582214355,
+          -21.4072704315186
+        ],
+        "start_position": "(-69.55298, -55.19996, 231.4186)",
+        "end_position": "(-81.74895, -60.77089, 204.4619)"
+      },
+      {
+        "chapter": "red-water",
+        "start_s": 62.9,
+        "duration_s": 5,
+        "signal": {
+          "peak_dbfs": -5.075,
+          "rms_dbfs": -18.721,
+          "full_scale_samples": 0
+        },
+        "rain_exposure_range": [
+          0.0,
+          5e-32
+        ],
+        "rain_range": [
+          0.861101538112034,
+          0.928184227423169
+        ],
+        "wind_range": [
+          0.783961537733404,
+          0.923717140464934
+        ],
+        "rain_source_db_range": [
+          -34.7408065795898,
+          -33.1463470458984
+        ],
+        "wind_source_db_range": [
+          -48.759391784668,
+          -46.1390380859375
+        ],
+        "start_position": "(60.0, -112.2, 245.0)",
+        "end_position": "(60.0, -112.2, 245.0)"
+      },
+      {
+        "chapter": "shore-swim",
+        "start_s": 67.9,
+        "duration_s": 7,
+        "signal": {
+          "peak_dbfs": -6.874,
+          "rms_dbfs": -19.31,
+          "full_scale_samples": 0
+        },
+        "rain_exposure_range": [
+          0.0,
+          1.0
+        ],
+        "rain_range": [
+          0.894684472544348,
+          0.928193869473928
+        ],
+        "wind_range": [
+          0.853925984467392,
+          0.923737228070683
+        ],
+        "rain_source_db_range": [
+          -34.1647300720215,
+          -14.040114402771
+        ],
+        "wind_source_db_range": [
+          -47.2700042724609,
+          -20.7060508728027
+        ],
+        "start_position": "(-20.01333, -2.005556, 28.0)",
+        "end_position": "(-39.83433, -3.904882, 27.26018)"
+      }
+    ]
+  },
+  "conservative": {
+    "native_sha256": "f0994d0f11edefa9ad8943657d4009c6c92c5865ecdaf87b22d400d390a1e10b",
+    "native_local_path": "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\r4-b-atmosphere-20261016\\artifacts\\qa\\r4b\\media-conservative-integrated\\native.avi",
+    "probe": {
+      "streams": [
+        {
+          "index": 0,
+          "codec_name": "mjpeg",
+          "codec_long_name": "Motion JPEG",
+          "profile": "Baseline",
+          "codec_type": "video",
+          "codec_tag_string": "MJPG",
+          "codec_tag": "0x47504a4d",
+          "width": 480,
+          "height": 270,
+          "coded_width": 480,
+          "coded_height": 270,
+          "has_b_frames": 0,
+          "sample_aspect_ratio": "1:1",
+          "display_aspect_ratio": "16:9",
+          "pix_fmt": "yuvj420p",
+          "level": -99,
+          "color_range": "pc",
+          "color_space": "bt470bg",
+          "chroma_location": "center",
+          "r_frame_rate": "30/1",
+          "avg_frame_rate": "30/1",
+          "time_base": "1/30",
+          "start_pts": 0,
+          "start_time": "0.000000",
+          "duration_ts": 2303,
+          "duration": "76.766667",
+          "bit_rate": "2535805",
+          "bits_per_raw_sample": "8",
+          "nb_frames": "2303",
+          "disposition": {
+            "default": 0,
+            "dub": 0,
+            "original": 0,
+            "comment": 0,
+            "lyrics": 0,
+            "karaoke": 0,
+            "forced": 0,
+            "hearing_impaired": 0,
+            "visual_impaired": 0,
+            "clean_effects": 0,
+            "attached_pic": 0,
+            "timed_thumbnails": 0,
+            "non_diegetic": 0,
+            "captions": 0,
+            "descriptions": 0,
+            "metadata": 0,
+            "dependent": 0,
+            "still_image": 0,
+            "multilayer": 0
+          }
+        },
+        {
+          "index": 1,
+          "codec_name": "pcm_s16le",
+          "codec_long_name": "PCM signed 16-bit little-endian",
+          "codec_type": "audio",
+          "codec_tag_string": "[1][0][0][0]",
+          "codec_tag": "0x0001",
+          "sample_fmt": "s16",
+          "sample_rate": "48000",
+          "channels": 2,
+          "bits_per_sample": 16,
+          "initial_padding": 0,
+          "r_frame_rate": "0/0",
+          "avg_frame_rate": "0/0",
+          "time_base": "1/48000",
+          "start_pts": 0,
+          "start_time": "0.000000",
+          "bit_rate": "1536000",
+          "nb_frames": "3684800",
+          "disposition": {
+            "default": 0,
+            "dub": 0,
+            "original": 0,
+            "comment": 0,
+            "lyrics": 0,
+            "karaoke": 0,
+            "forced": 0,
+            "hearing_impaired": 0,
+            "visual_impaired": 0,
+            "clean_effects": 0,
+            "attached_pic": 0,
+            "timed_thumbnails": 0,
+            "non_diegetic": 0,
+            "captions": 0,
+            "descriptions": 0,
+            "metadata": 0,
+            "dependent": 0,
+            "still_image": 0,
+            "multilayer": 0
+          }
+        }
+      ],
+      "format": {
+        "filename": "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\r4-b-atmosphere-20261016\\artifacts\\qa\\r4b\\media-conservative-integrated\\native.avi",
+        "nb_streams": 2,
+        "nb_programs": 0,
+        "nb_stream_groups": 0,
+        "format_name": "avi",
+        "format_long_name": "AVI (Audio Video Interleaved)",
+        "start_time": "0.000000",
+        "duration": "76.766667",
+        "size": "39172678",
+        "bit_rate": "4082259",
+        "probe_score": 100
+      }
+    },
+    "signal": {
+      "peak_dbfs": -5.076,
+      "rms_dbfs": -26.946,
+      "full_scale_samples": 0
+    },
+    "chapters": [
+      {
+        "chapter": "coast-squall",
+        "start_s": 2.933333333333333,
+        "duration_s": 16,
+        "signal": {
+          "peak_dbfs": -18.787,
+          "rms_dbfs": -37.515,
+          "full_scale_samples": 0
+        },
+        "rain_exposure_range": [
+          1.0,
+          1.0
+        ],
+        "rain_range": [
+          0.571202968092057,
+          0.765366627848778
+        ],
+        "wind_range": [
+          0.503206183525119,
+          0.645195361967601
+        ],
+        "rain_source_db_range": [
+          -16.7971820831299,
+          -10.5032176971436
+        ],
+        "wind_source_db_range": [
+          -25.9487552642822,
+          -23.9373645782471
+        ],
+        "start_position": "(-20.0, 0.4, 28.0)",
+        "end_position": "(-20.0, 0.4, 28.0)"
+      },
+      {
+        "chapter": "coast-lull",
+        "start_s": 18.9,
+        "duration_s": 8,
+        "signal": {
+          "peak_dbfs": -19.811,
+          "rms_dbfs": -40.258,
+          "full_scale_samples": 0
+        },
+        "rain_exposure_range": [
+          1.0,
+          1.0
+        ],
+        "rain_range": [
+          0.0816975082868724,
+          0.531955584303899
+        ],
+        "wind_range": [
+          0.13608336232354,
+          0.479934772254373
+        ],
+        "rain_source_db_range": [
+          -26.2652359008789,
+          -16.7723770141602
+        ],
+        "wind_source_db_range": [
+          -31.8198413848877,
+          -25.7742595672607
+        ],
+        "start_position": "(-20.0, 0.4, 28.0)",
+        "end_position": "(-20.0, 0.4, 28.0)"
+      },
+      {
+        "chapter": "material-contact",
+        "start_s": 26.9,
+        "duration_s": 6,
+        "signal": {
+          "peak_dbfs": -28.968,
+          "rms_dbfs": -46.412,
+          "full_scale_samples": 0
+        },
+        "rain_exposure_range": [
+          1.0,
+          1.0
+        ],
+        "rain_range": [
+          0.129207107223473,
+          0.63106265825709
+        ],
+        "wind_range": [
+          0.177015782885133,
+          0.628047585194981
+        ],
+        "rain_source_db_range": [
+          -26.1105823516846,
+          -15.9118432998657
+        ],
+        "wind_source_db_range": [
+          -31.7412528991699,
+          -23.942626953125
+        ],
+        "start_position": "(2.520579, 2.7, 18.0)",
+        "end_position": "(2.520579, 2.7, 18.0)"
+      },
+      {
+        "chapter": "forest-walk",
+        "start_s": 32.9,
+        "duration_s": 8,
+        "signal": {
+          "peak_dbfs": -22.361,
+          "rms_dbfs": -39.375,
+          "full_scale_samples": 0
+        },
+        "rain_exposure_range": [
+          1.0,
+          1.0
+        ],
+        "rain_range": [
+          0.612633629966079,
+          0.673095266978842
+        ],
+        "wind_range": [
+          0.587314026998721,
+          0.691025700702968
+        ],
+        "rain_source_db_range": [
+          -16.2371406555176,
+          -15.3052568435669
+        ],
+        "wind_source_db_range": [
+          -28.9264717102051,
+          -24.6964817047119
+        ],
+        "start_position": "(31.28196, 29.09018, 68.01334)",
+        "end_position": "(37.56219, 28.38723, 96.09913)"
+      },
+      {
+        "chapter": "hill",
+        "start_s": 40.9,
+        "duration_s": 6,
+        "signal": {
+          "peak_dbfs": -33.697,
+          "rms_dbfs": -51.644,
+          "full_scale_samples": 0
+        },
+        "rain_exposure_range": [
+          1.0,
+          1.0
+        ],
+        "rain_range": [
+          0.627681676992243,
+          0.68556251611733
+        ],
+        "wind_range": [
+          0.596292792275347,
+          0.709723517720519
+        ],
+        "rain_source_db_range": [
+          -15.9628009796143,
+          -15.1296300888062
+        ],
+        "wind_source_db_range": [
+          -29.642707824707,
+          -22.6332588195801
+        ],
+        "start_position": "(55.13288, 41.14543, 83.0)",
+        "end_position": "(55.13288, 41.14543, 83.0)"
+      },
+      {
+        "chapter": "rim",
+        "start_s": 46.9,
+        "duration_s": 8,
+        "signal": {
+          "peak_dbfs": -33.333,
+          "rms_dbfs": -54.27,
+          "full_scale_samples": 0
+        },
+        "rain_exposure_range": [
+          1.0,
+          1.0
+        ],
+        "rain_range": [
+          0.60445388674238,
+          0.658404232046186
+        ],
+        "wind_range": [
+          0.572478930624411,
+          0.655969913511471
+        ],
+        "rain_source_db_range": [
+          -16.2503242492676,
+          -15.4652833938599
+        ],
+        "wind_source_db_range": [
+          -24.7219676971436,
+          -23.4167327880859
+        ],
+        "start_position": "(-4.99216, 0.85, 139.0)",
+        "end_position": "(-4.99216, 0.85, 139.0)"
+      },
+      {
+        "chapter": "gallery-walk",
+        "start_s": 54.9,
+        "duration_s": 8,
+        "signal": {
+          "peak_dbfs": -16.006,
+          "rms_dbfs": -38.062,
+          "full_scale_samples": 0
+        },
+        "rain_exposure_range": [
+          4.3596e-28,
+          1.0
+        ],
+        "rain_range": [
+          0.585549045929806,
+          0.631165274647758
+        ],
+        "wind_range": [
+          0.53309384568169,
+          0.62812765551616
+        ],
+        "rain_source_db_range": [
+          -38.2503242492676,
+          -16.5676746368408
+        ],
+        "wind_source_db_range": [
+          -52.0740928649902,
+          -25.4369430541992
+        ],
+        "start_position": "(-69.55298, -55.19996, 231.4186)",
+        "end_position": "(-81.74895, -60.77089, 204.4619)"
+      },
+      {
+        "chapter": "red-water",
+        "start_s": 62.9,
+        "duration_s": 5,
+        "signal": {
+          "peak_dbfs": -5.076,
+          "rms_dbfs": -18.721,
+          "full_scale_samples": 0
+        },
+        "rain_exposure_range": [
+          0.0,
+          5e-32
+        ],
+        "rain_range": [
+          0.585549045916183,
+          0.631165274647755
+        ],
+        "wind_range": [
+          0.533093845658715,
+          0.628127655516155
+        ],
+        "rain_source_db_range": [
+          -38.5676727294922,
+          -37.1523132324219
+        ],
+        "wind_source_db_range": [
+          -52.7890701293945,
+          -50.8393898010254
+        ],
+        "start_position": "(60.0, -112.2, 245.0)",
+        "end_position": "(60.0, -112.2, 245.0)"
+      },
+      {
+        "chapter": "shore-swim",
+        "start_s": 67.9,
+        "duration_s": 7,
+        "signal": {
+          "peak_dbfs": -6.878,
+          "rms_dbfs": -19.314,
+          "full_scale_samples": 0
+        },
+        "rain_exposure_range": [
+          0.0,
+          1.0
+        ],
+        "rain_range": [
+          0.608385441330157,
+          0.631171831242271
+        ],
+        "wind_range": [
+          0.580669669437826,
+          0.628141315088064
+        ],
+        "rain_source_db_range": [
+          -38.1193313598633,
+          -17.9286594390869
+        ],
+        "wind_source_db_range": [
+          -51.7762832641602,
+          -25.3322887420654
+        ],
+        "start_position": "(-20.01333, -2.005556, 28.0)",
+        "end_position": "(-39.67208, -3.889676, 27.26514)"
+      }
+    ]
+  }
+}
