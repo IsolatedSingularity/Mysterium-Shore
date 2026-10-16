@@ -38,11 +38,11 @@
   "phase_baseline": "1133bcbca6ab3b2333178669849ccc15a8dd66b0",
   "next_phase": "R4",
   "next_phase_authorized": false,
-  "next_phase_state": "R4-A (BOTH OCEAN + RED TRANSMISSION) SCOPED SAMPLING AUTHORIZED — FULL R4 NOT OPEN; R3 NIHEI ARTISTIC HOLD",
+  "next_phase_state": "R4-A PUSHED BUT ARTISTIC HOLD / REVISE — R4-B NOT DISPATCHED; R3 NIHEI ARTISTIC HOLD",
   "next_phase_allowed_when": "Full R4 phase opening requires separate explicit authorization and independent integration/art/safety review; R3 Nihei acceptance remains pending unless later explicitly waived for that broader purpose. The documented 2026-10-15 exception authorizes isolated R4–R6 samples ONLY, starting with R4-W1. next_phase_authorized=false refers to FULL phase opening.",
   "blocking_issues": [],
   "review_report": "docs/R3_ENTRANCE_SEAM_REPAIR_2026_10_12.md",
-  "disposition": "2026-10-15: R0–R3 retain scoped technical PASS; R3 Nihei architecture is ARTISTIC HOLD after the published OLD B integrated trial failed ordinary-route machine visibility and safe maintenance access. A later local-only repair reportedly also failed (unverified remotely). Jeff explicitly authorizes only isolated R4–R6 sampling despite this outstanding gate; R4-A combines former W1 and W2 in a single Astra High half-phase, requiring BOTH ocean and red-water transmission and their shared camera/fog/flood behavior. R4-B later groups rain, fog and wet materials. Full R4 opening, R3 art acceptance, runtime integration and installation remain unauthorized.",
+  "disposition": "2026-10-15: independent GitHub source/staged-image R4-A review, user dissatisfaction, and local playback identity uncertainty. R4-A shows limited true transmitted submerged red geometry but remains flat/opaque from above, has source 0.3m ocean immersion fade and unresolved sharp crossing band; artistic HOLD. Reported focused mechanical tests passed; no installed R4A build. R4-B not yet dispatched; further R4 work requires a new scope decision. R3 Nihei artistic HOLD retained.",
   "accepted_R2_record": {
     "decision": "docs/visual_baselines/r2-integrated-approved-20261012/decision.json",
     "report": "docs/R2_TECHNICAL_CLOSURE_2026_10_12.md",
@@ -211,7 +211,7 @@
       "R6"
     ],
     "first_authorized_objective": "R4-A",
-    "next_task_authorized": true,
+    "next_task_authorized": false,
     "full_R4_phase_open": false,
     "blanket_phase_pass_or_canonical_integration": false,
     "further_tasks_need_individual_bounded_dispatch_and_human_review": true,
@@ -243,6 +243,25 @@
       "pre_handoff_research": "docs/research/r4-r6-20261015/R4B_R5_R6_BROWSER_CONSULTATION_20261015.md",
       "next_decision": "Inspect R4-A pushed producing source, fixed renderer/motion evidence, safety/performance and Jeff's accept/reject judgments before selecting R4-B baseline and writing its one prompt.",
       "requirements_applied_to_R5_R6": "Repeat research plus questions/options prior to every separate R5-A/B and R6-A/B handoff."
+    },
+    "R4_A_review": {
+      "date": "2026-10-15",
+      "decision_document": "docs/R4_A_REMOTE_VISUAL_REVIEW_2026_10_15.md",
+      "pushed_head": "5936698516fd7645ba7adae09bcf3ec50ddc1805",
+      "runtime_source": "48ee94c983109c0c79c6450a184e54f1f4e040b7",
+      "based_on_browser_documentation": "5125b26ec39f55f3fbaf802022939b7ada93cb25",
+      "artistic_disposition": "REVISE / HOLD",
+      "reported_technical_status": "Focused mechanical checks PASS, not independently rerun by Browser",
+      "local_user_launcher": "NOT VERIFIED as R4-A; R4-A did not install",
+      "positives": "Real red stair transmission in staged captures, some less regular ocean highlights; NOT artistically frozen",
+      "blockers": [
+        "Near/floating-above-water actual geometry still insufficiently legible",
+        "Zoomed-out macro ocean remains low-relief",
+        "0.3m blend on ocean postprocess despite camera-current depth",
+        "Sharp near-plane/top/underside band",
+        "Shore interaction not coast-wide coherent"
+      ],
+      "next_task": "Await Jeff's preference for direct A repair or B combined; source-identify actual reviewed executable, no automatic installation or third autonomous candidate."
     }
   }
 }
