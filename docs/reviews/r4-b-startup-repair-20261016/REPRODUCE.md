@@ -32,3 +32,5 @@ Focused checks are r4b_safety (both intensity arguments), water_response_test, o
 For startup media, the retained observer override adds only R4BStartupObserver, pointing at tests/integration/r4b_startup_observer.gd. Set R4B_STARTUP_MEDIA_OUT and use --fixed-fps 30 --write-movie <fresh>/native.avi. Do not run this during timing. Frame timings in a MovieWriter run are not performance measurements.
 
 Handoff: Browser, model/effort as configured and not exposed here, NEW CHAT for independent inspection of the pushed diff and HOLD evidence. No main integration or installation is cleared. The bounded runtime correction allowance has been used; retain this packet rather than silently continuing a fix search.
+
+SHA256SUMS.json hashes canonical Git-blob bytes. Text uses LF; Windows checkout CRLF conversion may differ. Gzip profiles preserve the exact original raw measurement bytes.
