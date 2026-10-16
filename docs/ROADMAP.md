@@ -208,6 +208,9 @@ Evidence:
 
 ## R4 — Whole-island atmosphere and material realism
 
+**Independent R4-A assessment (2026-10-15):** pushed optics source `48ee94c983109c0c79c6450a184e54f1f4e040b7`, evidence head `5936698516fd7645ba7adae09bcf3ec50ddc1805`, **NO installed EXE/normal BAT update**. Jeff's locally played revision may be the old installed review build. Published staged R4-A captures improve red stair transmission but still look too planar from above; slow 0.3 m ocean immersion blend and sharp waterline band remain. **R4-A ARTISTIC HOLD / REVISE, R4-B NOT DISPATCHED.** Full [source/evidence/research review](R4_A_REMOTE_VISUAL_REVIEW_2026_10_15.md) requires decision on direct A repair versus larger B scope and verified candidate playback before any new implementation prompt.
+
+
 ### Research-backed R4 execution and quality decisions (2026-10-15)
 
 **Required source and rationale:** [R4 atmosphere/water/material dossier](research/r4-r6-20261015/R4_ATMOSPHERE.md), with inspected water/interface/weather/fog owners, Godot 4.7 Compatibility documentation, established water and wet-surface techniques, asset provenance, comparative options and named acceptance views. This dossier is an input to the phase, **not** an admission or technical/artistic PASS. Research was completed separately; R4-W1 alone is now authorized as a bounded sample under the scoped deferral. Full R4 opening and phase PASS remain ungranted.
