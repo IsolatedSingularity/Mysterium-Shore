@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/main.tscn" id="1_main"]
+[ext_resource type="Script" path="res://src/world/old_b_integrated_preview_install.gd" id="2_install"]
+
+[node name="MysteriumShore" instance=ExtResource("1_main")]
+
+[node name="OldBIntegratedPreviewInstaller" type="Node" parent="."]
+script = ExtResource("2_install")

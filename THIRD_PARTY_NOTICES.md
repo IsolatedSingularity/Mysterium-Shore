@@ -110,3 +110,17 @@ fades and per-asset peak gain. Exact source hashes and edits are in
 - **Rusty Metal Sheet** by Amal Kumar. https://polyhaven.com/a/rusty_metal_sheet . CC0-1.0, https://polyhaven.com/license . Retrieved 2026-10-14.
 
 Used: unscaled overhead crane and 1K concrete/corroded-steel PBR maps in `assets/models/collector_gallery/collector_gallery.glb`. Crane placement/batching and material tint/UV scale adapted. CC0 permits modification and redistribution; attribution is not required. Full source, author roles, exact downloads, hashes, revisions and emitted imports: `art_source/collector_gallery/PROVENANCE.json` and `vendor/admission-downloads.json`. Research imagery is not a game asset.
+
+## Old B integrated trial, 2026-10-15, unaccepted and not installed
+
+- **Modular Industrial Pipes 01** by Jorge Camacho:
+  https://polyhaven.com/a/modular_industrial_pipes_01 . CC0-1.0,
+  https://polyhaven.com/license . Selected 1K glTF source and six maps retrieved
+  and hash-verified. Only native-scale `pipe08` valve is used in this trial.
+- Reuses the Concrete Wall 007 and Rusty Metal Sheet maps credited above.
+  Custom metre UVs use 2.16 m concrete and 2 m metal repeats.
+
+Exact source contents, author, rights, modifications and SHA256 records:
+`art_source/old_b_integrated/PROVENANCE.json`. Custom civil and pressure geometry
+is retained as an editable Blender scene. Reference photographs and website
+previews are not game assets. This provenance does not confer artistic admission.
