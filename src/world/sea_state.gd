@@ -15,7 +15,16 @@ static func height(at: Vector3, clock: float, wind: float) -> float:
 		var speed := sqrt(9.81*Vector2(wave.x,wave.y).length())
 		var phase: float = at.x*wave.x+at.z*wave.y-clock*speed+wave.w
 		value += (sin(phase)+0.16*sin(phase*2.0))*wave.z*gain
-	return value
+	return value+surf_height(at,clock,wind)
+
+## Local coastal break only; deep-water boat swell and red-water waves are unchanged.
+static func surf_height(at: Vector3, clock: float, wind: float) -> float:
+	var road := sin(at.z*0.031)*4.3+sin(at.z*0.078+0.6)*1.15
+	var depth := LEVEL-ShoreGeometry.coast_height(at.x-road,at.z)
+	var shoal := exp(-pow((depth-0.45)/1.20,2.0))
+	var phase := (at.x-road)*0.53-clock*1.35+sin(at.z*0.11)*0.65
+	var group := 0.72+0.28*sin(at.z*0.047-clock*0.19)
+	return (sin(phase)+0.38*sin(2.0*phase))*shoal*group*(0.24+0.26*wind)
 
 static func contains(at: Vector3) -> bool:
 	# The excavation widens UNDER the surrounding ocean. Water occupies the

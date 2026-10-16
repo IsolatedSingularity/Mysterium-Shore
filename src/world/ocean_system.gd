@@ -9,6 +9,8 @@ var _water_material: ShaderMaterial
 var _clock := 0.0
 var _wind := 0.65
 var _boat: Node3D
+var _shore_material: ShaderMaterial
+var _surf_contacts: Node3D
 var signals: Dictionary = {}
 
 
@@ -18,6 +20,12 @@ func build(road_curve: Callable) -> void:
 	_build_ocean()
 	_build_lure()
 	_build_wreck()
+	var shore := get_parent().get_node("Terrain/ShingleShore") as MeshInstance3D
+	_shore_material=shore.material_override as ShaderMaterial
+	_shore_material.set_shader_parameter("waves",PackedVector4Array(ShoreSeaState.WAVES))
+	_surf_contacts=preload("res://src/world/coastal_contacts.gd").new()
+	add_child(_surf_contacts)
+	_surf_contacts.configure(self)
 	_boat = preload("res://src/world/motor_launch.gd").new()
 	add_child(_boat)
 	_boat.build(self)
@@ -98,6 +106,9 @@ func _build_lure() -> void:
 
 func _physics_process(delta: float) -> void:
 	_clock += delta
+	if _shore_material != null:
+		_shore_material.set_shader_parameter("sea_clock",_clock)
+		_shore_material.set_shader_parameter("wind_strength",_wind)
 	if _water_material != null:
 		_water_material.set_shader_parameter("sea_clock",_clock)
 		preload("res://src/world/water_interface.gd").sync(_water_material,["sea_clock","wind_strength","wind_direction","storm_factor","lure_active"])

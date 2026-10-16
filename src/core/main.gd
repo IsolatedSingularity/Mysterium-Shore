@@ -71,7 +71,7 @@ func _ready() -> void:
 func _sync_camera_presentation() -> void:
 	if _player==null or _post_material==null: return
 	_player.update_camera_water_state()
-	_post_material.set_shader_parameter("underwater_depth",_player.camera_water_depth if _player.camera_red_region else _player.underwater_depth)
+	_post_material.set_shader_parameter("underwater_depth",_player.camera_water_depth)
 	_post_material.set_shader_parameter("red_water",1.0 if _player.camera_red_region else 0.0)
 	_post_material.set_shader_parameter("camera_immersion",_player.camera_immersion)
 	_post_material.set_shader_parameter("chasm_depth",ShoreExperience.chasm_depth_at(_player.get_node("FirstPersonCamera").global_position))

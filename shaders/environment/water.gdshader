@@ -2,7 +2,7 @@ shader_type spatial;
 #ifdef WATER_UNDERSIDE
 render_mode depth_draw_never, cull_front;
 #else
-render_mode cull_back;
+render_mode cull_back, fog_disabled;
 #endif
 uniform vec3 deep_color : source_color = vec3(0.006,0.026,0.046);
 uniform vec3 mid_color : source_color = vec3(0.028,0.102,0.142);
@@ -14,10 +14,9 @@ uniform float sea_clock = 0.0;
 uniform float lure_active = 1.0;
 uniform vec4 waves[6];
 uniform vec2 wind_direction = vec2(-0.7,0.2);
-#ifdef WATER_UNDERSIDE
-uniform sampler2D interface_scene : hint_screen_texture, repeat_disable, filter_linear;
-uniform sampler2D interface_depth : hint_depth_texture, repeat_disable, filter_nearest;
-#endif
+#include "res://shaders/environment/water_optics.gdshaderinc"
+#include "res://shaders/effects/air_fog.gdshaderinc"
+#include "res://shaders/environment/coastal_surf.gdshaderinc"
 varying vec3 world_position;
 varying float crest;
 varying float beach;
@@ -41,6 +40,9 @@ void vertex() {
 		wave+=(sin(phase)+0.16*sin(phase*2.0))*w.z*gain;
 		slope+=(cos(phase)+0.32*cos(phase*2.0))*w.z*gain*w.xy;
 	}
+	float surf=surf_height(p.xz,sea_clock,wind_strength);
+	slope+=vec2(surf_height(p.xz+vec2(0.08,0),sea_clock,wind_strength)-surf,surf_height(p.xz+vec2(0,0.08),sea_clock,wind_strength)-surf)/0.08;
+	wave+=surf;
 	VERTEX.y+=wave;
 	NORMAL=normalize(vec3(-slope.x,1.0,-slope.y));
 	water_slope=slope;
@@ -57,28 +59,32 @@ void fragment() {
 	vec2 drift=p.xz+wind_direction*sea_clock*0.22;
 	float lace=noise_water(drift*1.1+vec2(noise_water(drift*0.19)*1.6));
 	float fine_foam=noise_water(drift*3.7);
-	// Same coastal profile as ShoreGeometry.coast_height, including rock ribs.
-	float offset=p.x-road(p.z);
-	float bed=-pow(max(0.0,-offset-4.35),0.86)*0.28;
-	bed+=sin(p.z*0.034+offset*0.12)*smoothstep(6.0,20.0,-offset)*0.45;
-	bed+=pow(max(0.0,sin(offset*0.38+p.z*0.10)),6.0)*0.65*smoothstep(8.0,15.0,-offset)*smoothstep(6.0,12.0,abs(p.z-28.0));
-	float depth=p.y-bed;
-	// A narrow advancing lip trails a much fainter, broken retreating film.
-	// Broad high-contrast patches were reading as holes in the surface.
-	float lip=exp(-pow((depth-0.11-lace*0.15)/0.13,2.0));
-	float film=exp(-max(depth,0.0)*3.4)*smoothstep(0.48,0.72,lace+fine_foam*0.16);
-	float foam=(lip*0.68+film*0.22)*smoothstep(-0.08,0.06,depth);
-	foam+=smoothstep(0.40,0.67,crest)*smoothstep(0.66,0.84,lace)*storm_factor*0.23;
-	foam+=smoothstep(52.0,78.0,-p.z)*smoothstep(0.3,0.6,crest)*smoothstep(0.5,0.8,lace)*0.30;
-	foam*=near_detail;
+	// Contact foam uses the real opaque scene, including rock intersections.
+	vec3 behind_view=opaque_view_position(SCREEN_UV,INV_PROJECTION_MATRIX);
+	vec3 behind_world=(INV_VIEW_MATRIX*vec4(behind_view,1.0)).xyz;
+	float depth=max(0.0,p.y-behind_world.y);
+	float contact=1.0-smoothstep(0.08,0.65,depth);
+	float lip_offset=(depth-0.16-lace*0.18)/0.20;
+	float lip=exp(-lip_offset*lip_offset);
+	float shoal=1.0-smoothstep(0.5,2.2,depth);
+	float breaker=smoothstep(0.10,0.42,surf_height(p.xz,sea_clock,wind_strength));
+	float foam=(lip*0.72+contact*smoothstep(0.33,0.7,lace)*0.3+breaker*shoal*(0.25+0.55*lace))*near_detail;
+	foam+=smoothstep(0.4,0.8,crest)*smoothstep(0.65,0.85,lace)*storm_factor*0.16*near_detail;
 	vec3 body = mix(deep_color,mid_color,0.27+beach*0.36+crest*0.12);
-	float ripple = sin(p.x*1.7+p.z*1.1+sea_clock*2.0)*sin(p.z*2.6-p.x*1.4-sea_clock*2.1)*near_detail*storm_factor;
-	vec2 capillary=vec2(cos(p.x*1.7+p.z*0.7-sea_clock*1.9),sin(p.z*2.3-p.x*0.9+sea_clock*2.4))*0.075*near_detail;
-	vec3 water_normal=normalize(vec3(-water_slope.x+capillary.x+ripple*0.045,1.0,-water_slope.y+capillary.y+ripple*0.038));
+	// Irregular broad slopes survive the rim/high view; fine detail fades under minification.
+	vec2 q=p.xz*0.22+wind_direction*sea_clock*0.13;
+	vec2 warp=vec2(noise_water(q*0.37),noise_water(q*0.41+vec2(8.1,3.7)));
+	q+=warp*1.7;
+	float broad=noise_water(q);
+	vec2 detail=vec2(noise_water(q+vec2(0.14,0))-broad,noise_water(q+vec2(0,0.14))-broad)*1.45;
+	float fine=noise_water(drift*1.4);
+	vec2 capillary=vec2(noise_water(drift*1.4+vec2(0.15,0))-fine,noise_water(drift*1.4+vec2(0,0.15))-fine)*0.55*near_detail;
+	float ripple=(fine-0.5)*near_detail;
+	vec3 water_normal=normalize(vec3(-water_slope.x+detail.x+capillary.x,1.0,-water_slope.y+detail.y+capillary.y));
 	NORMAL=normalize((VIEW_MATRIX*vec4(water_normal*(FRONT_FACING?1.0:-1.0),0.0)).xyz);
 	float wave_shade = 0.72 + crest * 0.24 + ripple * 0.08;
 	ALBEDO = mix(body * wave_shade,foam_tint * 0.82,clamp(foam,0.0,0.75));
-	ROUGHNESS = mix(0.24,0.82,foam);
+	ROUGHNESS = mix(0.18+0.08*broad,0.82,clamp(foam,0.0,1.0));
 	SPECULAR = 0.5;
 	vec3 moon_direction = normalize(vec3(-9000.0,4000.0,-3500.0));
 	vec3 eye=normalize(CAMERA_POSITION_WORLD-p);
@@ -86,9 +92,23 @@ void fragment() {
 	float fresnel=0.03+0.97*pow(1.0-max(dot(water_normal,eye),0.0),5.0);
 	float silver=pow(max(dot(water_normal,half_vector),0.0),72.0)*fresnel*(1.0-foam);
 	float lure = exp(-dot(p.xz-vec2(-26.0,28.0),p.xz-vec2(-26.0,28.0))/12.0);
-	EMISSION = vec3(0.48,0.60,0.71)*silver+body*0.12+vec3(0.025,0.12,0.065)*lure_active*lure*(0.7+0.3*sin(TIME*1.1));
+	EMISSION = vec3(0.14,0.19,0.24)*silver+body*0.12+vec3(0.025,0.12,0.065)*lure_active*lure*(0.7+0.3*sin(TIME*1.1));
+	#ifndef WATER_UNDERSIDE
+ vec3 through=water_transmission(SCREEN_UV,VERTEX,NORMAL,INV_PROJECTION_MATRIX,vec3(0.22,0.075,0.048),vec3(0.012,0.052,0.068));
+ float optical_fresnel=0.02+0.98*pow(1.0-clamp(dot(NORMAL,VIEW),0.0,1.0),5.0);
+ vec4 air=integrate_air_fog(CAMERA_POSITION_WORLD,normalize(p-CAMERA_POSITION_WORLD),distance(p,CAMERA_POSITION_WORLD));
+ float surface_foam=clamp(foam,0.0,0.85);
+ // Low-cost reflected coastal haze supplements the engine sky radiance.
+ // This is a homogeneous distant-air approximation, not local SSR.
+ vec3 reflected=reflect(-eye,water_normal);
+ float reflection_path=min(120.0,8.0/max(abs(reflected.y),0.05));
+ vec3 reflected_haze=fog_color*(1.0-exp(-density*reflection_path))*0.48;
+ EMISSION=(through*(1.0-optical_fresnel)*(1.0-surface_foam)+reflected_haze*optical_fresnel*(1.0-surface_foam)+EMISSION+foam_tint*surface_foam*0.20)*(1.0-air.a)+air.rgb;
+ ALBEDO*=surface_foam*(1.0-air.a);
+ SPECULAR*=1.0-air.a;
+ #endif
 	#ifdef WATER_UNDERSIDE
-	// Only the submerged face transmits. Opaque objects are in the screen copy;
+	// Underside transmission reads the same opaque scene copy;
 	// transparent beam/fog are composited later. No surface discard underwater.
 	if (!FRONT_FACING) {
 		float cosine=clamp(abs(dot(NORMAL,VIEW)),0.0,1.0);

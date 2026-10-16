@@ -321,6 +321,15 @@ func _apply_weather() -> void:
 
 func sync_camera_immersion() -> void:
 	if _fog_material==null: return
+	_fog_material.set_shader_parameter("camera_submerged",1.0 if _player.camera_water_depth>0.0 else 0.0)
+	_fog_material.set_shader_parameter("camera_waterline",_player.camera_waterline)
+	# Top water replaces the background fog; both use identical air parameters.
+	for path in ["Ocean/ColdSea","Abyss/DescentRoute/RedTidalBasin/RedWater"]:
+		var surface := _world.get_node_or_null(path) as MeshInstance3D
+		if surface == null: continue
+		var material := surface.material_override as ShaderMaterial
+		for parameter in ["fog_clock","density","fog_color","camera_submerged","camera_waterline"]:
+			material.set_shader_parameter(parameter,_fog_material.get_shader_parameter(parameter))
 	var immersion: float=_player.camera_immersion
 	_fog_material.set_shader_parameter("red_immersion",immersion)
 	_fog_material.set_shader_parameter("red_waterline",_player.camera_waterline)
