@@ -1,0 +1,1850 @@
+[
+  {
+    "path": "src/audio/ambience_director.gd",
+    "state": "newline-only",
+    "installed_sha256": "9777b830838bf62a4384f8acb298846315db6c5e96c8443b659362b86531e998",
+    "git_sha256": "33d4d0de06c178cc523bb4719329e494ea98f8630e68005f89a25e0820c75ae8"
+  },
+  {
+    "path": "src/audio/car_alarm.gd",
+    "state": "newline-only",
+    "installed_sha256": "3885e988bab77549a6fdad92e76944a6ddeb79dbe5c8cc026a3f1c421549867f",
+    "git_sha256": "2f960b5774fcc7948d16c717e14b0c60e7d4b74735e10a2ec4d0bf273434007c"
+  },
+  {
+    "path": "src/audio/context_score.gd",
+    "state": "newline-only",
+    "installed_sha256": "fe397cfb974706fdedd7c92f9a0b6cf228d6283ec62f24015050231d1bfc6d3c",
+    "git_sha256": "eb1c7a5afabf2622c6fef2952e5359a9d1805f29dffa10fead886d2168c220a5"
+  },
+  {
+    "path": "src/audio/hydra_interference.gd",
+    "state": "newline-only",
+    "installed_sha256": "ac65902a116c88f876174b22b18a9c321c7360d332aca6179204cb3bfa28ace8",
+    "git_sha256": "90c389ba4b18036a45577c91c5e972c08575c383b4f92d20c35e6afd18b3e837"
+  },
+  {
+    "path": "src/audio/hydra_vocals.gd",
+    "state": "newline-only",
+    "installed_sha256": "a960118761f31b4ce3aea8bb34006aa372512b8a2f8f14196f390cdeba857892",
+    "git_sha256": "a2c34a36ce2dc5628f50ef08208ec3eac78bd9f099dea50aac4219004073a333"
+  },
+  {
+    "path": "src/audio/industrial_acoustics.gd",
+    "state": "newline-only",
+    "installed_sha256": "957809c27c5b1fe401b777dd825b0b7ae06c9f70309f60b18019d107a82faae1",
+    "git_sha256": "df46b957393470162a7ab9e2ff37c214f74c7ebf75b3a874e5013e5b828cc442"
+  },
+  {
+    "path": "src/audio/surface_footsteps.gd",
+    "state": "newline-only",
+    "installed_sha256": "59b308d1e69071e9907b63c480e3745ecc488d84399e42f3cb6363e857b39581",
+    "git_sha256": "9e160fa1e521b0c27c9f2294c71ad0385e417a94c62b4d23370731338b9f59e5"
+  },
+  {
+    "path": "src/core/experience.gd",
+    "state": "newline-only",
+    "installed_sha256": "0f1ef0a049773542b47bbd6105c3374b938e1f25f3418775b73db6e226139853",
+    "git_sha256": "1f1fc29f84980481adfe0972542341f4050984bda37de98f82b9857d33e4d401"
+  },
+  {
+    "path": "src/core/main.gd",
+    "state": "newline-only",
+    "installed_sha256": "cb2b0631a89d73f83162ad8d8d89451060a1968e5804499ee7c8bb95d5edb685",
+    "git_sha256": "516cb7ec24d84d7c47c5e20c02c5429e48a82e4e7f7b27600c3e8d2c91b6277c"
+  },
+  {
+    "path": "src/core/resource_catalog.gd",
+    "state": "newline-only",
+    "installed_sha256": "93a3fe1d98b75c6af06d2cb47309db07b9e1e66c6d3a02e91d3303b7c162a81c",
+    "git_sha256": "c0388a455b8d3426fa7e533935c4139fae6823a5fff914b122a5ac6a67412e72"
+  },
+  {
+    "path": "src/player/player_controller.gd",
+    "state": "newline-only",
+    "installed_sha256": "29043a7d5e258c713975984547a17c8a7ecfe7c238417b9dc16dea0cb73ea0ed",
+    "git_sha256": "cad0f05f07f3a5f5270ec6e70496c6d7efa6a70cb4f66a7cc381eff06bb926be"
+  },
+  {
+    "path": "src/README.md",
+    "state": "newline-only",
+    "installed_sha256": "7a77acf6daa057cbdb7a164aa9bca20087fe2596367376d9335ecbd4ecc94819",
+    "git_sha256": "81b059c4fa83d038a8264311597c22441159d0da8e6136812b9967914f215ba2"
+  },
+  {
+    "path": "src/systems/chasm_progression.gd",
+    "state": "newline-only",
+    "installed_sha256": "e7f8c7887f37d9e9353fc1075bb2c6929e36960307effea5fe86c2b1db22e06d",
+    "git_sha256": "c2caa34dae435476d57a8a64b8d5265dca5ee98630edac08dcaee581297a83e4"
+  },
+  {
+    "path": "src/systems/developer_state.gd",
+    "state": "newline-only",
+    "installed_sha256": "63e4dd862c8c2c179619b14acc8cd11f0c41f1f4c14fe3940d63341ce3831ac6",
+    "git_sha256": "9726e7f83b8fab6c67ee0c9fa0ba42ba0bf04de84b8b8111a4300cee0efaa0af"
+  },
+  {
+    "path": "src/systems/hydra_playtest.gd",
+    "state": "newline-only",
+    "installed_sha256": "757348cfe62f9c476a002d06eee4c5c5c28e32792c204590d01857b7913b393a",
+    "git_sha256": "4431fd555c9d6fd171533be6069e981eb33da097740d7f7072af4c9bebd1b38f"
+  },
+  {
+    "path": "src/systems/industrial_toggle_probe.gd",
+    "state": "newline-only",
+    "installed_sha256": "766c4479b29fc725ec2e0096a1997de4a52a503816020015121d347eb7b4ca61",
+    "git_sha256": "0db22338ac127484bc800571663b6f0e21f5fd6c2cd2974cd7f5398090b094c9"
+  },
+  {
+    "path": "src/systems/lens_rain.gd",
+    "state": "newline-only",
+    "installed_sha256": "407173bf2450a4d247c24655ba002e479bcffad5462d1073c4b2d2b68540c8ab",
+    "git_sha256": "a2dd0dd50bf7e24f3e63363e60581cb3e0bb3e4af35f2f0f662aafa63c7d2c21"
+  },
+  {
+    "path": "src/systems/old_b_integrated_probe.gd",
+    "state": "exact",
+    "installed_sha256": "4c3a717d05eae8002c2fed7aed65065d05003642860e6e36fbaeffb4eba782de",
+    "git_sha256": "4c3a717d05eae8002c2fed7aed65065d05003642860e6e36fbaeffb4eba782de"
+  },
+  {
+    "path": "src/systems/shore_exploration.gd",
+    "state": "newline-only",
+    "installed_sha256": "eb462e705b67a2a15bd72fff9ba0f77fde7394848ed4989f827242c12fcbb191",
+    "git_sha256": "c47cd53a7965538fc6241585b2a2a91f195e1ba239e78d1ed6560a2ec5bfb0f2"
+  },
+  {
+    "path": "src/systems/shore_ritual.gd",
+    "state": "newline-only",
+    "installed_sha256": "8ec8125c98c58c679ad34527a5315ac1045c304999a71a3ffc7185060fda49a5",
+    "git_sha256": "b3a040ca27d49e554f3b9a9ecd74299c8a1e4448fae0706ab59b812f98bc46bc"
+  },
+  {
+    "path": "src/systems/weather_director.gd",
+    "state": "newline-only",
+    "installed_sha256": "77912dcc985f3c9d114dee511e03e35d6326953c9d20899e085eda20379a49cb",
+    "git_sha256": "a885dcc08fd2bccaea6fca004fc68d162dd6316d53396aaf1162f4ff06483a05"
+  },
+  {
+    "path": "src/world/abyss_system.gd",
+    "state": "newline-only",
+    "installed_sha256": "114c5415b6097ef901af11d5bb4cb3e99be77ab1311cc6b8bef775f617237e50",
+    "git_sha256": "b1a7d4fd7caacafddf13ea0eedaaaa7be8d91a878a1bd0e204d99b42f5ccf9e6"
+  },
+  {
+    "path": "src/world/basin_floor.gd",
+    "state": "newline-only",
+    "installed_sha256": "d06268c7570f360a739559e2c3fd6199563dc10b7006c813ba48d3aec7abbb0c",
+    "git_sha256": "182f25131d720a87702f1288c9eeb9d727537fcd279b64af38670b3c6f343bbf"
+  },
+  {
+    "path": "src/world/boat_passenger.gd",
+    "state": "newline-only",
+    "installed_sha256": "56eca502d6b1b518c57b98bddc148769e763e8e780e85e706a31b76218832780",
+    "git_sha256": "1f67737090e75a1dae19d07924c6cf60cece80631f36d8f6c4f97afc447aa0ec"
+  },
+  {
+    "path": "src/world/chasm_basin.gd",
+    "state": "newline-only",
+    "installed_sha256": "d7a56e4d0480039320bdd4fd79ee2cbb44c696896a26a4fd21bd96365b78a44b",
+    "git_sha256": "db9fc97ef548be45b3785970ecf66ce48b7cd16f397bf809367f6333ea86263c"
+  },
+  {
+    "path": "src/world/chasm_water_boundary.gd",
+    "state": "newline-only",
+    "installed_sha256": "2450d74f68374a050dbdc24a5f829845b7dce415f29d9db340f2e56cac05e2f5",
+    "git_sha256": "3e2740375cd56cffdb9d69ec8fe94e5d4fc42daff22ecec0975977d8b87cbfbe"
+  },
+  {
+    "path": "src/world/coastal_contacts.gd",
+    "state": "newline-only",
+    "installed_sha256": "d0c21700f7fa04db34d8abe722547699c399b366e65c7a882b600287b766a910",
+    "git_sha256": "f024a8897ed20044cdbd5b27e6ada36bca156d76505d147112cbd8df45b599ec"
+  },
+  {
+    "path": "src/world/collector_gallery.gd",
+    "state": "newline-only",
+    "installed_sha256": "e29f8d0ca2abe507b2c2d758eff2cfa3ee6730916d7083a3de7a14c9b364d9e1",
+    "git_sha256": "dacf672f94ced33d157da069bd51844673cd44a4eddc8916dc2145b14e7b0cb8"
+  },
+  {
+    "path": "src/world/descent_route.gd",
+    "state": "newline-only",
+    "installed_sha256": "232c68a26b442a80b8eacddd1abe13f7e487fb5d991f12c4781bcaa4391ca092",
+    "git_sha256": "83de2590ac305f6abe339126888e15b5f399ee547e125875b391568cb93fdeae"
+  },
+  {
+    "path": "src/world/drowned_stairs.gd",
+    "state": "newline-only",
+    "installed_sha256": "e8309b1711ca75ef08f7e4ddd0d8687a1f74b5994302fe09b12a047951f40625",
+    "git_sha256": "a8c21ccdde8c7307b66988ec444851c2bae7748d257564c828461f1d334c9df7"
+  },
+  {
+    "path": "src/world/forest_witness.gd",
+    "state": "newline-only",
+    "installed_sha256": "d3e0a4ffa30b0033b08b31d16bcde7e9b85c04d60c751872bd3c10a7cc5ef206",
+    "git_sha256": "a90e58f784251acca916fadf4b4ed162a2bc456004a304c8be14baa3181bd7b1"
+  },
+  {
+    "path": "src/world/ground_surface.gd",
+    "state": "newline-only",
+    "installed_sha256": "8142c96bdb6ef4fb95af724f0698de1d84c97feaf5ecdf77380d15aa09aefaf2",
+    "git_sha256": "25e4b1f98b8fa88c3df6aacc5e9672c4e9ee0fe730f9c37d25578cd8ba173738"
+  },
+  {
+    "path": "src/world/hill_route.gd",
+    "state": "newline-only",
+    "installed_sha256": "e156f30ce2dd904e55ec39c76eb2be82f16c80bd5ef7993ec09e06f346260848",
+    "git_sha256": "4d44ee0288faded944eb5ad5751bdcc00098a27beee65833a2b7a0358dba31b6"
+  },
+  {
+    "path": "src/world/horizon_lighthouses.gd",
+    "state": "newline-only",
+    "installed_sha256": "78866eb3f5b14ed5811fa8879a0ef777009dce6f4973f272b5dfa6468200ecd8",
+    "git_sha256": "47d906bafc4a2fd090ce955cce68469f899efda37a641261acfbe8207fb435cf"
+  },
+  {
+    "path": "src/world/hydra_performance.gd",
+    "state": "newline-only",
+    "installed_sha256": "88aa6fc27ffa8398910f86ba7d704da6753f0aa21d2c30f5221bb8274eaf6665",
+    "git_sha256": "b9bc2ce09742c452a8fdb82f23d5b8b72022c3a7757e341a021f5190ea91ddb7"
+  },
+  {
+    "path": "src/world/industrial_chasm.gd",
+    "state": "newline-only",
+    "installed_sha256": "d7191db0082da7c36e186ec9e209ab243d37fae81b3c2a76bb5a934bc0ebac45",
+    "git_sha256": "d01e06c4dc0f672aee26e43270eaa8d8c79ce125c4542b12fdcaf326e08e3ba5"
+  },
+  {
+    "path": "src/world/lighthouse_aftermath.gd",
+    "state": "newline-only",
+    "installed_sha256": "65bbc1c7fb266264798af46315d9d3d622f095f6f3d21df7e6180614e6af095b",
+    "git_sha256": "fd5d1b04e59bcc48e0a04359a9bedad3ee1d386d5fff233ff0006c56fbede602"
+  },
+  {
+    "path": "src/world/lighthouse_attention.gd",
+    "state": "newline-only",
+    "installed_sha256": "19c29efe2d869ab626468039448ca2017ca77b614308d26e8e6846083b6a40f5",
+    "git_sha256": "d49a0a96b188e32e52940749c7addb616264953dc19e9b5a5a50ac13d30e9e6f"
+  },
+  {
+    "path": "src/world/lighthouse_hydra.gd",
+    "state": "newline-only",
+    "installed_sha256": "f29368097175fe9bb3b5cd4efb8fe33afc3c74b9839e91189f6150e4ce2d4774",
+    "git_sha256": "dd496547392489a985703be35991f33827ed9d1ca31c5c79b8be0da4f7b96926"
+  },
+  {
+    "path": "src/world/lighthouse_lantern.gd",
+    "state": "newline-only",
+    "installed_sha256": "49ee736871e8736feb543a8bbdb5f93071b689aa7495bfa5fef6d6c931a0e516",
+    "git_sha256": "7fd3e27e2967809b00c2a4287ba72a1846258360bf4fcc042288ee1d149b98c2"
+  },
+  {
+    "path": "src/world/lighthouse_mind.gd",
+    "state": "newline-only",
+    "installed_sha256": "fb309b592a1d1c54411c87b60ebc01a5295e6b26d71c544ea57a6e4b6d56d18a",
+    "git_sha256": "fd4c84ce966085de685cec3df81ab0f5ad57a7ee91bfe54f17e000dd94375d12"
+  },
+  {
+    "path": "src/world/lighthouse_personas.gd",
+    "state": "newline-only",
+    "installed_sha256": "45d181f01ee483311c362bb153a42461174c4b515bfd88e09566629b194fe99a",
+    "git_sha256": "6a027058e7f124f3ef3a2a7ffeab48ddfc743a2900beca93b658192a785796dc"
+  },
+  {
+    "path": "src/world/lighthouse_system.gd",
+    "state": "newline-only",
+    "installed_sha256": "2214f41e277c8bf09290bf8ac6ce30239560b67053b4235d4842108ba1280ebb",
+    "git_sha256": "80cbf64862f251732682edfea5371f276f78b1fe2184e21cb816b8e9b10ad7c0"
+  },
+  {
+    "path": "src/world/maritime_relics.gd",
+    "state": "newline-only",
+    "installed_sha256": "3966224646cca402d1e34e7230422369fd7b7c78d0b7b987e09321191bb876a4",
+    "git_sha256": "c846abbde18ab5c0af7ca6de5b60bcbe69c4a3f6f5ce9b5fe68c70b7ed01d7f7"
+  },
+  {
+    "path": "src/world/motor_launch.gd",
+    "state": "newline-only",
+    "installed_sha256": "1043e5a559f112b4616658daf908288169989c17ea8c9897c6765ff1bebe94ec",
+    "git_sha256": "b777ba8c0e05fe317babeb43b741c5871ed8cd3ece5178e49c85dee9411410cb"
+  },
+  {
+    "path": "src/world/ocean_system.gd",
+    "state": "newline-only",
+    "installed_sha256": "623ffface71b61e559f46e4a6a9d1178047fe14ba353f1f88516731dfed40933",
+    "git_sha256": "07869267b895c56e06bf420ffd9bdd453dc453eb21decdb47634bab8f9624c68"
+  },
+  {
+    "path": "src/world/old_b_integrated.gd",
+    "state": "newline-only",
+    "installed_sha256": "5abbbfd1f9695a7246d4195a5090606a83a2c422043ea62c3a3dbacf3eb8daca",
+    "git_sha256": "480e32bf17b09e8b501fc7f9ffe170001c57762b739ec486872261cee7579103"
+  },
+  {
+    "path": "src/world/old_b_integrated_preview_install.gd",
+    "state": "exact",
+    "installed_sha256": "66aaf9ea9b572bc53bc8ac912148b2a45f14b5eb084a9f956a4909763d72fe5b",
+    "git_sha256": "66aaf9ea9b572bc53bc8ac912148b2a45f14b5eb084a9f956a4909763d72fe5b"
+  },
+  {
+    "path": "src/world/prop_field.gd",
+    "state": "newline-only",
+    "installed_sha256": "b23bab659251706966ff769eca9d662d99356b9187f6e822ca989795e25075ab",
+    "git_sha256": "7d25eeef890c50db764d3f2b585ad2855154c81a13ee7aebc28e8d839beac75d"
+  },
+  {
+    "path": "src/world/red_sea_state.gd",
+    "state": "newline-only",
+    "installed_sha256": "77331538831f88820eae8c02d1086a17dfe3b2d415bc9e7fcca331682c33c638",
+    "git_sha256": "8d3bedd1e7c60e0facabb91562361cf1a17dc010396f4ec99258e2b556fd9336"
+  },
+  {
+    "path": "src/world/ritual_breakoff.gd",
+    "state": "newline-only",
+    "installed_sha256": "b3e9a34bebf2092ddc29d370aacae488d64073d783060760fe65d2f65d82649f",
+    "git_sha256": "b3da5329945b934826e01378a810c0889221f8a3e3e846cae68667cc8a4cbb7f"
+  },
+  {
+    "path": "src/world/sea_state.gd",
+    "state": "newline-only",
+    "installed_sha256": "9019255615aae5134aa86d6adc5e525a8ee7bdb7fa4f1bbe733660faa4f5b0c3",
+    "git_sha256": "9b180195ebd76b4ace2a27a112f97e91c86631f4fc49df7419906310a3875806"
+  },
+  {
+    "path": "src/world/shore_world.gd",
+    "state": "newline-only",
+    "installed_sha256": "62d11d96c44f40a4250ee63bb72d9ba3d79d2ec49cf837c2f92cab2f6d3820ec",
+    "git_sha256": "6336879dc03953ade10293c7bea934cc55ab554f36948fccc59cb9bc92cd262b"
+  },
+  {
+    "path": "src/world/terrain_builder.gd",
+    "state": "newline-only",
+    "installed_sha256": "c196148fd5901014b5c21b4599f785c28715266b84612e0a7909853960c75eed",
+    "git_sha256": "c1b3ac5bf777c26bc25c7f3d757021e75b1704c15c06286a9136271ea127fbad"
+  },
+  {
+    "path": "src/world/water_interface.gd",
+    "state": "newline-only",
+    "installed_sha256": "12d5b16716d459e4c80d2a582061ee0baef9ed231f19db7e753dab2174cf560e",
+    "git_sha256": "18139595eda8ad3a0123b32576b718f99d3e4a1dfe96d749f283f0a36137f46c"
+  },
+  {
+    "path": "src/world/world_geometry.gd",
+    "state": "newline-only",
+    "installed_sha256": "516e8609873fe0012f36e9714fb2cb75e3e586e99875ce7a5ffa30c0fddf19f3",
+    "git_sha256": "2e5c95148041a512a4986d056afff46928d520b1c6cc539894505147ffe30654"
+  },
+  {
+    "path": "shaders/effects/air_fog.gdshaderinc",
+    "state": "newline-only",
+    "installed_sha256": "1a344dc891eff6603cf270e5781bfd596bcef67109e6586f6f873df92911b63e",
+    "git_sha256": "c8ad44de66130f030dd4d8ceead26671a61b9ea7c6a42ace6a135e809a98c4a6"
+  },
+  {
+    "path": "shaders/effects/coastal_fog.gdshader",
+    "state": "newline-only",
+    "installed_sha256": "03a7bf034d1ff56c5a2e0986af44a8c8ad5924178bd41ded5b45a378b7204ce5",
+    "git_sha256": "97efca652cdfd6a0d22920c035b7071209aa10aa4d15009de7eeeada82ed876c"
+  },
+  {
+    "path": "shaders/effects/fog_card.gdshader",
+    "state": "newline-only",
+    "installed_sha256": "6c55767ca62fa7ed88b5734c2fa2f68b7212998a095a9f39d169bc58ce96d554",
+    "git_sha256": "7a345df849be140d0a6a7d354b8abb86254a7d25da902f5640c53dd9989bc05b"
+  },
+  {
+    "path": "shaders/effects/fracture_dust.gdshader",
+    "state": "newline-only",
+    "installed_sha256": "fd2f5a084cd745cbab8dfc19f18dc85cf8fc8fb49870dcd7169b40df35d2e6d5",
+    "git_sha256": "5e083125e310cee4f81e8aaa06f05d763b84bb41d6b143be0b8bdd588d5817e4"
+  },
+  {
+    "path": "shaders/effects/fracture_mist.gdshader",
+    "state": "newline-only",
+    "installed_sha256": "693ce33f4086b0841449c83c0e142a57b3eccb97c11cd5f98612dbea83fdd0a4",
+    "git_sha256": "ff1babedbe8147bd72b6007050386d758bf2501e0e29b5a70074c591b959f3a2"
+  },
+  {
+    "path": "shaders/effects/lighthouse_beam.gdshader",
+    "state": "newline-only",
+    "installed_sha256": "cff050c578035044b3766850837082b6301be64c5422f40410f59ac97275ac0f",
+    "git_sha256": "5bb1893f32ef2a816929864fd07c6f816789deaf44e71d5e9e8e8bd7af04a388"
+  },
+  {
+    "path": "shaders/effects/lighthouse_inner_light.gdshader",
+    "state": "newline-only",
+    "installed_sha256": "c0d6e8c59e93a74bfd9ffb34d55fb301106d92324b38aa47a846a43bb0629c97",
+    "git_sha256": "03bf8939d3984b758c06657b6b54d032d20c3779a9120eb87c22efdac3fa9f5f"
+  },
+  {
+    "path": "shaders/effects/moon.gdshader",
+    "state": "newline-only",
+    "installed_sha256": "90b34a845ed1bdf92907c12b64c870712ec2aab826c2eb8e416f86aab8e83a81",
+    "git_sha256": "12b83c5718ca117a534a2d5b9966a164406b3da717edb55e46d0a66b9cca9612"
+  },
+  {
+    "path": "shaders/effects/rain_drop.gdshader",
+    "state": "newline-only",
+    "installed_sha256": "53ae96927292ac45ab23ad78c9fb662dc63599ccc735880a1a0636856e9818f9",
+    "git_sha256": "e2a3602dfc4fc7b186ed0730d4407e33b10babc396c279f27a13f662c95dd1f8"
+  },
+  {
+    "path": "shaders/effects/rain_impact.gdshader",
+    "state": "newline-only",
+    "installed_sha256": "c64bd350e8f806c503df2c4549c82dca01f86b9306ecde45eb2919bf4e3d4997",
+    "git_sha256": "079e7c5009f96488397768a52d7d9dbcc55cec896f2f22267b49955c5854110a"
+  },
+  {
+    "path": "shaders/effects/rain_overlay.gdshader",
+    "state": "newline-only",
+    "installed_sha256": "fcb12005a5664f39862fe8252f0186c0031373d39db8a1a8d1537b85e58a60eb",
+    "git_sha256": "f46a03cb8dd3b6498e9c1edbcf2af4cb37909e4e951ed738ed52a603c6de2bf9"
+  },
+  {
+    "path": "shaders/effects/rain_strike.gdshader",
+    "state": "newline-only",
+    "installed_sha256": "dda8c0cee3512868a88fcca16b84290b74bb65e0538c27470ab66af12c35f2e5",
+    "git_sha256": "1caa3b41c769470c830737b26d383d1e0b523cbd2f70a1fac61fb34f4e7f2072"
+  },
+  {
+    "path": "shaders/effects/signal_glow.gdshader",
+    "state": "newline-only",
+    "installed_sha256": "fcdaca8f741ce71cfd5bac1bc8a217acec995ce33c60df6c277e308d8c3befc2",
+    "git_sha256": "286ddb87408bfceb8f5dfc4e9ff4da8d44149209ec414c087ea85ed027e3a9cd"
+  },
+  {
+    "path": "shaders/environment/abyss_ground.gdshader",
+    "state": "newline-only",
+    "installed_sha256": "e6f537685b42db203c6f21fa69eacd6a0226d1ffff71aa65158e118de9e439dd",
+    "git_sha256": "5c7089666a5f10c5cbdd36d57e8cdc218201d6af0e069bbcf6fcfbb2aa13946c"
+  },
+  {
+    "path": "shaders/environment/abyss_water.gdshader",
+    "state": "newline-only",
+    "installed_sha256": "8d5c6516a75d553d7760578079690da55cfa477d31c8161203912b41c11c32e8",
+    "git_sha256": "a93eb646e4dc55177fc37d64d7123c5f8bff5755f958348e79662faff53d64f8"
+  },
+  {
+    "path": "shaders/environment/authored_prop.gdshader",
+    "state": "newline-only",
+    "installed_sha256": "74ba6172d63bd130f165824b1060e1d8732174cfa3879e0e4d43e3665ba67357",
+    "git_sha256": "eb211496006e4cce18d9d1c73e7a2686ac81b3cca8b86b65621206bd23e084bd"
+  },
+  {
+    "path": "shaders/environment/boat.gdshader",
+    "state": "newline-only",
+    "installed_sha256": "68e7633b25afb27bb23d0f7f422dc0b3f488a2e237c8ae0773f7cedc1e97317f",
+    "git_sha256": "947f013fff796a07d03a5d6c7d8389860dc1a73a5bafd11c6037349bd6d85eb9"
+  },
+  {
+    "path": "shaders/environment/buoy.gdshader",
+    "state": "newline-only",
+    "installed_sha256": "e5d45fef6675a7a19baa54d2cdeb8750c3b0a824b5eea8f7c0b5c7945e7c8dbb",
+    "git_sha256": "9bc52575ed6fa9e830600c985671b726ba6015838553e1ce6cba013f7a6e0220"
+  },
+  {
+    "path": "shaders/environment/chasm_water_boundary.gdshaderinc",
+    "state": "newline-only",
+    "installed_sha256": "89f134873969920f264fe5fb2be00b8e35f3f55ea4281b96175487a45b37f09f",
+    "git_sha256": "b2e45c2bd2d0ec0a9f78a3d73cef005560e2c24d6254c4a1628d6174c185e0cf"
+  },
+  {
+    "path": "shaders/environment/coastal_surf.gdshaderinc",
+    "state": "newline-only",
+    "installed_sha256": "162b527498e33c5fd8d131df7f1c5abb78a970b913a7866153abf8d7a60246b0",
+    "git_sha256": "3444dc3820b596ed8da5ecb1253da95b292108caa3c07150ce33ea5d8d60ccb5"
+  },
+  {
+    "path": "shaders/environment/drowned_iron.gdshader",
+    "state": "newline-only",
+    "installed_sha256": "5544a0ca75af11e2050d611117125af29e00fded30660fc3d1d69b34e1277241",
+    "git_sha256": "ab058a44097c6b3c23401ba9981e34bfc9341083fca52030c3cfa0a5a1dc6217"
+  },
+  {
+    "path": "shaders/environment/foliage.gdshader",
+    "state": "newline-only",
+    "installed_sha256": "f44a073ed01331c8e53efe54513621161400907781ef836541c2fdedc76d6244",
+    "git_sha256": "ef67c3e2349184689d226039548c2a69fe19d7e1e2306faa5fb4af583ed1482f"
+  },
+  {
+    "path": "shaders/environment/horizon_lighthouse.gdshader",
+    "state": "newline-only",
+    "installed_sha256": "d7d45345576491d40ea859ed1047fbd17b1d25a0594541438c64861866ce9834",
+    "git_sha256": "038bfb9107955f4adc753714c5625754677c2b35ea3c411a51275f42e3858bc2"
+  },
+  {
+    "path": "shaders/environment/lighthouse_glass.gdshader",
+    "state": "newline-only",
+    "installed_sha256": "82a6cf64de7872a8de656a20054af56696154c672df03f46f6f2e8dc5a90e2a1",
+    "git_sha256": "83c8bee4d117f7e3dcc40a25823d3cfb14b193cb21994b1451d8a55e5c8566f4"
+  },
+  {
+    "path": "shaders/environment/lighthouse_monolith.gdshader",
+    "state": "newline-only",
+    "installed_sha256": "6faf6abcfbd97c86d4f3a864e3ca94d61935200f23a9659a4c52ed819de381a1",
+    "git_sha256": "270e311d5dab0e8a5565009ec2fc49fa5f626f836f9e839ca5610f8318d0792d"
+  },
+  {
+    "path": "shaders/environment/ps1_surface.gdshader",
+    "state": "newline-only",
+    "installed_sha256": "2d59ce88e4adb4666748bc273be55ecc25a92a898df07551bb1a46672a9cb8f9",
+    "git_sha256": "6edebf96aaa34a0fe193d1fb83998e7e5a39a8aa201c7513e3826c4054fbef15"
+  },
+  {
+    "path": "shaders/environment/red_tide.gdshader",
+    "state": "newline-only",
+    "installed_sha256": "6462e2770c8b55ea4409bc805e0c20c6ce7b4540d352c5ad0506cb200fb53245",
+    "git_sha256": "3a4a311ac51dfd654d9730a42645b2fb5ac906ccb89071700da4c189a949db1d"
+  },
+  {
+    "path": "shaders/environment/relic_iron.gdshader",
+    "state": "newline-only",
+    "installed_sha256": "d19a057bbc1af8252b1aa88fb2c7699abc1c8836c5110b09843691288ae61592",
+    "git_sha256": "96f3da5de4d0e59608b8f4b24a88d324be2d27516a835805e4b4b8bdb9c7569a"
+  },
+  {
+    "path": "shaders/environment/shore_foam.gdshader",
+    "state": "newline-only",
+    "installed_sha256": "d35c7af773a5495effc16f0970d19d00b958430cb708eaf0ff4745eff2a06cbc",
+    "git_sha256": "efd8f13f8cc18dd9e478dd1ee595a660d8832a113c64a49c06b771bfe46ca8ef"
+  },
+  {
+    "path": "shaders/environment/shore_ground.gdshader",
+    "state": "newline-only",
+    "installed_sha256": "71b26c8e64849b15ea0bc554fc0b97824586c46dc97ef2324bf71686d72e08e7",
+    "git_sha256": "aafb44ea7ff825ebc74230785374774daf96b6de372f781eb1176373b15d1f0f"
+  },
+  {
+    "path": "shaders/environment/storm_sky.gdshader",
+    "state": "newline-only",
+    "installed_sha256": "3e902500fe32a859b63e1bc69fab5d27588316213d580b2781a8339f7878a168",
+    "git_sha256": "40722270b802b0eac4ee7c651cd564cfaa05d97989699b70a1a9d84cc49adcab"
+  },
+  {
+    "path": "shaders/environment/water.gdshader",
+    "state": "newline-only",
+    "installed_sha256": "cf16bb0116d8a5913b6ad563d15e0510f0a10a3fce705f12e4a33b71f2049317",
+    "git_sha256": "1078d165d5f5dc14173cbc88cca7229c118b7cccfe255afcc9667a08b75a3ecd"
+  },
+  {
+    "path": "shaders/environment/water_optics.gdshaderinc",
+    "state": "newline-only",
+    "installed_sha256": "c3a96cf9142bdbab54be20be401efe3b2405880f48437916bea1a70137e5e75b",
+    "git_sha256": "1bee3536fadc758653c03ebbc4ff25ec9b647270368e21fb044bcd73e652d0be"
+  },
+  {
+    "path": "shaders/post/postprocess.gdshader",
+    "state": "newline-only",
+    "installed_sha256": "d67899a43014a5df6111250584aae8b8334107fbcc0cba0f0d41ac8b2a2ade0b",
+    "git_sha256": "c716882ae5e7a98395d358f7e9c99e22b81d96d2bebf0924a0cb483f09eb7ae1"
+  },
+  {
+    "path": "shaders/README.md",
+    "state": "newline-only",
+    "installed_sha256": "57cc10f449476851691bc0e66887909a32b841934b3c7a54678d9c486938fc30",
+    "git_sha256": "d31d0186bb14faa7ab7b9978084cbe3d9cced7f5c9de86c7334d412985907db2"
+  },
+  {
+    "path": "assets/audio/abyss/abyss_wind.wav",
+    "state": "exact",
+    "installed_sha256": "f393effeb2c4b1cb0084692e7c1cd34a6a7a1705975170fbf10ed204d7a73f4f",
+    "git_sha256": "f393effeb2c4b1cb0084692e7c1cd34a6a7a1705975170fbf10ed204d7a73f4f"
+  },
+  {
+    "path": "assets/audio/abyss/creepy_drone.wav",
+    "state": "exact",
+    "installed_sha256": "d77cfd028732b2212de92468c8ebe064f2491c01af2f0bd3e2a8de95e0d94c81",
+    "git_sha256": "d77cfd028732b2212de92468c8ebe064f2491c01af2f0bd3e2a8de95e0d94c81"
+  },
+  {
+    "path": "assets/audio/abyss/earth_groan.wav",
+    "state": "exact",
+    "installed_sha256": "457d44e2dd5864be4c19ad3d8af55e7727fc955c864ecc499672d8eaa5344e61",
+    "git_sha256": "457d44e2dd5864be4c19ad3d8af55e7727fc955c864ecc499672d8eaa5344e61"
+  },
+  {
+    "path": "assets/audio/abyss/geological_drone.wav",
+    "state": "exact",
+    "installed_sha256": "50c961cfefbbe795a1280052c4ad9117766c5d0e4387d7176e75bcbdda45d0d3",
+    "git_sha256": "50c961cfefbbe795a1280052c4ad9117766c5d0e4387d7176e75bcbdda45d0d3"
+  },
+  {
+    "path": "assets/audio/abyss/lighthouse_pressure.wav",
+    "state": "exact",
+    "installed_sha256": "027bf481cc1ab5e8cdb894c54af5b659665e5e08451bcb26e5b3d695f5db0f6b",
+    "git_sha256": "027bf481cc1ab5e8cdb894c54af5b659665e5e08451bcb26e5b3d695f5db0f6b"
+  },
+  {
+    "path": "assets/audio/abyss/metallic_chasm.wav",
+    "state": "exact",
+    "installed_sha256": "f686291aa7e9f31bb5117f69a7209191cd7d56a9baf0db87312307fc620c0253",
+    "git_sha256": "f686291aa7e9f31bb5117f69a7209191cd7d56a9baf0db87312307fc620c0253"
+  },
+  {
+    "path": "assets/audio/abyss/relic_response.json",
+    "state": "newline-only",
+    "installed_sha256": "faf77d141e973bfa2892a05e1304aac66730976ae4c62e5c59ec60601411dc08",
+    "git_sha256": "1f376b8069d2a72a2cef835c9c74d667a159719356ed6e7cb6fe193ea1a3ae76"
+  },
+  {
+    "path": "assets/audio/abyss/relic_response.wav",
+    "state": "exact",
+    "installed_sha256": "42f326f39e798ee7962a4822ce834bc80d327fe17cec765a074b892a4f696629",
+    "git_sha256": "42f326f39e798ee7962a4822ce834bc80d327fe17cec765a074b892a4f696629"
+  },
+  {
+    "path": "assets/audio/abyss/water_belches.wav",
+    "state": "exact",
+    "installed_sha256": "53c8f53bd40d95376951cd7a1fb81f91c27be69394da77b2fd735b506b690aa2",
+    "git_sha256": "53c8f53bd40d95376951cd7a1fb81f91c27be69394da77b2fd735b506b690aa2"
+  },
+  {
+    "path": "assets/audio/abyss/water_howl.wav",
+    "state": "exact",
+    "installed_sha256": "47d0fc6985a958deb8b19f462ae2e23ae16bfd75e96b30d5f7d47c477fb274af",
+    "git_sha256": "47d0fc6985a958deb8b19f462ae2e23ae16bfd75e96b30d5f7d47c477fb274af"
+  },
+  {
+    "path": "assets/audio/aftermath/hydra_static.provenance.json",
+    "state": "newline-only",
+    "installed_sha256": "007d617b826b595acabae953ce18c5ebcf796eecdca6252e2b21e6c0e022fe3f",
+    "git_sha256": "c84fe68a9d6666041f8c07c4b2c2050c8bc99f4763a06b41e90e207545d81086"
+  },
+  {
+    "path": "assets/audio/aftermath/hydra_static.wav",
+    "state": "exact",
+    "installed_sha256": "f29c189a1bb1c6284f1cfabda999c3fd795ef3702eb8f9e8f3b429035ae146a7",
+    "git_sha256": "f29c189a1bb1c6284f1cfabda999c3fd795ef3702eb8f9e8f3b429035ae146a7"
+  },
+  {
+    "path": "assets/audio/aftermath/murmur_0.wav",
+    "state": "exact",
+    "installed_sha256": "e66a4297bc14a3ee1a7aaa421332fd74979b9b9c5229df1f5a3cd3f123702b70",
+    "git_sha256": "e66a4297bc14a3ee1a7aaa421332fd74979b9b9c5229df1f5a3cd3f123702b70"
+  },
+  {
+    "path": "assets/audio/aftermath/murmur_1.wav",
+    "state": "exact",
+    "installed_sha256": "f1dd58cebd2ae0d4176d0c64c00aa0010c480344824f1b5aaf1b4b87bda1b3ad",
+    "git_sha256": "f1dd58cebd2ae0d4176d0c64c00aa0010c480344824f1b5aaf1b4b87bda1b3ad"
+  },
+  {
+    "path": "assets/audio/aftermath/murmur_2.wav",
+    "state": "exact",
+    "installed_sha256": "7212ce800c50fb59db1c79e785c19719aa3aea085bbd99af34a0fcdbe153ff36",
+    "git_sha256": "7212ce800c50fb59db1c79e785c19719aa3aea085bbd99af34a0fcdbe153ff36"
+  },
+  {
+    "path": "assets/audio/aftermath/murmur_3.wav",
+    "state": "exact",
+    "installed_sha256": "1127de4ab95e8f5ba9b90d3b27419860b7c04e56e9dbb00a75dda71a88c141ca",
+    "git_sha256": "1127de4ab95e8f5ba9b90d3b27419860b7c04e56e9dbb00a75dda71a88c141ca"
+  },
+  {
+    "path": "assets/audio/aftermath/murmur_4.wav",
+    "state": "exact",
+    "installed_sha256": "452f2006f090b34d0215ba6fc015751f9de19346a3ade501bbe20ae1ffbffe58",
+    "git_sha256": "452f2006f090b34d0215ba6fc015751f9de19346a3ade501bbe20ae1ffbffe58"
+  },
+  {
+    "path": "assets/audio/aftermath/murmur_5.wav",
+    "state": "exact",
+    "installed_sha256": "d878654909c1e0a60af71e409ed8da5a9c503b9709c3c6c7464b31cadb30e872",
+    "git_sha256": "d878654909c1e0a60af71e409ed8da5a9c503b9709c3c6c7464b31cadb30e872"
+  },
+  {
+    "path": "assets/audio/aftermath/murmur_6.wav",
+    "state": "exact",
+    "installed_sha256": "0d86c489202481f3cd369a3c8afd65112d93647f91d0ea7f2dd8c2ee2e009e54",
+    "git_sha256": "0d86c489202481f3cd369a3c8afd65112d93647f91d0ea7f2dd8c2ee2e009e54"
+  },
+  {
+    "path": "assets/audio/aftermath/murmur_7.wav",
+    "state": "exact",
+    "installed_sha256": "cadd5411db8b6af6189dfc8bde5deb4a018ddd786b84c377e9b678987cc4d284",
+    "git_sha256": "cadd5411db8b6af6189dfc8bde5deb4a018ddd786b84c377e9b678987cc4d284"
+  },
+  {
+    "path": "assets/audio/aftermath/performance-voices-provenance.json",
+    "state": "newline-only",
+    "installed_sha256": "3d9411dc9e9f2b219337ea71df8bb6aa7dc2beb87c3e1776a074aaf97b16bdf3",
+    "git_sha256": "ea3acd3536156ca09270b0356cd3a0cab8650a006e91aa206f79403e0f280fb4"
+  },
+  {
+    "path": "assets/audio/aftermath/performance_voice_0.wav",
+    "state": "exact",
+    "installed_sha256": "fad7cfaacfbcd3d0f69dbb7275de3187a17b358a66c412d7043e6f0c880da1f0",
+    "git_sha256": "fad7cfaacfbcd3d0f69dbb7275de3187a17b358a66c412d7043e6f0c880da1f0"
+  },
+  {
+    "path": "assets/audio/aftermath/performance_voice_1.wav",
+    "state": "exact",
+    "installed_sha256": "f5af96866c6f6d8f2bb21e5f12e427eefaf3989fd0f2f8ccddd2eb37b5c7069b",
+    "git_sha256": "f5af96866c6f6d8f2bb21e5f12e427eefaf3989fd0f2f8ccddd2eb37b5c7069b"
+  },
+  {
+    "path": "assets/audio/aftermath/performance_voice_2.wav",
+    "state": "exact",
+    "installed_sha256": "6cf0709b8d861c397a1365de564b32cfc98e477e6c11e17dbc15775ecf3f72df",
+    "git_sha256": "6cf0709b8d861c397a1365de564b32cfc98e477e6c11e17dbc15775ecf3f72df"
+  },
+  {
+    "path": "assets/audio/aftermath/performance_voice_3.wav",
+    "state": "exact",
+    "installed_sha256": "af32fa45c672583d9f39e6aef745b94b4e871088027b1305a8f4cbb7e92dcc36",
+    "git_sha256": "af32fa45c672583d9f39e6aef745b94b4e871088027b1305a8f4cbb7e92dcc36"
+  },
+  {
+    "path": "assets/audio/aftermath/performance_voice_4.wav",
+    "state": "exact",
+    "installed_sha256": "095c8800d98dccc6584d44bb73b8a52b4467cfe30b34aa39f881f9139a26a93f",
+    "git_sha256": "095c8800d98dccc6584d44bb73b8a52b4467cfe30b34aa39f881f9139a26a93f"
+  },
+  {
+    "path": "assets/audio/aftermath/performance_voice_5.wav",
+    "state": "exact",
+    "installed_sha256": "17c71715794fb1c88b4f0a02bc4cf1def2e6f72217ffe19fd38844417be51f46",
+    "git_sha256": "17c71715794fb1c88b4f0a02bc4cf1def2e6f72217ffe19fd38844417be51f46"
+  },
+  {
+    "path": "assets/audio/aftermath/performance_voice_6.wav",
+    "state": "exact",
+    "installed_sha256": "f8c4c9c9a07df6b183dfa4f678df11d82f351c992cc28ae4c7c502f3fa464f1a",
+    "git_sha256": "f8c4c9c9a07df6b183dfa4f678df11d82f351c992cc28ae4c7c502f3fa464f1a"
+  },
+  {
+    "path": "assets/audio/aftermath/performance_voice_7.wav",
+    "state": "exact",
+    "installed_sha256": "0d0dce05b820cd54c84a5a75eb27b3248c5c70a1a65992f0dd26d4acb6a897b5",
+    "git_sha256": "0d0dce05b820cd54c84a5a75eb27b3248c5c70a1a65992f0dd26d4acb6a897b5"
+  },
+  {
+    "path": "assets/audio/aftermath/provenance.json",
+    "state": "newline-only",
+    "installed_sha256": "9e1c86f12b9dfc03f34fab1a3f6e17a531924d93b33bbea7059a8df8735bea73",
+    "git_sha256": "37bbeef276a5ddefccab10352aaf4720c051e0f7813232da38f03002d8210479"
+  },
+  {
+    "path": "assets/audio/aftermath/structural_hum.wav",
+    "state": "exact",
+    "installed_sha256": "0d7dc0d76fff217ac65f5ccf4945fd236c3d20c3eec6e9effc4e6ae4e5ea5170",
+    "git_sha256": "0d7dc0d76fff217ac65f5ccf4945fd236c3d20c3eec6e9effc4e6ae4e5ea5170"
+  },
+  {
+    "path": "assets/audio/aftermath/structural_stress.wav",
+    "state": "exact",
+    "installed_sha256": "c3e5452d501665f9dafd1bf707490b6026199bbb4962c04374ee69d970a64b3d",
+    "git_sha256": "c3e5452d501665f9dafd1bf707490b6026199bbb4962c04374ee69d970a64b3d"
+  },
+  {
+    "path": "assets/audio/aftermath/v5-voices-provenance.json",
+    "state": "newline-only",
+    "installed_sha256": "fa68f820873ee0e4e98d4b2c5a4e13cc8bf8d357a1614c5c1c531c159f4c558b",
+    "git_sha256": "bc0064b403e63f7bff8a3be7ee1056112913a7cf198a9d92da6757df24f05d76"
+  },
+  {
+    "path": "assets/audio/aftermath/v5_voice_0.wav",
+    "state": "exact",
+    "installed_sha256": "e1da8593b8e17cfd521fa0bd4554bd8ae8294abf68d26acde2feaf7c9a8546d9",
+    "git_sha256": "e1da8593b8e17cfd521fa0bd4554bd8ae8294abf68d26acde2feaf7c9a8546d9"
+  },
+  {
+    "path": "assets/audio/aftermath/v5_voice_1.wav",
+    "state": "exact",
+    "installed_sha256": "d021ce46914603dc072a960ebfc553f0f932520e1843c66b879e45e8586a2d41",
+    "git_sha256": "d021ce46914603dc072a960ebfc553f0f932520e1843c66b879e45e8586a2d41"
+  },
+  {
+    "path": "assets/audio/aftermath/v5_voice_2.wav",
+    "state": "exact",
+    "installed_sha256": "6ae118c170586be2b7f436cb5d8b3b35c339d1755da83c48389be8abda1c4f72",
+    "git_sha256": "6ae118c170586be2b7f436cb5d8b3b35c339d1755da83c48389be8abda1c4f72"
+  },
+  {
+    "path": "assets/audio/aftermath/v5_voice_3.wav",
+    "state": "exact",
+    "installed_sha256": "78be3a5e2a1c42d3068463a6b07023dacf95425f7a18483e591d9caf39551da0",
+    "git_sha256": "78be3a5e2a1c42d3068463a6b07023dacf95425f7a18483e591d9caf39551da0"
+  },
+  {
+    "path": "assets/audio/aftermath/v5_voice_4.wav",
+    "state": "exact",
+    "installed_sha256": "a02675736aa69ac72f522efe5a448a0ff82a669f90b8401f75dded6094bb8289",
+    "git_sha256": "a02675736aa69ac72f522efe5a448a0ff82a669f90b8401f75dded6094bb8289"
+  },
+  {
+    "path": "assets/audio/aftermath/v5_voice_5.wav",
+    "state": "exact",
+    "installed_sha256": "109b96fc5dd4e4f8be1dae4da428b5a930a9f22947147bb2ec7cae8917598e9d",
+    "git_sha256": "109b96fc5dd4e4f8be1dae4da428b5a930a9f22947147bb2ec7cae8917598e9d"
+  },
+  {
+    "path": "assets/audio/aftermath/v5_voice_6.wav",
+    "state": "exact",
+    "installed_sha256": "34a08c925570e9011ab7698e164f6e82892179242b41562ec339776ce4247578",
+    "git_sha256": "34a08c925570e9011ab7698e164f6e82892179242b41562ec339776ce4247578"
+  },
+  {
+    "path": "assets/audio/aftermath/v5_voice_7.wav",
+    "state": "exact",
+    "installed_sha256": "76841ecd15da865d3830a0b319273eb83bdcfac9514e8d9d4d7a5e2f19a199d2",
+    "git_sha256": "76841ecd15da865d3830a0b319273eb83bdcfac9514e8d9d4d7a5e2f19a199d2"
+  },
+  {
+    "path": "assets/audio/aftermath/voices-provenance.json",
+    "state": "newline-only",
+    "installed_sha256": "cff7dc0152ece781931584325decbd76f5350d43a5bc93326e67213a41875810",
+    "git_sha256": "e21f7e555668aefee683b8932d15c56a1d32f11957a0eac2d206da9f61a904d2"
+  },
+  {
+    "path": "assets/audio/ambience/cliff_resonance.ogg",
+    "state": "exact",
+    "installed_sha256": "df491823e4877371c34dbda4e9321cd83a4a14fa7573cee0ebca1ae423b70e6e",
+    "git_sha256": "df491823e4877371c34dbda4e9321cd83a4a14fa7573cee0ebca1ae423b70e6e"
+  },
+  {
+    "path": "assets/audio/ambience/shore.mp3",
+    "state": "exact",
+    "installed_sha256": "8c24607e41edd6f018ec3582a07e5a8dbc57347276339cb68440951a0fb4cfb1",
+    "git_sha256": "8c24607e41edd6f018ec3582a07e5a8dbc57347276339cb68440951a0fb4cfb1"
+  },
+  {
+    "path": "assets/audio/ambience/wind.ogg",
+    "state": "exact",
+    "installed_sha256": "0cfdbd3f21ed449689a9024264edf267d0037a6495813a7010827672ec191dac",
+    "git_sha256": "0cfdbd3f21ed449689a9024264edf267d0037a6495813a7010827672ec191dac"
+  },
+  {
+    "path": "assets/audio/destruction/CC0-1.0.txt",
+    "state": "newline-only",
+    "installed_sha256": "abe23e5cb358a6b254a06c1f858bdd5a6a688beea0b4ec8e7444d53ff63b6c7f",
+    "git_sha256": "8bdc7b952ae0a12e08ccf9463a4750f7288f4d05bf7f2124cc5805ecaabdb01c"
+  },
+  {
+    "path": "assets/audio/destruction/fracture.wav",
+    "state": "exact",
+    "installed_sha256": "1a070dfc2a335720df32c71d94787428cd4ef33149f1427e580fe9c24c39168f",
+    "git_sha256": "1a070dfc2a335720df32c71d94787428cd4ef33149f1427e580fe9c24c39168f"
+  },
+  {
+    "path": "assets/audio/destruction/impact_a.wav",
+    "state": "exact",
+    "installed_sha256": "23be381ed308f2b10dee9f6a07506355836022bb07079a83ead1cd69d58636fe",
+    "git_sha256": "23be381ed308f2b10dee9f6a07506355836022bb07079a83ead1cd69d58636fe"
+  },
+  {
+    "path": "assets/audio/destruction/impact_b.wav",
+    "state": "exact",
+    "installed_sha256": "d26ecb8b94a25acd24b55acac2994b32838c829f46106f97199455cdb0ba318f",
+    "git_sha256": "d26ecb8b94a25acd24b55acac2994b32838c829f46106f97199455cdb0ba318f"
+  },
+  {
+    "path": "assets/audio/destruction/impact_c.wav",
+    "state": "exact",
+    "installed_sha256": "b6ea52efd36504e07e5e5e73d724af2964998d4ad039e5d909e1477ef3848b5d",
+    "git_sha256": "b6ea52efd36504e07e5e5e73d724af2964998d4ad039e5d909e1477ef3848b5d"
+  },
+  {
+    "path": "assets/audio/destruction/mass.wav",
+    "state": "exact",
+    "installed_sha256": "63bd39fe8fbe5afac9c9bea01026a5b2661b12cc8edd2964c3aa05e3e7a4724d",
+    "git_sha256": "63bd39fe8fbe5afac9c9bea01026a5b2661b12cc8edd2964c3aa05e3e7a4724d"
+  },
+  {
+    "path": "assets/audio/destruction/provenance.json",
+    "state": "newline-only",
+    "installed_sha256": "e23105ad12075d85266130b8a9e45b4fac4a95f0b67f20b67648468e050ace22",
+    "git_sha256": "ce2a656a93dcd4793332450bf7ef65213e2b0092fc7a6a2b7b039f2e773d9968"
+  },
+  {
+    "path": "assets/audio/destruction/secondary.wav",
+    "state": "exact",
+    "installed_sha256": "152c9bed790d52fc077b80d45f0bfff3a68d9b1a8f04bc3ddda467eb0125f73a",
+    "git_sha256": "152c9bed790d52fc077b80d45f0bfff3a68d9b1a8f04bc3ddda467eb0125f73a"
+  },
+  {
+    "path": "assets/audio/destruction/settle.wav",
+    "state": "exact",
+    "installed_sha256": "e7126d3850bfc0b9da98fd6cb1c5531fad69b06a743ec9142fba5a6561507467",
+    "git_sha256": "e7126d3850bfc0b9da98fd6cb1c5531fad69b06a743ec9142fba5a6561507467"
+  },
+  {
+    "path": "assets/audio/destruction/sources/347149.mp3",
+    "state": "exact",
+    "installed_sha256": "d821352f154544053361712e64005248b12efd529caff51c7d7083fd42262e3c",
+    "git_sha256": "d821352f154544053361712e64005248b12efd529caff51c7d7083fd42262e3c"
+  },
+  {
+    "path": "assets/audio/destruction/sources/389303.mp3",
+    "state": "exact",
+    "installed_sha256": "db15885029d027756ef2b90114c202f4837f10a128371f493904b4886818ffcd",
+    "git_sha256": "db15885029d027756ef2b90114c202f4837f10a128371f493904b4886818ffcd"
+  },
+  {
+    "path": "assets/audio/destruction/sources/565110.mp3",
+    "state": "exact",
+    "installed_sha256": "d00f0d692a42d12c0fc73e11410085679e1fad2a0ec301d571327583835a693b",
+    "git_sha256": "d00f0d692a42d12c0fc73e11410085679e1fad2a0ec301d571327583835a693b"
+  },
+  {
+    "path": "assets/audio/destruction/sources/source-pages.zip",
+    "state": "exact",
+    "installed_sha256": "935dd115c334c03121ed6e740f9c0b423b55918ec1fde9f00a66f1002be748db",
+    "git_sha256": "935dd115c334c03121ed6e740f9c0b423b55918ec1fde9f00a66f1002be748db"
+  },
+  {
+    "path": "assets/audio/destruction/strain.wav",
+    "state": "exact",
+    "installed_sha256": "a2b9840e7ed72636ef79cce2694c16993783b4f72acbdec7b43511d15928373a",
+    "git_sha256": "a2b9840e7ed72636ef79cce2694c16993783b4f72acbdec7b43511d15928373a"
+  },
+  {
+    "path": "assets/audio/footsteps/asphalt/0.wav",
+    "state": "exact",
+    "installed_sha256": "60c3db931c5caf23dc706fab1a266ccc995ec7e0164dc3ea61ded086fcf2a36e",
+    "git_sha256": "60c3db931c5caf23dc706fab1a266ccc995ec7e0164dc3ea61ded086fcf2a36e"
+  },
+  {
+    "path": "assets/audio/footsteps/asphalt/1.wav",
+    "state": "exact",
+    "installed_sha256": "0c74eb2acc0c22886cbece2f0351401a4a3648edf2212909a85431e283d8c446",
+    "git_sha256": "0c74eb2acc0c22886cbece2f0351401a4a3648edf2212909a85431e283d8c446"
+  },
+  {
+    "path": "assets/audio/footsteps/asphalt/2.wav",
+    "state": "exact",
+    "installed_sha256": "1629f65271984bca284cd0e7ca974481308310c1424e8b00cc0d8d25b25fd036",
+    "git_sha256": "1629f65271984bca284cd0e7ca974481308310c1424e8b00cc0d8d25b25fd036"
+  },
+  {
+    "path": "assets/audio/footsteps/asphalt/3.wav",
+    "state": "exact",
+    "installed_sha256": "00cdebe20962d111f872c10190d06efec2d9c958a5272c803e711a7385ee6a0f",
+    "git_sha256": "00cdebe20962d111f872c10190d06efec2d9c958a5272c803e711a7385ee6a0f"
+  },
+  {
+    "path": "assets/audio/footsteps/asphalt/SOURCE.txt",
+    "state": "newline-only",
+    "installed_sha256": "8a739ec5329e3299d7817bf77ac428fa9bb283a9c26790d1cc63feb9e36654a7",
+    "git_sha256": "38cec57bd09b286abc2b7f883f085987263328f30e7bbb4dd965b0db42ee9a38"
+  },
+  {
+    "path": "assets/audio/footsteps/grass/0.wav",
+    "state": "exact",
+    "installed_sha256": "59ec37d21d377cd088daca345b7c49cac44cde6a15691c712ffde529fe0c517d",
+    "git_sha256": "59ec37d21d377cd088daca345b7c49cac44cde6a15691c712ffde529fe0c517d"
+  },
+  {
+    "path": "assets/audio/footsteps/grass/1.wav",
+    "state": "exact",
+    "installed_sha256": "ee9b97583fe8e1ba749ef60f0fb8dca90dd7dc5d64ef76bb1a36265c49c4c130",
+    "git_sha256": "ee9b97583fe8e1ba749ef60f0fb8dca90dd7dc5d64ef76bb1a36265c49c4c130"
+  },
+  {
+    "path": "assets/audio/footsteps/grass/2.wav",
+    "state": "exact",
+    "installed_sha256": "017f28c653954dc830ee59b62b64a946f5771ccf13e95c580752064b08ccad9e",
+    "git_sha256": "017f28c653954dc830ee59b62b64a946f5771ccf13e95c580752064b08ccad9e"
+  },
+  {
+    "path": "assets/audio/footsteps/grass/3.wav",
+    "state": "exact",
+    "installed_sha256": "dbfeaf587341c940cd4a12e96b9afb6e8517bc76296a8e86e4b4228325dde99e",
+    "git_sha256": "dbfeaf587341c940cd4a12e96b9afb6e8517bc76296a8e86e4b4228325dde99e"
+  },
+  {
+    "path": "assets/audio/footsteps/grass/SOURCE.txt",
+    "state": "newline-only",
+    "installed_sha256": "589700b2572a66c9850c742115e051118b3d07a9ee3d4ee60f550574502003ba",
+    "git_sha256": "45c04b67bcfffab8ba3462b5b94f28617f993fefd54b4a599fb60440a7adcd49"
+  },
+  {
+    "path": "assets/audio/footsteps/gravel/0.wav",
+    "state": "exact",
+    "installed_sha256": "5d2f411a029650193c772989488b6f5390bf44995dff14499c73cfda3c771b2d",
+    "git_sha256": "5d2f411a029650193c772989488b6f5390bf44995dff14499c73cfda3c771b2d"
+  },
+  {
+    "path": "assets/audio/footsteps/gravel/1.wav",
+    "state": "exact",
+    "installed_sha256": "4cf28acf84e7690363bedcf03736d1849190a026ef00839c768fdd91a2cbb909",
+    "git_sha256": "4cf28acf84e7690363bedcf03736d1849190a026ef00839c768fdd91a2cbb909"
+  },
+  {
+    "path": "assets/audio/footsteps/gravel/2.wav",
+    "state": "exact",
+    "installed_sha256": "8c344f7ec8a42d9a32ad5d043633a1e513fbd2607ea355b537ec4d94c3fa17e3",
+    "git_sha256": "8c344f7ec8a42d9a32ad5d043633a1e513fbd2607ea355b537ec4d94c3fa17e3"
+  },
+  {
+    "path": "assets/audio/footsteps/gravel/3.wav",
+    "state": "exact",
+    "installed_sha256": "33c22d0185e6a79e2536179901656f2926b68c50b2d2d6d312cd5949afcaa2c7",
+    "git_sha256": "33c22d0185e6a79e2536179901656f2926b68c50b2d2d6d312cd5949afcaa2c7"
+  },
+  {
+    "path": "assets/audio/footsteps/gravel/SOURCE.txt",
+    "state": "newline-only",
+    "installed_sha256": "c5d2674829752cdabf315e54c1968a08f52d79ac30d884a13d03edf8627716a3",
+    "git_sha256": "68e87200edb8209c37b8dada51f960d28b6bcdfb2ac94fb11dc5b9b2dc34f697"
+  },
+  {
+    "path": "assets/audio/footsteps/metal/0.wav",
+    "state": "exact",
+    "installed_sha256": "34f7f5934206af1b1687d777fca895e4389768c83890e843e9a2d9e89a8fb40e",
+    "git_sha256": "34f7f5934206af1b1687d777fca895e4389768c83890e843e9a2d9e89a8fb40e"
+  },
+  {
+    "path": "assets/audio/footsteps/metal/1.wav",
+    "state": "exact",
+    "installed_sha256": "9e4e7b963612df8c8bbb8dd3ff8766f07f1004b9d45f19be88864c4988b5ca78",
+    "git_sha256": "9e4e7b963612df8c8bbb8dd3ff8766f07f1004b9d45f19be88864c4988b5ca78"
+  },
+  {
+    "path": "assets/audio/footsteps/metal/2.wav",
+    "state": "exact",
+    "installed_sha256": "fe7d0595acb33814605ef9a981cb6be07fbc2178b80458c3615e5c1d09ebaa88",
+    "git_sha256": "fe7d0595acb33814605ef9a981cb6be07fbc2178b80458c3615e5c1d09ebaa88"
+  },
+  {
+    "path": "assets/audio/footsteps/metal/3.wav",
+    "state": "exact",
+    "installed_sha256": "a8c9633ec299ae04f339c7661618d986e5943b9fdf1028d8751b72684ec7dbc9",
+    "git_sha256": "a8c9633ec299ae04f339c7661618d986e5943b9fdf1028d8751b72684ec7dbc9"
+  },
+  {
+    "path": "assets/audio/footsteps/metal/SOURCE.txt",
+    "state": "newline-only",
+    "installed_sha256": "bb14239266e9f80f31037017851f37c8b39c20ef7c7fa1264e024f5b341d1693",
+    "git_sha256": "f26d431e76049e1e49aaef4eed44ff906e64e4ef1f46a49bc9101f03b48bd7b8"
+  },
+  {
+    "path": "assets/audio/footsteps/water/0.wav",
+    "state": "exact",
+    "installed_sha256": "ad6c8ad67fdf88c37142b8dbbacd51f5cae080e75712ce0792c355b691130380",
+    "git_sha256": "ad6c8ad67fdf88c37142b8dbbacd51f5cae080e75712ce0792c355b691130380"
+  },
+  {
+    "path": "assets/audio/footsteps/water/1.wav",
+    "state": "exact",
+    "installed_sha256": "b9476d771fc7d2cbc52396ad66add14ce9d442b15d29d33158ceba13945b8088",
+    "git_sha256": "b9476d771fc7d2cbc52396ad66add14ce9d442b15d29d33158ceba13945b8088"
+  },
+  {
+    "path": "assets/audio/footsteps/water/2.wav",
+    "state": "exact",
+    "installed_sha256": "0b1786fb26d9966f21522981bc6654102bb8d654756c98376dbdb93ca4dbbfab",
+    "git_sha256": "0b1786fb26d9966f21522981bc6654102bb8d654756c98376dbdb93ca4dbbfab"
+  },
+  {
+    "path": "assets/audio/footsteps/water/3.wav",
+    "state": "exact",
+    "installed_sha256": "ff9ff4a75383e5550198918b000252549e01a195dce79dbe48bd420c66c5018c",
+    "git_sha256": "ff9ff4a75383e5550198918b000252549e01a195dce79dbe48bd420c66c5018c"
+  },
+  {
+    "path": "assets/audio/footsteps/water/SOURCE.txt",
+    "state": "newline-only",
+    "installed_sha256": "61ab66dc0714493be2922c34a0d27e2464b47f269d42493bfb2144b4b3030fe2",
+    "git_sha256": "4774594ec96dcf356ce807b49fd02063e7c86ad77f6f85d442201233042f539e"
+  },
+  {
+    "path": "assets/audio/footsteps/wood/0.wav",
+    "state": "exact",
+    "installed_sha256": "59c108bc081e1b528f5661f36534c2f353fc859747aacd6fb5c36719a52af6dd",
+    "git_sha256": "59c108bc081e1b528f5661f36534c2f353fc859747aacd6fb5c36719a52af6dd"
+  },
+  {
+    "path": "assets/audio/footsteps/wood/1.wav",
+    "state": "exact",
+    "installed_sha256": "4860dcd8aca758dbf50519d6614fa3c4217b769ec6117cfa0a206a9e6be48251",
+    "git_sha256": "4860dcd8aca758dbf50519d6614fa3c4217b769ec6117cfa0a206a9e6be48251"
+  },
+  {
+    "path": "assets/audio/footsteps/wood/2.wav",
+    "state": "exact",
+    "installed_sha256": "c312e3ba6f8fffbd946c0beb04fbba772509a054f4cad470d00c123790cd63fe",
+    "git_sha256": "c312e3ba6f8fffbd946c0beb04fbba772509a054f4cad470d00c123790cd63fe"
+  },
+  {
+    "path": "assets/audio/footsteps/wood/3.wav",
+    "state": "exact",
+    "installed_sha256": "f46b93fcab8c25916f991af3a56a3d97482ff4951e068404667a2b58dfc88571",
+    "git_sha256": "f46b93fcab8c25916f991af3a56a3d97482ff4951e068404667a2b58dfc88571"
+  },
+  {
+    "path": "assets/audio/footsteps/wood/SOURCE.txt",
+    "state": "newline-only",
+    "installed_sha256": "ff30d872c6c696638fbe649f759eda7d8aaae13023745213f89648331e829485",
+    "git_sha256": "17e20cc1c58f7fd7c6d6b7d0487bfb40902d050730dcd553d12e0fbdae35931f"
+  },
+  {
+    "path": "assets/audio/industrial/drain.wav",
+    "state": "exact",
+    "installed_sha256": "2b066b0605773422d1bd42f8aad80ea888a60fba00d0e8945f27a9177cf055c3",
+    "git_sha256": "2b066b0605773422d1bd42f8aad80ea888a60fba00d0e8945f27a9177cf055c3"
+  },
+  {
+    "path": "assets/audio/industrial/pressure.wav",
+    "state": "exact",
+    "installed_sha256": "9910b5c674aa2b3a88fcdcb3604296f13d42acc473d8a82c859af5aa16e3912e",
+    "git_sha256": "9910b5c674aa2b3a88fcdcb3604296f13d42acc473d8a82c859af5aa16e3912e"
+  },
+  {
+    "path": "assets/audio/industrial/PROVENANCE.md",
+    "state": "newline-only",
+    "installed_sha256": "2f772a997193fc2f9cf83f330c93d9e532530603ba8063e9a04ee57d29a3adcc",
+    "git_sha256": "65080b4775eb552b5b99060e11b7a63a89ed56d69c7a70041aae72d03d6c93df"
+  },
+  {
+    "path": "assets/audio/industrial/settle.wav",
+    "state": "exact",
+    "installed_sha256": "f2e0be3edba8591ad5b22a842f89c66a9507263932af11627c5596ce77b09360",
+    "git_sha256": "f2e0be3edba8591ad5b22a842f89c66a9507263932af11627c5596ce77b09360"
+  },
+  {
+    "path": "assets/audio/maritime/anchor_pickup.wav",
+    "state": "exact",
+    "installed_sha256": "b9920f6a292a275c8513efa3e55f1901d06649a2aa74fcf35735f874596b7403",
+    "git_sha256": "b9920f6a292a275c8513efa3e55f1901d06649a2aa74fcf35735f874596b7403"
+  },
+  {
+    "path": "assets/audio/maritime/civil_defense_siren.ogg",
+    "state": "exact",
+    "installed_sha256": "b5b68e742939dc5b493fc4eb3961a1da78076eeac4996d16ae1cb77f5b0455f1",
+    "git_sha256": "b5b68e742939dc5b493fc4eb3961a1da78076eeac4996d16ae1cb77f5b0455f1"
+  },
+  {
+    "path": "assets/audio/maritime/foghorn_echo.wav",
+    "state": "exact",
+    "installed_sha256": "6f9e3df42fc29177dcb911237669d9778679bcce2aececbd857abf9d1785a561",
+    "git_sha256": "6f9e3df42fc29177dcb911237669d9778679bcce2aececbd857abf9d1785a561"
+  },
+  {
+    "path": "assets/audio/maritime/lens_pickup.wav",
+    "state": "exact",
+    "installed_sha256": "231c9cc610c33f92d85b827cb88ce6af39614a21c0dd34ea06efec32d64add82",
+    "git_sha256": "231c9cc610c33f92d85b827cb88ce6af39614a21c0dd34ea06efec32d64add82"
+  },
+  {
+    "path": "assets/audio/maritime/polish/passenger.wav",
+    "state": "exact",
+    "installed_sha256": "b51fcae963544df58f22b1df3ccda62760e657f93f1c1973be32802e97d77b2b",
+    "git_sha256": "b51fcae963544df58f22b1df3ccda62760e657f93f1c1973be32802e97d77b2b"
+  },
+  {
+    "path": "assets/audio/maritime/polish/provenance.json",
+    "state": "newline-only",
+    "installed_sha256": "0ffce1c1443356efb8ddf33c223aa76048b922ee0dae860f8ec8eff0cbe309a8",
+    "git_sha256": "f9e108add9f2c77d800e0320568d2e73a11055173f15859eca67fb2fe20dc497"
+  },
+  {
+    "path": "assets/audio/maritime/polish/ritual_climax.wav",
+    "state": "exact",
+    "installed_sha256": "0aee5a6b52eab1458d7103928f84a5807de1f0a7551af3c57b47b0645eac08ec",
+    "git_sha256": "0aee5a6b52eab1458d7103928f84a5807de1f0a7551af3c57b47b0645eac08ec"
+  },
+  {
+    "path": "assets/audio/maritime/polish/watch_horn.wav",
+    "state": "exact",
+    "installed_sha256": "0224ac1f6784bcd2d093530c7bfcffa21b85fe98b4ad364428156d768171c92f",
+    "git_sha256": "0224ac1f6784bcd2d093530c7bfcffa21b85fe98b4ad364428156d768171c92f"
+  },
+  {
+    "path": "assets/audio/maritime/polish/witness.wav",
+    "state": "exact",
+    "installed_sha256": "cadeb7b9a39eaf09b2d717309bf586696283e455ed2a3d87ff2cc25e5cdd4a86",
+    "git_sha256": "cadeb7b9a39eaf09b2d717309bf586696283e455ed2a3d87ff2cc25e5cdd4a86"
+  },
+  {
+    "path": "assets/audio/maritime/ritual/provenance.json",
+    "state": "newline-only",
+    "installed_sha256": "d55516027e0b597e485c48e615db6ec5a9a193dd7cd267d5d1edf9d44b6ea6b6",
+    "git_sha256": "025fb08ecc62ef87b1ff9bd0871a5949e845eba2fe8699e9260df38541e9de14"
+  },
+  {
+    "path": "assets/audio/maritime/ritual/ritual_climax.wav",
+    "state": "exact",
+    "installed_sha256": "01f7ca45eba7de374a3a143908dd2af39b5d08eaf9ae4f1381de81c5b8f7b70f",
+    "git_sha256": "01f7ca45eba7de374a3a143908dd2af39b5d08eaf9ae4f1381de81c5b8f7b70f"
+  },
+  {
+    "path": "assets/audio/maritime/ritual/underwater.wav",
+    "state": "exact",
+    "installed_sha256": "33529bc693a79462779a1cc8498cd60ceea2faffb9be0ffb94e51d07bc9ce371",
+    "git_sha256": "33529bc693a79462779a1cc8498cd60ceea2faffb9be0ffb94e51d07bc9ce371"
+  },
+  {
+    "path": "assets/audio/maritime/ritual/watch_horn.wav",
+    "state": "exact",
+    "installed_sha256": "3e27b28b8da7ab0ad1701e65d986f6361daa8c539a1aa38ecc3c7537cc71c619",
+    "git_sha256": "3e27b28b8da7ab0ad1701e65d986f6361daa8c539a1aa38ecc3c7537cc71c619"
+  },
+  {
+    "path": "assets/audio/maritime/signal_pickup.wav",
+    "state": "exact",
+    "installed_sha256": "756adba68b2e2b56d6596366f702eb72c7e493021bdd0b893fdb1dbb54d9062a",
+    "git_sha256": "756adba68b2e2b56d6596366f702eb72c7e493021bdd0b893fdb1dbb54d9062a"
+  },
+  {
+    "path": "assets/audio/README.md",
+    "state": "newline-only",
+    "installed_sha256": "c5cb1fbffd82bf5ab7bb47dd4b31784a23cf1ce2261ba128f7b6092ec4a3f46b",
+    "git_sha256": "eb4dc5b62a8e2845fef9ff13ef1aaca06fcdb86d192dc8e8d32eed82c72780f2"
+  },
+  {
+    "path": "assets/audio/score/counterweight-sources.json",
+    "state": "newline-only",
+    "installed_sha256": "9269e9a444b45064fd43c5fd36e80bab23f09b7a2d4924cffded6a3d1b9db4a2",
+    "git_sha256": "a8d49e285769cd0e4f18bc0118d96fee495dfd1a94e1e03786ba8ed91503c2bf"
+  },
+  {
+    "path": "assets/audio/score/counterweight-vault.wav",
+    "state": "exact",
+    "installed_sha256": "6204137d3f563ad2191f03efc0b9ea613cc3bfccbe784962c34f2a32f61147b7",
+    "git_sha256": "6204137d3f563ad2191f03efc0b9ea613cc3bfccbe784962c34f2a32f61147b7"
+  },
+  {
+    "path": "assets/audio/score/dead-letter-circuit.wav",
+    "state": "exact",
+    "installed_sha256": "2b1c281f4861cd86e54a3477b13387827e9fa6327cea2fe97eb2e8e433f6ce9f",
+    "git_sha256": "2b1c281f4861cd86e54a3477b13387827e9fa6327cea2fe97eb2e8e433f6ce9f"
+  },
+  {
+    "path": "assets/audio/score/dead-letter-source.json",
+    "state": "newline-only",
+    "installed_sha256": "51a7dbc111b4a9129a26ea0d5ea4b5ad3c65be3ced3a0214410ced000b67489a",
+    "git_sha256": "28a434c524324aaa059bfb5da05e04bd4a2bb2d1915275b18f84e3b5c5a31f41"
+  },
+  {
+    "path": "assets/audio/score/lacuna-relay.wav",
+    "state": "exact",
+    "installed_sha256": "8e7894c235c74fdbeeb18604edb1df7b0955dfa90bfd4f7cb26fe64675c12c37",
+    "git_sha256": "8e7894c235c74fdbeeb18604edb1df7b0955dfa90bfd4f7cb26fe64675c12c37"
+  },
+  {
+    "path": "assets/audio/score/listening-membrane.wav",
+    "state": "exact",
+    "installed_sha256": "9f742de740556bc7f9c23dc40a71173bae4b337d93161143ac16e974f43c6dc1",
+    "git_sha256": "9f742de740556bc7f9c23dc40a71173bae4b337d93161143ac16e974f43c6dc1"
+  },
+  {
+    "path": "assets/audio/score/membrane-sources.json",
+    "state": "newline-only",
+    "installed_sha256": "57ec6dce594b9af1fcb8e63a75dba0670237aae12cd98be054958518be3b32d0",
+    "git_sha256": "2749fa8977dbcec7f8fdafbbc19b45f4669a38ba7ef10429ef768935422d7fda"
+  },
+  {
+    "path": "assets/audio/score/provenance.json",
+    "state": "newline-only",
+    "installed_sha256": "261ba1bfbcb93f8d8eb7fd0d5ee59c4fd0d0df9e7b3c7df7cb2cbd755a5bcf2b",
+    "git_sha256": "c7a736dad3bc5076991a061ccf78da0663517123056c3e3c0f07d4c6dfbdb4e0"
+  },
+  {
+    "path": "assets/audio/score/sc-sources.json",
+    "state": "newline-only",
+    "installed_sha256": "b4bb2741d7b9355204504b6b88535fbcedbe576a816853fe193c983fe7e2d7d6",
+    "git_sha256": "2a109a4854940c82b9c232fe96412019bdef7b56722ba9f91474cdef09587afd"
+  },
+  {
+    "path": "assets/audio/vehicles/engine_tick.wav",
+    "state": "exact",
+    "installed_sha256": "f8422ede33f025c301db857c28f4ddfd0440c35cbe7705b7815a8d86b9efda8e",
+    "git_sha256": "f8422ede33f025c301db857c28f4ddfd0440c35cbe7705b7815a8d86b9efda8e"
+  },
+  {
+    "path": "assets/audio/vehicles/hazard_relay.wav",
+    "state": "exact",
+    "installed_sha256": "2bb3b9852d7cd8494bc3bb02b4a0b65a1ff363aadbbd08457aa1b8c952b165d9",
+    "git_sha256": "2bb3b9852d7cd8494bc3bb02b4a0b65a1ff363aadbbd08457aa1b8c952b165d9"
+  },
+  {
+    "path": "assets/audio/vehicles/recorded_car_alarm.wav",
+    "state": "exact",
+    "installed_sha256": "29d14b7e64790f468d7ed8b7ac85dad8aec29102225697be62f0c73cec59263a",
+    "git_sha256": "29d14b7e64790f468d7ed8b7ac85dad8aec29102225697be62f0c73cec59263a"
+  },
+  {
+    "path": "assets/audio/weather/rain_field.ogg",
+    "state": "exact",
+    "installed_sha256": "31efcbe952a3989a9276774e2d7be61a2dc98fdd785a94d1435fc19cda9a84d1",
+    "git_sha256": "31efcbe952a3989a9276774e2d7be61a2dc98fdd785a94d1435fc19cda9a84d1"
+  },
+  {
+    "path": "assets/audio/weather/wire_wind.wav",
+    "state": "exact",
+    "installed_sha256": "c259a9a73408542ef654966d7eab569584ca9cfa6b295ee595f0390e68f8765a",
+    "git_sha256": "c259a9a73408542ef654966d7eab569584ca9cfa6b295ee595f0390e68f8765a"
+  },
+  {
+    "path": "assets/fonts/SpaceGrotesk.ttf",
+    "state": "exact",
+    "installed_sha256": "acad6de1fc93436f5c0f1f4137751ef04f1aea3063e7036535970ffcfbd79f72",
+    "git_sha256": "acad6de1fc93436f5c0f1f4137751ef04f1aea3063e7036535970ffcfbd79f72"
+  },
+  {
+    "path": "assets/icons/lighthouse.ico",
+    "state": "exact",
+    "installed_sha256": "c989af4c6e77fdb960188088e220e78bfa501874ba676acfb2a03cb6eb00de45",
+    "git_sha256": "c989af4c6e77fdb960188088e220e78bfa501874ba676acfb2a03cb6eb00de45"
+  },
+  {
+    "path": "assets/icons/lighthouse.png",
+    "state": "exact",
+    "installed_sha256": "178842aa3e40aad934491b8c7e6554cfddcbc0396fec687dff07a984135e45c2",
+    "git_sha256": "178842aa3e40aad934491b8c7e6554cfddcbc0396fec687dff07a984135e45c2"
+  },
+  {
+    "path": "assets/models/collector_gallery/collector_gallery.glb",
+    "state": "exact",
+    "installed_sha256": "c5d226d0725f1028882f3169f0dfb21798e8e141ee87749c07acf5dc0f3e7bcd",
+    "git_sha256": "c5d226d0725f1028882f3169f0dfb21798e8e141ee87749c07acf5dc0f3e7bcd"
+  },
+  {
+    "path": "assets/models/collector_gallery/collector_gallery_Diffuse.jpg",
+    "state": "exact",
+    "installed_sha256": "1a5ff668a66e147d9fb795d8407ca67a144a1ca010779a5b8386137a4917a086",
+    "git_sha256": "1a5ff668a66e147d9fb795d8407ca67a144a1ca010779a5b8386137a4917a086"
+  },
+  {
+    "path": "assets/models/collector_gallery/collector_gallery_Diffuse_4.jpg",
+    "state": "exact",
+    "installed_sha256": "ecfacdea466b43162b63867b419576b7d35d34ea37c96969cf05e5a07faeb705",
+    "git_sha256": "ecfacdea466b43162b63867b419576b7d35d34ea37c96969cf05e5a07faeb705"
+  },
+  {
+    "path": "assets/models/collector_gallery/collector_gallery_nor_gl.jpg",
+    "state": "exact",
+    "installed_sha256": "cccb1841908ced8b89b65b5de97c1926f717dab63a14559264703a99639c291f",
+    "git_sha256": "cccb1841908ced8b89b65b5de97c1926f717dab63a14559264703a99639c291f"
+  },
+  {
+    "path": "assets/models/collector_gallery/collector_gallery_nor_gl_3.jpg",
+    "state": "exact",
+    "installed_sha256": "473e8ec4079a8be8c9bef59df8d95f61fd43f9961f4ec42421f21dee07713a5d",
+    "git_sha256": "473e8ec4079a8be8c9bef59df8d95f61fd43f9961f4ec42421f21dee07713a5d"
+  },
+  {
+    "path": "assets/models/collector_gallery/collector_gallery_overhead_crane_arm_1k.jpg",
+    "state": "exact",
+    "installed_sha256": "8e9fed5c722536e1a264d80841041b42790b59b37ee6561b15eb4916cf96c73e",
+    "git_sha256": "8e9fed5c722536e1a264d80841041b42790b59b37ee6561b15eb4916cf96c73e"
+  },
+  {
+    "path": "assets/models/collector_gallery/collector_gallery_overhead_crane_diff_1k.jpg",
+    "state": "exact",
+    "installed_sha256": "2eadaa0c07a8543ca4ac33133260b1ed315cdff7fb88d7367f60f702937b8423",
+    "git_sha256": "2eadaa0c07a8543ca4ac33133260b1ed315cdff7fb88d7367f60f702937b8423"
+  },
+  {
+    "path": "assets/models/collector_gallery/collector_gallery_overhead_crane_nor_gl_1k.jpg",
+    "state": "exact",
+    "installed_sha256": "10f4409d6fcc62e7a0913cfc5c942249c4870834745a67aa80f8cc3589c896b7",
+    "git_sha256": "10f4409d6fcc62e7a0913cfc5c942249c4870834745a67aa80f8cc3589c896b7"
+  },
+  {
+    "path": "assets/models/collector_gallery/collector_gallery_overhead_crane_trim_arm_1k.jpg",
+    "state": "exact",
+    "installed_sha256": "425d751dd8d92ae715866eebc05abcf85af8cd92c8a744e22ebced6e81caaa2e",
+    "git_sha256": "425d751dd8d92ae715866eebc05abcf85af8cd92c8a744e22ebced6e81caaa2e"
+  },
+  {
+    "path": "assets/models/collector_gallery/collector_gallery_overhead_crane_trim_diff_1k.jpg",
+    "state": "exact",
+    "installed_sha256": "280fe3810a52fd69468f8729012c343fedf9e0129fd5dffc865a0e35713a0e8c",
+    "git_sha256": "280fe3810a52fd69468f8729012c343fedf9e0129fd5dffc865a0e35713a0e8c"
+  },
+  {
+    "path": "assets/models/collector_gallery/collector_gallery_overhead_crane_trim_nor_gl_1k.jpg",
+    "state": "exact",
+    "installed_sha256": "a1bb588412ecd396b736eeb2b86ac47f9ea22a97c5e223c0b35b81f08413ff21",
+    "git_sha256": "a1bb588412ecd396b736eeb2b86ac47f9ea22a97c5e223c0b35b81f08413ff21"
+  },
+  {
+    "path": "assets/models/collector_gallery/collector_gallery_Rough.png",
+    "state": "exact",
+    "installed_sha256": "64b6ce3fe2c4e02e05b5c56dae454f80370dcab2e0d1e6867f1e2feb9ee87252",
+    "git_sha256": "64b6ce3fe2c4e02e05b5c56dae454f80370dcab2e0d1e6867f1e2feb9ee87252"
+  },
+  {
+    "path": "assets/models/collector_gallery/collector_gallery_Rough_5.png",
+    "state": "exact",
+    "installed_sha256": "c13d60a989890040bf8c24c75f3169ee31037023ae667d892d31c4fc737fdb8c",
+    "git_sha256": "c13d60a989890040bf8c24c75f3169ee31037023ae667d892d31c4fc737fdb8c"
+  },
+  {
+    "path": "assets/models/drowned_relic/authored-profile.json",
+    "state": "newline-only",
+    "installed_sha256": "1c112fd006b9e092364cf6a84e96eddbaa3d7e62c03b376099e3181cc84d0729",
+    "git_sha256": "b8170daaa536f91c9bb2889ea824bd09d451820f80d65ee94a10f736dd38d4f5"
+  },
+  {
+    "path": "assets/models/drowned_relic/drowned_relic.glb",
+    "state": "exact",
+    "installed_sha256": "e4b99b4a03a37db205658627c5814930064af6cdee2ade3b86d02d601f6d7f92",
+    "git_sha256": "e4b99b4a03a37db205658627c5814930064af6cdee2ade3b86d02d601f6d7f92"
+  },
+  {
+    "path": "assets/models/drowned_relic/PROVENANCE.md",
+    "state": "newline-only",
+    "installed_sha256": "5f8811b90cb473790bc9dbc82781973222953826fb20c166fdfd0c5aa1da9ee6",
+    "git_sha256": "55321520c5a40f7a086654f77c5a361bed43a370a2f2b328bf5f0edac82c3387"
+  },
+  {
+    "path": "assets/models/environment/nature/Bark_DeadTree.png",
+    "state": "exact",
+    "installed_sha256": "205807e9689eb1bab8c775b401875249147fec690b7fc812ec65118d0cdf06f5",
+    "git_sha256": "205807e9689eb1bab8c775b401875249147fec690b7fc812ec65118d0cdf06f5"
+  },
+  {
+    "path": "assets/models/environment/nature/Bark_DeadTree_Normal.png",
+    "state": "exact",
+    "installed_sha256": "cdae5b3d483f47dc3a7cacd54f1c19dd6075fd3aaf665695683f2ac9ed307979",
+    "git_sha256": "cdae5b3d483f47dc3a7cacd54f1c19dd6075fd3aaf665695683f2ac9ed307979"
+  },
+  {
+    "path": "assets/models/environment/nature/Bark_NormalTree.png",
+    "state": "exact",
+    "installed_sha256": "9cb8afa1a1394c09c220dd64dd9b1a73e4e05194bc3176baecbfeaf313baed5c",
+    "git_sha256": "9cb8afa1a1394c09c220dd64dd9b1a73e4e05194bc3176baecbfeaf313baed5c"
+  },
+  {
+    "path": "assets/models/environment/nature/Bark_NormalTree_Normal.png",
+    "state": "exact",
+    "installed_sha256": "ac01ae169adb86db9665c6e78429b8b463da1adcdfb83c4d65c0af6b1fef6789",
+    "git_sha256": "ac01ae169adb86db9665c6e78429b8b463da1adcdfb83c4d65c0af6b1fef6789"
+  },
+  {
+    "path": "assets/models/environment/nature/DeadTree_2.bin",
+    "state": "exact",
+    "installed_sha256": "de7861981fa7ff6faafc30a705e49b45c315a718747e0ae08dc5acb34eedea10",
+    "git_sha256": "de7861981fa7ff6faafc30a705e49b45c315a718747e0ae08dc5acb34eedea10"
+  },
+  {
+    "path": "assets/models/environment/nature/DeadTree_2.gltf",
+    "state": "newline-only",
+    "installed_sha256": "8f4e71d400998da15df7b70ba0d78796b37faf1c86cb87581227c6d8e7a1c4e3",
+    "git_sha256": "5cbff9f1277e905eaf8e40d9028fa80b0d6b635aa0677076ffa81fcf377ffabf"
+  },
+  {
+    "path": "assets/models/environment/nature/DeadTree_4.bin",
+    "state": "exact",
+    "installed_sha256": "6195e8027400bf7d20297f78224b5e7cfaf1e558864446691a9b2a9aa992c6ab",
+    "git_sha256": "6195e8027400bf7d20297f78224b5e7cfaf1e558864446691a9b2a9aa992c6ab"
+  },
+  {
+    "path": "assets/models/environment/nature/DeadTree_4.gltf",
+    "state": "newline-only",
+    "installed_sha256": "74b745d40c2b72188c00b934f5fd51de12a9196c19e01086e3ce7875c94b10dc",
+    "git_sha256": "cc238a6b0b4b0a1b7f2c66464afd0122b4a4af0320b95a3acb1d83e4afbfd288"
+  },
+  {
+    "path": "assets/models/environment/nature/Grass.png",
+    "state": "exact",
+    "installed_sha256": "5d69048193b246a73c996b892607fb36c75d0c60afcb2dab8aa12de3c0b2d9bd",
+    "git_sha256": "5d69048193b246a73c996b892607fb36c75d0c60afcb2dab8aa12de3c0b2d9bd"
+  },
+  {
+    "path": "assets/models/environment/nature/Grass_Wispy_Tall.bin",
+    "state": "exact",
+    "installed_sha256": "a46e091f39958242a96722ea331efa8d7fb055c6e24d21aea6b0ac091a7b1b66",
+    "git_sha256": "a46e091f39958242a96722ea331efa8d7fb055c6e24d21aea6b0ac091a7b1b66"
+  },
+  {
+    "path": "assets/models/environment/nature/Grass_Wispy_Tall.gltf",
+    "state": "newline-only",
+    "installed_sha256": "3b86e799d88147622c70e8486f395effb044b5768f22344feca3ad23936e9c53",
+    "git_sha256": "a05e3ac05e43abbdb89c5b61134e367c7d33e285ff8d2a6e0a40180cb335af0b"
+  },
+  {
+    "path": "assets/models/environment/nature/Leaf_Pine_C.png",
+    "state": "exact",
+    "installed_sha256": "c42d27be0d4ccf2a18ca2ad90fcd124d432ac3944255ab99631616356acc83bd",
+    "git_sha256": "c42d27be0d4ccf2a18ca2ad90fcd124d432ac3944255ab99631616356acc83bd"
+  },
+  {
+    "path": "assets/models/environment/nature/Pine_2.bin",
+    "state": "exact",
+    "installed_sha256": "5ba81ed2b131243bf02f5fb18e278083205ce16b0f30c364ccbe9355e7637c60",
+    "git_sha256": "5ba81ed2b131243bf02f5fb18e278083205ce16b0f30c364ccbe9355e7637c60"
+  },
+  {
+    "path": "assets/models/environment/nature/Pine_2.gltf",
+    "state": "newline-only",
+    "installed_sha256": "bf834e7633b78cbc56092ed0f2ff21a0f02492aae7ef6ac8f6f4f40335504e2a",
+    "git_sha256": "57bd4732170b6c7e51bcf78fe5adaabf142f95a50378d8d3051d1f20a04d3c2f"
+  },
+  {
+    "path": "assets/models/environment/nature/Pine_4.bin",
+    "state": "exact",
+    "installed_sha256": "0a04c88f619924d9d4df10281e994da9d8e429c1a19fae2086ed6f1ebd1ba88a",
+    "git_sha256": "0a04c88f619924d9d4df10281e994da9d8e429c1a19fae2086ed6f1ebd1ba88a"
+  },
+  {
+    "path": "assets/models/environment/nature/Pine_4.gltf",
+    "state": "newline-only",
+    "installed_sha256": "6d45e501fb6601ff0fb98e5f2f54b7a2072ac7ff64baf22e87f148a1bea20774",
+    "git_sha256": "d8978cfd5a29a22446b9277f1789f44c3f953fb6e29adb625a8f61c3dd032952"
+  },
+  {
+    "path": "assets/models/environment/nature/Rock_Medium_1.bin",
+    "state": "exact",
+    "installed_sha256": "ea79527d4c2b3bdb7a28bf589bf0c1fd96d192a4d0738636753911dd58681e99",
+    "git_sha256": "ea79527d4c2b3bdb7a28bf589bf0c1fd96d192a4d0738636753911dd58681e99"
+  },
+  {
+    "path": "assets/models/environment/nature/Rock_Medium_1.gltf",
+    "state": "newline-only",
+    "installed_sha256": "f43c132ba2dc53a4e71eec9c91673357103d353e02c218c0bcf778d805798d60",
+    "git_sha256": "5d1ab1fa03218f4a908728ed0eabe6486344a7e4f510b0d3d6f837fd1d011bd8"
+  },
+  {
+    "path": "assets/models/environment/nature/Rock_Medium_2.bin",
+    "state": "exact",
+    "installed_sha256": "76b60bf8349f71abdb0ed462b3223d93c2dcabdfb5754bc132e18b021cc6c805",
+    "git_sha256": "76b60bf8349f71abdb0ed462b3223d93c2dcabdfb5754bc132e18b021cc6c805"
+  },
+  {
+    "path": "assets/models/environment/nature/Rock_Medium_2.gltf",
+    "state": "newline-only",
+    "installed_sha256": "d692cd6352ac5b1606968ba98e2794ce1c639e17af43dc6119d0d512313d6d51",
+    "git_sha256": "fac2d05a05f2d0d2098de59c09b58f42cc875c9caca4fd4c4bd57f3d36e7b12e"
+  },
+  {
+    "path": "assets/models/environment/nature/Rock_Medium_3.bin",
+    "state": "exact",
+    "installed_sha256": "63f94bce2d3fb3fe25b2d6c843a828b1bec76855dbaac93fcf5d43582309caad",
+    "git_sha256": "63f94bce2d3fb3fe25b2d6c843a828b1bec76855dbaac93fcf5d43582309caad"
+  },
+  {
+    "path": "assets/models/environment/nature/Rock_Medium_3.gltf",
+    "state": "newline-only",
+    "installed_sha256": "8fee9a6fdc2f997a3018d995a298d05610a3443c3fd2773a488f6bbb35ac88cf",
+    "git_sha256": "9a575b911372cf91693aa3a56aea8137ec2251c2b99fb34a31272ee64503047f"
+  },
+  {
+    "path": "assets/models/environment/nature/Rocks_Diffuse.png",
+    "state": "exact",
+    "installed_sha256": "69aa0299bf8ef4643a0ecfeb934bb11997618beafd16820808492bb793ae54a1",
+    "git_sha256": "69aa0299bf8ef4643a0ecfeb934bb11997618beafd16820808492bb793ae54a1"
+  },
+  {
+    "path": "assets/models/old_b_integrated/fixtures.json",
+    "state": "newline-only",
+    "installed_sha256": "1d77060a0316276b41ad657673f5dce4ac3619fbcd6ea5768aaa6c78bcc9522c",
+    "git_sha256": "091df9f5ad2d4ab9dbac7f43915f7655cd3d58caf55da4c4b426362f2c9275fc"
+  },
+  {
+    "path": "assets/models/old_b_integrated/old_b_integrated.glb",
+    "state": "exact",
+    "installed_sha256": "d479301406741324244e9b561e4bfa5d7da602ab89af6f1cf344afc2d00e22a7",
+    "git_sha256": "d479301406741324244e9b561e4bfa5d7da602ab89af6f1cf344afc2d00e22a7"
+  },
+  {
+    "path": "assets/models/old_b_integrated/old_b_integrated_Diffuse.jpg",
+    "state": "exact",
+    "installed_sha256": "1a5ff668a66e147d9fb795d8407ca67a144a1ca010779a5b8386137a4917a086",
+    "git_sha256": "1a5ff668a66e147d9fb795d8407ca67a144a1ca010779a5b8386137a4917a086"
+  },
+  {
+    "path": "assets/models/old_b_integrated/old_b_integrated_Diffuse_4.jpg",
+    "state": "exact",
+    "installed_sha256": "ecfacdea466b43162b63867b419576b7d35d34ea37c96969cf05e5a07faeb705",
+    "git_sha256": "ecfacdea466b43162b63867b419576b7d35d34ea37c96969cf05e5a07faeb705"
+  },
+  {
+    "path": "assets/models/old_b_integrated/old_b_integrated_modular_industrial_pipes_01_group02_arm_1k.jpg",
+    "state": "exact",
+    "installed_sha256": "4c65dcb651a3d345517fa93ad7c6e48f2388f4e8bb347446f70317c16049867b",
+    "git_sha256": "4c65dcb651a3d345517fa93ad7c6e48f2388f4e8bb347446f70317c16049867b"
+  },
+  {
+    "path": "assets/models/old_b_integrated/old_b_integrated_modular_industrial_pipes_01_group02_diff_1k.jpg",
+    "state": "exact",
+    "installed_sha256": "ef8a75c402a8871903dcaa147b023d57c640d0de4c7a8acdfdee822861656a92",
+    "git_sha256": "ef8a75c402a8871903dcaa147b023d57c640d0de4c7a8acdfdee822861656a92"
+  },
+  {
+    "path": "assets/models/old_b_integrated/old_b_integrated_modular_industrial_pipes_01_group02_nor_gl_1k.jpg",
+    "state": "exact",
+    "installed_sha256": "84a43ca11a4f1ac84f7fc8336a4e9b7b333d30c13e540f3ff42e662dc6f91b53",
+    "git_sha256": "84a43ca11a4f1ac84f7fc8336a4e9b7b333d30c13e540f3ff42e662dc6f91b53"
+  },
+  {
+    "path": "assets/models/old_b_integrated/old_b_integrated_nor_gl.jpg",
+    "state": "exact",
+    "installed_sha256": "cccb1841908ced8b89b65b5de97c1926f717dab63a14559264703a99639c291f",
+    "git_sha256": "cccb1841908ced8b89b65b5de97c1926f717dab63a14559264703a99639c291f"
+  },
+  {
+    "path": "assets/models/old_b_integrated/old_b_integrated_nor_gl_3.jpg",
+    "state": "exact",
+    "installed_sha256": "473e8ec4079a8be8c9bef59df8d95f61fd43f9961f4ec42421f21dee07713a5d",
+    "git_sha256": "473e8ec4079a8be8c9bef59df8d95f61fd43f9961f4ec42421f21dee07713a5d"
+  },
+  {
+    "path": "assets/models/old_b_integrated/old_b_integrated_Rough.png",
+    "state": "exact",
+    "installed_sha256": "64b6ce3fe2c4e02e05b5c56dae454f80370dcab2e0d1e6867f1e2feb9ee87252",
+    "git_sha256": "64b6ce3fe2c4e02e05b5c56dae454f80370dcab2e0d1e6867f1e2feb9ee87252"
+  },
+  {
+    "path": "assets/models/old_b_integrated/old_b_integrated_Rough_5.png",
+    "state": "exact",
+    "installed_sha256": "c13d60a989890040bf8c24c75f3169ee31037023ae667d892d31c4fc737fdb8c",
+    "git_sha256": "c13d60a989890040bf8c24c75f3169ee31037023ae667d892d31c4fc737fdb8c"
+  },
+  {
+    "path": "assets/models/props/maritime/maritime-buoy.glb",
+    "state": "exact",
+    "installed_sha256": "496314fe262d833f6ba66aaa3998161e412afbe7080047df3d62899007aae7f8",
+    "git_sha256": "496314fe262d833f6ba66aaa3998161e412afbe7080047df3d62899007aae7f8"
+  },
+  {
+    "path": "assets/models/props/roadside/construction-barrier.glb",
+    "state": "exact",
+    "installed_sha256": "906f73a6d62d8de58a4c5a19e76ff95b460c42b37e5fa37478b8612f06793f26",
+    "git_sha256": "906f73a6d62d8de58a4c5a19e76ff95b460c42b37e5fa37478b8612f06793f26"
+  },
+  {
+    "path": "assets/models/props/roadside/construction-cone.glb",
+    "state": "exact",
+    "installed_sha256": "50ceae45cd1d71f738a8f7c40f8b6b46f360063c2754bf717aae54013d6f2ee4",
+    "git_sha256": "50ceae45cd1d71f738a8f7c40f8b6b46f360063c2754bf717aae54013d6f2ee4"
+  },
+  {
+    "path": "assets/models/props/roadside/construction-fence.glb",
+    "state": "exact",
+    "installed_sha256": "8414c211efbc68358eb747cf6d0ad6b9ba4fbc5094603ddabaadf18e8573abbe",
+    "git_sha256": "8414c211efbc68358eb747cf6d0ad6b9ba4fbc5094603ddabaadf18e8573abbe"
+  },
+  {
+    "path": "assets/models/props/roadside/electricity-pole-single.glb",
+    "state": "exact",
+    "installed_sha256": "28d9b7a7ee300999b4ea59c1a5fd9ad197c599ad5be5ab299d63483049af337d",
+    "git_sha256": "28d9b7a7ee300999b4ea59c1a5fd9ad197c599ad5be5ab299d63483049af337d"
+  },
+  {
+    "path": "assets/models/props/roadside/light-curved.glb",
+    "state": "exact",
+    "installed_sha256": "154dcce9d58ec2cd165e26c91a89c97bdd2838cf06d255099b3570df84f82ec6",
+    "git_sha256": "154dcce9d58ec2cd165e26c91a89c97bdd2838cf06d255099b3570df84f82ec6"
+  },
+  {
+    "path": "assets/models/props/roadside/road-sign-empty.glb",
+    "state": "exact",
+    "installed_sha256": "7681ee84c5363e2c95a37593fc3bdd0afb81b23fa46ae6be1c0939a112a4306a",
+    "git_sha256": "7681ee84c5363e2c95a37593fc3bdd0afb81b23fa46ae6be1c0939a112a4306a"
+  },
+  {
+    "path": "assets/models/props/roadside/road-sign-warning.glb",
+    "state": "exact",
+    "installed_sha256": "db8049a51eb60c77e40253e8b5a9d41359a49d2a9083223dce361cfb0605c3a9",
+    "git_sha256": "db8049a51eb60c77e40253e8b5a9d41359a49d2a9083223dce361cfb0605c3a9"
+  },
+  {
+    "path": "assets/models/props/roadside/Textures/colormap.png",
+    "state": "exact",
+    "installed_sha256": "a48e2962661ae44368ffddf3054f80ed8491d082b757dcc3011184cd9a98b185",
+    "git_sha256": "a48e2962661ae44368ffddf3054f80ed8491d082b757dcc3011184cd9a98b185"
+  },
+  {
+    "path": "assets/models/README.md",
+    "state": "newline-only",
+    "installed_sha256": "3516e31286ff03c71b7ecaa776593e023ad80bc334b7cc1e9dec2264df5bb41e",
+    "git_sha256": "bb105269556373fa9754c7ac6e3c4a3cec0b5c2b2c3d7eb6fac9aa4827aae386"
+  },
+  {
+    "path": "assets/models/vehicles/psx/burned/Car6.mtl",
+    "state": "newline-only",
+    "installed_sha256": "8ffd6a25f49263c3669b98992d10150858c8699941c8ce2597d056532e13aefa",
+    "git_sha256": "54082bab933f7725d59ccec51cd34f3e68032bba59cff37b337b9d3f1b1e1291"
+  },
+  {
+    "path": "assets/models/vehicles/psx/burned/Car6.obj",
+    "state": "newline-only",
+    "installed_sha256": "7df33457cf5cbe68e98c3c54abd876990a7fb7c7e60f1b1541a04ebed523ba3e",
+    "git_sha256": "3e055e353da168f44a826c943ddfc7b8bf7741c09608424bec4f7cd5f809979f"
+  },
+  {
+    "path": "assets/models/vehicles/psx/burned/car6.png",
+    "state": "exact",
+    "installed_sha256": "597a341adcb74fa38b0cd4c5bf19b3fb5937ababf7f94a241a3da9a17ee2f155",
+    "git_sha256": "597a341adcb74fa38b0cd4c5bf19b3fb5937ababf7f94a241a3da9a17ee2f155"
+  },
+  {
+    "path": "assets/models/vehicles/psx/sedan/Car2.mtl",
+    "state": "newline-only",
+    "installed_sha256": "88d338635987a2a9bfce2388b57348684748f970d010764f875efc35dae821a5",
+    "git_sha256": "12a8a2aae715015ed17578d454f60acab60ee13b498d28ae2b0bae767c1e30c3"
+  },
+  {
+    "path": "assets/models/vehicles/psx/sedan/Car2.obj",
+    "state": "newline-only",
+    "installed_sha256": "c7134a010b108865281321bf2ee7f9662e4118ba537bebc3b2117bc766c9f0e5",
+    "git_sha256": "0f6d7c3d374a6ff5cebbdb0e2dccbdd4233c653ce79dae9d705c20f6992ee18d"
+  },
+  {
+    "path": "assets/models/vehicles/psx/sedan/car2.png",
+    "state": "exact",
+    "installed_sha256": "49c6c9269d188cdb5a032008fdb1d7c7a55b14c67b59cbe4c2f45e2d81d4d9c8",
+    "git_sha256": "49c6c9269d188cdb5a032008fdb1d7c7a55b14c67b59cbe4c2f45e2d81d4d9c8"
+  },
+  {
+    "path": "assets/models/vehicles/psx/wagon/Car.mtl",
+    "state": "newline-only",
+    "installed_sha256": "c220c245f98a523b54bca7bdddbc88b013509be8da6b11b42901296a4a91ca69",
+    "git_sha256": "cd9717565f21067dac69964b0ab4d765d10c2b88975641309bd557b06d0dac51"
+  },
+  {
+    "path": "assets/models/vehicles/psx/wagon/Car.obj",
+    "state": "newline-only",
+    "installed_sha256": "88de04afe087cd95c1eef048cb97aa1e1207d337a1c5b0b0a2f9a83579963a83",
+    "git_sha256": "e163417015025fa3e2d176bb7c746563b549d03ae8a9278586f78453f3cb717d"
+  },
+  {
+    "path": "assets/models/vehicles/psx/wagon/car.png",
+    "state": "exact",
+    "installed_sha256": "ad69d6fb264476cc8217097668ef1e874bc15076ecc8d23238105cb1e9253ea3",
+    "git_sha256": "ad69d6fb264476cc8217097668ef1e874bc15076ecc8d23238105cb1e9253ea3"
+  },
+  {
+    "path": "assets/README.md",
+    "state": "newline-only",
+    "installed_sha256": "3a464b1f61c6d26d0b933b77813efc7dace97c57e55af02e975bbe74c83ce84f",
+    "git_sha256": "218cbdb8501d8fe12280f4ea31e4371d6156880f1bb217af69606f38e4135e9d"
+  },
+  {
+    "path": "assets/sky/cannon_1k.hdr",
+    "state": "exact",
+    "installed_sha256": "bf14358e9e5bc8355ea289d80ce03d522b1f7213929e016def7f079c19d6db32",
+    "git_sha256": "bf14358e9e5bc8355ea289d80ce03d522b1f7213929e016def7f079c19d6db32"
+  },
+  {
+    "path": "assets/sky/README.md",
+    "state": "newline-only",
+    "installed_sha256": "093a830587991fd0b4c5fdd3adb818fb4fc8a2b18af905afb3c20a230ba4041d",
+    "git_sha256": "db4bd54df5b46c45401a58d034135dd16ff5b556b885ae964af08beaf48539a4"
+  },
+  {
+    "path": "assets/textures/environment/boat_wear.png",
+    "state": "exact",
+    "installed_sha256": "273253734da4cf9398136d7a07fa29c3fc0cf0405d109f8294dcf332d397bd02",
+    "git_sha256": "273253734da4cf9398136d7a07fa29c3fc0cf0405d109f8294dcf332d397bd02"
+  },
+  {
+    "path": "assets/textures/environment/chasm/rock_face_03_diff_1k.jpg",
+    "state": "exact",
+    "installed_sha256": "ea48e0e47ad42c8bd312476178b1248ec66f0eb19156a26a1c222f2a40caaf2d",
+    "git_sha256": "ea48e0e47ad42c8bd312476178b1248ec66f0eb19156a26a1c222f2a40caaf2d"
+  },
+  {
+    "path": "assets/textures/environment/chasm/rock_face_03_nor_gl_1k.jpg",
+    "state": "exact",
+    "installed_sha256": "c6423169583f31715cf0636954bad524e806848a5f2861fcea6794275f726ff0",
+    "git_sha256": "c6423169583f31715cf0636954bad524e806848a5f2861fcea6794275f726ff0"
+  },
+  {
+    "path": "assets/textures/environment/chasm/source.json",
+    "state": "newline-only",
+    "installed_sha256": "bcbcdfbcdf804b0ae4825efd89c34aff6f81da949acd0587a72ecadf059a4411",
+    "git_sha256": "6b013e775d02a4dbc13f4804cdc8c46e3841aaaab488fb222a266d8f625f98ab"
+  },
+  {
+    "path": "assets/textures/environment/sediment/CC0-1.0.txt",
+    "state": "newline-only",
+    "installed_sha256": "f4e7f373b9b996950337e8d41a4a2939c2d90b7725e9baf3d5084a22717ad328",
+    "git_sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+  },
+  {
+    "path": "assets/textures/environment/sediment/damp_sand_diff_1k.jpg",
+    "state": "exact",
+    "installed_sha256": "3b26e6033205d4c774bb8c48bda8081b5a369e01ac701a0dcaa7ddc1f484f1de",
+    "git_sha256": "3b26e6033205d4c774bb8c48bda8081b5a369e01ac701a0dcaa7ddc1f484f1de"
+  },
+  {
+    "path": "assets/textures/environment/sediment/damp_sand_nor_gl_1k.jpg",
+    "state": "exact",
+    "installed_sha256": "1bda846d2361eeba2938700e68771711a29880299da61733bd2bcdd7af83c1f4",
+    "git_sha256": "1bda846d2361eeba2938700e68771711a29880299da61733bd2bcdd7af83c1f4"
+  },
+  {
+    "path": "assets/textures/environment/sediment/files.json",
+    "state": "newline-only",
+    "installed_sha256": "c5f2addf3c6476c8b7bd23724406537d6fbe40d38a24ffbe670e278fa3b6a8de",
+    "git_sha256": "1a673609f285264df93049296a8da1ba1058b192ac0c6a623c6cceb62acff95e"
+  },
+  {
+    "path": "assets/textures/environment/sediment/PROVENANCE.md",
+    "state": "newline-only",
+    "installed_sha256": "f90548d5bcb0ca9e83287c452d176093804ebade5621ec4401fe675aeb4cbe37",
+    "git_sha256": "e8758b5b5ba2b4153c3c2fc5f1363f448dda2bbd338ded46cd80a1c36a7a3990"
+  },
+  {
+    "path": "assets/textures/environment/sediment/source-info.json",
+    "state": "newline-only",
+    "installed_sha256": "5ec4ebc887cc299da64526276a17a364051fa912e8a52bc7de79c3f90925d905",
+    "git_sha256": "f5189e94d2b1e172c57a3381c67ce3ce73176ecc23468684759e0967bc4eb298"
+  },
+  {
+    "path": "assets/textures/environment/stairs/metal_grate_rusty_diff_1k.jpg",
+    "state": "exact",
+    "installed_sha256": "dc24176c7cdc8f526611fca206e852179b5fe2be157eea8a180ddd8985347df8",
+    "git_sha256": "dc24176c7cdc8f526611fca206e852179b5fe2be157eea8a180ddd8985347df8"
+  },
+  {
+    "path": "assets/textures/environment/stairs/metal_grate_rusty_nor_gl_1k.jpg",
+    "state": "exact",
+    "installed_sha256": "3bb15a5408a33b6291a7d6ded358c1426d4d3d166bd0ff43c14c4102e1638483",
+    "git_sha256": "3bb15a5408a33b6291a7d6ded358c1426d4d3d166bd0ff43c14c4102e1638483"
+  },
+  {
+    "path": "assets/textures/environment/water/shore_foam.png",
+    "state": "exact",
+    "installed_sha256": "e089d18443ffb46109a372cea011600e8cba3a1c8373814099b9da90544a9082",
+    "git_sha256": "e089d18443ffb46109a372cea011600e8cba3a1c8373814099b9da90544a9082"
+  },
+  {
+    "path": "assets/textures/environment/water/water_foam.png",
+    "state": "exact",
+    "installed_sha256": "33f1b0ce4f5d167237eda33afc3184ba005fd89b1c0889147701d02acf2a3e89",
+    "git_sha256": "33f1b0ce4f5d167237eda33afc3184ba005fd89b1c0889147701d02acf2a3e89"
+  },
+  {
+    "path": "scenes/main.tscn",
+    "state": "newline-only",
+    "installed_sha256": "7895d33a7827c7f96004c6f659e2ed1a0f0ba7e143b85bcfd521e25683c3ce91",
+    "git_sha256": "b37c75492988f9da3c66ae7904bd3448a89ff9142b14cc2ea33ea1d8bbdca687"
+  },
+  {
+    "path": "scenes/prototypes/old_b_integrated.tscn",
+    "state": "exact",
+    "installed_sha256": "a5286ccfecf57b290964c2b31c1d10a81504c03801255f1b6f2cd81a347b3585",
+    "git_sha256": "a5286ccfecf57b290964c2b31c1d10a81504c03801255f1b6f2cd81a347b3585"
+  },
+  {
+    "path": "scenes/README.md",
+    "state": "newline-only",
+    "installed_sha256": "1f2b69fa84141aaecc6ecc17d3a28ec036083fd865718e02e30eb642a63c9de8",
+    "git_sha256": "6d9f1ba921aa074c5d1414abd041cf93f1896839950695e927e946d9019ce008"
+  },
+  {
+    "path": "project.godot",
+    "state": "newline-only",
+    "installed_sha256": "3df50a251184fe4b34fe52a84c7b9070b6d0dfd8f9908af260da468afe9ecd7e",
+    "git_sha256": "b59ea36fa7f9ac6cc1f5f4207b674ce6da4bbe6ced91ee2dd8a52dfb2485736e"
+  },
+  {
+    "path": "export_presets.cfg",
+    "state": "newline-only",
+    "installed_sha256": "d643988ee273dc243aa019fe18c92b6eea453b894ec49866e2704ac520d985bb",
+    "git_sha256": "67a573f545472662d290f9329af04b60cc3740fe360e08fe75be14d327537a27"
+  },
+  {
+    "path": "build_identity.json",
+    "state": "DIFFERENT",
+    "installed_sha256": "32b5e883e4b603472110288682233cd1b73136cea7fa8704709dcced656a6f8d",
+    "git_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

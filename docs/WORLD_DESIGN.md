@@ -21,6 +21,19 @@ A future lighthouse interior is compatible with this rule. It may use a near-ori
 
 ## Experience priorities
 
+**User-approved thematic connection, 2026-10-15:** imply a single
+machine–flesh–lighthouse phenomenon through physical and architectural
+details, uncanny organ discoveries, sonic responses, weather and progression.
+Avoid overtly explaining the connection. The object is cohesive and
+escalating dread, not a museum of disconnected monster props. Keep visual
+restraint, quiet stretches and uncertainty.
+
+The current R4–R6 research sprint emphasizes whole-island atmosphere,
+the forest ascent and anatomy/interactions/UI, then premium targeted audio.
+The R3 Nihei shaft artistic gate must be accepted before R4 implementation;
+this is not permission to relocate protected stair structure.
+
+
 Exploration, navigation, architecture, atmosphere, sound and threat are the primary tools. Puzzles are not a default progression system. A mine does not need a lock-and-switch puzzle to justify itself; traversal, uncertainty, sound, threat, scale and discovery can carry the experience.
 
 Secrets should usually reveal places, sounds, views, encounters, routes or architecture. Do not turn the island into a checklist of collectibles merely to populate space.

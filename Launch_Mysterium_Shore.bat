@@ -1,7 +1,7 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-rem One installed development candidate. Never silently fall back to another EXE.
+rem R4A integrated preview, preserving Hydra/chasm. Identity is checked below.
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0tools\Verify-InstalledBuild.ps1"
 if errorlevel 1 (
   echo HOLD: installed preview, nomination, or nominated source failed verification.

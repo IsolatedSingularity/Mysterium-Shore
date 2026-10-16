@@ -1,12 +1,31 @@
 # Asset strategy — preserve direction, choose authorship deliberately
 
-Research date: 2026-10-01. This pass buys, downloads and admits **no assets**.
+Current policy reconciled 2026-10-14. Historical research below dates to 2026-10-01;
+that pass bought, downloaded and admitted **no assets**.
 Candidate listings are leads, not verified archives, performance results or visual
 acceptance. A polished asset might improve crown detail, UVs and surface treatment;
 it cannot by itself fix staging, scale, attention mapping or an unstable workflow.
 The current impossible observer is more specialized than an ordinary lighthouse.
 
-## Choose the cheapest suitable path, not procedural by default
+## Authored assets first; prove one sample before expansion
+
+For ordinary architecture, equipment, props and humanoids, first search free,
+no-signup sources with compatible licenses. Inspect actual model/material previews,
+not only descriptions or search thumbnails. Record style fit, available formats,
+scale and import cost. Search results alone do not admit an asset. No suitable
+asset means an explicit sourcing gap, not permission for a crude procedural fallback.
+Continuous systems, bespoke impossible forms and necessary connections may remain
+procedural; this exception does not justify primitive substitutes for ordinary assets.
+
+Assemble one bounded, convincing in-engine sample with the intended geometry,
+materials and composition before expanding across a space. Review it in the actual
+renderer and gameplay views. A blockout is PROTOTYPE, a retained architecture with
+deferred refinement is FOUNDATION FROZEN, and PRODUCTION ACCEPTED requires explicit
+scoped acceptance and the owning technical gates. Returning to an earlier prototype
+does not approve it. Authorized breadth-first sampling can defer refinement and
+move to another named sample without promoting either subsystem to accepted art.
+
+## Choose a suitable source within that policy
 
 | Source | Prefer when | Main admission risk |
 | --- | --- | --- |
@@ -21,7 +40,7 @@ instruction. Assess total cost: price plus conversion, crown separation/rigging,
 material adaptation, performance/attribution work and future maintainability.
 Two failed bounded silhouette iterations should trigger an asset/approach review,
 not an automatic purchase or another escalating procedural search. Do not admit a
-recognizable ordinary substitute from primitives before checking suitable assets.
+recognizable ordinary substitute from primitives merely because sourcing is difficult.
 
 ## Concrete research leads
 

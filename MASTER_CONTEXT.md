@@ -1,3 +1,45 @@
+# Current integration: main
+
+Current authority, 2026-10-16: `main` is the sole integration authority for the latest viable playable development version. Integration is not artistic acceptance or phase closure. The installed-equivalent A/Hydra runtime is `62b8e08a73742c7e4c6c0ff1046d95c30bea3875`; preserve its ocean/red water, lighthouse/Hydra, score, ritual/flood/reset and stairs/rails/collision. See `docs/MAIN_CONSOLIDATION_2026_10_16.md` for provenance and verification.
+
+R4-B `4b18999843cf1aef0eba1be479415f960f42e14f` remains excluded on TECHNICAL HOLD: repeatable first-use stalls up to 608 ms and a startup overlay error; puddles, drainage and wet-metal art remain incomplete. R4-A optical debt, reported boat visibility and stair/wall flicker remain unresolved. Nihei architecture is rejected. Architecture retry and elevator design wait until AFTER R6 and a new design review; only then may an elevator replace playable stairs. Preserve stairs and dependencies in Git and rollback evidence. Hydra is FOUNDATION FROZEN with refinement deferred. No R4-B repair or R5 implementation is authorized by this consolidation.
+
+Sequence: R4 atmosphere; R5 ascent/organs/UI; R6 targeted audio; R7 renderer experiment. Historical acceptance records retain their original scope. Older canonical/browser/task branches and dated instructions below are historical or candidate evidence, not competing integration authorities.
+
+# Historical development context (superseded)
+
+# CURRENT PRIORITY — 2026-10-15 SUPERSESSION
+
+Read docs/ROADMAP_DECISION_2026_10_15.md, docs/ROADMAP.md and
+docs/roadmap_status.json before using historical phase numbers below.
+The approved active sequencing is R4 atmosphere, R5 forest route / three
+uncanny organ pickups / sparse UI, R6 targeted horror sound, R7 Forward+
+A/B, R8 creature rig, R9 chase, R10 spatial/HRTF audio, R11 island
+expansion, R12 hardening. Deep research is NOW limited to R4–R6, with R7–R12
+research postponed. Preserve the requested hiatus/resumption plan.
+
+R3 technical PASS remains a scoped engineering disposition. Its Nihei
+megastucture artistic successor is HOLD and BLOCKS R4 production.
+Local collector-siting diagnostics dated 2026-10-14 were supplied by the
+user, not inspected from the browser: one trial threatens protected bearing
+contacts, one fails clearance, the third remains badly visually occluded,
+with reported draw-call rise. Local-only diagnostic d2ab015 is UNVERIFIED
+remotely. The only narrow unlock concerns nonessential obstructing
+presentation items; approved R3 stair/rail geometry, collision, water seal
+and traversability remain preserved. Require user acceptance of actual
+gameplay architectural sightlines before moving to R4 implementation.
+
+**Later October 15 independent review:** the pushed `codex/r3-nihei-reveal-research` at `e8557f45596292f4ce40ea42655f4cd8b3e6922e` is a documentation/evidence packet, not a remote Nihei implementation. The browser inspected its source snapshots and actual-game screenshots and agrees with Jeff that the bare collector and repetitive services do not form believable monumental architecture. The C-envelope pressure nave remains a design hypothesis, NOT approval. Read `docs/R3_NIHEI_ARCHITECTURE_RESET_2026_10_15.md` before a new spatial-art pass. R4–R6 research is incorporated under each actual `docs/ROADMAP.md` phase, with detailed dossiers in `docs/research/r4-r6-20261015/`. **R4 includes real above-surface translucency for both ocean and red liquid** with fog/depth/camera-entry preservation; R4 remains blocked until Nihei art review and separate authorization.
+
+The horror should suggest ONE connected, unexplained machine/flesh/
+lighthouse phenomenon, not a disconnected props checklist. Use license-
+verified professional assets and established techniques before building,
+and stop after a representative real-renderer/user-reviewed hero slice.
+Historical material below is retained for provenance; dated phase
+numbering in it is NOT authoritative after this supersession.
+
+--- 
+
 # Current objective: asset-first industrial chasm revision, 2026-10-14
 
 User rejected V2's primitive, barely textured construction as a regression.

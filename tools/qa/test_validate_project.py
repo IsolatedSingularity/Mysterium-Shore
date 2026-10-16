@@ -133,8 +133,44 @@ class MetadataTests(unittest.TestCase):
             with self.subTest(sha=sha), self.assertRaises(AssertionError):
                 qa.roadmap_status_references(data)
 
+    def test_extended_roadmap_research_scope_cannot_drop_phases(self):
+        data = status()
+        data["roadmap_revision"] = {
+            "phase_order": list(qa.PHASES[4:]),
+            "phase_titles": {p: "Planned" for p in qa.PHASES[4:]},
+            "research_now": ["R4", "R5", "R6"],
+            "research_later": list(qa.PHASES[7:]),
+            "decision_date": "2026-10-15",
+            "decision_record": "docs/ROADMAP_DECISION_2026_10_15.md",
+            "research_brief": "docs/RESEARCH_BRIEF_R4_R6_2026_10_15.md",
+        }
+        qa.roadmap_status_references(data)
+        for key, mutation in (
+            ("phase_order", lambda v: v.pop()),
+            ("research_now", lambda v: v.append("R7")),
+            ("research_later", lambda v: v.remove("R12")),
+        ):
+            candidate = copy.deepcopy(data)
+            mutation(candidate["roadmap_revision"][key])
+            with self.subTest(key=key), self.assertRaises(AssertionError):
+                qa.roadmap_status_references(candidate)
+
+    def test_artistic_hold_cannot_authorize_next_phase(self):
+        data = status()
+        data["state"] = "PASS"
+        data["next_phase_authorized"] = True
+        data["artistic_successor_gate"] = {
+            "id": "R3-NIHEI-ARCHITECTURE",
+            "classification": "ARTISTIC HOLD — BLOCKS R4 IMPLEMENTATION",
+            "human_accepted": False,
+            "preserve": ["approved stair geometry"],
+            "forbidden": ["changing bearing contacts"],
+        }
+        with self.assertRaises(AssertionError):
+            qa.roadmap_status_references(data)
+
     def test_invalid_phase_and_state(self):
-        for key, value in (("current_phase", "R11"), ("state", "ACCEPTED"), ("state", [])):
+        for key, value in (("current_phase", "R13"), ("state", "ACCEPTED"), ("state", [])):
             data = status()
             data[key] = value
             with self.subTest(key=key), self.assertRaises(AssertionError):
@@ -184,7 +220,7 @@ class MetadataTests(unittest.TestCase):
 
     def test_terminal_phase_has_no_successor(self):
         data = status()
-        data.update(current_phase="R10", next_phase=None, state="PASS", completed_phases=list(qa.PHASES[:10]))
+        data.update(current_phase="R12", next_phase=None, state="PASS", completed_phases=list(qa.PHASES[:12]))
         qa.roadmap_status_references(data)
 
     def test_pass_can_record_current_phase_without_opening_successor(self):
