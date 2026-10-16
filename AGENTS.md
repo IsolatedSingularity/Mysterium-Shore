@@ -1,15 +1,8 @@
 # Working in Mysterium Shore
 
-**Current authority, 2026-10-15:** read docs/ROADMAP_DECISION_2026_10_15.md
-and docs/roadmap_status.json before any new task. R0–R3 technical PASS
-remains scoped; the **Nihei architectural successor is ARTISTIC HOLD and
-BLOCKS R4 implementation**. Protected R3 stairs/rails/collision/safety remain
-frozen. The user narrowly unlocks nonessential R3 occluding presentation
-elements only after independently measured preservation and actual-camera
-review. Do not equate a safe collector relocation or numerical gate with
-artistic acceptance.
+**Latest authority, 2026-10-15:** read `docs/R3_NIHEI_SCOPED_DEFERRAL_R4_R6_2026_10_15.md` and `docs/roadmap_status.json` before any task. R0–R3 technical PASS remains scoped; the Nihei architectural successor remains **ARTISTIC HOLD**. Jeff expressly defers its blocking effect **only for isolated, reviewable R4–R6 sampling**, beginning with **R4-W1**. Full phase authorization, R3 artistic acceptance, production integration and deployment are NOT granted. Protect all accepted R3 stairs/rails/collision/bearings/water, R1/R2 art and the installed unaccepted R3 review EXE. Earlier categorical pre-R4 blocking language is historical outside this narrow exception.
 
-**October 15 latest USER decision:** OLD B's shaft-integrated silhouette is preferred over the later local valve-court prototype, but no Nihei art is accepted. Read `docs/R3_OLD_B_INTEGRATED_TRIAL_2026_10_15.md` for the one authorized rock-wall-integrated architecture candidate, asset-first finish, connection/lighting requirements and permission to export/install a verified review candidate through the single ordinary BAT. One-BAT launch must never show stale V1 against newer review screenshots. R4 still blocked; no automatic art PASS.
+**Earlier October 15 OLD B decision (historical, candidate exhausted):** Jeff prefers OLD B's shaft-integrated silhouette over the later pale valve court, not its final art. The one integrated trial is published as evidence on `codex/r3-old-b-review-evidence-20261015@7b4d85f` and remains REVISE/HOLD for hidden machinery and disconnected maintenance access; a newer local repair reportedly failed. The latest scoped R4–R6 deferral supersedes its categorical R4 block, without reopening R3 revisions.
 
 **Latest Nihei design disposition:** the actual-game collector presentation is visually rejected even though historic tests passed. Read `docs/R3_NIHEI_ARCHITECTURE_RESET_2026_10_15.md` and the independent review of research commit `e8557f4` BEFORE any new chasm art task. That packet's fixed-C pressure nave is NOT approved; next proposed objective is a topology-first, design-only 3D composition study with unchanged protected route and real cameras. A research report saying “design ready” does not authorize building it.
 
