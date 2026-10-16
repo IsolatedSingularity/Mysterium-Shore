@@ -9,6 +9,8 @@ elements only after independently measured preservation and actual-camera
 review. Do not equate a safe collector relocation or numerical gate with
 artistic acceptance.
 
+**October 15 latest USER decision:** OLD B's shaft-integrated silhouette is preferred over the later local valve-court prototype, but no Nihei art is accepted. Read `docs/R3_OLD_B_INTEGRATED_TRIAL_2026_10_15.md` for the one authorized rock-wall-integrated architecture candidate, asset-first finish, connection/lighting requirements and permission to export/install a verified review candidate through the single ordinary BAT. One-BAT launch must never show stale V1 against newer review screenshots. R4 still blocked; no automatic art PASS.
+
 **Latest Nihei design disposition:** the actual-game collector presentation is visually rejected even though historic tests passed. Read `docs/R3_NIHEI_ARCHITECTURE_RESET_2026_10_15.md` and the independent review of research commit `e8557f4` BEFORE any new chasm art task. That packet's fixed-C pressure nave is NOT approved; next proposed objective is a topology-first, design-only 3D composition study with unchanged protected route and real cameras. A research report saying “design ready” does not authorize building it.
 
 **Future numbering:** R4 whole-island atmospheric visuals; R5 mountain stairs,
