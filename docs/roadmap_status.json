@@ -38,11 +38,11 @@
   "phase_baseline": "1133bcbca6ab3b2333178669849ccc15a8dd66b0",
   "next_phase": "R4",
   "next_phase_authorized": false,
-  "next_phase_state": "R4-W1 SCOPED SAMPLING AUTHORIZED — FULL R4 NOT OPEN; R3 NIHEI ARTISTIC HOLD",
+  "next_phase_state": "R4-A (BOTH OCEAN + RED TRANSMISSION) SCOPED SAMPLING AUTHORIZED — FULL R4 NOT OPEN; R3 NIHEI ARTISTIC HOLD",
   "next_phase_allowed_when": "Full R4 phase opening requires separate explicit authorization and independent integration/art/safety review; R3 Nihei acceptance remains pending unless later explicitly waived for that broader purpose. The documented 2026-10-15 exception authorizes isolated R4–R6 samples ONLY, starting with R4-W1. next_phase_authorized=false refers to FULL phase opening.",
   "blocking_issues": [],
   "review_report": "docs/R3_ENTRANCE_SEAM_REPAIR_2026_10_12.md",
-  "disposition": "2026-10-15: R0–R3 retain scoped technical PASS; R3 Nihei architecture is ARTISTIC HOLD after the published OLD B integrated trial failed ordinary-route machine visibility and safe maintenance access. A later local-only repair reportedly also failed (unverified remotely). Jeff explicitly authorizes only isolated R4–R6 sampling despite this outstanding gate; R4-W1 ocean optics/crossing is first. Full R4 opening, R3 art acceptance, runtime integration and installation remain unauthorized.",
+  "disposition": "2026-10-15: R0–R3 retain scoped technical PASS; R3 Nihei architecture is ARTISTIC HOLD after the published OLD B integrated trial failed ordinary-route machine visibility and safe maintenance access. A later local-only repair reportedly also failed (unverified remotely). Jeff explicitly authorizes only isolated R4–R6 sampling despite this outstanding gate; R4-A combines former W1 and W2 in a single Astra High half-phase, requiring BOTH ocean and red-water transmission and their shared camera/fog/flood behavior. R4-B later groups rain, fog and wet materials. Full R4 opening, R3 art acceptance, runtime integration and installation remain unauthorized.",
   "accepted_R2_record": {
     "decision": "docs/visual_baselines/r2-integrated-approved-20261012/decision.json",
     "report": "docs/R2_TECHNICAL_CLOSURE_2026_10_12.md",
@@ -139,7 +139,23 @@
     ],
     "research_integrated_into": "docs/ROADMAP.md",
     "research_evidence_limits": "Remote source, primary references and selected previews inspected. No new complete archive inspection, Godot import/runtime test, benchmark, audio audition or installation. Existing fresh_checks above remain historical R3 closure evidence, not rerun by research.",
-    "new_r4_requirement": "Both sea and red liquid depth-dependent above-surface transmission, with compatible fog/optics and camera crossings; no naive ALPHA-only shortcut."
+    "new_r4_requirement": "Both sea and red liquid depth-dependent above-surface transmission, with compatible fog/optics and camera crossings; no naive ALPHA-only shortcut.",
+    "implementation_packaging": {
+      "latest_user_direction": "At most TWO substantial implementation halves per phase R, never numerous letter-number Codex microtask chats; Astra High should cover a coherent half-phase outcome",
+      "R4": [
+        "R4-A: ocean AND red-water real depth-aware transmission, crossings, shared fog; AUTHORIZED",
+        "R4-B: rain/fog/meteorology and wet PBR materials; later separate authorization"
+      ],
+      "R5": [
+        "R5-A: forest ascent plus shore brain and boat eye",
+        "R5-B: giant whole heart plus minimal interface and two title treatments"
+      ],
+      "R6": [
+        "R6-A: lighthouse/structural hero audio plus footsteps",
+        "R6-B: environmental/chasm/whisper/organ audio"
+      ],
+      "historical_microtask_names": "Research-only component checks, not separately dispatched implementation phases"
+    }
   },
   "artistic_successor_gate": {
     "id": "R3-NIHEI-ARCHITECTURE",
@@ -194,7 +210,7 @@
       "R5",
       "R6"
     ],
-    "first_authorized_objective": "R4-W1",
+    "first_authorized_objective": "R4-A",
     "next_task_authorized": true,
     "full_R4_phase_open": false,
     "blanket_phase_pass_or_canonical_integration": false,
@@ -205,8 +221,17 @@
     "installed_unaccepted_review_source_reported": "ea8ce4dd687535701927480d1ae5bcb6312d231c",
     "installed_unaccepted_review_exe_sha256_reported": "88972ca97c282740f5f6f4c487f6f69ebdd482fc4baaf8ef5d0fcd67fd4be02f",
     "installed_game_must_remain_unchanged": true,
-    "W1_scope": "Nearshore ocean depth-dependent above-surface transmission, immediate camera-crossing canary and unchanged red water/fog regression; shared optical groundwork for separately reviewed R4-W2 red-liquid transmission.",
     "forbidden": "Third R3 variation, merge/cherry-pick unaccepted R3 runtime, source ownership conflicts, render migration, installed EXE/BAT/verifier changes, phase PASS without human approval.",
-    "sample_stop": "One visual candidate, at most one bounded correction, then stop for Jeff; render-order/fog failure -> HOLD with evidence."
+    "sample_stop": "One complete two-liquid R4-A candidate, at most one bounded artistic correction, then STOP for Jeff. If screen-copy/depth/fog pipeline cannot support true transmission, retain failures and HOLD rather than approximating or opening a third microtask.",
+    "R4_A_scope": "In ONE Astra High pass, real depth-dependent partial visibility of submerged geometry from ABOVE in BOTH ocean and red-liquid surfaces, separate medium attenuation, waves, fog composition, camera crossing, red rising flood, cancel and reset. Minimum both liquids, plus strictly coherent water-adjacent refinements if feasible.",
+    "R4_B_scope": "One later coherent pass for rain/wind exposure and shelter, moving zoned fog, terrain/architecture wet PBR, realistic material textures, waterline/weather finishing. Not yet dispatched.",
+    "max_substantive_implementation_passes_per_phase": 2,
+    "package_naming": "Rn-A and Rn-B; old W1/W2/M1/R1/F1 etc are internal acceptance criteria from older research, not separate implementation chats",
+    "future_half_phase_groups": {
+      "R5_A": "Forest ascent plus shore brain/boat eye hero evidence, prioritizing first anatomical quality proof",
+      "R5_B": "Giant whole chasm heart, pickups/contextual UI, competing title treatments",
+      "R6_A": "Physical lighthouse/blue-aftereffect (only after source reconciliation), material-true footsteps",
+      "R6_B": "Rain/wind/shelter, red/chasm whispers, biological hero sound"
+    }
   }
 }
