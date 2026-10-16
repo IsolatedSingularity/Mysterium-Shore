@@ -1,14 +1,46 @@
 # Working in Mysterium Shore
 
+Current authority, 2026-10-16: `main` is the sole integration authority for the latest viable playable development version. Integration is not artistic acceptance or phase closure. The installed-equivalent A/Hydra runtime is `62b8e08a73742c7e4c6c0ff1046d95c30bea3875`; preserve its ocean/red water, lighthouse/Hydra, score, ritual/flood/reset and stairs/rails/collision. See `docs/MAIN_CONSOLIDATION_2026_10_16.md` for provenance and verification.
+
+R4-B `4b18999843cf1aef0eba1be479415f960f42e14f` remains excluded on TECHNICAL HOLD: repeatable first-use stalls up to 608 ms and a startup overlay error; puddles, drainage and wet-metal art remain incomplete. R4-A optical debt, reported boat visibility and stair/wall flicker remain unresolved. Nihei architecture is rejected. Architecture retry and elevator design wait until AFTER R6 and a new design review; only then may an elevator replace playable stairs. Preserve stairs and dependencies in Git and rollback evidence. Hydra is FOUNDATION FROZEN with refinement deferred. No R4-B repair or R5 implementation is authorized by this consolidation.
+
+Sequence: R4 atmosphere; R5 ascent/organs/UI; R6 targeted audio; R7 renderer experiment. Historical acceptance records retain their original scope. Older canonical/browser/task branches and dated instructions below are historical or candidate evidence, not competing integration authorities.
+
+**Future numbering:** R4 whole-island atmospheric visuals; R5 mountain stairs,
+censored living brain/eye/heart discoveries and minimal contextual UI/title;
+R6 targeted premium horror audio; R7 Forward+ experiment; R8 creature rig;
+R9 chase; R10 headphone/HRTF spatial audio; R11 expansion; R12 release.
+**Research scope supersession, 2026-10-15:** Jeff now authorizes substantial
+research across the remaining roadmap, including R7–R12, plus the R3–R6 audit.
+Read `docs/research/README.md` and the relevant dossier BEFORE substantial work.
+Older R4–R6-only research restrictions are historical; implementation gates and
+phase order remain unchanged. User may pause at a reviewed checkpoint; retain
+a precise resumption packet and do not force phase PASS.
+
+**Browser pre-handoff consultation requirement:** BEFORE drafting a Codex handoff for each `Rn-A` and `Rn-B` (especially R4-B, R5-A/B and R6-A/B), inspect current branch/code and relevant researched dossiers/performance/asset leads, ask Jeff up to THREE meaningful clarifying questions, give concrete optional alternatives/risks and wait for his decisions. This is a browser planning/review step, NOT an additional implementation half or a reason to fragment Astra High's tasks. Read `docs/research/r4-r6-20261015/R4B_R5_R6_BROWSER_CONSULTATION_20261015.md` for the current R4-B requirements and acoustic-scoping investigation. Respect Jeff's ability to waive questions.
+
+**Research must change the design:** in the existing task packet, briefly record
+which dossier/source was used, the observed causal relationship, the chosen and
+rejected approaches, the affected owner/geometry/material/state, the first
+player-visible proof and the remaining uncertainty. A URL inventory is not
+research consumption. Reuse valid findings; recheck exact-version APIs and
+asset rights/bytes where needed. Site-specific work still needs the actual
+terrain, source and cameras. The research index specifies evidence levels.
+
+Every significant component should support an implied single machine/flesh/
+lighthouse horror phenomenon with minimal exposition. Evidence-backed
+professional assets and techniques first, real in-game visual/audio review,
+then correctness/performance checks. An explicitly authorized breadth-first
+sample is not automatically a phase exit.
+
+
 Start with `docs/ROADMAP.md`, then `MASTER_CONTEXT.md`, `docs/WORLD_DESIGN.md`,
 `docs/CONTRACTS.md` and `PROJECT_MAP.json`. Read only the owning source/tests for
 the current phase instead of bulk-reading assets, `.godot`, `.tools` or history.
 For any perceptual/hybrid edit, also read `docs/VISUAL_WORKFLOW.md`; asset admission
 uses `docs/ASSET_STRATEGY.md`. Baseline records live under `docs/visual_baselines/`.
 
-- Work on **one primary roadmap objective at a time**. Do not bundle unrelated
-  lighthouse, flood, stairs, creature, renderer and audio work merely because a
-  strong model is available. Complete the current phase gate before starting the next.
+- **At most TWO substantive implementation handoffs per roadmap phase R**, named A and B. Use Astra High to own an ambitious coherent half-phase outcome; do not split ocean and red water into separate model sessions or create many letter-number microtasks. Individual concerns and internal experiments remain acceptance criteria within a half, not extra Codex prompts. Keep unrelated phases separate and stop after at most one bounded artistic correction per half for user review. Full phase PASS and canonical integration remain independently gated.
 - Inspect the known-good baseline and relevant files before editing. Preserve
   user-owned changes and existing behavior outside the objective.
 - Identify the affected zone(s) in `docs/world_layout.json` and the relevant

@@ -29,6 +29,23 @@ try {
     $roots = @('src','shaders','assets','scenes') | ForEach-Object { Join-Path $sourceRoot $_ }
     $runtime = @(Get-ChildItem -LiteralPath $roots -File -Recurse | Where-Object { $_.Extension -notin '.uid','.import' })
     if ($runtime.Count -ne $manifest.runtime_file_count) { throw 'Nominated runtime inventory changed.' }
+    # Documentation descendants retain the original binary identity. Verify the
+    # normal checkout independently against the installed-equivalent source map.
+    $equivalence = Get-Content -LiteralPath (Join-Path $projectRoot 'docs/main_runtime_inventory.json') -Raw | ConvertFrom-Json
+    if ($equivalence.exe_sha256 -ne $manifest.sha256) { throw 'Consolidated runtime targets a different EXE.' }
+    foreach ($entry in $equivalence.files.PSObject.Properties) {
+        $path = Join-Path $projectRoot $entry.Name
+        if ($entry.Value.mode -eq 'lf-utf8') {
+            $body = [IO.File]::ReadAllText($path).Replace("`r`n", "`n")
+            $algorithm = [Security.Cryptography.SHA256]::Create()
+            try { $hash = [BitConverter]::ToString($algorithm.ComputeHash([Text.Encoding]::UTF8.GetBytes($body))).Replace('-','').ToLowerInvariant() }
+            finally { $algorithm.Dispose() }
+        } else { $hash = Read-Sha256 $path }
+        if ($hash -ne $entry.Value.sha256) { throw "Root differs from consolidated runtime: $($entry.Name)" }
+    }
+    $rootFiles = @(Get-ChildItem -LiteralPath (@('src','shaders','assets','scenes') | ForEach-Object { Join-Path $projectRoot $_ }) -File -Recurse | Where-Object { $_.Extension -notin '.uid','.import' })
+    if ($rootFiles.Count -ne $equivalence.runtime_count) { throw 'Root runtime inventory changed.' }
+    Write-Output "Root runtime equivalent to $($equivalence.runtime_source); original build identity retained."
     Write-Output "REVIEW / UNACCEPTED / HOLD: $($manifest.source_commit) SHA256=$($manifest.sha256)"
     Write-Output "Nominated source: $sourceRoot"
     exit 0

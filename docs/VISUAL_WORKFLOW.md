@@ -4,6 +4,28 @@ Process addendum to `ROADMAP.md` and C0/C4/C5/C6; not a new roadmap or runtime
 configuration. `roadmap_status.json` remains the sole phase-status authority.
 Read the current source and phase report when architecture prose is stale.
 
+Current development policy (2026-10-14): authorized breadth-first sampling is
+compatible with one bounded objective per pass. Deferred Hydra refinement does not
+block a separately authorized sample. PROTOTYPE is exploration, FOUNDATION FROZEN
+preserves a subsystem with explicit refinement debt, and PRODUCTION ACCEPTED requires
+scoped user acceptance plus technical gates. Chasm-V2 is rejected; restored V1 is
+still an unaccepted prototype. Neither sampling nor rollback implies acceptance.
+
+Ordinary structures and equipment start with free, no-signup authored assets and
+actual-preview research under `ASSET_STRATEGY.md`. Do not substitute crude procedural
+models when sourcing fails. Produce one convincing sample in the actual renderer,
+using intended materials and gameplay composition, before expansion. Review that
+sample at the bounded visual gate; do not populate the whole environment first.
+
+Version and accept subsystems separately. Record local HEAD, remote refs, preserved
+subsystem source, candidate/revert commits, installed EXE SHA256 and embedded source.
+A newer whole-EXE hash can reflect another subsystem's additions. Compare protected
+owners/resources and inspect shared-file changes before judging a regression. Never
+restore an older canonical runtime over newer Hydra/chasm work. Installation claims
+require the root BAT's receipt check and appropriate bounded packaged probe; retain
+mismatch evidence and stop before unapproved repair. Historical recipes below are
+reference-only where their source anchors differ from the current subsystem.
+
 ## Classify the work, then choose its gate
 
 | Work | Examples | Acceptance |

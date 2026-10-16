@@ -1,0 +1,1242 @@
+{
+  "runtime_source": "62b8e08a73742c7e4c6c0ff1046d95c30bea3875",
+  "original_producing_identity": {
+    "source_commit": "5936698516fd7645ba7adae09bcf3ec50ddc1805",
+    "base_commit": "ea8ce4dd687535701927480d1ae5bcb6312d231c",
+    "runtime": "r4a-integrated-preserving-hydra-chasm",
+    "status": "REVIEW / UNACCEPTED / HOLD",
+    "runtime_inventory_sha256": "dfb90ad656c1337aa8d16a146d2883ab4224ddeda997837ca4c36115be89af25"
+  },
+  "exe_sha256": "bc98581a52a0fe72221c3c63e0cf5f5c48d32b0d3eb3f02ea23349a0bf46dcb2",
+  "runtime_count": 305,
+  "files": {
+    "src/audio/ambience_director.gd": {
+      "mode": "lf-utf8",
+      "sha256": "33d4d0de06c178cc523bb4719329e494ea98f8630e68005f89a25e0820c75ae8"
+    },
+    "src/audio/car_alarm.gd": {
+      "mode": "lf-utf8",
+      "sha256": "2f960b5774fcc7948d16c717e14b0c60e7d4b74735e10a2ec4d0bf273434007c"
+    },
+    "src/audio/context_score.gd": {
+      "mode": "lf-utf8",
+      "sha256": "eb1c7a5afabf2622c6fef2952e5359a9d1805f29dffa10fead886d2168c220a5"
+    },
+    "src/audio/hydra_interference.gd": {
+      "mode": "lf-utf8",
+      "sha256": "90c389ba4b18036a45577c91c5e972c08575c383b4f92d20c35e6afd18b3e837"
+    },
+    "src/audio/hydra_vocals.gd": {
+      "mode": "lf-utf8",
+      "sha256": "a2c34a36ce2dc5628f50ef08208ec3eac78bd9f099dea50aac4219004073a333"
+    },
+    "src/audio/industrial_acoustics.gd": {
+      "mode": "lf-utf8",
+      "sha256": "df46b957393470162a7ab9e2ff37c214f74c7ebf75b3a874e5013e5b828cc442"
+    },
+    "src/audio/surface_footsteps.gd": {
+      "mode": "lf-utf8",
+      "sha256": "9e160fa1e521b0c27c9f2294c71ad0385e417a94c62b4d23370731338b9f59e5"
+    },
+    "src/core/experience.gd": {
+      "mode": "lf-utf8",
+      "sha256": "1f1fc29f84980481adfe0972542341f4050984bda37de98f82b9857d33e4d401"
+    },
+    "src/core/main.gd": {
+      "mode": "lf-utf8",
+      "sha256": "516cb7ec24d84d7c47c5e20c02c5429e48a82e4e7f7b27600c3e8d2c91b6277c"
+    },
+    "src/core/resource_catalog.gd": {
+      "mode": "lf-utf8",
+      "sha256": "c0388a455b8d3426fa7e533935c4139fae6823a5fff914b122a5ac6a67412e72"
+    },
+    "src/player/player_controller.gd": {
+      "mode": "lf-utf8",
+      "sha256": "cad0f05f07f3a5f5270ec6e70496c6d7efa6a70cb4f66a7cc381eff06bb926be"
+    },
+    "src/README.md": {
+      "mode": "lf-utf8",
+      "sha256": "81b059c4fa83d038a8264311597c22441159d0da8e6136812b9967914f215ba2"
+    },
+    "src/systems/chasm_progression.gd": {
+      "mode": "lf-utf8",
+      "sha256": "c2caa34dae435476d57a8a64b8d5265dca5ee98630edac08dcaee581297a83e4"
+    },
+    "src/systems/developer_state.gd": {
+      "mode": "lf-utf8",
+      "sha256": "9726e7f83b8fab6c67ee0c9fa0ba42ba0bf04de84b8b8111a4300cee0efaa0af"
+    },
+    "src/systems/hydra_playtest.gd": {
+      "mode": "lf-utf8",
+      "sha256": "4431fd555c9d6fd171533be6069e981eb33da097740d7f7072af4c9bebd1b38f"
+    },
+    "src/systems/industrial_toggle_probe.gd": {
+      "mode": "lf-utf8",
+      "sha256": "0db22338ac127484bc800571663b6f0e21f5fd6c2cd2974cd7f5398090b094c9"
+    },
+    "src/systems/lens_rain.gd": {
+      "mode": "lf-utf8",
+      "sha256": "a2dd0dd50bf7e24f3e63363e60581cb3e0bb3e4af35f2f0f662aafa63c7d2c21"
+    },
+    "src/systems/old_b_integrated_probe.gd": {
+      "mode": "lf-utf8",
+      "sha256": "4c3a717d05eae8002c2fed7aed65065d05003642860e6e36fbaeffb4eba782de"
+    },
+    "src/systems/shore_exploration.gd": {
+      "mode": "lf-utf8",
+      "sha256": "c47cd53a7965538fc6241585b2a2a91f195e1ba239e78d1ed6560a2ec5bfb0f2"
+    },
+    "src/systems/shore_ritual.gd": {
+      "mode": "lf-utf8",
+      "sha256": "b3a040ca27d49e554f3b9a9ecd74299c8a1e4448fae0706ab59b812f98bc46bc"
+    },
+    "src/systems/weather_director.gd": {
+      "mode": "lf-utf8",
+      "sha256": "a885dcc08fd2bccaea6fca004fc68d162dd6316d53396aaf1162f4ff06483a05"
+    },
+    "src/world/abyss_system.gd": {
+      "mode": "lf-utf8",
+      "sha256": "b1a7d4fd7caacafddf13ea0eedaaaa7be8d91a878a1bd0e204d99b42f5ccf9e6"
+    },
+    "src/world/basin_floor.gd": {
+      "mode": "lf-utf8",
+      "sha256": "182f25131d720a87702f1288c9eeb9d727537fcd279b64af38670b3c6f343bbf"
+    },
+    "src/world/boat_passenger.gd": {
+      "mode": "lf-utf8",
+      "sha256": "1f67737090e75a1dae19d07924c6cf60cece80631f36d8f6c4f97afc447aa0ec"
+    },
+    "src/world/chasm_basin.gd": {
+      "mode": "lf-utf8",
+      "sha256": "db9fc97ef548be45b3785970ecf66ce48b7cd16f397bf809367f6333ea86263c"
+    },
+    "src/world/chasm_water_boundary.gd": {
+      "mode": "lf-utf8",
+      "sha256": "3e2740375cd56cffdb9d69ec8fe94e5d4fc42daff22ecec0975977d8b87cbfbe"
+    },
+    "src/world/coastal_contacts.gd": {
+      "mode": "lf-utf8",
+      "sha256": "f024a8897ed20044cdbd5b27e6ada36bca156d76505d147112cbd8df45b599ec"
+    },
+    "src/world/collector_gallery.gd": {
+      "mode": "lf-utf8",
+      "sha256": "dacf672f94ced33d157da069bd51844673cd44a4eddc8916dc2145b14e7b0cb8"
+    },
+    "src/world/descent_route.gd": {
+      "mode": "lf-utf8",
+      "sha256": "83de2590ac305f6abe339126888e15b5f399ee547e125875b391568cb93fdeae"
+    },
+    "src/world/drowned_stairs.gd": {
+      "mode": "lf-utf8",
+      "sha256": "a8c21ccdde8c7307b66988ec444851c2bae7748d257564c828461f1d334c9df7"
+    },
+    "src/world/forest_witness.gd": {
+      "mode": "lf-utf8",
+      "sha256": "a90e58f784251acca916fadf4b4ed162a2bc456004a304c8be14baa3181bd7b1"
+    },
+    "src/world/ground_surface.gd": {
+      "mode": "lf-utf8",
+      "sha256": "25e4b1f98b8fa88c3df6aacc5e9672c4e9ee0fe730f9c37d25578cd8ba173738"
+    },
+    "src/world/hill_route.gd": {
+      "mode": "lf-utf8",
+      "sha256": "4d44ee0288faded944eb5ad5751bdcc00098a27beee65833a2b7a0358dba31b6"
+    },
+    "src/world/horizon_lighthouses.gd": {
+      "mode": "lf-utf8",
+      "sha256": "47d906bafc4a2fd090ce955cce68469f899efda37a641261acfbe8207fb435cf"
+    },
+    "src/world/hydra_performance.gd": {
+      "mode": "lf-utf8",
+      "sha256": "b9bc2ce09742c452a8fdb82f23d5b8b72022c3a7757e341a021f5190ea91ddb7"
+    },
+    "src/world/industrial_chasm.gd": {
+      "mode": "lf-utf8",
+      "sha256": "d01e06c4dc0f672aee26e43270eaa8d8c79ce125c4542b12fdcaf326e08e3ba5"
+    },
+    "src/world/lighthouse_aftermath.gd": {
+      "mode": "lf-utf8",
+      "sha256": "fd5d1b04e59bcc48e0a04359a9bedad3ee1d386d5fff233ff0006c56fbede602"
+    },
+    "src/world/lighthouse_attention.gd": {
+      "mode": "lf-utf8",
+      "sha256": "d49a0a96b188e32e52940749c7addb616264953dc19e9b5a5a50ac13d30e9e6f"
+    },
+    "src/world/lighthouse_hydra.gd": {
+      "mode": "lf-utf8",
+      "sha256": "dd496547392489a985703be35991f33827ed9d1ca31c5c79b8be0da4f7b96926"
+    },
+    "src/world/lighthouse_lantern.gd": {
+      "mode": "lf-utf8",
+      "sha256": "7fd3e27e2967809b00c2a4287ba72a1846258360bf4fcc042288ee1d149b98c2"
+    },
+    "src/world/lighthouse_mind.gd": {
+      "mode": "lf-utf8",
+      "sha256": "fd4c84ce966085de685cec3df81ab0f5ad57a7ee91bfe54f17e000dd94375d12"
+    },
+    "src/world/lighthouse_personas.gd": {
+      "mode": "lf-utf8",
+      "sha256": "6a027058e7f124f3ef3a2a7ffeab48ddfc743a2900beca93b658192a785796dc"
+    },
+    "src/world/lighthouse_system.gd": {
+      "mode": "lf-utf8",
+      "sha256": "80cbf64862f251732682edfea5371f276f78b1fe2184e21cb816b8e9b10ad7c0"
+    },
+    "src/world/maritime_relics.gd": {
+      "mode": "lf-utf8",
+      "sha256": "c846abbde18ab5c0af7ca6de5b60bcbe69c4a3f6f5ce9b5fe68c70b7ed01d7f7"
+    },
+    "src/world/motor_launch.gd": {
+      "mode": "lf-utf8",
+      "sha256": "b777ba8c0e05fe317babeb43b741c5871ed8cd3ece5178e49c85dee9411410cb"
+    },
+    "src/world/ocean_system.gd": {
+      "mode": "lf-utf8",
+      "sha256": "07869267b895c56e06bf420ffd9bdd453dc453eb21decdb47634bab8f9624c68"
+    },
+    "src/world/old_b_integrated.gd": {
+      "mode": "lf-utf8",
+      "sha256": "480e32bf17b09e8b501fc7f9ffe170001c57762b739ec486872261cee7579103"
+    },
+    "src/world/old_b_integrated_preview_install.gd": {
+      "mode": "lf-utf8",
+      "sha256": "66aaf9ea9b572bc53bc8ac912148b2a45f14b5eb084a9f956a4909763d72fe5b"
+    },
+    "src/world/prop_field.gd": {
+      "mode": "lf-utf8",
+      "sha256": "7d25eeef890c50db764d3f2b585ad2855154c81a13ee7aebc28e8d839beac75d"
+    },
+    "src/world/red_sea_state.gd": {
+      "mode": "lf-utf8",
+      "sha256": "8d3bedd1e7c60e0facabb91562361cf1a17dc010396f4ec99258e2b556fd9336"
+    },
+    "src/world/ritual_breakoff.gd": {
+      "mode": "lf-utf8",
+      "sha256": "b3da5329945b934826e01378a810c0889221f8a3e3e846cae68667cc8a4cbb7f"
+    },
+    "src/world/sea_state.gd": {
+      "mode": "lf-utf8",
+      "sha256": "9b180195ebd76b4ace2a27a112f97e91c86631f4fc49df7419906310a3875806"
+    },
+    "src/world/shore_world.gd": {
+      "mode": "lf-utf8",
+      "sha256": "6336879dc03953ade10293c7bea934cc55ab554f36948fccc59cb9bc92cd262b"
+    },
+    "src/world/terrain_builder.gd": {
+      "mode": "lf-utf8",
+      "sha256": "c1b3ac5bf777c26bc25c7f3d757021e75b1704c15c06286a9136271ea127fbad"
+    },
+    "src/world/water_interface.gd": {
+      "mode": "lf-utf8",
+      "sha256": "18139595eda8ad3a0123b32576b718f99d3e4a1dfe96d749f283f0a36137f46c"
+    },
+    "src/world/world_geometry.gd": {
+      "mode": "lf-utf8",
+      "sha256": "2e5c95148041a512a4986d056afff46928d520b1c6cc539894505147ffe30654"
+    },
+    "shaders/effects/air_fog.gdshaderinc": {
+      "mode": "lf-utf8",
+      "sha256": "c8ad44de66130f030dd4d8ceead26671a61b9ea7c6a42ace6a135e809a98c4a6"
+    },
+    "shaders/effects/coastal_fog.gdshader": {
+      "mode": "lf-utf8",
+      "sha256": "97efca652cdfd6a0d22920c035b7071209aa10aa4d15009de7eeeada82ed876c"
+    },
+    "shaders/effects/fog_card.gdshader": {
+      "mode": "lf-utf8",
+      "sha256": "7a345df849be140d0a6a7d354b8abb86254a7d25da902f5640c53dd9989bc05b"
+    },
+    "shaders/effects/fracture_dust.gdshader": {
+      "mode": "lf-utf8",
+      "sha256": "5e083125e310cee4f81e8aaa06f05d763b84bb41d6b143be0b8bdd588d5817e4"
+    },
+    "shaders/effects/fracture_mist.gdshader": {
+      "mode": "lf-utf8",
+      "sha256": "ff1babedbe8147bd72b6007050386d758bf2501e0e29b5a70074c591b959f3a2"
+    },
+    "shaders/effects/lighthouse_beam.gdshader": {
+      "mode": "lf-utf8",
+      "sha256": "5bb1893f32ef2a816929864fd07c6f816789deaf44e71d5e9e8e8bd7af04a388"
+    },
+    "shaders/effects/lighthouse_inner_light.gdshader": {
+      "mode": "lf-utf8",
+      "sha256": "03bf8939d3984b758c06657b6b54d032d20c3779a9120eb87c22efdac3fa9f5f"
+    },
+    "shaders/effects/moon.gdshader": {
+      "mode": "lf-utf8",
+      "sha256": "12b83c5718ca117a534a2d5b9966a164406b3da717edb55e46d0a66b9cca9612"
+    },
+    "shaders/effects/rain_drop.gdshader": {
+      "mode": "lf-utf8",
+      "sha256": "e2a3602dfc4fc7b186ed0730d4407e33b10babc396c279f27a13f662c95dd1f8"
+    },
+    "shaders/effects/rain_impact.gdshader": {
+      "mode": "lf-utf8",
+      "sha256": "079e7c5009f96488397768a52d7d9dbcc55cec896f2f22267b49955c5854110a"
+    },
+    "shaders/effects/rain_overlay.gdshader": {
+      "mode": "lf-utf8",
+      "sha256": "f46a03cb8dd3b6498e9c1edbcf2af4cb37909e4e951ed738ed52a603c6de2bf9"
+    },
+    "shaders/effects/rain_strike.gdshader": {
+      "mode": "lf-utf8",
+      "sha256": "1caa3b41c769470c830737b26d383d1e0b523cbd2f70a1fac61fb34f4e7f2072"
+    },
+    "shaders/effects/signal_glow.gdshader": {
+      "mode": "lf-utf8",
+      "sha256": "286ddb87408bfceb8f5dfc4e9ff4da8d44149209ec414c087ea85ed027e3a9cd"
+    },
+    "shaders/environment/abyss_ground.gdshader": {
+      "mode": "lf-utf8",
+      "sha256": "5c7089666a5f10c5cbdd36d57e8cdc218201d6af0e069bbcf6fcfbb2aa13946c"
+    },
+    "shaders/environment/abyss_water.gdshader": {
+      "mode": "lf-utf8",
+      "sha256": "a93eb646e4dc55177fc37d64d7123c5f8bff5755f958348e79662faff53d64f8"
+    },
+    "shaders/environment/authored_prop.gdshader": {
+      "mode": "lf-utf8",
+      "sha256": "eb211496006e4cce18d9d1c73e7a2686ac81b3cca8b86b65621206bd23e084bd"
+    },
+    "shaders/environment/boat.gdshader": {
+      "mode": "lf-utf8",
+      "sha256": "947f013fff796a07d03a5d6c7d8389860dc1a73a5bafd11c6037349bd6d85eb9"
+    },
+    "shaders/environment/buoy.gdshader": {
+      "mode": "lf-utf8",
+      "sha256": "9bc52575ed6fa9e830600c985671b726ba6015838553e1ce6cba013f7a6e0220"
+    },
+    "shaders/environment/chasm_water_boundary.gdshaderinc": {
+      "mode": "lf-utf8",
+      "sha256": "b2e45c2bd2d0ec0a9f78a3d73cef005560e2c24d6254c4a1628d6174c185e0cf"
+    },
+    "shaders/environment/coastal_surf.gdshaderinc": {
+      "mode": "lf-utf8",
+      "sha256": "3444dc3820b596ed8da5ecb1253da95b292108caa3c07150ce33ea5d8d60ccb5"
+    },
+    "shaders/environment/drowned_iron.gdshader": {
+      "mode": "lf-utf8",
+      "sha256": "ab058a44097c6b3c23401ba9981e34bfc9341083fca52030c3cfa0a5a1dc6217"
+    },
+    "shaders/environment/foliage.gdshader": {
+      "mode": "lf-utf8",
+      "sha256": "ef67c3e2349184689d226039548c2a69fe19d7e1e2306faa5fb4af583ed1482f"
+    },
+    "shaders/environment/horizon_lighthouse.gdshader": {
+      "mode": "lf-utf8",
+      "sha256": "038bfb9107955f4adc753714c5625754677c2b35ea3c411a51275f42e3858bc2"
+    },
+    "shaders/environment/lighthouse_glass.gdshader": {
+      "mode": "lf-utf8",
+      "sha256": "83c8bee4d117f7e3dcc40a25823d3cfb14b193cb21994b1451d8a55e5c8566f4"
+    },
+    "shaders/environment/lighthouse_monolith.gdshader": {
+      "mode": "lf-utf8",
+      "sha256": "270e311d5dab0e8a5565009ec2fc49fa5f626f836f9e839ca5610f8318d0792d"
+    },
+    "shaders/environment/ps1_surface.gdshader": {
+      "mode": "lf-utf8",
+      "sha256": "6edebf96aaa34a0fe193d1fb83998e7e5a39a8aa201c7513e3826c4054fbef15"
+    },
+    "shaders/environment/red_tide.gdshader": {
+      "mode": "lf-utf8",
+      "sha256": "3a4a311ac51dfd654d9730a42645b2fb5ac906ccb89071700da4c189a949db1d"
+    },
+    "shaders/environment/relic_iron.gdshader": {
+      "mode": "lf-utf8",
+      "sha256": "96f3da5de4d0e59608b8f4b24a88d324be2d27516a835805e4b4b8bdb9c7569a"
+    },
+    "shaders/environment/shore_foam.gdshader": {
+      "mode": "lf-utf8",
+      "sha256": "efd8f13f8cc18dd9e478dd1ee595a660d8832a113c64a49c06b771bfe46ca8ef"
+    },
+    "shaders/environment/shore_ground.gdshader": {
+      "mode": "lf-utf8",
+      "sha256": "aafb44ea7ff825ebc74230785374774daf96b6de372f781eb1176373b15d1f0f"
+    },
+    "shaders/environment/storm_sky.gdshader": {
+      "mode": "lf-utf8",
+      "sha256": "40722270b802b0eac4ee7c651cd564cfaa05d97989699b70a1a9d84cc49adcab"
+    },
+    "shaders/environment/water.gdshader": {
+      "mode": "lf-utf8",
+      "sha256": "1078d165d5f5dc14173cbc88cca7229c118b7cccfe255afcc9667a08b75a3ecd"
+    },
+    "shaders/environment/water_optics.gdshaderinc": {
+      "mode": "lf-utf8",
+      "sha256": "1bee3536fadc758653c03ebbc4ff25ec9b647270368e21fb044bcd73e652d0be"
+    },
+    "shaders/post/postprocess.gdshader": {
+      "mode": "lf-utf8",
+      "sha256": "c716882ae5e7a98395d358f7e9c99e22b81d96d2bebf0924a0cb483f09eb7ae1"
+    },
+    "shaders/README.md": {
+      "mode": "lf-utf8",
+      "sha256": "d31d0186bb14faa7ab7b9978084cbe3d9cced7f5c9de86c7334d412985907db2"
+    },
+    "assets/audio/abyss/abyss_wind.wav": {
+      "mode": "bytes",
+      "sha256": "f393effeb2c4b1cb0084692e7c1cd34a6a7a1705975170fbf10ed204d7a73f4f"
+    },
+    "assets/audio/abyss/creepy_drone.wav": {
+      "mode": "bytes",
+      "sha256": "d77cfd028732b2212de92468c8ebe064f2491c01af2f0bd3e2a8de95e0d94c81"
+    },
+    "assets/audio/abyss/earth_groan.wav": {
+      "mode": "bytes",
+      "sha256": "457d44e2dd5864be4c19ad3d8af55e7727fc955c864ecc499672d8eaa5344e61"
+    },
+    "assets/audio/abyss/geological_drone.wav": {
+      "mode": "bytes",
+      "sha256": "50c961cfefbbe795a1280052c4ad9117766c5d0e4387d7176e75bcbdda45d0d3"
+    },
+    "assets/audio/abyss/lighthouse_pressure.wav": {
+      "mode": "bytes",
+      "sha256": "027bf481cc1ab5e8cdb894c54af5b659665e5e08451bcb26e5b3d695f5db0f6b"
+    },
+    "assets/audio/abyss/metallic_chasm.wav": {
+      "mode": "bytes",
+      "sha256": "f686291aa7e9f31bb5117f69a7209191cd7d56a9baf0db87312307fc620c0253"
+    },
+    "assets/audio/abyss/relic_response.json": {
+      "mode": "lf-utf8",
+      "sha256": "1f376b8069d2a72a2cef835c9c74d667a159719356ed6e7cb6fe193ea1a3ae76"
+    },
+    "assets/audio/abyss/relic_response.wav": {
+      "mode": "bytes",
+      "sha256": "42f326f39e798ee7962a4822ce834bc80d327fe17cec765a074b892a4f696629"
+    },
+    "assets/audio/abyss/water_belches.wav": {
+      "mode": "bytes",
+      "sha256": "53c8f53bd40d95376951cd7a1fb81f91c27be69394da77b2fd735b506b690aa2"
+    },
+    "assets/audio/abyss/water_howl.wav": {
+      "mode": "bytes",
+      "sha256": "47d0fc6985a958deb8b19f462ae2e23ae16bfd75e96b30d5f7d47c477fb274af"
+    },
+    "assets/audio/aftermath/hydra_static.provenance.json": {
+      "mode": "lf-utf8",
+      "sha256": "c84fe68a9d6666041f8c07c4b2c2050c8bc99f4763a06b41e90e207545d81086"
+    },
+    "assets/audio/aftermath/hydra_static.wav": {
+      "mode": "bytes",
+      "sha256": "f29c189a1bb1c6284f1cfabda999c3fd795ef3702eb8f9e8f3b429035ae146a7"
+    },
+    "assets/audio/aftermath/murmur_0.wav": {
+      "mode": "bytes",
+      "sha256": "e66a4297bc14a3ee1a7aaa421332fd74979b9b9c5229df1f5a3cd3f123702b70"
+    },
+    "assets/audio/aftermath/murmur_1.wav": {
+      "mode": "bytes",
+      "sha256": "f1dd58cebd2ae0d4176d0c64c00aa0010c480344824f1b5aaf1b4b87bda1b3ad"
+    },
+    "assets/audio/aftermath/murmur_2.wav": {
+      "mode": "bytes",
+      "sha256": "7212ce800c50fb59db1c79e785c19719aa3aea085bbd99af34a0fcdbe153ff36"
+    },
+    "assets/audio/aftermath/murmur_3.wav": {
+      "mode": "bytes",
+      "sha256": "1127de4ab95e8f5ba9b90d3b27419860b7c04e56e9dbb00a75dda71a88c141ca"
+    },
+    "assets/audio/aftermath/murmur_4.wav": {
+      "mode": "bytes",
+      "sha256": "452f2006f090b34d0215ba6fc015751f9de19346a3ade501bbe20ae1ffbffe58"
+    },
+    "assets/audio/aftermath/murmur_5.wav": {
+      "mode": "bytes",
+      "sha256": "d878654909c1e0a60af71e409ed8da5a9c503b9709c3c6c7464b31cadb30e872"
+    },
+    "assets/audio/aftermath/murmur_6.wav": {
+      "mode": "bytes",
+      "sha256": "0d86c489202481f3cd369a3c8afd65112d93647f91d0ea7f2dd8c2ee2e009e54"
+    },
+    "assets/audio/aftermath/murmur_7.wav": {
+      "mode": "bytes",
+      "sha256": "cadd5411db8b6af6189dfc8bde5deb4a018ddd786b84c377e9b678987cc4d284"
+    },
+    "assets/audio/aftermath/performance-voices-provenance.json": {
+      "mode": "lf-utf8",
+      "sha256": "ea3acd3536156ca09270b0356cd3a0cab8650a006e91aa206f79403e0f280fb4"
+    },
+    "assets/audio/aftermath/performance_voice_0.wav": {
+      "mode": "bytes",
+      "sha256": "fad7cfaacfbcd3d0f69dbb7275de3187a17b358a66c412d7043e6f0c880da1f0"
+    },
+    "assets/audio/aftermath/performance_voice_1.wav": {
+      "mode": "bytes",
+      "sha256": "f5af96866c6f6d8f2bb21e5f12e427eefaf3989fd0f2f8ccddd2eb37b5c7069b"
+    },
+    "assets/audio/aftermath/performance_voice_2.wav": {
+      "mode": "bytes",
+      "sha256": "6cf0709b8d861c397a1365de564b32cfc98e477e6c11e17dbc15775ecf3f72df"
+    },
+    "assets/audio/aftermath/performance_voice_3.wav": {
+      "mode": "bytes",
+      "sha256": "af32fa45c672583d9f39e6aef745b94b4e871088027b1305a8f4cbb7e92dcc36"
+    },
+    "assets/audio/aftermath/performance_voice_4.wav": {
+      "mode": "bytes",
+      "sha256": "095c8800d98dccc6584d44bb73b8a52b4467cfe30b34aa39f881f9139a26a93f"
+    },
+    "assets/audio/aftermath/performance_voice_5.wav": {
+      "mode": "bytes",
+      "sha256": "17c71715794fb1c88b4f0a02bc4cf1def2e6f72217ffe19fd38844417be51f46"
+    },
+    "assets/audio/aftermath/performance_voice_6.wav": {
+      "mode": "bytes",
+      "sha256": "f8c4c9c9a07df6b183dfa4f678df11d82f351c992cc28ae4c7c502f3fa464f1a"
+    },
+    "assets/audio/aftermath/performance_voice_7.wav": {
+      "mode": "bytes",
+      "sha256": "0d0dce05b820cd54c84a5a75eb27b3248c5c70a1a65992f0dd26d4acb6a897b5"
+    },
+    "assets/audio/aftermath/provenance.json": {
+      "mode": "lf-utf8",
+      "sha256": "37bbeef276a5ddefccab10352aaf4720c051e0f7813232da38f03002d8210479"
+    },
+    "assets/audio/aftermath/structural_hum.wav": {
+      "mode": "bytes",
+      "sha256": "0d7dc0d76fff217ac65f5ccf4945fd236c3d20c3eec6e9effc4e6ae4e5ea5170"
+    },
+    "assets/audio/aftermath/structural_stress.wav": {
+      "mode": "bytes",
+      "sha256": "c3e5452d501665f9dafd1bf707490b6026199bbb4962c04374ee69d970a64b3d"
+    },
+    "assets/audio/aftermath/v5-voices-provenance.json": {
+      "mode": "lf-utf8",
+      "sha256": "bc0064b403e63f7bff8a3be7ee1056112913a7cf198a9d92da6757df24f05d76"
+    },
+    "assets/audio/aftermath/v5_voice_0.wav": {
+      "mode": "bytes",
+      "sha256": "e1da8593b8e17cfd521fa0bd4554bd8ae8294abf68d26acde2feaf7c9a8546d9"
+    },
+    "assets/audio/aftermath/v5_voice_1.wav": {
+      "mode": "bytes",
+      "sha256": "d021ce46914603dc072a960ebfc553f0f932520e1843c66b879e45e8586a2d41"
+    },
+    "assets/audio/aftermath/v5_voice_2.wav": {
+      "mode": "bytes",
+      "sha256": "6ae118c170586be2b7f436cb5d8b3b35c339d1755da83c48389be8abda1c4f72"
+    },
+    "assets/audio/aftermath/v5_voice_3.wav": {
+      "mode": "bytes",
+      "sha256": "78be3a5e2a1c42d3068463a6b07023dacf95425f7a18483e591d9caf39551da0"
+    },
+    "assets/audio/aftermath/v5_voice_4.wav": {
+      "mode": "bytes",
+      "sha256": "a02675736aa69ac72f522efe5a448a0ff82a669f90b8401f75dded6094bb8289"
+    },
+    "assets/audio/aftermath/v5_voice_5.wav": {
+      "mode": "bytes",
+      "sha256": "109b96fc5dd4e4f8be1dae4da428b5a930a9f22947147bb2ec7cae8917598e9d"
+    },
+    "assets/audio/aftermath/v5_voice_6.wav": {
+      "mode": "bytes",
+      "sha256": "34a08c925570e9011ab7698e164f6e82892179242b41562ec339776ce4247578"
+    },
+    "assets/audio/aftermath/v5_voice_7.wav": {
+      "mode": "bytes",
+      "sha256": "76841ecd15da865d3830a0b319273eb83bdcfac9514e8d9d4d7a5e2f19a199d2"
+    },
+    "assets/audio/aftermath/voices-provenance.json": {
+      "mode": "lf-utf8",
+      "sha256": "e21f7e555668aefee683b8932d15c56a1d32f11957a0eac2d206da9f61a904d2"
+    },
+    "assets/audio/ambience/cliff_resonance.ogg": {
+      "mode": "bytes",
+      "sha256": "df491823e4877371c34dbda4e9321cd83a4a14fa7573cee0ebca1ae423b70e6e"
+    },
+    "assets/audio/ambience/shore.mp3": {
+      "mode": "bytes",
+      "sha256": "8c24607e41edd6f018ec3582a07e5a8dbc57347276339cb68440951a0fb4cfb1"
+    },
+    "assets/audio/ambience/wind.ogg": {
+      "mode": "bytes",
+      "sha256": "0cfdbd3f21ed449689a9024264edf267d0037a6495813a7010827672ec191dac"
+    },
+    "assets/audio/destruction/CC0-1.0.txt": {
+      "mode": "lf-utf8",
+      "sha256": "8bdc7b952ae0a12e08ccf9463a4750f7288f4d05bf7f2124cc5805ecaabdb01c"
+    },
+    "assets/audio/destruction/fracture.wav": {
+      "mode": "bytes",
+      "sha256": "1a070dfc2a335720df32c71d94787428cd4ef33149f1427e580fe9c24c39168f"
+    },
+    "assets/audio/destruction/impact_a.wav": {
+      "mode": "bytes",
+      "sha256": "23be381ed308f2b10dee9f6a07506355836022bb07079a83ead1cd69d58636fe"
+    },
+    "assets/audio/destruction/impact_b.wav": {
+      "mode": "bytes",
+      "sha256": "d26ecb8b94a25acd24b55acac2994b32838c829f46106f97199455cdb0ba318f"
+    },
+    "assets/audio/destruction/impact_c.wav": {
+      "mode": "bytes",
+      "sha256": "b6ea52efd36504e07e5e5e73d724af2964998d4ad039e5d909e1477ef3848b5d"
+    },
+    "assets/audio/destruction/mass.wav": {
+      "mode": "bytes",
+      "sha256": "63bd39fe8fbe5afac9c9bea01026a5b2661b12cc8edd2964c3aa05e3e7a4724d"
+    },
+    "assets/audio/destruction/provenance.json": {
+      "mode": "lf-utf8",
+      "sha256": "ce2a656a93dcd4793332450bf7ef65213e2b0092fc7a6a2b7b039f2e773d9968"
+    },
+    "assets/audio/destruction/secondary.wav": {
+      "mode": "bytes",
+      "sha256": "152c9bed790d52fc077b80d45f0bfff3a68d9b1a8f04bc3ddda467eb0125f73a"
+    },
+    "assets/audio/destruction/settle.wav": {
+      "mode": "bytes",
+      "sha256": "e7126d3850bfc0b9da98fd6cb1c5531fad69b06a743ec9142fba5a6561507467"
+    },
+    "assets/audio/destruction/sources/347149.mp3": {
+      "mode": "bytes",
+      "sha256": "d821352f154544053361712e64005248b12efd529caff51c7d7083fd42262e3c"
+    },
+    "assets/audio/destruction/sources/389303.mp3": {
+      "mode": "bytes",
+      "sha256": "db15885029d027756ef2b90114c202f4837f10a128371f493904b4886818ffcd"
+    },
+    "assets/audio/destruction/sources/565110.mp3": {
+      "mode": "bytes",
+      "sha256": "d00f0d692a42d12c0fc73e11410085679e1fad2a0ec301d571327583835a693b"
+    },
+    "assets/audio/destruction/sources/source-pages.zip": {
+      "mode": "bytes",
+      "sha256": "935dd115c334c03121ed6e740f9c0b423b55918ec1fde9f00a66f1002be748db"
+    },
+    "assets/audio/destruction/strain.wav": {
+      "mode": "bytes",
+      "sha256": "a2b9840e7ed72636ef79cce2694c16993783b4f72acbdec7b43511d15928373a"
+    },
+    "assets/audio/footsteps/asphalt/0.wav": {
+      "mode": "bytes",
+      "sha256": "60c3db931c5caf23dc706fab1a266ccc995ec7e0164dc3ea61ded086fcf2a36e"
+    },
+    "assets/audio/footsteps/asphalt/1.wav": {
+      "mode": "bytes",
+      "sha256": "0c74eb2acc0c22886cbece2f0351401a4a3648edf2212909a85431e283d8c446"
+    },
+    "assets/audio/footsteps/asphalt/2.wav": {
+      "mode": "bytes",
+      "sha256": "1629f65271984bca284cd0e7ca974481308310c1424e8b00cc0d8d25b25fd036"
+    },
+    "assets/audio/footsteps/asphalt/3.wav": {
+      "mode": "bytes",
+      "sha256": "00cdebe20962d111f872c10190d06efec2d9c958a5272c803e711a7385ee6a0f"
+    },
+    "assets/audio/footsteps/asphalt/SOURCE.txt": {
+      "mode": "lf-utf8",
+      "sha256": "38cec57bd09b286abc2b7f883f085987263328f30e7bbb4dd965b0db42ee9a38"
+    },
+    "assets/audio/footsteps/grass/0.wav": {
+      "mode": "bytes",
+      "sha256": "59ec37d21d377cd088daca345b7c49cac44cde6a15691c712ffde529fe0c517d"
+    },
+    "assets/audio/footsteps/grass/1.wav": {
+      "mode": "bytes",
+      "sha256": "ee9b97583fe8e1ba749ef60f0fb8dca90dd7dc5d64ef76bb1a36265c49c4c130"
+    },
+    "assets/audio/footsteps/grass/2.wav": {
+      "mode": "bytes",
+      "sha256": "017f28c653954dc830ee59b62b64a946f5771ccf13e95c580752064b08ccad9e"
+    },
+    "assets/audio/footsteps/grass/3.wav": {
+      "mode": "bytes",
+      "sha256": "dbfeaf587341c940cd4a12e96b9afb6e8517bc76296a8e86e4b4228325dde99e"
+    },
+    "assets/audio/footsteps/grass/SOURCE.txt": {
+      "mode": "lf-utf8",
+      "sha256": "45c04b67bcfffab8ba3462b5b94f28617f993fefd54b4a599fb60440a7adcd49"
+    },
+    "assets/audio/footsteps/gravel/0.wav": {
+      "mode": "bytes",
+      "sha256": "5d2f411a029650193c772989488b6f5390bf44995dff14499c73cfda3c771b2d"
+    },
+    "assets/audio/footsteps/gravel/1.wav": {
+      "mode": "bytes",
+      "sha256": "4cf28acf84e7690363bedcf03736d1849190a026ef00839c768fdd91a2cbb909"
+    },
+    "assets/audio/footsteps/gravel/2.wav": {
+      "mode": "bytes",
+      "sha256": "8c344f7ec8a42d9a32ad5d043633a1e513fbd2607ea355b537ec4d94c3fa17e3"
+    },
+    "assets/audio/footsteps/gravel/3.wav": {
+      "mode": "bytes",
+      "sha256": "33c22d0185e6a79e2536179901656f2926b68c50b2d2d6d312cd5949afcaa2c7"
+    },
+    "assets/audio/footsteps/gravel/SOURCE.txt": {
+      "mode": "lf-utf8",
+      "sha256": "68e87200edb8209c37b8dada51f960d28b6bcdfb2ac94fb11dc5b9b2dc34f697"
+    },
+    "assets/audio/footsteps/metal/0.wav": {
+      "mode": "bytes",
+      "sha256": "34f7f5934206af1b1687d777fca895e4389768c83890e843e9a2d9e89a8fb40e"
+    },
+    "assets/audio/footsteps/metal/1.wav": {
+      "mode": "bytes",
+      "sha256": "9e4e7b963612df8c8bbb8dd3ff8766f07f1004b9d45f19be88864c4988b5ca78"
+    },
+    "assets/audio/footsteps/metal/2.wav": {
+      "mode": "bytes",
+      "sha256": "fe7d0595acb33814605ef9a981cb6be07fbc2178b80458c3615e5c1d09ebaa88"
+    },
+    "assets/audio/footsteps/metal/3.wav": {
+      "mode": "bytes",
+      "sha256": "a8c9633ec299ae04f339c7661618d986e5943b9fdf1028d8751b72684ec7dbc9"
+    },
+    "assets/audio/footsteps/metal/SOURCE.txt": {
+      "mode": "lf-utf8",
+      "sha256": "f26d431e76049e1e49aaef4eed44ff906e64e4ef1f46a49bc9101f03b48bd7b8"
+    },
+    "assets/audio/footsteps/water/0.wav": {
+      "mode": "bytes",
+      "sha256": "ad6c8ad67fdf88c37142b8dbbacd51f5cae080e75712ce0792c355b691130380"
+    },
+    "assets/audio/footsteps/water/1.wav": {
+      "mode": "bytes",
+      "sha256": "b9476d771fc7d2cbc52396ad66add14ce9d442b15d29d33158ceba13945b8088"
+    },
+    "assets/audio/footsteps/water/2.wav": {
+      "mode": "bytes",
+      "sha256": "0b1786fb26d9966f21522981bc6654102bb8d654756c98376dbdb93ca4dbbfab"
+    },
+    "assets/audio/footsteps/water/3.wav": {
+      "mode": "bytes",
+      "sha256": "ff9ff4a75383e5550198918b000252549e01a195dce79dbe48bd420c66c5018c"
+    },
+    "assets/audio/footsteps/water/SOURCE.txt": {
+      "mode": "lf-utf8",
+      "sha256": "4774594ec96dcf356ce807b49fd02063e7c86ad77f6f85d442201233042f539e"
+    },
+    "assets/audio/footsteps/wood/0.wav": {
+      "mode": "bytes",
+      "sha256": "59c108bc081e1b528f5661f36534c2f353fc859747aacd6fb5c36719a52af6dd"
+    },
+    "assets/audio/footsteps/wood/1.wav": {
+      "mode": "bytes",
+      "sha256": "4860dcd8aca758dbf50519d6614fa3c4217b769ec6117cfa0a206a9e6be48251"
+    },
+    "assets/audio/footsteps/wood/2.wav": {
+      "mode": "bytes",
+      "sha256": "c312e3ba6f8fffbd946c0beb04fbba772509a054f4cad470d00c123790cd63fe"
+    },
+    "assets/audio/footsteps/wood/3.wav": {
+      "mode": "bytes",
+      "sha256": "f46b93fcab8c25916f991af3a56a3d97482ff4951e068404667a2b58dfc88571"
+    },
+    "assets/audio/footsteps/wood/SOURCE.txt": {
+      "mode": "lf-utf8",
+      "sha256": "17e20cc1c58f7fd7c6d6b7d0487bfb40902d050730dcd553d12e0fbdae35931f"
+    },
+    "assets/audio/industrial/drain.wav": {
+      "mode": "bytes",
+      "sha256": "2b066b0605773422d1bd42f8aad80ea888a60fba00d0e8945f27a9177cf055c3"
+    },
+    "assets/audio/industrial/pressure.wav": {
+      "mode": "bytes",
+      "sha256": "9910b5c674aa2b3a88fcdcb3604296f13d42acc473d8a82c859af5aa16e3912e"
+    },
+    "assets/audio/industrial/PROVENANCE.md": {
+      "mode": "lf-utf8",
+      "sha256": "65080b4775eb552b5b99060e11b7a63a89ed56d69c7a70041aae72d03d6c93df"
+    },
+    "assets/audio/industrial/settle.wav": {
+      "mode": "bytes",
+      "sha256": "f2e0be3edba8591ad5b22a842f89c66a9507263932af11627c5596ce77b09360"
+    },
+    "assets/audio/maritime/anchor_pickup.wav": {
+      "mode": "bytes",
+      "sha256": "b9920f6a292a275c8513efa3e55f1901d06649a2aa74fcf35735f874596b7403"
+    },
+    "assets/audio/maritime/civil_defense_siren.ogg": {
+      "mode": "bytes",
+      "sha256": "b5b68e742939dc5b493fc4eb3961a1da78076eeac4996d16ae1cb77f5b0455f1"
+    },
+    "assets/audio/maritime/foghorn_echo.wav": {
+      "mode": "bytes",
+      "sha256": "6f9e3df42fc29177dcb911237669d9778679bcce2aececbd857abf9d1785a561"
+    },
+    "assets/audio/maritime/lens_pickup.wav": {
+      "mode": "bytes",
+      "sha256": "231c9cc610c33f92d85b827cb88ce6af39614a21c0dd34ea06efec32d64add82"
+    },
+    "assets/audio/maritime/polish/passenger.wav": {
+      "mode": "bytes",
+      "sha256": "b51fcae963544df58f22b1df3ccda62760e657f93f1c1973be32802e97d77b2b"
+    },
+    "assets/audio/maritime/polish/provenance.json": {
+      "mode": "lf-utf8",
+      "sha256": "f9e108add9f2c77d800e0320568d2e73a11055173f15859eca67fb2fe20dc497"
+    },
+    "assets/audio/maritime/polish/ritual_climax.wav": {
+      "mode": "bytes",
+      "sha256": "0aee5a6b52eab1458d7103928f84a5807de1f0a7551af3c57b47b0645eac08ec"
+    },
+    "assets/audio/maritime/polish/watch_horn.wav": {
+      "mode": "bytes",
+      "sha256": "0224ac1f6784bcd2d093530c7bfcffa21b85fe98b4ad364428156d768171c92f"
+    },
+    "assets/audio/maritime/polish/witness.wav": {
+      "mode": "bytes",
+      "sha256": "cadeb7b9a39eaf09b2d717309bf586696283e455ed2a3d87ff2cc25e5cdd4a86"
+    },
+    "assets/audio/maritime/ritual/provenance.json": {
+      "mode": "lf-utf8",
+      "sha256": "025fb08ecc62ef87b1ff9bd0871a5949e845eba2fe8699e9260df38541e9de14"
+    },
+    "assets/audio/maritime/ritual/ritual_climax.wav": {
+      "mode": "bytes",
+      "sha256": "01f7ca45eba7de374a3a143908dd2af39b5d08eaf9ae4f1381de81c5b8f7b70f"
+    },
+    "assets/audio/maritime/ritual/underwater.wav": {
+      "mode": "bytes",
+      "sha256": "33529bc693a79462779a1cc8498cd60ceea2faffb9be0ffb94e51d07bc9ce371"
+    },
+    "assets/audio/maritime/ritual/watch_horn.wav": {
+      "mode": "bytes",
+      "sha256": "3e27b28b8da7ab0ad1701e65d986f6361daa8c539a1aa38ecc3c7537cc71c619"
+    },
+    "assets/audio/maritime/signal_pickup.wav": {
+      "mode": "bytes",
+      "sha256": "756adba68b2e2b56d6596366f702eb72c7e493021bdd0b893fdb1dbb54d9062a"
+    },
+    "assets/audio/README.md": {
+      "mode": "lf-utf8",
+      "sha256": "eb4dc5b62a8e2845fef9ff13ef1aaca06fcdb86d192dc8e8d32eed82c72780f2"
+    },
+    "assets/audio/score/counterweight-sources.json": {
+      "mode": "lf-utf8",
+      "sha256": "a8d49e285769cd0e4f18bc0118d96fee495dfd1a94e1e03786ba8ed91503c2bf"
+    },
+    "assets/audio/score/counterweight-vault.wav": {
+      "mode": "bytes",
+      "sha256": "6204137d3f563ad2191f03efc0b9ea613cc3bfccbe784962c34f2a32f61147b7"
+    },
+    "assets/audio/score/dead-letter-circuit.wav": {
+      "mode": "bytes",
+      "sha256": "2b1c281f4861cd86e54a3477b13387827e9fa6327cea2fe97eb2e8e433f6ce9f"
+    },
+    "assets/audio/score/dead-letter-source.json": {
+      "mode": "lf-utf8",
+      "sha256": "28a434c524324aaa059bfb5da05e04bd4a2bb2d1915275b18f84e3b5c5a31f41"
+    },
+    "assets/audio/score/lacuna-relay.wav": {
+      "mode": "bytes",
+      "sha256": "8e7894c235c74fdbeeb18604edb1df7b0955dfa90bfd4f7cb26fe64675c12c37"
+    },
+    "assets/audio/score/listening-membrane.wav": {
+      "mode": "bytes",
+      "sha256": "9f742de740556bc7f9c23dc40a71173bae4b337d93161143ac16e974f43c6dc1"
+    },
+    "assets/audio/score/membrane-sources.json": {
+      "mode": "lf-utf8",
+      "sha256": "2749fa8977dbcec7f8fdafbbc19b45f4669a38ba7ef10429ef768935422d7fda"
+    },
+    "assets/audio/score/provenance.json": {
+      "mode": "lf-utf8",
+      "sha256": "c7a736dad3bc5076991a061ccf78da0663517123056c3e3c0f07d4c6dfbdb4e0"
+    },
+    "assets/audio/score/sc-sources.json": {
+      "mode": "lf-utf8",
+      "sha256": "2a109a4854940c82b9c232fe96412019bdef7b56722ba9f91474cdef09587afd"
+    },
+    "assets/audio/vehicles/engine_tick.wav": {
+      "mode": "bytes",
+      "sha256": "f8422ede33f025c301db857c28f4ddfd0440c35cbe7705b7815a8d86b9efda8e"
+    },
+    "assets/audio/vehicles/hazard_relay.wav": {
+      "mode": "bytes",
+      "sha256": "2bb3b9852d7cd8494bc3bb02b4a0b65a1ff363aadbbd08457aa1b8c952b165d9"
+    },
+    "assets/audio/vehicles/recorded_car_alarm.wav": {
+      "mode": "bytes",
+      "sha256": "29d14b7e64790f468d7ed8b7ac85dad8aec29102225697be62f0c73cec59263a"
+    },
+    "assets/audio/weather/rain_field.ogg": {
+      "mode": "bytes",
+      "sha256": "31efcbe952a3989a9276774e2d7be61a2dc98fdd785a94d1435fc19cda9a84d1"
+    },
+    "assets/audio/weather/wire_wind.wav": {
+      "mode": "bytes",
+      "sha256": "c259a9a73408542ef654966d7eab569584ca9cfa6b295ee595f0390e68f8765a"
+    },
+    "assets/fonts/SpaceGrotesk.ttf": {
+      "mode": "bytes",
+      "sha256": "acad6de1fc93436f5c0f1f4137751ef04f1aea3063e7036535970ffcfbd79f72"
+    },
+    "assets/icons/lighthouse.ico": {
+      "mode": "bytes",
+      "sha256": "c989af4c6e77fdb960188088e220e78bfa501874ba676acfb2a03cb6eb00de45"
+    },
+    "assets/icons/lighthouse.png": {
+      "mode": "bytes",
+      "sha256": "178842aa3e40aad934491b8c7e6554cfddcbc0396fec687dff07a984135e45c2"
+    },
+    "assets/models/collector_gallery/collector_gallery.glb": {
+      "mode": "bytes",
+      "sha256": "c5d226d0725f1028882f3169f0dfb21798e8e141ee87749c07acf5dc0f3e7bcd"
+    },
+    "assets/models/collector_gallery/collector_gallery_Diffuse.jpg": {
+      "mode": "bytes",
+      "sha256": "1a5ff668a66e147d9fb795d8407ca67a144a1ca010779a5b8386137a4917a086"
+    },
+    "assets/models/collector_gallery/collector_gallery_Diffuse_4.jpg": {
+      "mode": "bytes",
+      "sha256": "ecfacdea466b43162b63867b419576b7d35d34ea37c96969cf05e5a07faeb705"
+    },
+    "assets/models/collector_gallery/collector_gallery_nor_gl.jpg": {
+      "mode": "bytes",
+      "sha256": "cccb1841908ced8b89b65b5de97c1926f717dab63a14559264703a99639c291f"
+    },
+    "assets/models/collector_gallery/collector_gallery_nor_gl_3.jpg": {
+      "mode": "bytes",
+      "sha256": "473e8ec4079a8be8c9bef59df8d95f61fd43f9961f4ec42421f21dee07713a5d"
+    },
+    "assets/models/collector_gallery/collector_gallery_overhead_crane_arm_1k.jpg": {
+      "mode": "bytes",
+      "sha256": "8e9fed5c722536e1a264d80841041b42790b59b37ee6561b15eb4916cf96c73e"
+    },
+    "assets/models/collector_gallery/collector_gallery_overhead_crane_diff_1k.jpg": {
+      "mode": "bytes",
+      "sha256": "2eadaa0c07a8543ca4ac33133260b1ed315cdff7fb88d7367f60f702937b8423"
+    },
+    "assets/models/collector_gallery/collector_gallery_overhead_crane_nor_gl_1k.jpg": {
+      "mode": "bytes",
+      "sha256": "10f4409d6fcc62e7a0913cfc5c942249c4870834745a67aa80f8cc3589c896b7"
+    },
+    "assets/models/collector_gallery/collector_gallery_overhead_crane_trim_arm_1k.jpg": {
+      "mode": "bytes",
+      "sha256": "425d751dd8d92ae715866eebc05abcf85af8cd92c8a744e22ebced6e81caaa2e"
+    },
+    "assets/models/collector_gallery/collector_gallery_overhead_crane_trim_diff_1k.jpg": {
+      "mode": "bytes",
+      "sha256": "280fe3810a52fd69468f8729012c343fedf9e0129fd5dffc865a0e35713a0e8c"
+    },
+    "assets/models/collector_gallery/collector_gallery_overhead_crane_trim_nor_gl_1k.jpg": {
+      "mode": "bytes",
+      "sha256": "a1bb588412ecd396b736eeb2b86ac47f9ea22a97c5e223c0b35b81f08413ff21"
+    },
+    "assets/models/collector_gallery/collector_gallery_Rough.png": {
+      "mode": "bytes",
+      "sha256": "64b6ce3fe2c4e02e05b5c56dae454f80370dcab2e0d1e6867f1e2feb9ee87252"
+    },
+    "assets/models/collector_gallery/collector_gallery_Rough_5.png": {
+      "mode": "bytes",
+      "sha256": "c13d60a989890040bf8c24c75f3169ee31037023ae667d892d31c4fc737fdb8c"
+    },
+    "assets/models/drowned_relic/authored-profile.json": {
+      "mode": "lf-utf8",
+      "sha256": "b8170daaa536f91c9bb2889ea824bd09d451820f80d65ee94a10f736dd38d4f5"
+    },
+    "assets/models/drowned_relic/drowned_relic.glb": {
+      "mode": "bytes",
+      "sha256": "e4b99b4a03a37db205658627c5814930064af6cdee2ade3b86d02d601f6d7f92"
+    },
+    "assets/models/drowned_relic/PROVENANCE.md": {
+      "mode": "lf-utf8",
+      "sha256": "55321520c5a40f7a086654f77c5a361bed43a370a2f2b328bf5f0edac82c3387"
+    },
+    "assets/models/environment/nature/Bark_DeadTree.png": {
+      "mode": "bytes",
+      "sha256": "205807e9689eb1bab8c775b401875249147fec690b7fc812ec65118d0cdf06f5"
+    },
+    "assets/models/environment/nature/Bark_DeadTree_Normal.png": {
+      "mode": "bytes",
+      "sha256": "cdae5b3d483f47dc3a7cacd54f1c19dd6075fd3aaf665695683f2ac9ed307979"
+    },
+    "assets/models/environment/nature/Bark_NormalTree.png": {
+      "mode": "bytes",
+      "sha256": "9cb8afa1a1394c09c220dd64dd9b1a73e4e05194bc3176baecbfeaf313baed5c"
+    },
+    "assets/models/environment/nature/Bark_NormalTree_Normal.png": {
+      "mode": "bytes",
+      "sha256": "ac01ae169adb86db9665c6e78429b8b463da1adcdfb83c4d65c0af6b1fef6789"
+    },
+    "assets/models/environment/nature/DeadTree_2.bin": {
+      "mode": "bytes",
+      "sha256": "de7861981fa7ff6faafc30a705e49b45c315a718747e0ae08dc5acb34eedea10"
+    },
+    "assets/models/environment/nature/DeadTree_2.gltf": {
+      "mode": "lf-utf8",
+      "sha256": "5cbff9f1277e905eaf8e40d9028fa80b0d6b635aa0677076ffa81fcf377ffabf"
+    },
+    "assets/models/environment/nature/DeadTree_4.bin": {
+      "mode": "bytes",
+      "sha256": "6195e8027400bf7d20297f78224b5e7cfaf1e558864446691a9b2a9aa992c6ab"
+    },
+    "assets/models/environment/nature/DeadTree_4.gltf": {
+      "mode": "lf-utf8",
+      "sha256": "cc238a6b0b4b0a1b7f2c66464afd0122b4a4af0320b95a3acb1d83e4afbfd288"
+    },
+    "assets/models/environment/nature/Grass.png": {
+      "mode": "bytes",
+      "sha256": "5d69048193b246a73c996b892607fb36c75d0c60afcb2dab8aa12de3c0b2d9bd"
+    },
+    "assets/models/environment/nature/Grass_Wispy_Tall.bin": {
+      "mode": "bytes",
+      "sha256": "a46e091f39958242a96722ea331efa8d7fb055c6e24d21aea6b0ac091a7b1b66"
+    },
+    "assets/models/environment/nature/Grass_Wispy_Tall.gltf": {
+      "mode": "lf-utf8",
+      "sha256": "a05e3ac05e43abbdb89c5b61134e367c7d33e285ff8d2a6e0a40180cb335af0b"
+    },
+    "assets/models/environment/nature/Leaf_Pine_C.png": {
+      "mode": "bytes",
+      "sha256": "c42d27be0d4ccf2a18ca2ad90fcd124d432ac3944255ab99631616356acc83bd"
+    },
+    "assets/models/environment/nature/Pine_2.bin": {
+      "mode": "bytes",
+      "sha256": "5ba81ed2b131243bf02f5fb18e278083205ce16b0f30c364ccbe9355e7637c60"
+    },
+    "assets/models/environment/nature/Pine_2.gltf": {
+      "mode": "lf-utf8",
+      "sha256": "57bd4732170b6c7e51bcf78fe5adaabf142f95a50378d8d3051d1f20a04d3c2f"
+    },
+    "assets/models/environment/nature/Pine_4.bin": {
+      "mode": "bytes",
+      "sha256": "0a04c88f619924d9d4df10281e994da9d8e429c1a19fae2086ed6f1ebd1ba88a"
+    },
+    "assets/models/environment/nature/Pine_4.gltf": {
+      "mode": "lf-utf8",
+      "sha256": "d8978cfd5a29a22446b9277f1789f44c3f953fb6e29adb625a8f61c3dd032952"
+    },
+    "assets/models/environment/nature/Rock_Medium_1.bin": {
+      "mode": "bytes",
+      "sha256": "ea79527d4c2b3bdb7a28bf589bf0c1fd96d192a4d0738636753911dd58681e99"
+    },
+    "assets/models/environment/nature/Rock_Medium_1.gltf": {
+      "mode": "lf-utf8",
+      "sha256": "5d1ab1fa03218f4a908728ed0eabe6486344a7e4f510b0d3d6f837fd1d011bd8"
+    },
+    "assets/models/environment/nature/Rock_Medium_2.bin": {
+      "mode": "bytes",
+      "sha256": "76b60bf8349f71abdb0ed462b3223d93c2dcabdfb5754bc132e18b021cc6c805"
+    },
+    "assets/models/environment/nature/Rock_Medium_2.gltf": {
+      "mode": "lf-utf8",
+      "sha256": "fac2d05a05f2d0d2098de59c09b58f42cc875c9caca4fd4c4bd57f3d36e7b12e"
+    },
+    "assets/models/environment/nature/Rock_Medium_3.bin": {
+      "mode": "bytes",
+      "sha256": "63f94bce2d3fb3fe25b2d6c843a828b1bec76855dbaac93fcf5d43582309caad"
+    },
+    "assets/models/environment/nature/Rock_Medium_3.gltf": {
+      "mode": "lf-utf8",
+      "sha256": "9a575b911372cf91693aa3a56aea8137ec2251c2b99fb34a31272ee64503047f"
+    },
+    "assets/models/environment/nature/Rocks_Diffuse.png": {
+      "mode": "bytes",
+      "sha256": "69aa0299bf8ef4643a0ecfeb934bb11997618beafd16820808492bb793ae54a1"
+    },
+    "assets/models/old_b_integrated/fixtures.json": {
+      "mode": "lf-utf8",
+      "sha256": "091df9f5ad2d4ab9dbac7f43915f7655cd3d58caf55da4c4b426362f2c9275fc"
+    },
+    "assets/models/old_b_integrated/old_b_integrated.glb": {
+      "mode": "bytes",
+      "sha256": "d479301406741324244e9b561e4bfa5d7da602ab89af6f1cf344afc2d00e22a7"
+    },
+    "assets/models/old_b_integrated/old_b_integrated_Diffuse.jpg": {
+      "mode": "bytes",
+      "sha256": "1a5ff668a66e147d9fb795d8407ca67a144a1ca010779a5b8386137a4917a086"
+    },
+    "assets/models/old_b_integrated/old_b_integrated_Diffuse_4.jpg": {
+      "mode": "bytes",
+      "sha256": "ecfacdea466b43162b63867b419576b7d35d34ea37c96969cf05e5a07faeb705"
+    },
+    "assets/models/old_b_integrated/old_b_integrated_modular_industrial_pipes_01_group02_arm_1k.jpg": {
+      "mode": "bytes",
+      "sha256": "4c65dcb651a3d345517fa93ad7c6e48f2388f4e8bb347446f70317c16049867b"
+    },
+    "assets/models/old_b_integrated/old_b_integrated_modular_industrial_pipes_01_group02_diff_1k.jpg": {
+      "mode": "bytes",
+      "sha256": "ef8a75c402a8871903dcaa147b023d57c640d0de4c7a8acdfdee822861656a92"
+    },
+    "assets/models/old_b_integrated/old_b_integrated_modular_industrial_pipes_01_group02_nor_gl_1k.jpg": {
+      "mode": "bytes",
+      "sha256": "84a43ca11a4f1ac84f7fc8336a4e9b7b333d30c13e540f3ff42e662dc6f91b53"
+    },
+    "assets/models/old_b_integrated/old_b_integrated_nor_gl.jpg": {
+      "mode": "bytes",
+      "sha256": "cccb1841908ced8b89b65b5de97c1926f717dab63a14559264703a99639c291f"
+    },
+    "assets/models/old_b_integrated/old_b_integrated_nor_gl_3.jpg": {
+      "mode": "bytes",
+      "sha256": "473e8ec4079a8be8c9bef59df8d95f61fd43f9961f4ec42421f21dee07713a5d"
+    },
+    "assets/models/old_b_integrated/old_b_integrated_Rough.png": {
+      "mode": "bytes",
+      "sha256": "64b6ce3fe2c4e02e05b5c56dae454f80370dcab2e0d1e6867f1e2feb9ee87252"
+    },
+    "assets/models/old_b_integrated/old_b_integrated_Rough_5.png": {
+      "mode": "bytes",
+      "sha256": "c13d60a989890040bf8c24c75f3169ee31037023ae667d892d31c4fc737fdb8c"
+    },
+    "assets/models/props/maritime/maritime-buoy.glb": {
+      "mode": "bytes",
+      "sha256": "496314fe262d833f6ba66aaa3998161e412afbe7080047df3d62899007aae7f8"
+    },
+    "assets/models/props/roadside/construction-barrier.glb": {
+      "mode": "bytes",
+      "sha256": "906f73a6d62d8de58a4c5a19e76ff95b460c42b37e5fa37478b8612f06793f26"
+    },
+    "assets/models/props/roadside/construction-cone.glb": {
+      "mode": "bytes",
+      "sha256": "50ceae45cd1d71f738a8f7c40f8b6b46f360063c2754bf717aae54013d6f2ee4"
+    },
+    "assets/models/props/roadside/construction-fence.glb": {
+      "mode": "bytes",
+      "sha256": "8414c211efbc68358eb747cf6d0ad6b9ba4fbc5094603ddabaadf18e8573abbe"
+    },
+    "assets/models/props/roadside/electricity-pole-single.glb": {
+      "mode": "bytes",
+      "sha256": "28d9b7a7ee300999b4ea59c1a5fd9ad197c599ad5be5ab299d63483049af337d"
+    },
+    "assets/models/props/roadside/light-curved.glb": {
+      "mode": "bytes",
+      "sha256": "154dcce9d58ec2cd165e26c91a89c97bdd2838cf06d255099b3570df84f82ec6"
+    },
+    "assets/models/props/roadside/road-sign-empty.glb": {
+      "mode": "bytes",
+      "sha256": "7681ee84c5363e2c95a37593fc3bdd0afb81b23fa46ae6be1c0939a112a4306a"
+    },
+    "assets/models/props/roadside/road-sign-warning.glb": {
+      "mode": "bytes",
+      "sha256": "db8049a51eb60c77e40253e8b5a9d41359a49d2a9083223dce361cfb0605c3a9"
+    },
+    "assets/models/props/roadside/Textures/colormap.png": {
+      "mode": "bytes",
+      "sha256": "a48e2962661ae44368ffddf3054f80ed8491d082b757dcc3011184cd9a98b185"
+    },
+    "assets/models/README.md": {
+      "mode": "lf-utf8",
+      "sha256": "bb105269556373fa9754c7ac6e3c4a3cec0b5c2b2c3d7eb6fac9aa4827aae386"
+    },
+    "assets/models/vehicles/psx/burned/Car6.mtl": {
+      "mode": "lf-utf8",
+      "sha256": "54082bab933f7725d59ccec51cd34f3e68032bba59cff37b337b9d3f1b1e1291"
+    },
+    "assets/models/vehicles/psx/burned/Car6.obj": {
+      "mode": "lf-utf8",
+      "sha256": "3e055e353da168f44a826c943ddfc7b8bf7741c09608424bec4f7cd5f809979f"
+    },
+    "assets/models/vehicles/psx/burned/car6.png": {
+      "mode": "bytes",
+      "sha256": "597a341adcb74fa38b0cd4c5bf19b3fb5937ababf7f94a241a3da9a17ee2f155"
+    },
+    "assets/models/vehicles/psx/sedan/Car2.mtl": {
+      "mode": "lf-utf8",
+      "sha256": "12a8a2aae715015ed17578d454f60acab60ee13b498d28ae2b0bae767c1e30c3"
+    },
+    "assets/models/vehicles/psx/sedan/Car2.obj": {
+      "mode": "lf-utf8",
+      "sha256": "0f6d7c3d374a6ff5cebbdb0e2dccbdd4233c653ce79dae9d705c20f6992ee18d"
+    },
+    "assets/models/vehicles/psx/sedan/car2.png": {
+      "mode": "bytes",
+      "sha256": "49c6c9269d188cdb5a032008fdb1d7c7a55b14c67b59cbe4c2f45e2d81d4d9c8"
+    },
+    "assets/models/vehicles/psx/wagon/Car.mtl": {
+      "mode": "lf-utf8",
+      "sha256": "cd9717565f21067dac69964b0ab4d765d10c2b88975641309bd557b06d0dac51"
+    },
+    "assets/models/vehicles/psx/wagon/Car.obj": {
+      "mode": "lf-utf8",
+      "sha256": "e163417015025fa3e2d176bb7c746563b549d03ae8a9278586f78453f3cb717d"
+    },
+    "assets/models/vehicles/psx/wagon/car.png": {
+      "mode": "bytes",
+      "sha256": "ad69d6fb264476cc8217097668ef1e874bc15076ecc8d23238105cb1e9253ea3"
+    },
+    "assets/README.md": {
+      "mode": "lf-utf8",
+      "sha256": "218cbdb8501d8fe12280f4ea31e4371d6156880f1bb217af69606f38e4135e9d"
+    },
+    "assets/sky/cannon_1k.hdr": {
+      "mode": "bytes",
+      "sha256": "bf14358e9e5bc8355ea289d80ce03d522b1f7213929e016def7f079c19d6db32"
+    },
+    "assets/sky/README.md": {
+      "mode": "lf-utf8",
+      "sha256": "db4bd54df5b46c45401a58d034135dd16ff5b556b885ae964af08beaf48539a4"
+    },
+    "assets/textures/environment/boat_wear.png": {
+      "mode": "bytes",
+      "sha256": "273253734da4cf9398136d7a07fa29c3fc0cf0405d109f8294dcf332d397bd02"
+    },
+    "assets/textures/environment/chasm/rock_face_03_diff_1k.jpg": {
+      "mode": "bytes",
+      "sha256": "ea48e0e47ad42c8bd312476178b1248ec66f0eb19156a26a1c222f2a40caaf2d"
+    },
+    "assets/textures/environment/chasm/rock_face_03_nor_gl_1k.jpg": {
+      "mode": "bytes",
+      "sha256": "c6423169583f31715cf0636954bad524e806848a5f2861fcea6794275f726ff0"
+    },
+    "assets/textures/environment/chasm/source.json": {
+      "mode": "lf-utf8",
+      "sha256": "6b013e775d02a4dbc13f4804cdc8c46e3841aaaab488fb222a266d8f625f98ab"
+    },
+    "assets/textures/environment/sediment/CC0-1.0.txt": {
+      "mode": "lf-utf8",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    "assets/textures/environment/sediment/damp_sand_diff_1k.jpg": {
+      "mode": "bytes",
+      "sha256": "3b26e6033205d4c774bb8c48bda8081b5a369e01ac701a0dcaa7ddc1f484f1de"
+    },
+    "assets/textures/environment/sediment/damp_sand_nor_gl_1k.jpg": {
+      "mode": "bytes",
+      "sha256": "1bda846d2361eeba2938700e68771711a29880299da61733bd2bcdd7af83c1f4"
+    },
+    "assets/textures/environment/sediment/files.json": {
+      "mode": "lf-utf8",
+      "sha256": "1a673609f285264df93049296a8da1ba1058b192ac0c6a623c6cceb62acff95e"
+    },
+    "assets/textures/environment/sediment/PROVENANCE.md": {
+      "mode": "lf-utf8",
+      "sha256": "e8758b5b5ba2b4153c3c2fc5f1363f448dda2bbd338ded46cd80a1c36a7a3990"
+    },
+    "assets/textures/environment/sediment/source-info.json": {
+      "mode": "lf-utf8",
+      "sha256": "f5189e94d2b1e172c57a3381c67ce3ce73176ecc23468684759e0967bc4eb298"
+    },
+    "assets/textures/environment/stairs/metal_grate_rusty_diff_1k.jpg": {
+      "mode": "bytes",
+      "sha256": "dc24176c7cdc8f526611fca206e852179b5fe2be157eea8a180ddd8985347df8"
+    },
+    "assets/textures/environment/stairs/metal_grate_rusty_nor_gl_1k.jpg": {
+      "mode": "bytes",
+      "sha256": "3bb15a5408a33b6291a7d6ded358c1426d4d3d166bd0ff43c14c4102e1638483"
+    },
+    "assets/textures/environment/water/shore_foam.png": {
+      "mode": "bytes",
+      "sha256": "e089d18443ffb46109a372cea011600e8cba3a1c8373814099b9da90544a9082"
+    },
+    "assets/textures/environment/water/water_foam.png": {
+      "mode": "bytes",
+      "sha256": "33f1b0ce4f5d167237eda33afc3184ba005fd89b1c0889147701d02acf2a3e89"
+    },
+    "scenes/main.tscn": {
+      "mode": "lf-utf8",
+      "sha256": "b37c75492988f9da3c66ae7904bd3448a89ff9142b14cc2ea33ea1d8bbdca687"
+    },
+    "scenes/prototypes/old_b_integrated.tscn": {
+      "mode": "lf-utf8",
+      "sha256": "a5286ccfecf57b290964c2b31c1d10a81504c03801255f1b6f2cd81a347b3585"
+    },
+    "scenes/README.md": {
+      "mode": "lf-utf8",
+      "sha256": "6d9f1ba921aa074c5d1414abd041cf93f1896839950695e927e946d9019ce008"
+    },
+    "project.godot": {
+      "mode": "lf-utf8",
+      "sha256": "b59ea36fa7f9ac6cc1f5f4207b674ce6da4bbe6ced91ee2dd8a52dfb2485736e"
+    },
+    "export_presets.cfg": {
+      "mode": "lf-utf8",
+      "sha256": "67a573f545472662d290f9329af04b60cc3740fe360e08fe75be14d327537a27"
+    }
+  }
+}

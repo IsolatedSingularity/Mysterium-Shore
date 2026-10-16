@@ -159,7 +159,7 @@ def validate_project_configuration() -> None:
     require('res://src/core/main.gd' in scene, "Scene still references the obsolete script layout")
 
 
-PHASES = tuple(f"R{i}" for i in range(11))
+PHASES = tuple(f"R{i}" for i in range(13))
 ROADMAP_STATES = {"READY_FOR_REVIEW", "IN_PROGRESS", "PASS", "REVISE", "DEFERRED"}
 
 
@@ -283,7 +283,39 @@ def roadmap_status_references(value: object) -> list[str]:
         require(type(data["next_phase_authorized"]) is bool and (not data["next_phase_authorized"] or authorized),
                 "Next-phase authorization requires PASS and a successor")
     _strings(data.get("nonblocking_debt", []), "Nonblocking debt")
-    return [_relative_file(data["review_report"])] if "review_report" in data else []
+    extra_references = []
+    if "roadmap_revision" in data:
+        revision = _object(data["roadmap_revision"], "Roadmap revision")
+        order = _strings(revision.get("phase_order"), "Future phase order", nonempty=True)
+        require(order == list(PHASES[4:]), "Future phase order must cover R4 through R12 in order")
+        titles = _object(revision.get("phase_titles"), "Future phase titles")
+        require(list(titles.keys()) == order, "Future phase titles must follow phase order")
+        for item in order:
+            _text(titles[item], f"Phase title {item}")
+        now = _strings(revision.get("research_now"), "Active research scope", nonempty=True)
+        later = _strings(revision.get("research_later"), "Deferred research scope")
+        require(set(now).isdisjoint(later) and set(now + later) == set(order),
+                "Research scope must account for every future phase exactly once")
+        require(_text(revision.get("decision_date"), "Decision date") != "",
+                "Roadmap decision date required")
+        extra_references += [_relative_file(revision["decision_record"]),
+                             _relative_file(revision["research_brief"])]
+    if "artistic_successor_gate" in data:
+        successor = _object(data["artistic_successor_gate"], "Artistic successor gate")
+        _text(successor.get("id"), "Artistic successor ID")
+        disposition = _text(successor.get("classification"), "Artistic successor disposition")
+        approved = successor.get("human_accepted")
+        require(type(approved) is bool, "Artistic successor human_accepted must be boolean")
+        require(not (disposition.startswith("ARTISTIC HOLD") and data.get("next_phase_authorized") is True),
+                "Artistic HOLD cannot authorize the successor phase")
+        _strings(successor.get("preserve"), "Artistic successor PRESERVE", nonempty=True)
+        _strings(successor.get("forbidden"), "Artistic successor FORBID", nonempty=True)
+        if "local_diagnostic_commit" in successor:
+            require(re.fullmatch(r"[0-9a-f]{40}", successor["local_diagnostic_commit"]) is not None,
+                    "Local diagnostic SHA must be full lowercase hex")
+    if "review_report" in data:
+        extra_references.append(_relative_file(data["review_report"]))
+    return extra_references
 
 
 def world_layout_references(value: object) -> list[str]:

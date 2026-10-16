@@ -8,6 +8,8 @@
   "start_here": [
     "AGENTS.md",
     "docs/ROADMAP.md",
+    "docs/ROADMAP_DECISION_2026_10_15.md",
+    "docs/RESEARCH_BRIEF_R4_R6_2026_10_15.md",
     "docs/roadmap_status.json",
     "MASTER_CONTEXT.md",
     "docs/WORLD_DESIGN.md",
@@ -273,7 +275,9 @@
     "R2 target, not current acceptance: flood surface and containment follow the actual chasm wall-to-wall; R2 candidate uses actual wall triangles, pending human and technical gates.",
     "Preserve smooth descent support and the return route; R3 separately improves industrial stair readability and safety.",
     "Far lighthouse representations do not add per-tower physics or shadow lights.",
-    "Rendering and recorded audio are separate acceptance layers from headless checks."
+    "Rendering and recorded audio are separate acceptance layers from headless checks.",
+    "2026-10-15: R3 Nihei architecture artistic HOLD blocks R4 implementation; future sequence R4 atmosphere, R5 forest/uncanny objects/UI, R6 targeted sound, R7 Forward+ experiment, R8-R12 successors.",
+    "Implied machine-flesh-lighthouse horror, exact license-verified asset-first techniques, real in-game artistic/audio review and a hiatus resumption packet; research now R4-R6 only."
   ],
   "roadmap": "docs/ROADMAP.md",
   "world_design": "docs/WORLD_DESIGN.md",

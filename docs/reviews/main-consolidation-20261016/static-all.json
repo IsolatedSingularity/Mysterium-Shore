@@ -1,0 +1,10 @@
+{
+  "validate_structure": "PASS",
+  "validate_project_map": "PASS",
+  "validate_roadmap_status": "PASS",
+  "validate_world_layout": "PASS",
+  "validate_source_architecture": "FAIL: Source module is too large (580 lines): src\\world\\lighthouse_system.gd",
+  "validate_resource_references": "FAIL: Missing res:// references:\n  src\\core\\main.gd -> res://build_identity.json\n  src\\core\\main.gd -> res://build_identity.json\n  src\\systems\\old_b_integrated_probe.gd -> res://build_identity.json\n  src\\systems\\old_b_integrated_probe.gd -> res://build_identity.json",
+  "validate_models": "PASS",
+  "validate_project_configuration": "FAIL: Baseline setting drift: application/run/main_scene"
+}

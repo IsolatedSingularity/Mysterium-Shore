@@ -1,5 +1,17 @@
 # Mysterium Shore
 
+Current authority, 2026-10-16: `main` is the sole integration authority for the latest viable playable development version. Integration is not artistic acceptance or phase closure. The installed-equivalent A/Hydra runtime is `62b8e08a73742c7e4c6c0ff1046d95c30bea3875`; preserve its ocean/red water, lighthouse/Hydra, score, ritual/flood/reset and stairs/rails/collision. See `docs/MAIN_CONSOLIDATION_2026_10_16.md` for provenance and verification.
+
+R4-B `4b18999843cf1aef0eba1be479415f960f42e14f` remains excluded on TECHNICAL HOLD: repeatable first-use stalls up to 608 ms and a startup overlay error; puddles, drainage and wet-metal art remain incomplete. R4-A optical debt, reported boat visibility and stair/wall flicker remain unresolved. Nihei architecture is rejected. Architecture retry and elevator design wait until AFTER R6 and a new design review; only then may an elevator replace playable stairs. Preserve stairs and dependencies in Git and rollback evidence. Hydra is FOUNDATION FROZEN with refinement deferred. No R4-B repair or R5 implementation is authorized by this consolidation.
+
+Sequence: R4 atmosphere; R5 ascent/organs/UI; R6 targeted audio; R7 renderer experiment. Historical acceptance records retain their original scope. Older canonical/browser/task branches and dated instructions below are historical or candidate evidence, not competing integration authorities.
+
+Launch `Launch_Mysterium_Shore.bat`. Its retained EXE is the original installed A/Hydra review build, not a new export. The verifier checks that original nominated source and EXE. The consolidation receipt separately proves root/main runtime equivalence.
+
+## Historical feature overview
+
+The following feature overview predates the current runtime; current contracts and the receipt take precedence.
+
 *Mysterium Shore* is a first-person coastal horror environment built in Godot 4.7. Crisp low-resolution rendering, a cold blue palette and restrained amber warning lights tie together the coastal route, weather, excavated abyss and impossible offshore lighthouse.
 
 A short coastal walk opens in pale rain and darkens into a moonlit storm over nine seconds. A submerged signal draws the player onto the shore; the road leads to an excavated shaft with a 112-metre maintenance-gallery descent and a continuous route back up. Rain, surf and intermittent distorted civil-defence warnings carry the soundscape. Dense conifer stands remain still apart from wind, while an impossible lighthouse bows its beacon chamber toward the observer.
