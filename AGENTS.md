@@ -17,6 +17,8 @@ Older R4–R6-only research restrictions are historical; implementation gates an
 phase order remain unchanged. User may pause at a reviewed checkpoint; retain
 a precise resumption packet and do not force phase PASS.
 
+**Latest R4-A direct repair authorization:** read `docs/R4_A_POST_INSTALL_PERFORMANCE_REPAIR_2026_10_15.md`. Jeff reports the newly installed ocean is better, but red water remains underwhelming and walking frame stutters/fan load are unacceptable. Prioritize measured motion smoothness, lower unnecessary GPU utilization, and clear true shallow water with coherent macro chop and shore breaks. Exact installed build/Hydra preservation remains local-to-Codex until hashed. Only a read-only 50 GB storage inventory is authorized; no cleanup deletion. The R3 art gate and R4-B separate handoff remain unchanged.
+
 **Browser pre-handoff consultation requirement:** BEFORE drafting a Codex handoff for each `Rn-A` and `Rn-B` (especially R4-B, R5-A/B and R6-A/B), inspect current branch/code and relevant researched dossiers/performance/asset leads, ask Jeff up to THREE meaningful clarifying questions, give concrete optional alternatives/risks and wait for his decisions. This is a browser planning/review step, NOT an additional implementation half or a reason to fragment Astra High's tasks. Read `docs/research/r4-r6-20261015/R4B_R5_R6_BROWSER_CONSULTATION_20261015.md` for the current R4-B requirements and acoustic-scoping investigation. Respect Jeff's ability to waive questions.
 
 **Research must change the design:** in the existing task packet, briefly record
