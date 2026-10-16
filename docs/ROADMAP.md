@@ -62,6 +62,8 @@ constraints, not horror or material quality. One candidate, at most one bounded
 artistic correction, then STOP for explicit user judgment. Freeze only the
 properties the user actually accepts.
 
+**Performance and resource-efficiency across R4–R6:** treat *in-game walking/audio motion* frame pacing, CPU/GPU cost, draw calls, transparency/overdraw, expensive native shader paths and power/thermal symptoms as first-class evidence, not a side effect of static p95 checks. Preserve at least a stable 60-fps target with no repeatable visible spikes on the target hardware while optimizing toward 144 fps. Profile before modifying source; prefer small coherent shared-state/data designs, cache/bound work, and reuse shaders/approved assets over duplicated owners and giant refactors. Frame caps and vsync require a comparative smoothness/power/latency check before user-visible defaults change. File/QA housekeeping must start with a read-only footprint and preservation plan; never delete tracked/untracked/active worktree or rollback evidence without exact approval.
+
 **No forced completion:** authorized breadth-first sampling can yield
 PROTOTYPE, APPROVED FOUNDATION or explicit DEFER without implying phase PASS.
 Continue to later work only if blocking gates have actually been met or the
@@ -207,6 +209,9 @@ Evidence:
 **Exit gate:** full descent and return are boringly reliable mechanically and still oppressive visually.
 
 ## R4 — Whole-island atmosphere and material realism
+
+**Post-install user judgment, 2026-10-15 (later than earlier remote-only assessment):** Jeff has had Codex update local review launcher/EXE and reports Hydra preserved; exact installed producing hash/identity is **not independently available** to Browser. The revised ocean now looks *better*, but occasional actual walking stutter, high fan/GPU load, persistent low-relief distant water, weak red-water visual change, remaining immersion bands and limited shore realism keep **R4-A ARTISTIC HOLD / REVISE**. Jeff authorizes **one SAME-CHAT focused R4-A repair** prioritizing dark wind-driven macro chop and breakers, true shallow transmission, instant render-camera immersion, and measured **motion frame pacing** with 60-fps hard minimum and 144-fps stretch. Read [new repair scope, measured source hazards, read-only 50 GB disk audit gate](R4_A_POST_INSTALL_PERFORMANCE_REPAIR_2026_10_15.md). This is direct A continuation, not a third A/B phase or R4-B dispatch. No unapproved install, branch merge, destructive cleanup or unrelated refactor.
+
 
 **Independent R4-A assessment (2026-10-15):** pushed optics source `48ee94c983109c0c79c6450a184e54f1f4e040b7`, evidence head `5936698516fd7645ba7adae09bcf3ec50ddc1805`, **NO installed EXE/normal BAT update**. Jeff's locally played revision may be the old installed review build. Published staged R4-A captures improve red stair transmission but still look too planar from above; slow 0.3 m ocean immersion blend and sharp waterline band remain. **R4-A ARTISTIC HOLD / REVISE, R4-B NOT DISPATCHED.** Full [source/evidence/research review](R4_A_REMOTE_VISUAL_REVIEW_2026_10_15.md) requires decision on direct A repair versus larger B scope and verified candidate playback before any new implementation prompt.
 
