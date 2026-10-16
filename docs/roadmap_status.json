@@ -38,11 +38,11 @@
   "phase_baseline": "1133bcbca6ab3b2333178669849ccc15a8dd66b0",
   "next_phase": "R4",
   "next_phase_authorized": false,
-  "next_phase_state": "R4-A REPAIR REJECTED / ARTISTIC HOLD; R4-B AWAITS USER DEFERRAL; R3 NIHEI ARTISTIC HOLD",
+  "next_phase_state": "R4-B SCOPED ATMOSPHERE REVIEW AUTHORIZED; R4-A OPTICAL ART DEFERRED / HOLD; R3 NIHEI ARTISTIC HOLD; FULL R4 NOT OPEN",
   "next_phase_allowed_when": "Full R4 phase opening requires separate explicit authorization and independent integration/art/safety review; R3 Nihei acceptance remains pending unless later explicitly waived for that broader purpose. The documented 2026-10-15 exception authorizes isolated R4–R6 samples ONLY, starting with R4-W1. next_phase_authorized=false refers to FULL phase opening.",
   "blocking_issues": [],
   "review_report": "docs/R3_ENTRANCE_SEAM_REPAIR_2026_10_12.md",
-  "disposition": "2026-10-16 independent Browser: repair branch 65691b4 reviewed. Red-stair visibility/macro wave changes are real but water crossing band remains conspicuous and rejected. Focused checks reported pass; warmed walking p95 worsens to 10.314ms versus installed 9.472ms, first-process 134–139ms stalls untraced. Normal installed R4-A+Hydra unchanged. R4-B not dispatched pending explicit scoped optical debt deferral or strict hold. Root storage 52.969GB logical, 3.415GB identified conditional cleanup candidates, no deletion approved. R3 Nihei artistic HOLD retained.",
+  "disposition": "2026-10-16 latest Jeff decision: R4-A optical crossing/red-water art remains HOLD but is explicitly deferred solely for isolated R4-B atmosphere sampling. R4-B is NOW authorized; selected dynamic bleak gust/lull storms, coordinated visual+audible wind, restrained refractive droplets, advected coastal fog with intermittent lighthouse views, wet PBR. One source-identified conservative/intended QA variant review build, with reversible normal root BAT/EXE install after focused QA/Hydra/rollback verification, is user-authorized. Rejected A repair e989698 not admitted. Severe first-use stalls remain early B performance STOP. No canonical merge, R3 acceptance, full R4 PASS or cleanup deletion.",
   "accepted_R2_record": {
     "decision": "docs/visual_baselines/r2-integrated-approved-20261012/decision.json",
     "report": "docs/R2_TECHNICAL_CLOSURE_2026_10_12.md",
@@ -144,7 +144,7 @@
       "latest_user_direction": "At most TWO substantial implementation halves per phase R, never numerous letter-number Codex microtask chats; Astra High should cover a coherent half-phase outcome",
       "R4": [
         "R4-A: ocean AND red-water real depth-aware transmission, crossings, shared fog; AUTHORIZED",
-        "R4-B: dynamic storm gusts/lulls, visual+existing audio wind, rain/shelter, subtle refractive lens droplets, moving fog, wet PBR; HOLD pending actual R4-A review."
+        "R4-B: authorized broad atmosphere review with dynamic storm visual/audio wind, shelter/rain/lens, zoned moving fog and wet PBR; root normal BAT/EXE review-promotion after QA with backup."
       ],
       "R5": [
         "R5-A: forest ascent plus shore brain and boat eye",
@@ -211,20 +211,20 @@
       "R6"
     ],
     "first_authorized_objective": "R4-A",
-    "next_task_authorized": false,
+    "next_task_authorized": true,
     "full_R4_phase_open": false,
     "blanket_phase_pass_or_canonical_integration": false,
     "further_tasks_need_individual_bounded_dispatch_and_human_review": true,
     "canonical_runtime_and_research_base": "9ff104303091cc69119d3c4fca4bb26f2d6fb4e6",
     "browser_documentation_parent": "eadb468ed01eb3d83a95e93fc6545b1b43d13392",
-    "unaccepted_R3_art_runtime_excluded": true,
+    "unaccepted_R3_art_runtime_excluded": false,
     "installed_unaccepted_review_source_reported": "ea8ce4dd687535701927480d1ae5bcb6312d231c",
     "installed_unaccepted_review_exe_sha256_reported": "88972ca97c282740f5f6f4c487f6f69ebdd482fc4baaf8ef5d0fcd67fd4be02f",
-    "installed_game_must_remain_unchanged": true,
-    "forbidden": "Third R3 variation, merge/cherry-pick unaccepted R3 runtime, source ownership conflicts, render migration, installed EXE/BAT/verifier changes, phase PASS without human approval.",
-    "sample_stop": "One complete two-liquid R4-A candidate, at most one bounded artistic correction, then STOP for Jeff. If screen-copy/depth/fog pipeline cannot support true transmission, retain failures and HOLD rather than approximating or opening a third microtask.",
+    "installed_game_must_remain_unchanged": false,
+    "forbidden": "R3 Nihei artistic acceptance or additional architecture, importing rejected R4-A repair e989698, water optical/flood redesign, canonical integration, destructive cleanup or overwriting dirty root Git sources/other active worktrees, unverified deployment. User narrowly authorizes QA-checked R4-B root BAT/EXE review install with rollback.",
+    "sample_stop": "One coherent R4-B atmosphere candidate and at most one bounded correction, then STOP for Jeff real-game visual/audio review. No R4 phase PASS. If baseline severe stutter or optical/hydra regression, HOLD without installing failing candidate.",
     "R4_A_scope": "In ONE Astra High pass, real depth-dependent partial visibility of submerged geometry from ABOVE in BOTH ocean and red-liquid surfaces, separate medium attenuation, waves, fog composition, camera crossing, red rising flood, cancel and reset. Minimum both liquids, plus strictly coherent water-adjacent refinements if feasible.",
-    "R4_B_scope": "After R4-A evidence review ONLY: one comprehensive visual+audible atmospheric pass with dynamic oppressive storm gusts/lulls; exposure-linked wind movement and existing wind-bed sync; shelter-aware rain/impacts/runoff; subtle temporary refractive camera droplets/streaks in existing postprocess; moving region-specific fog and honest wet PBR. No R4-B implementation dispatched.",
+    "R4_B_scope": "User-authorized full first B sample: dynamic storm gust/lull; foliage/prop/rain movement and existing audio wind linked to one clock; real shelter and impact/rain; subtle existing post-process droplets; wind-advected fog banks with occasional clear lighthouse/landscape; spatially correct wet rock/wood/metal/road/sand PBR. Early severe-stutter canary, Hydra preservation, one build with conservative/intended QA states and root normal launcher review update after QA.",
     "max_substantive_implementation_passes_per_phase": 2,
     "package_naming": "Rn-A and Rn-B; old W1/W2/M1/R1/F1 etc are internal acceptance criteria from older research, not separate implementation chats",
     "future_half_phase_groups": {
@@ -238,10 +238,10 @@
       "wind": "Dynamic persistently bleak storm cycles with gusts and quieter lulls; shared wind/exposure must synchronize visual and existing wind audio.",
       "camera_rain": "Subtle transient refractive droplets/streaks, leveraging existing 16-droplet post-process; no heavy persistent blur.",
       "R6_propagation": "Bounded authored acoustic room/portal graph plus focused Godot physics ray checks for major located sources, material-aware occlusion and reverb; independently implemented; no GPL code import or native baked pathing authorization.",
-      "R4_B_state": "RESEARCH DIRECTION SET; CODEX PROMPT HELD UNTIL INDEPENDENT R4-A ACTUAL RESULTS REVIEW",
+      "R4_B_state": "R4-B SCOPED REVIEW IMPLEMENTATION AUTHORIZED; B root BAT/EXE deployment after focused QA and rollback allowed",
       "R4_A_branch_review": "No remote R4-A branch or immutable packet found under searched names as of October 15, 2026; local Codex work unverified, no inference of failure or completion.",
       "pre_handoff_research": "docs/research/r4-r6-20261015/R4B_R5_R6_BROWSER_CONSULTATION_20261015.md",
-      "next_decision": "Inspect R4-A pushed producing source, fixed renderer/motion evidence, safety/performance and Jeff's accept/reject judgments before selecting R4-B baseline and writing its one prompt.",
+      "next_decision": "Inspect Codex R4-B pushed source/renderer/wind-audio/stutter result and root installed EXE identity. Jeff reviews actual normal BAT; never infer artistic acceptance from installation.",
       "requirements_applied_to_R5_R6": "Repeat research plus questions/options prior to every separate R5-A/B and R6-A/B handoff."
     },
     "R4_A_review": {
@@ -287,10 +287,30 @@
       "repair_preview_sha256": "a04e1e84fa9a93a002ef290ca47eec3c283266866fc8c09074fc8837f1942ca9",
       "artistic": "REJECTED due to broad dark band crossing; R4-A still HOLD",
       "technical": "Focused physical checks reported PASS, warmed p95 mostly <16.67ms but walking worsened; 134–139ms first-use stalls unexplained",
-      "B": "NOT DISPATCHED until Jeff explicit nonblocking A deferral or strict A gate decision",
+      "B": "SUPERSEDED: R4-B now authorized strictly via 2026-10-16 scoped nonblocking artistic deferral.",
       "storage_logical_bytes": 52969029418,
       "cleanup_conditional_candidates_bytes": 3415294831,
       "cleanup_approved": false
+    },
+    "current_authorized_objective": "R4-B",
+    "installed_game_policy": "Previously installed R4-A+Hydra must be preserved as rollback before permitted R4-B REVIEW promotion. R4-B Codex may update normal root BAT/nominated EXE only after focused QA and source/Hydra build identity verification. Do not update source root branch or lose dirty files.",
+    "R3_integrated_art_warning": "Integrated installed R4-A+Hydra base 62b8e08 contains historical unaccepted R3 installation geometry. Preserve it exactly as installed, do not modify/promote its art or call R3 PASS, and do not merge this branch into canonical.",
+    "R4_B_authorization": {
+      "date": "2026-10-16",
+      "user_decision_document": "docs/R4_B_AUTHORIZED_SCOPED_ATMOSPHERE_2026_10_16.md",
+      "artistic_deferral": "R4-A waterline optical band/red shallow art remain explicit HOLD and nonblocking for isolated R4-B sampling only",
+      "performance_gate": "Severe first-use stutters require early canary/diagnosis and stop on reproducible unacceptable stall",
+      "preferred_source_runtime": "62b8e08a73742c7e4c6c0ff1046d95c30bea3875",
+      "reported_current_normal_exe_sha256": "bc98581a52a0fe72221c3c63e0cf5f5c48d32b0d3eb3f02ea23349a0bf46dcb2",
+      "excluded_repair_runtime": "e98969834eff7cdc79e3473d41b346a4099b22f7",
+      "root_bat_exe_review_update_approved": true,
+      "conditions": "preserve installed original backup; isolated local source; baseline+new hashes, source manifest, Hydra/chasm runtime inclusion, packaged startup and actual normal BAT test; NO failed candidate install or canonical merge",
+      "one_build_with_internal_qa_intensities": true,
+      "fog": "moving geographically zoned fog with occasional clear lighthouse/landscape views",
+      "wind": "dynamic oppressive storm gust/lull, one weather state for visuals/ambient wind and rain",
+      "lens": "subtle transient refractive drops/streaks without persistent blur",
+      "no_archive_cleanup": true,
+      "R4_phase_PASS": false
     }
   }
 }
