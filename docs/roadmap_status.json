@@ -38,11 +38,11 @@
   "phase_baseline": "1133bcbca6ab3b2333178669849ccc15a8dd66b0",
   "next_phase": "R4",
   "next_phase_authorized": false,
-  "next_phase_state": "NOT OPEN — R3 NIHEI ARTISTIC HOLD",
-  "next_phase_allowed_when": "R3 technical PASS AND explicit human acceptance of the Nihei R3 artistic successor in actual game views AND bounded structural/route safety PASS AND independent integration/branch verification AND separate R4 authorization. PASS alone never bypasses this gate.",
+  "next_phase_state": "R4-W1 SCOPED SAMPLING AUTHORIZED — FULL R4 NOT OPEN; R3 NIHEI ARTISTIC HOLD",
+  "next_phase_allowed_when": "Full R4 phase opening requires separate explicit authorization and independent integration/art/safety review; R3 Nihei acceptance remains pending unless later explicitly waived for that broader purpose. The documented 2026-10-15 exception authorizes isolated R4–R6 samples ONLY, starting with R4-W1. next_phase_authorized=false refers to FULL phase opening.",
   "blocking_issues": [],
   "review_report": "docs/R3_ENTRANCE_SEAM_REPAIR_2026_10_12.md",
-  "disposition": "Scoped R3 technical PASS retained; Nihei successor ARTISTIC HOLD. Jeff prefers OLD B directional composition, not its blockout acceptance. One bounded rock-integrated art and single fresh-review-launch pass authorized; R4 optics follows only after user and engineering gates.",
+  "disposition": "2026-10-15: R0–R3 retain scoped technical PASS; R3 Nihei architecture is ARTISTIC HOLD after the published OLD B integrated trial failed ordinary-route machine visibility and safe maintenance access. A later local-only repair reportedly also failed (unverified remotely). Jeff explicitly authorizes only isolated R4–R6 sampling despite this outstanding gate; R4-W1 ocean optics/crossing is first. Full R4 opening, R3 art acceptance, runtime integration and installation remain unauthorized.",
   "accepted_R2_record": {
     "decision": "docs/visual_baselines/r2-integrated-approved-20261012/decision.json",
     "report": "docs/R2_TECHNICAL_CLOSURE_2026_10_12.md",
@@ -143,7 +143,7 @@
   },
   "artistic_successor_gate": {
     "id": "R3-NIHEI-ARCHITECTURE",
-    "classification": "ARTISTIC HOLD — BLOCKS R4 IMPLEMENTATION",
+    "classification": "ARTISTIC HOLD — NONBLOCKING ONLY FOR SCOPED R4–R6 SAMPLING; NO FULL PHASE OPEN",
     "technical_R3_closure_preserved": true,
     "human_accepted": false,
     "objective": "One convincing, visibly monumental BLAME!-inspired single-backbone chasm assembly with real authored industrial art and meaningful sightlines",
@@ -169,7 +169,7 @@
     "local_diagnostic_commit": "d2ab015fcf9047a1c5485ebadac3a768d16b2737",
     "local_diagnostic_commit_verified_remote": false,
     "no_pushed_nihei_branch_verified": false,
-    "followup": "Authorized one bounded OLD B-derived rock-integrated hero-court/connection/material/lighting revision with protected geometry preserved, real-game evidence and one verified review EXE installation via Launch_Mysterium_Shore.bat (other root review BAT retired only after dependency check). Must stop for human visual/gameplay approval. R4 NOT OPEN.",
+    "followup": "STOP R3 art variations pending independent redesign/user review. Preserve OLD B directional concept, frozen R3 structural safety, installed unaccepted review build, published negative evidence and local-only repair packet. Scoped isolated R4-W1 sampling is permitted without merging this R3 runtime.",
     "gate_requires": "Artistic acceptance of an in-game Nihei chasm slice, verified structural/route safety, and independent safe integration.",
     "nihei_research_branch": "codex/r3-nihei-reveal-research",
     "nihei_research_head": "e8557f45596292f4ce40ea42655f4cd8b3e6922e",
@@ -178,6 +178,35 @@
     "review_document": "docs/R3_OLD_B_INTEGRATED_TRIAL_2026_10_15.md",
     "preferred_concept_reference": "codex/r3-nihei-composition-evidence-20261015@0f9abe18382e8dddfcb8797fe3d00d478895b8cd OLD B / PROTOTYPE REFERENCE ONLY",
     "local_failed_valve_candidate_report": "codex/r3-valve-court-prototype-20261015@50a6c9f73d36ea753e2ab5ff50fef64fb10e02a8, LOCAL ONLY / REMOTE UNVERIFIED",
-    "one_launcher_review_authorized": true
+    "one_launcher_review_authorized": true,
+    "latest_browser_review": "2026-10-15: published OLD B integrated evidence 7b4d85fc1e48e35333f3a416fd06142c4005259a reviewed; improved rock/material interfaces do not solve hidden ordinary-view machine and disconnected maintenance access. Latest court-interface repair 5633e1293b100fff538939fddf24ae18193e2113 remains local-only and remotely unverified; reported failure does not constitute acceptance.",
+    "old_b_integrated_review_head": "7b4d85fc1e48e35333f3a416fd06142c4005259a",
+    "local_court_interface_reported_head": "5633e1293b100fff538939fddf24ae18193e2113"
+  },
+  "scoped_sample_authorization": {
+    "decision_date": "2026-10-15",
+    "decision_document": "docs/R3_NIHEI_SCOPED_DEFERRAL_R4_R6_2026_10_15.md",
+    "kind": "EXPLICIT NONBLOCKING DEFERRAL FOR ISOLATED SAMPLES ONLY",
+    "R3_Nihei_artistic_hold_retained": true,
+    "R3_technical_pass_retained": true,
+    "eligible_phases": [
+      "R4",
+      "R5",
+      "R6"
+    ],
+    "first_authorized_objective": "R4-W1",
+    "next_task_authorized": true,
+    "full_R4_phase_open": false,
+    "blanket_phase_pass_or_canonical_integration": false,
+    "further_tasks_need_individual_bounded_dispatch_and_human_review": true,
+    "canonical_runtime_and_research_base": "9ff104303091cc69119d3c4fca4bb26f2d6fb4e6",
+    "browser_documentation_parent": "eadb468ed01eb3d83a95e93fc6545b1b43d13392",
+    "unaccepted_R3_art_runtime_excluded": true,
+    "installed_unaccepted_review_source_reported": "ea8ce4dd687535701927480d1ae5bcb6312d231c",
+    "installed_unaccepted_review_exe_sha256_reported": "88972ca97c282740f5f6f4c487f6f69ebdd482fc4baaf8ef5d0fcd67fd4be02f",
+    "installed_game_must_remain_unchanged": true,
+    "W1_scope": "Nearshore ocean depth-dependent above-surface transmission, immediate camera-crossing canary and unchanged red water/fog regression; shared optical groundwork for separately reviewed R4-W2 red-liquid transmission.",
+    "forbidden": "Third R3 variation, merge/cherry-pick unaccepted R3 runtime, source ownership conflicts, render migration, installed EXE/BAT/verifier changes, phase PASS without human approval.",
+    "sample_stop": "One visual candidate, at most one bounded correction, then stop for Jeff; render-order/fog failure -> HOLD with evidence."
   }
 }
