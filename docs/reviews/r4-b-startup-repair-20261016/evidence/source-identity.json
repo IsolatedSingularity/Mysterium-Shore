@@ -1,0 +1,10 @@
+{
+  "source_commit": "9e7b0a1e7e1d03daa757066fffeb90b19f406e4d",
+  "merge_commit": "2520fa43e0aee746b28ac797b54fde17f1670a1f",
+  "staged_build": null,
+  "runtime_files": {
+    "src/core/main.gd": "1f41e4d0b1997c1500710fa16db9da79066ddeb543c46a2fd9bab395718807ef",
+    "src/systems/atmosphere_warmup.gd": "2737f3b0cf7111b4c7818e8f6c07d2ca65afed5b76ff8cedb446a8c06e1b0229"
+  },
+  "limits": "Source runs preceded commit. Runtime behavior is the committed candidate; subsequent source change only corrects the comment acknowledging RNG HOLD. Route harness gained observer disconnect after saved run; no collected data altered."
+}

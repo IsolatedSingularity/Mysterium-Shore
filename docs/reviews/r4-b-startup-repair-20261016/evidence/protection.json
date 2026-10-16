@@ -1,0 +1,12 @@
+{
+  "protected_count": 224,
+  "protected_mismatches": [],
+  "archive_count": 2,
+  "archive_mismatches": [],
+  "task_original_count": 214,
+  "recovery_mismatches": [],
+  "task_original_changed": [],
+  "root_head": "941703f7bee4075e1a87e4822162bc35ccc9bccb",
+  "installed_sha256": "bc98581a52a0fe72221c3c63e0cf5f5c48d32b0d3eb3f02ea23349a0bf46dcb2",
+  "old_packet_diff": ""
+}

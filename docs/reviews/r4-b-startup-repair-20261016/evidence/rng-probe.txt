@@ -1,0 +1,4 @@
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+RNG_PROBE construction_preserves=false
+RNG_PROBE duplicate_preserves=false

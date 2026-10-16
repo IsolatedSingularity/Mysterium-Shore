@@ -1,0 +1,36 @@
+{
+  "camera_restored": true,
+  "cover_removed": true,
+  "master_muted": false,
+  "ready": false,
+  "reason": "watchdog",
+  "report": {
+    "cover_size": "(480.0, 270.0)",
+    "duration_ms": 31000,
+    "effects": [
+      {
+        "amount": 1400,
+        "kind": "particles",
+        "name": "GustDrivenRain"
+      },
+      {
+        "amount": 72,
+        "kind": "particles",
+        "name": "ChasmMineralDust"
+      },
+      {
+        "kind": "multimesh",
+        "name": "RainSurfaceImpacts",
+        "visible_instances": 2
+      },
+      {
+        "kind": "multimesh",
+        "name": "NearRainStrikes",
+        "visible_instances": 2
+      }
+    ],
+    "reason": "startup exceeded 30 seconds",
+    "success": false,
+    "views": []
+  }
+}
