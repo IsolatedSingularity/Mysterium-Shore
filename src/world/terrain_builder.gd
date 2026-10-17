@@ -11,6 +11,7 @@ const SHORE_SHADER_PATH := "res://shaders/environment/shore_ground.gdshader"
 var _road_curve: Callable
 var ground := ShoreGroundSurface.new()
 var drainage_triangles: Array = []
+const Beach := preload("res://src/world/beach_relief.gd")
 const Drainage := preload("res://src/world/coastal_drainage.gd")
 
 
@@ -94,6 +95,12 @@ func _make_land_mesh(offsets: PackedFloat32Array, heights: PackedFloat32Array, n
 						ground.add_triangle(small[0],small[1],small[2])
 						ShoreGeometry.add_triangle(st,small[0],small[1],small[2])
 						drainage_triangles.append(small)
+				elif not cliff_side and Beach.intersects(tri[0],tri[1],tri[2]):
+					var refined: Array=[]
+					Beach.subdivide(tri[0],tri[1],tri[2],3,refined)
+					for small in refined:
+						ground.add_triangle(small[0],small[1],small[2])
+						ShoreGeometry.add_triangle(st,small[0],small[1],small[2])
 				else:
 					ground.add_triangle(tri[0],tri[1],tri[2])
 					ShoreGeometry.add_triangle(st,tri[0],tri[1],tri[2])

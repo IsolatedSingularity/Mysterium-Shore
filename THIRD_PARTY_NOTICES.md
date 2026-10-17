@@ -136,3 +136,24 @@ Exact source contents, author, rights, modifications and SHA256 records:
 `art_source/old_b_integrated/PROVENANCE.json`. Custom civil and pressure geometry
 is retained as an editable Blender scene. Reference photographs and website
 previews are not game assets. This provenance does not confer artistic admission.
+
+## R4-B environmental review assets, 17 October 2026
+
+Sand 02 by Charlotte Baglioni, https://polyhaven.com/a/sand_02, 2.14 m;
+Coast Sand 03 by Rob Tuytel, https://polyhaven.com/a/coast_sand_03, 3 m.
+Six unchanged 1K JPG diffuse, OpenGL-normal and roughness maps in
+assets/textures/environment/beach_review. CC0-1.0, https://polyhaven.com/license.
+Exact file SHA256 and metadata in adjacent provenance.json.
+
+- Gentle rain on metal roof by wlabarron, https://freesound.org/people/wlabarron/sounds/509113/, CC0-1.0.
+- Rain on wood by SamsterBirdies, https://freesound.org/people/SamsterBirdies/sounds/584267/, CC0-1.0.
+- AMBIENT - Rain - On Pavement (LOOP).mp3 by Arctura, https://freesound.org/people/Arctura/sounds/34069/, CC BY 3.0, https://creativecommons.org/licenses/by/3.0/.
+- Rain on water lake by TRP, https://freesound.org/people/TRP/sounds/572429/, CC0-1.0.
+- breeze.wav by keweldog, https://freesound.org/people/keweldog/sounds/181801/, CC0-1.0.
+
+CC0 deed: https://creativecommons.org/publicdomain/zero/1.0/.
+Public HQ MP3 previews retained in art_source/weather_believability, not original
+recording WAVs. Changes: excerpt, mono downmix, 70 Hz high-pass/12 kHz low-pass,
+0.5 s boundary crossfade, measured gain conditioning and Ogg Vorbis encoding.
+Exact processing and hashes: tools/qa/r4b_believability_assets.py and provenance.json.
+Runtime files: assets/audio/weather/materials/. Human headphone audition pending.

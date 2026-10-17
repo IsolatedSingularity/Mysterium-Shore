@@ -23,11 +23,12 @@ void fragment() {
 	float edge=1.0;
 	float wet=rain_strength;
 	if (!runoff) {
-		if (bed_height>=water_level || length(p/vec2(1.1,1.5))>1.0) discard;
+		if (bed_height>=water_level) discard;
 		edge=smoothstep(0.0,0.018,water_level-bed_height);
 	} else {
-		float channel=p.y-0.10*sin(p.x*1.8);
-		edge=1.0-smoothstep(0.035,0.13,abs(channel));
+		float channel=p.y-0.19*sin(p.x*1.8)-0.07*sin(p.x*4.1);
+		float width=0.07+0.035*(0.5+0.5*sin(p.x*3.2));
+		edge=1.0-smoothstep(width*0.3,width,abs(channel));
 		wet=p.x<0.0 ? outflow : rain_strength;
 	}
 	// Sparse expanding rain waves perturb reflection, rather than painting rings.

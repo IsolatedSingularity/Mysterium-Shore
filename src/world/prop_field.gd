@@ -463,6 +463,7 @@ func _place_model(path: String, position: Vector3, scale_value: Vector3, yaw: fl
 	if collider_size is Vector3:
 		var body := StaticBody3D.new()
 		body.name = instance.name + "Collider"
+		if "vehicles/" in path: body.set_meta("footstep_surface","metal")
 		var shape := BoxShape3D.new()
 		shape.size = collider_size as Vector3
 		var collider := CollisionShape3D.new()

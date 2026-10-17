@@ -7,6 +7,11 @@ uniform vec4 source_tint : source_color = vec4(1.0);
 uniform float style_strength : hint_range(0.0, 1.0) = 0.58;
 uniform float vertex_snap : hint_range(0.0, 1.0) = 0.18;
 uniform float abyss_influence : hint_range(0.0, 1.0) = 0.0;
+uniform bool weather_vehicle = false;
+uniform float weather_film = 0.35;
+uniform float weather_saturation = 0.65;
+uniform float weather_clock = 0.0;
+#include "res://shaders/environment/wet_sky.gdshaderinc"
 uniform vec2 snap_resolution = vec2(480.0, 270.0);
 
 varying vec3 world_position;
@@ -39,6 +44,16 @@ void fragment() {
 	EMISSION = color*0.06;
 	ROUGHNESS = 0.91;
 	SPECULAR = 0.12;
+	if(weather_vehicle) {
+		vec3 n=normalize(mat3(INV_VIEW_MATRIX)*NORMAL);
+		vec3 v=normalize(CAMERA_POSITION_WORLD-world_position);
+		if(dot(n,v)<0.0) n=-n;
+		float film=weather_film*mix(0.18,0.85,max(n.y,0.0))*(1.0-rust_signal*0.7);
+		ROUGHNESS=mix(0.72,0.22,film);
+		SPECULAR=0.5;
+		float fresnel=0.04+0.96*pow(1.0-max(dot(n,v),0.0),5.0);
+		EMISSION+=reflected_wet_sky(reflect(-v,n),ROUGHNESS,film*fresnel);
+	}
 	ALPHA = texel.a * source_tint.a;
 	ALPHA_SCISSOR_THRESHOLD = 0.32;
 }

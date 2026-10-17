@@ -1,0 +1,56 @@
+[
+  {
+    "asset": "sand_02",
+    "author": "Charlotte Baglioni",
+    "metres": 2.14,
+    "license": "CC0-1.0",
+    "source_url": "https://polyhaven.com/a/sand_02",
+    "file": "assets\\textures\\environment\\beach_review\\sand_02_diff_1k.jpg",
+    "sha256": "1429b1930308f623f3d9ff56315b0c894004731c239019353ff9bfefabe70ee9"
+  },
+  {
+    "asset": "sand_02",
+    "author": "Charlotte Baglioni",
+    "metres": 2.14,
+    "license": "CC0-1.0",
+    "source_url": "https://polyhaven.com/a/sand_02",
+    "file": "assets\\textures\\environment\\beach_review\\sand_02_nor_gl_1k.jpg",
+    "sha256": "95d3686b83b60313892d545607cab21a2957e69c81cbf91d725dc3f20c443a8e"
+  },
+  {
+    "asset": "sand_02",
+    "author": "Charlotte Baglioni",
+    "metres": 2.14,
+    "license": "CC0-1.0",
+    "source_url": "https://polyhaven.com/a/sand_02",
+    "file": "assets\\textures\\environment\\beach_review\\sand_02_rough_1k.jpg",
+    "sha256": "686ed8a31d58a3227ad6c7fa42f94000abf622fce9c662d5af55b77c57340c14"
+  },
+  {
+    "asset": "coast_sand_03",
+    "author": "Rob Tuytel",
+    "metres": 3.0,
+    "license": "CC0-1.0",
+    "source_url": "https://polyhaven.com/a/coast_sand_03",
+    "file": "assets\\textures\\environment\\beach_review\\coast_sand_03_diff_1k.jpg",
+    "sha256": "83f048d3d2931f193e498e7e9e687fba116c227fba827998614003707cd27c38"
+  },
+  {
+    "asset": "coast_sand_03",
+    "author": "Rob Tuytel",
+    "metres": 3.0,
+    "license": "CC0-1.0",
+    "source_url": "https://polyhaven.com/a/coast_sand_03",
+    "file": "assets\\textures\\environment\\beach_review\\coast_sand_03_nor_gl_1k.jpg",
+    "sha256": "9fbc52583f761577df65556f8cca80b33fb54094cda8b5deae3025ab56bedfb2"
+  },
+  {
+    "asset": "coast_sand_03",
+    "author": "Rob Tuytel",
+    "metres": 3.0,
+    "license": "CC0-1.0",
+    "source_url": "https://polyhaven.com/a/coast_sand_03",
+    "file": "assets\\textures\\environment\\beach_review\\coast_sand_03_rough_1k.jpg",
+    "sha256": "a241157bdfb97d00a097670081b219ea81b4642e2570f3f3084d9890c7798822"
+  }
+]

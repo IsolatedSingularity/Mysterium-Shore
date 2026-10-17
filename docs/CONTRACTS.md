@@ -90,8 +90,8 @@ A scalar “water rose 24 m” test is necessary but not sufficient.
 
 - User direction on 2026-10-12 fixes gameplay FOV at 69 degrees through chasm,
   ritual, recovery and aftermath, without compensating landmark geometry changes.
-- Bounded actual-camera-depth dithering in the chasm retains the coast's 0.80
-  amplitude, stationary Bayer matrix, tonal steps and 480x270 viewport. Depth
+- Bounded actual-camera-depth dithering in the chasm retains the explicitly authorized 2026-10-17 coast amplitude of 0.96
+  (20% above 0.80) and the distinct deep endpoint of 1.08, with the stationary Bayer matrix, tonal steps and 480x270 viewport. Depth
   treatment cannot depend on walking time. This candidate requires visual review.
 
 Automated visual QA is a guard, not an art critic.

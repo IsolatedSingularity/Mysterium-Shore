@@ -44,5 +44,6 @@ void fragment() {
 	float taper=smoothstep(0.0,0.15,UV.y)*(1.0-smoothstep(0.45,1.0,UV.y));
 	ALBEDO=vec3(0.49,0.61,0.65);
 	float distance_fade=1.0-smoothstep(12.0,28.0,distance(CAMERA_POSITION_WORLD,world_position));
-	ALPHA=line*taper*opacity*distance_fade;
+	float near_fade=smoothstep(0.6,1.8,distance(CAMERA_POSITION_WORLD,world_position));
+	ALPHA=line*taper*opacity*distance_fade*near_fade;
 }

@@ -49,7 +49,7 @@ func build(world: Node3D) -> void:
 	spill=-INF
 	for i in 14:
 		var dx:=lerpf(-0.45,-1.3,float(i)/13.0)
-		spill=maxf(spill,_ground.height(Site.CENTER.x+dx,Site.CENTER.y+0.10*sin(dx*1.8)))
+		spill=maxf(spill,_ground.height(Site.CENTER.x+dx,Site.CENTER.y+Site.channel_z(dx)))
 	_build_runoff()
 	print("R4B_ACCUMULATION_SITES ",sites," spill=",spill," triangles=",count)
 
@@ -66,7 +66,7 @@ func _build_runoff() -> void:
 			for side in [Vector2(0,-1),Vector2(1,-1),Vector2(0,1),Vector2(1,1)]:
 				var dx:=lerpf(span.x,span.y,(float(i)+side.x)/40.0)
 				var x:=Site.CENTER.x+dx
-				var z: float=Site.CENTER.y+0.10*sin(dx*1.8)+side.y*0.13
+				var z: float=Site.CENTER.y+Site.channel_z(dx)+side.y*Site.channel_width(dx)
 				corners.append(Vector3(x,_ground.height(x,z)+0.006,z))
 			for tri in [[0,1,2],[1,3,2]]:
 				for k in tri:
@@ -99,4 +99,4 @@ func update_rain(delta: float,rain: float,clock: float) -> void:
 
 func contains_surface(at: Vector3) -> bool:
 	var p:=Vector2(at.x,at.z)-Site.CENTER
-	return Vector2(p.x/1.1,p.y/1.5).length()<1.0 and at.y<level and _ground.height(at.x,at.z)<level
+	return absf(p.x)<1.2 and absf(p.y)<1.6 and at.y<level and _ground.height(at.x,at.z)<level

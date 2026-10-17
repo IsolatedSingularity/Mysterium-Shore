@@ -7,7 +7,7 @@ uniform float red_water = 0.0;
 uniform float camera_immersion = 0.0;
 uniform float red_depth_absorption : hint_range(0.0, 0.3) = 0.018; // inverse metres; readable 8 m bed
 uniform float attention_pulse = 0.0;
-// Stationary ordered dither: coast remains exactly 0.80, depth preview peaks at 1.08.
+// Stationary ordered dither: coast is explicitly approved at 0.96, depth preview peaks at 1.08.
 uniform float chasm_depth : hint_range(0.0, 1.0) = 0.0;
 uniform float deep_dither_amplitude : hint_range(0.8, 1.1) = 1.08;
 uniform vec4 drops[16];
@@ -49,7 +49,7 @@ void fragment() {
 	float bayer[16]=float[16](0.0,8.0,2.0,10.0,12.0,4.0,14.0,6.0,3.0,11.0,1.0,9.0,15.0,7.0,13.0,5.0);
 	float threshold=(bayer[cell.y*4+cell.x]+0.5)/16.0-0.5;
 	float steps=47.0/1.2;
-	color=floor(color*steps+0.5+threshold*mix(0.80,deep_dither_amplitude,chasm_depth))/steps;
+	color=floor(color*steps+0.5+threshold*mix(0.96,deep_dither_amplitude,chasm_depth))/steps;
 	vec2 p=uv*2.0-1.0;
 	float vignette=1.0-smoothstep(0.35,1.6,dot(p,p))*0.18;
 	COLOR=vec4(color*vignette,1.0);

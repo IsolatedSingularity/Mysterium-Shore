@@ -59,7 +59,7 @@ void fragment() {
 		float oxide=smoothstep(0.60,0.82,mineral);
 		float streak=0.6+0.4*noise(vec2((p.x+p.z)*9.0,p.y*0.5));
 		float film=weather_film*streak*(1.0-oxide*0.75);
-		ALBEDO=mix(color,vec3(0.12,0.07,0.035),oxide*0.25);
+		ALBEDO=mix(color*1.30,vec3(0.12,0.07,0.035),oxide*0.25);
 		// Retain the original weathered coating. Making its entire blue-grey
 		// face bare metal removes diffuse response and crushes it under storm light.
 		METALLIC=(1.0-oxide)*0.08;
@@ -72,9 +72,9 @@ void fragment() {
 		// mesh and use its narrow band coordinate for a restrained film normal.
 		float band=clamp(mod(p.y-0.65,0.28)/0.26,0.0,1.0);
 		float edge=smoothstep(0.72,1.0,band);
-		world_normal=normalize(world_normal+vec3(0.0,edge*0.65,0.0));
+		world_normal=normalize(world_normal+vec3(0.0,edge*1.15,0.0));
 		NORMAL=normalize(mat3(VIEW_MATRIX)*world_normal);
-		float fresnel=0.05+0.95*pow(1.0-max(dot(world_normal,to_eye),0.0),5.0);
+		float fresnel=0.12+0.88*pow(1.0-max(dot(world_normal,to_eye),0.0),5.0);
 		EMISSION=reflected_wet_sky(reflect(-to_eye,world_normal),ROUGHNESS,film*fresnel);
 	}
 }

@@ -21,5 +21,5 @@ void fragment() {
 	if(age<0.0 || age>=fall_time) discard;
 	float edge = 1.0-smoothstep(0.05,0.5,abs(UV.x-0.5));
 	ALBEDO = vec3(0.58,0.69,0.75);
-	ALPHA = edge*(1.0-UV.y)*0.7;
+	ALPHA = edge*smoothstep(0.0,0.16,UV.y)*(1.0-UV.y)*0.40;
 }

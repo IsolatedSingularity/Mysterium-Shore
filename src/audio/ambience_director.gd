@@ -54,6 +54,8 @@ var _flood_flow: AudioStreamPlayer
 var _weather_state: Dictionary = {}
 var _wind_filter: AudioEffectLowPassFilter
 var _rain_filter: AudioEffectLowPassFilter
+var _forest_wind: AudioStreamPlayer
+var _weather_contacts := preload("res://src/audio/weather_contacts.gd").new()
 
 func _ready() -> void:
 	_build_buses()
@@ -81,6 +83,8 @@ func _ready() -> void:
 		source.stop()
 		if voice%4>=2: source.stream.loop_mode=AudioStreamWAV.LOOP_DISABLED
 		_hydra_voices.append(source)
+	_weather_contacts.build(self)
+	_forest_wind=_global("ForestWind","res://assets/audio/weather/materials/forest.ogg",-80.0,"Wind")
 	_rain = _global("ForegroundRain", RAIN_PATH, -10.0, "Rain")
 	_underwater = _global("SubmergedBubbles","res://assets/audio/maritime/ritual/underwater.wav",-70.0,"WaterBody")
 	_flood_flow = _global("FloodPressure","res://assets/audio/abyss/water_belches.wav",-80.0,"WaterBody")
@@ -135,12 +139,12 @@ func _process(delta: float) -> void:
 		_siren.play(4.0)
 		_siren_age = 0.0
 		_siren_count += 1
-		_next_siren = INF
+		_next_siren = _clock+145.0+35.0*sin(_clock*0.037)
 		_warning_until=_clock+38.0
 	if _siren_age >= 0.0:
 		_siren_age += delta
 		var envelope := smoothstep(0.0, 3.5, _siren_age) * (1.0 - smoothstep(12.0, 18.0, _siren_age))
-		_siren.volume_db = linear_to_db(maxf(0.0001, envelope)) - (17.0 if _ritual_age>=0 else 23.0) - _score.presence*3.0 - _shelter*(5.0 if _ritual_age>=0.0 else 18.0) - _siren_obstruction*8.0
+		_siren.volume_db = linear_to_db(maxf(0.0001, envelope)) - (17.0 if _ritual_age>=0 else 15.0) - _score.presence*3.0 - _shelter*(5.0 if _ritual_age>=0.0 else 18.0) - _siren_obstruction*8.0
 		_siren.pitch_scale = 1.08 + sin(_clock*0.7)*0.024 + sin(_clock*4.7)*0.006
 		if _siren_age >= 18.0:
 			_siren.stop()
@@ -198,6 +202,9 @@ func _process(delta: float) -> void:
 		_water_filter.cutoff_hz=lerpf(14000.0,1800.0 if _ritual_age>=0.0 else 850.0,smoothstep(0.0,1.2,player.underwater_depth))
 		_mix_weather(delta)
 
+func observe_rain_contacts(contacts: Dictionary,clock: float) -> void:
+	_weather_contacts.observe(contacts,clock)
+
 func update_atmosphere(state: Dictionary) -> void:
 	_weather_state=state
 	_rain_intensity=float(state.rain_intensity)
@@ -208,11 +215,14 @@ func _mix_weather(delta: float) -> void:
 	var wind: float=_weather_state.wind_strength
 	var shelter := 1.0-exposure
 	var canopy: float=1.0 if _weather_state.region=="forest" else 0.0
-	var rain_db: float=lerpf(-30.0,-11.0,pow(_rain_intensity,0.65))-shelter*19.0-_score.presence*3.0
-	var wind_db: float=lerpf(-34.0,-18.0,wind)+linear_to_db(maxf(0.04,float(_weather_state.wind_exposure)))-_score.presence*2.0
+	var rain_db: float=12.0+lerpf(-30.0,-11.0,pow(_rain_intensity,0.65))-shelter*19.0-_score.presence*3.0
+	var wind_db: float=6.0+lerpf(-34.0,-18.0,wind)+linear_to_db(maxf(0.04,float(_weather_state.wind_exposure)))-_score.presence*2.0
 	var response := 1.0-exp(-delta*4.0)
 	_rain.volume_db=lerpf(_rain.volume_db,rain_db,response)
-	_wind.volume_db=lerpf(_wind.volume_db,wind_db,response)
+	_wind.volume_db=lerpf(_wind.volume_db,wind_db-canopy*5.0,response)
+	var forest_target: float=-80.0 if canopy<0.5 else lerpf(-29.0,-9.0,wind)-shelter*15.0-_score.presence*2.0
+	_forest_wind.volume_db=lerpf(_forest_wind.volume_db,forest_target,response)
+	_weather_contacts.update(delta,_weather_state,get_parent().get_node("Player"),_score.presence)
 	_wind_filter.cutoff_hz=lerpf(_wind_filter.cutoff_hz,lerpf(9000.0,1600.0,shelter)*lerpf(1.0,0.60,canopy),response)
 	_rain_filter.cutoff_hz=lerpf(_rain_filter.cutoff_hz,lerpf(12000.0,2100.0,shelter),response)
 
@@ -275,11 +285,11 @@ func _spatial(label: String, path: String, at: Vector3, db: float, radius: float
 	return player
 
 func _build_buses() -> void:
-	for label in ["Environment", "Rain", "Wind", "Shore", "Hollow", "Maritime", "ChasmFoley", "Ritual", "WaterBody"]:
+	for label in ["Environment", "Rain", "RainContacts", "Wind", "Shore", "Hollow", "Maritime", "ChasmFoley", "Ritual", "WaterBody"]:
 		if AudioServer.get_bus_index(label) < 0:
 			AudioServer.add_bus()
 			AudioServer.set_bus_name(AudioServer.bus_count - 1, label)
-	for label in ["Rain","Wind","Shore","Hollow","Maritime","ChasmFoley"]:
+	for label in ["Rain","RainContacts","Wind","Shore","Hollow","Maritime","ChasmFoley"]:
 		AudioServer.set_bus_send(AudioServer.get_bus_index(label),"Environment")
 	for label in ["Rain","Wind"]:
 		var bus := AudioServer.get_bus_index(label)

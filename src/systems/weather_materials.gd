@@ -35,6 +35,11 @@ func configure(world: Node3D) -> Array[ShaderMaterial]:
 	world.get_node("Terrain/CliffMass").material_override=rock
 	var shore: ShaderMaterial=world.get_node("Terrain/ShingleShore").material_override
 	shore.set_shader_parameter("sand_albedo",load("res://assets/textures/environment/sediment/damp_sand_diff_1k.jpg"))
+	for family in ["beach","shingle"]:
+		var asset: String="sand_02" if family=="beach" else "coast_sand_03"
+		for channel in {"albedo":"diff","normal":"nor_gl","rough":"rough"}:
+			var suffix: String={"albedo":"diff","normal":"nor_gl","rough":"rough"}[channel]
+			shore.set_shader_parameter(family+"_"+channel,load("res://assets/textures/environment/beach_review/"+asset+"_"+suffix+"_1k.jpg"))
 	materials.append(shore)
 	shore.set_shader_parameter("drainage_center",preload("res://src/world/coastal_drainage.gd").CENTER)
 	# Retain the existing rail's authored color/wear and geometry. Its zinc/steel
@@ -51,4 +56,17 @@ func configure(world: Node3D) -> Array[ShaderMaterial]:
 			var gravel: ShaderMaterial=node.material_override.duplicate()
 			gravel.set_shader_parameter("rain_gravel",true)
 			node.material_override=gravel;materials.append(gravel)
+	# Vehicle paint keeps the admitted texture; only exposed upper panels carry film.
+	for vehicle in ["BreakdownSedan","AbandonedWagon","BurnedOverlookCar"]:
+		var owner=world.get_node("Props").get_node(vehicle)
+		var meshes: Array=owner.find_children("*","MeshInstance3D",true,false)
+		if owner is MeshInstance3D: meshes.append(owner)
+		for mesh in meshes:
+			for surface in mesh.mesh.get_surface_count():
+				var old=mesh.get_surface_override_material(surface)
+				if not old is ShaderMaterial: continue
+				var paint: ShaderMaterial=old.duplicate()
+				paint.set_shader_parameter("weather_vehicle",true)
+				paint.set_shader_parameter("wet_sky",load("res://assets/sky/cannon_1k.hdr"))
+				mesh.set_surface_override_material(surface,paint);materials.append(paint)
 	return materials

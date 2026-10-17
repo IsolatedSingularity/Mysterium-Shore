@@ -41,6 +41,8 @@ var _drip_clock := 0.0
 var _pools: Node3D
 var _rain_velocity := Vector3(-8.0,-27.0,2.0)
 var _rain_surfaces: Array[ShaderMaterial] = []
+var _sound_contacts: Dictionary={}
+var _sound_interval := 0.0
 
 
 func configure(player: Node3D, world: Node3D, ambience: Node3D, environment: Environment) -> void:
@@ -114,6 +116,12 @@ func _physics_process(delta: float) -> void:
 			material.set_shader_parameter("rain_sea_wind",ocean._wind)
 		_update_surface_impacts(delta)
 		_update_roof_drips(delta)
+		_sound_interval+=delta
+		if _sound_interval>=0.25:
+			_sound_interval=0.0
+			if _ambience.has_method("observe_rain_contacts"):
+				_ambience.observe_rain_contacts(_sound_contacts,_clock)
+			_sound_contacts.clear()
 
 func _update_roof_drips(delta: float) -> void:
 	_drip_clock+=delta
@@ -193,7 +201,7 @@ func _build_surface_impacts() -> void:
 	for i in 96:
 		drops.set_instance_transform(i,Transform3D(Basis.IDENTITY.scaled(Vector3.ZERO),Vector3.ZERO))
 	var quad := QuadMesh.new()
-	quad.size = Vector2(0.045,0.65)
+	quad.size = Vector2(0.028,0.28)
 	var drop_material := ShaderMaterial.new()
 	drop_material.shader = ShoreResourceCatalog.get_resource("res://shaders/effects/rain_strike.gdshader") as Shader
 	quad.material = drop_material
@@ -311,6 +319,15 @@ func _update_surface_impacts(delta: float) -> void:
 			if valid and _pools.contains_surface(at):
 				at.y=_pools.level;normal=Vector3.UP;surface="water"
 				water_kind=1.0
+		if valid:
+			if surface=="gravel" and not hit.is_empty() and str(hit.collider.name)=="ShingleShoreCollision" and preload("res://src/world/beach_relief.gd").weight(at)>0.25:
+				surface="sand"
+			var distance_to_eye:=at.distance_to(eye.global_position)
+			if distance_to_eye<10.0:
+				var entry: Dictionary=_sound_contacts.get(surface,{"position":at,"distance":distance_to_eye,"count":0})
+				entry.count+=1
+				if distance_to_eye<float(entry.distance): entry.position=at;entry.distance=distance_to_eye
+				_sound_contacts[surface]=entry
 		var transform := Transform3D(Basis.IDENTITY.scaled(Vector3.ZERO),Vector3.ZERO)
 		if valid: transform = Transform3D(Basis(Quaternion(Vector3.UP,normal)),at+normal*0.018)
 		var response: float={"water":1.0,"asphalt":0.82,"metal":0.92,"wood":0.48,"rock":0.64,"gravel":0.36,"grass":0.10,"sand":0.08}.get(surface,0.36)
@@ -381,7 +398,7 @@ func _build_spatial_rain() -> void:
 	_rain_particles.local_coords = false
 	_rain_particles.visibility_aabb = AABB(Vector3(-25.0, -16.0, -25.0), Vector3(50.0, 38.0, 50.0))
 	var rain_quad := QuadMesh.new()
-	rain_quad.size = Vector2(0.038, 0.78)
+	rain_quad.size = Vector2(0.026, 0.38)
 	_rain_material = ShaderMaterial.new()
 	_rain_material.shader = ShoreResourceCatalog.get_resource(RAIN_DROP_SHADER_PATH) as Shader
 	rain_quad.material = _rain_material
