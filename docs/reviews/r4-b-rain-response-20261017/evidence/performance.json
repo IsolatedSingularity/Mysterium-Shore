@@ -1,0 +1,272 @@
+{
+  "baseline-first": {
+    "frames": 7567,
+    "p50_ms": 4.395,
+    "p95_ms": 9.9257,
+    "p99_ms": 11.673280000000007,
+    "max_ms": 29.166,
+    "over_16_67": 24,
+    "over_33_3": 0,
+    "stalls": [],
+    "info": {
+      "cap": 0,
+      "engine": {
+        "build": "official",
+        "hash": "a13da4feb8d8aefc283c3763d33a2f170a18d541",
+        "hex": 263937,
+        "major": 4,
+        "minor": 7,
+        "patch": 1,
+        "status": "stable",
+        "string": "4.7.1-stable (official)",
+        "timestamp": 0
+      },
+      "executable": "C:/Users/hunkb/OneDrive/Documents/Embryo/Shore/.tools/godot/Godot_v4.7.1-stable_win64.exe",
+      "identity": "{\r\n  \"source_commit\": \"380d9a6d0e02cc6c0323a401ea18a0e9061f4013\",\r\n  \"runtime_commit\": \"380d9a6d0e02cc6c0323a401ea18a0e9061f4013\",\r\n  \"base_commit\": \"b5b8683c48d13d78cbee163b2629e3824cdf872f\",\r\n  \"runtime\": \"r4b-grounded-weather-20261017\",\r\n  \"status\": \"REVIEW / UNACCEPTED / REVISE / NOT ROOT INSTALLED / R4 OPEN\",\r\n  \"runtime_inventory_sha256\": \"c07a15cb458670d2383b79b1776cfd2080022b912d54ea78ba9aaa31c7701ff3\"\r\n}\r\n",
+      "method": "Input actions and mouse events; teleports only between sections; first/repeated traversals in same process; existing driver cache retained; no encode during performance run",
+      "raster": "(480, 270)",
+      "refresh": 60.0,
+      "vsync": 0,
+      "window_mode": 0
+    },
+    "sha256": "702e0becffe7b29d2a6a0fd3dfe95ca2cc735c5ead7608ec3dfefde68fe0333c",
+    "source_commit": "380d9a6d0e02cc6c0323a401ea18a0e9061f4013",
+    "render_cpu_ms": {
+      "p95": 2.391199946403502,
+      "max": 15.4329996109009
+    },
+    "render_gpu_ms": {
+      "p95": 9.548399829864499,
+      "max": 27.5100002288818
+    },
+    "draws": {
+      "p95": 1113.6999999999998,
+      "max": 1143.0
+    }
+  },
+  "baseline-repeat": {
+    "frames": 7418,
+    "p50_ms": 4.862,
+    "p95_ms": 9.940299999999999,
+    "p99_ms": 11.18966,
+    "max_ms": 27.351,
+    "over_16_67": 15,
+    "over_33_3": 0,
+    "stalls": [],
+    "info": {
+      "cap": 0,
+      "engine": {
+        "build": "official",
+        "hash": "a13da4feb8d8aefc283c3763d33a2f170a18d541",
+        "hex": 263937,
+        "major": 4,
+        "minor": 7,
+        "patch": 1,
+        "status": "stable",
+        "string": "4.7.1-stable (official)",
+        "timestamp": 0
+      },
+      "executable": "C:/Users/hunkb/OneDrive/Documents/Embryo/Shore/.tools/godot/Godot_v4.7.1-stable_win64.exe",
+      "identity": "{\r\n  \"source_commit\": \"380d9a6d0e02cc6c0323a401ea18a0e9061f4013\",\r\n  \"runtime_commit\": \"380d9a6d0e02cc6c0323a401ea18a0e9061f4013\",\r\n  \"base_commit\": \"b5b8683c48d13d78cbee163b2629e3824cdf872f\",\r\n  \"runtime\": \"r4b-grounded-weather-20261017\",\r\n  \"status\": \"REVIEW / UNACCEPTED / REVISE / NOT ROOT INSTALLED / R4 OPEN\",\r\n  \"runtime_inventory_sha256\": \"c07a15cb458670d2383b79b1776cfd2080022b912d54ea78ba9aaa31c7701ff3\"\r\n}\r\n",
+      "method": "Input actions and mouse events; teleports only between sections; first/repeated traversals in same process; existing driver cache retained; no encode during performance run",
+      "raster": "(480, 270)",
+      "refresh": 60.0,
+      "vsync": 0,
+      "window_mode": 0
+    },
+    "sha256": "afe9acb3d91b6361bb61bc2c863c50bb096fc1ff42d10812f24729e04e0b9bdf",
+    "source_commit": "380d9a6d0e02cc6c0323a401ea18a0e9061f4013",
+    "render_cpu_ms": {
+      "p95": 2.2341499567031837,
+      "max": 15.3439998626709
+    },
+    "render_gpu_ms": {
+      "p95": 9.634149885177616,
+      "max": 25.5820007324219
+    },
+    "draws": {
+      "p95": 1115.0,
+      "max": 1143.0
+    }
+  },
+  "candidate-first": {
+    "frames": 7557,
+    "p50_ms": 4.3,
+    "p95_ms": 10.042,
+    "p99_ms": 11.806039999999983,
+    "max_ms": 26.547,
+    "over_16_67": 27,
+    "over_33_3": 0,
+    "stalls": [],
+    "info": {
+      "cap": 0,
+      "engine": {
+        "build": "official",
+        "hash": "a13da4feb8d8aefc283c3763d33a2f170a18d541",
+        "hex": 263937,
+        "major": 4,
+        "minor": 7,
+        "patch": 1,
+        "status": "stable",
+        "string": "4.7.1-stable (official)",
+        "timestamp": 0
+      },
+      "executable": "C:/Users/hunkb/OneDrive/Documents/Embryo/Shore/.tools/godot/Godot_v4.7.1-stable_win64.exe",
+      "identity": "source",
+      "method": "Input actions and mouse events; teleports only between sections; first/repeated traversals in same process; existing driver cache retained; no encode during performance run",
+      "raster": "(480, 270)",
+      "refresh": 60.0,
+      "vsync": 0,
+      "window_mode": 0
+    },
+    "sha256": "7bb2387cf0827072202196ba74601842766f026516cc8f5ec73aafe28fc30a8c",
+    "source_commit": "b2acfc68591e6de95799b5324e20f7b374209e39",
+    "render_cpu_ms": {
+      "p95": 2.3191999912261996,
+      "max": 14.5790004730225
+    },
+    "render_gpu_ms": {
+      "p95": 9.66899967193604,
+      "max": 24.6770000457764
+    },
+    "draws": {
+      "p95": 1114.0,
+      "max": 1143.0
+    }
+  },
+  "candidate-repeat": {
+    "frames": 7612,
+    "p50_ms": 4.5615000000000006,
+    "p95_ms": 9.9359,
+    "p99_ms": 11.513670000000001,
+    "max_ms": 24.091,
+    "over_16_67": 21,
+    "over_33_3": 0,
+    "stalls": [],
+    "info": {
+      "cap": 0,
+      "engine": {
+        "build": "official",
+        "hash": "a13da4feb8d8aefc283c3763d33a2f170a18d541",
+        "hex": 263937,
+        "major": 4,
+        "minor": 7,
+        "patch": 1,
+        "status": "stable",
+        "string": "4.7.1-stable (official)",
+        "timestamp": 0
+      },
+      "executable": "C:/Users/hunkb/OneDrive/Documents/Embryo/Shore/.tools/godot/Godot_v4.7.1-stable_win64.exe",
+      "identity": "source",
+      "method": "Input actions and mouse events; teleports only between sections; first/repeated traversals in same process; existing driver cache retained; no encode during performance run",
+      "raster": "(480, 270)",
+      "refresh": 60.0,
+      "vsync": 0,
+      "window_mode": 0
+    },
+    "sha256": "f52b82c295f0173b0085d4ea8cdadfdfd8f5b5e78d58e6cd59bc46de02503e66",
+    "source_commit": "b2acfc68591e6de95799b5324e20f7b374209e39",
+    "render_cpu_ms": {
+      "p95": 2.18400001525879,
+      "max": 15.0139999389648
+    },
+    "render_gpu_ms": {
+      "p95": 9.583900117874146,
+      "max": 26.9500007629395
+    },
+    "draws": {
+      "p95": 1114.0,
+      "max": 1143.0
+    }
+  },
+  "packed-content-first": {
+    "frames": 7094,
+    "p50_ms": 5.006,
+    "p95_ms": 10.398049999999998,
+    "p99_ms": 11.764629999999997,
+    "max_ms": 25.435,
+    "over_16_67": 7,
+    "over_33_3": 0,
+    "stalls": [],
+    "info": {
+      "cap": 0,
+      "engine": {
+        "build": "official",
+        "hash": "a13da4feb8d8aefc283c3763d33a2f170a18d541",
+        "hex": 263937,
+        "major": 4,
+        "minor": 7,
+        "patch": 1,
+        "status": "stable",
+        "string": "4.7.1-stable (official)",
+        "timestamp": 0
+      },
+      "executable": "C:/Users/hunkb/OneDrive/Documents/Embryo/Shore/.tools/godot/Godot_v4.7.1-stable_win64.exe",
+      "identity": "{\r\n  \"source_commit\": \"7038f240b2276bb8623611228fb7170efd586430\",\r\n  \"runtime_commit\": \"7038f240b2276bb8623611228fb7170efd586430\",\r\n  \"base_commit\": \"f345b0577ee0f5c9289d3b60e58f8e8c93b49ad7\",\r\n  \"runtime\": \"r4b-rain-response-20261017\",\r\n  \"status\": \"PLAYABLE REVIEW / ART UNACCEPTED / R4 OPEN\",\r\n  \"runtime_inventory_sha256\": \"e2cbb89dc406bdbf7da1c772fde495da120db0a4934145414b08d11e37fafab8\"\r\n}\r\n",
+      "method": "Input actions and mouse events; teleports only between sections; first/repeated traversals in same process; existing driver cache retained; no encode during performance run",
+      "raster": "(480, 270)",
+      "refresh": 60.0,
+      "vsync": 0,
+      "window_mode": 0
+    },
+    "sha256": "4234cf546198b8db7ab1bc189e8c9da1719dd1c550fb711f8df296d004573e33",
+    "source_commit": "7038f240b2276bb8623611228fb7170efd586430",
+    "render_cpu_ms": {
+      "p95": 2.74000000953674,
+      "max": 4.55299997329712
+    },
+    "render_gpu_ms": {
+      "p95": 9.909350204467776,
+      "max": 23.4249992370605
+    },
+    "draws": {
+      "p95": 1112.3499999999995,
+      "max": 1143.0
+    }
+  },
+  "packed-content-repeat": {
+    "frames": 7439,
+    "p50_ms": 4.404,
+    "p95_ms": 10.2152,
+    "p99_ms": 11.579479999999998,
+    "max_ms": 28.194,
+    "over_16_67": 9,
+    "over_33_3": 0,
+    "stalls": [],
+    "info": {
+      "cap": 0,
+      "engine": {
+        "build": "official",
+        "hash": "a13da4feb8d8aefc283c3763d33a2f170a18d541",
+        "hex": 263937,
+        "major": 4,
+        "minor": 7,
+        "patch": 1,
+        "status": "stable",
+        "string": "4.7.1-stable (official)",
+        "timestamp": 0
+      },
+      "executable": "C:/Users/hunkb/OneDrive/Documents/Embryo/Shore/.tools/godot/Godot_v4.7.1-stable_win64.exe",
+      "identity": "{\r\n  \"source_commit\": \"7038f240b2276bb8623611228fb7170efd586430\",\r\n  \"runtime_commit\": \"7038f240b2276bb8623611228fb7170efd586430\",\r\n  \"base_commit\": \"f345b0577ee0f5c9289d3b60e58f8e8c93b49ad7\",\r\n  \"runtime\": \"r4b-rain-response-20261017\",\r\n  \"status\": \"PLAYABLE REVIEW / ART UNACCEPTED / R4 OPEN\",\r\n  \"runtime_inventory_sha256\": \"e2cbb89dc406bdbf7da1c772fde495da120db0a4934145414b08d11e37fafab8\"\r\n}\r\n",
+      "method": "Input actions and mouse events; teleports only between sections; first/repeated traversals in same process; existing driver cache retained; no encode during performance run",
+      "raster": "(480, 270)",
+      "refresh": 60.0,
+      "vsync": 0,
+      "window_mode": 0
+    },
+    "sha256": "5bb30bc6d1c837f8b917e8044b7c09fe07a33cc4def9ee04bef9961fce3e790b",
+    "source_commit": "7038f240b2276bb8623611228fb7170efd586430",
+    "render_cpu_ms": {
+      "p95": 2.4980999231338523,
+      "max": 4.42999982833862
+    },
+    "render_gpu_ms": {
+      "p95": 9.789199638366702,
+      "max": 26.8799991607666
+    },
+    "draws": {
+      "p95": 1114.0,
+      "max": 1143.0
+    }
+  }
+}

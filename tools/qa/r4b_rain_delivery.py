@@ -116,5 +116,35 @@ def promote():
         shutil.copy2(STAGE/p,ROOT/'artifacts/releases/windows'/p)
     print('Promoted exact reviewed EXE and receipt; root verifier must now pass')
 
+def verify_after():
+    old=json.loads((RAW/'before.json').read_text())
+    permitted={'artifacts/releases/windows/MysteriumShore.exe',
+               'artifacts/releases/windows/build-manifest.json',
+               'artifacts/releases/windows/active-preview.json'}
+    changed=[p for p,h in old['protected'].items() if sha(ROOT/p)!=h]
+    assert set(changed)<=permitted,changed
+    for p,h in old['root_untracked'].items(): assert sha(ROOT/p)==h,p
+    for p,h in old['pre_promotion_copies'].items(): assert sha(RAW/'pre-promotion'/p)==h,p
+    for a in old['archives']: assert sha(Path(a['archive']))==a['archive_sha256']
+    back=Path(old['independent_rollback'])
+    rollback=json.loads((back/'SHA256SUMS.json').read_text())
+    for p,h in rollback.items(): assert sha(back/p)==h,p
+    m=json.loads((STAGE/'build-manifest.json').read_text())
+    assert runtime()==m['runtime_files']
+    for p in ['MysteriumShore.exe','build-manifest.json','active-preview.json']:
+        assert sha(ROOT/'artifacts/releases/windows'/p)==sha(STAGE/p),p
+    owners=json.loads((ROOT/'artifacts/unified-playable-20261016/preserved-owners.json').read_text())
+    for p in owners:
+        assert git('show','f345b05:'+p)==git('show','HEAD:'+p),p
+    dump(RAW/'preservation-after.json',{'protected_before':len(old['protected']),
+        'unchanged_protected':len(old['protected'])-len(changed),'authorized_replacements':changed,
+        'root_untracked_verified':len(old['root_untracked']),'pre_promotion_copies_verified':len(old['pre_promotion_copies']),
+        'historical_archives_verified':len(old['archives']),'rollback_entries_verified':len(rollback),
+        'preserved_source_owners_verified':len(owners),'runtime_files_verified':len(m['runtime_files']),
+        'installed_source':m['source_commit'],'installed_sha256':m['sha256'],
+        'root_head':git('rev-parse','HEAD',cwd=ROOT),'Horror_Audio':'No writes or cleanup.',
+        'limits':'Root source and installation intentionally advance. Prior evidence/rollbacks are retained; no other worktree was edited.'})
+    print('Preservation and exact installed/staged identity verified')
+
 if __name__=='__main__':
-    {'snapshot':snapshot,'prepare':prepare,'finish':finish,'promote':promote}[sys.argv[1]]()
+    {'snapshot':snapshot,'prepare':prepare,'finish':finish,'promote':promote,'verify-after':verify_after}[sys.argv[1]]()

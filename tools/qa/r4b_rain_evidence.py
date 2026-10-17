@@ -18,7 +18,7 @@ def run(args): return subprocess.check_output(args,stderr=subprocess.PIPE)
 
 def stills():
     baseline=ROOT/'artifacts/r4b-followup-audit-20261017/baseline-views'
-    final=RAW/'final-views'
+    final=RAW/'delivered-views-final'
     a=json.loads((baseline/'manifest.json').read_text())
     b=json.loads((final/'manifest.json').read_text())
     comparisons=[]
@@ -47,7 +47,7 @@ def stills():
 
 def performance():
     summary={}
-    for name in ['baseline-first','baseline-repeat','candidate-first','candidate-repeat','packaged-first','packaged-repeat']:
+    for name in ['baseline-first','baseline-repeat','candidate-first','candidate-repeat','packed-content-first','packed-content-repeat']:
         path=RAW/name/'profile.json'
         if not path.exists(): continue
         data=json.loads(path.read_text());rows=data['frames'];cols=data['columns']
@@ -59,6 +59,9 @@ def performance():
             'over_16_67':sum(v>16.67 for v in wall),'over_33_3':sum(v>33.3 for v in wall),
             'stalls':[dict(zip(cols,r)) for r in rows if r[cols.index('wall_ms')]>33.3],
             'info':data['info'],'sha256':sha(path)}
+        summary[name]['source_commit']=('380d9a6d0e02cc6c0323a401ea18a0e9061f4013' if name.startswith('baseline') else
+            'b2acfc68591e6de95799b5324e20f7b374209e39' if name.startswith('candidate') else
+            json.loads((RAW/'staged/build-manifest.json').read_text())['source_commit'])
         for metric in ['render_cpu_ms','render_gpu_ms','draws']:
             vals=[r[cols.index(metric)] for r in rows]
             summary[name][metric]={'p95':quant(vals,.95),'max':max(vals)}
@@ -67,7 +70,7 @@ def performance():
     print(json.dumps({k:{a:v[a] for a in ['frames','p95_ms','p99_ms','max_ms','over_33_3']} for k,v in summary.items()},indent=2))
 
 def media():
-    source=RAW/'natural-motion';manifest=json.loads((source/'manifest.json').read_text())
+    source=RAW/'natural-motion-final';manifest=json.loads((source/'manifest.json').read_text())
     movie=source/'native.avi'
     chapters=manifest['chapters']
     def when(name):return next(c['frame'] for c in chapters if c['name']==name)/30
@@ -92,16 +95,24 @@ def media():
             pen.text((col*480+5,row*290+4),f'{name} +{offset:.1f}s',fill='white')
     samples.save(MEDIA/'motion-samples.png')
     shutil.copy2(manifest_path:=source/'manifest.json',EV/'natural-motion.json')
-    dump(EV/'media-provenance.json',{'raw_movie':str(movie),'raw_sha256':sha(movie),'clips':provenance,
+    dump(EV/'media-provenance.json',{'source_commit':json.loads((RAW/'staged/build-manifest.json').read_text())['source_commit'],'raw_movie':str(movie),'raw_sha256':sha(movie),'clips':provenance,
         'limits':'Real 480x270 renderer, 30 fps playback, 1x unmodified weather/daylight/storage and actual game mix. Location cuts are explicit. H264/AAC are lossy. No subjective listening or full continuous human viewing claim. Movie frame indexing has possible one-frame offset.'})
 
 def finalize():
+    source=json.loads((RAW/'staged/build-manifest.json').read_text())['source_commit']
+    patch=EV/'runtime-forward.patch'
+    patch.write_bytes(run(['git','-C',str(TASK),'diff','f345b0577ee0f5c9289d3b60e58f8e8c93b49ad7',source,'--','src','shaders']))
+    run(['git','-C',str(TASK),'apply','--reverse','--check','--',str(patch)])
     for name in ['safety.json','coastal.json','contacts.json','contacts-diagnostic.json','contacts-final.json','package-inventory.json','preservation-after.json']:
         if (RAW/name).exists(): shutil.copy2(RAW/name,EV/name)
-    for name in ['metadata-tests.txt','static-validation.txt','diagnostic-console.txt','mip-diagnostic-console.txt','export-console.txt']:
+    for name in ['metadata-tests.txt','static-validation.txt','diagnostic-console.txt','mip-diagnostic-console.txt','export-console.txt','exe-opening-first.txt','exe-opening-repeat.txt','staged-smoke.txt','staged-hydra.txt','installed-verification.txt','installed-smoke.txt','rollback-smoke.txt']:
         if (RAW/name).exists(): shutil.copy2(RAW/name,EV/name)
-    for folder,file,name in [('response-check','checks.json','rain-response.json'),('startup','state.json','startup.json')]:
+    for folder,file,name in [('response-check-final','checks.json','rain-response.json'),('startup','state.json','startup.json')]:
         shutil.copy2(RAW/folder/file,EV/name)
+    # Seal canonical Git text bytes; original Windows logs remain under RAW.
+    for p in OUT.rglob('*'):
+        if p.is_file() and p.suffix in {'.md','.json','.txt','.patch'}:
+            p.write_text(p.read_text(encoding='utf-8-sig'),encoding='utf-8',newline='\n')
     files={p.relative_to(OUT).as_posix():sha(p) for p in sorted(OUT.rglob('*')) if p.is_file() and p.name!='SHA256SUMS.json'}
     dump(OUT/'SHA256SUMS.json',files)
     print('Checksummed packet:',len(files),'files')
