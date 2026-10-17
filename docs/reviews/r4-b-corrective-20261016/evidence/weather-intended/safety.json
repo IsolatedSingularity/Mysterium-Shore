@@ -1,0 +1,51 @@
+{
+  "checks": 1213,
+  "engine": {
+    "build": "official",
+    "hash": "a13da4feb8d8aefc283c3763d33a2f170a18d541",
+    "hex": 263937,
+    "major": 4,
+    "minor": 7,
+    "patch": 1,
+    "status": "stable",
+    "string": "4.7.1-stable (official)",
+    "timestamp": 0
+  },
+  "exposure": [
+    {
+      "chasm_influence": 0.0,
+      "clock": 1.17804866666666,
+      "cover_queries": 0,
+      "daylight": 0.85,
+      "film": 0.344784550889282,
+      "gust": 0.197177415231102,
+      "intensity": 1.0,
+      "rain_exposure": 1.0,
+      "rain_intensity": 0.148023372115813,
+      "region": "coast",
+      "saturation": 0.647809816460541,
+      "weather_state": "LULL",
+      "wind_direction": "(-0.999986, -0.005343)",
+      "wind_exposure": 1.0,
+      "wind_strength": 0.22755620944564
+    },
+    {
+      "chasm_influence": 0.569044860938561,
+      "clock": 2.34714766666666,
+      "cover_queries": 0,
+      "daylight": 0.248122590193138,
+      "film": 0.327433356282192,
+      "gust": 0.754759812903686,
+      "intensity": 1.0,
+      "rain_exposure": 0.0000324960829664965,
+      "rain_intensity": 0.181663423458055,
+      "region": "gallery",
+      "saturation": 0.644348398003931,
+      "weather_state": "LULL",
+      "wind_direction": "(-0.991508, -0.130044)",
+      "wind_exposure": 0.054,
+      "wind_strength": 0.313784650857145
+    }
+  ],
+  "failures": []
+}

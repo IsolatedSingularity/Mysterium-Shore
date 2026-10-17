@@ -1,0 +1,34 @@
+{
+  "command": [
+    "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\.tools\\godot\\Godot_v4.7.1-stable_win64_console.exe",
+    "--path",
+    "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\r4-b-atmosphere-20261016",
+    "--log-file",
+    "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\r4-b-atmosphere-20261016\\artifacts\\qa\\r4b-corrective-20261016\\final-target-normal\\engine.log",
+    "--script",
+    "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\r4-b-atmosphere-20261016\\tests\\integration\\r4b_targeted_route.gd",
+    "--resolution",
+    "1280x720",
+    "--windowed"
+  ],
+  "env": {
+    "R4B_TARGET_VISITS": "2",
+    "R4B_STARTUP_TEST_OUT": "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\r4-b-atmosphere-20261016\\artifacts\\qa\\r4b-corrective-20261016\\final-target-normal",
+    "R4_PROFILE_OUT": "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\r4-b-atmosphere-20261016\\artifacts\\qa\\r4b-corrective-20261016\\final-target-normal",
+    "R4_PROFILE_CAP": "0",
+    "R4_PROFILE_SHORT": "0",
+    "SHORE_R3_OUT": "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\r4-b-atmosphere-20261016\\artifacts\\qa\\r4b-corrective-20261016\\final-target-normal\\route",
+    "R4B_TARGET_OUT": "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\r4-b-atmosphere-20261016\\artifacts\\qa\\r4b-corrective-20261016\\final-target-normal",
+    "R4B_SAFETY_OUT": "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\r4-b-atmosphere-20261016\\artifacts\\qa\\r4b-corrective-20261016\\final-target-normal\\safety.json",
+    "SHORE_R2_RESULT": "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\r4-b-atmosphere-20261016\\artifacts\\qa\\r4b-corrective-20261016\\final-target-normal\\result.json"
+  },
+  "start_unix": 1792197147.502918,
+  "source_root": "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\r4-b-atmosphere-20261016",
+  "runtime_hashes": {
+    "src/core/main.gd": "a176269b59d0e1cb52218f6d38b5c4fbf6c470b77aeb2c94a1d2c03087b74675",
+    "src/systems/atmosphere_warmup.gd": "f9302c3dddb42621e18a37b09a8fc1280eae4b985015dd96279e400f59288fde"
+  },
+  "harness_sha256": "350acdc1b9508f2fd2749cad831baa2ea46df8ec53d923307f7d938df59e4585",
+  "exit": 0,
+  "elapsed_s": 41.16523814201355
+}

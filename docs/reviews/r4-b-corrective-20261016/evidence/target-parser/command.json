@@ -1,0 +1,30 @@
+{
+  "command": [
+    "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\.tools\\godot\\Godot_v4.7.1-stable_win64_console.exe",
+    "--path",
+    "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\r4-b-atmosphere-20261016",
+    "--log-file",
+    "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\r4-b-atmosphere-20261016\\artifacts\\qa\\r4b-corrective-20261016\\target-parser\\engine.log",
+    "--headless",
+    "--check-only",
+    "--script",
+    "tests/integration/r4b_targeted_route.gd"
+  ],
+  "env": {
+    "R4B_STARTUP_TEST_OUT": "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\r4-b-atmosphere-20261016\\artifacts\\qa\\r4b-corrective-20261016\\target-parser",
+    "R4_PROFILE_OUT": "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\r4-b-atmosphere-20261016\\artifacts\\qa\\r4b-corrective-20261016\\target-parser",
+    "R4_PROFILE_CAP": "0",
+    "R4_PROFILE_SHORT": "0",
+    "SHORE_R3_OUT": "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\r4-b-atmosphere-20261016\\artifacts\\qa\\r4b-corrective-20261016\\target-parser\\route",
+    "R4B_TARGET_OUT": "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\r4-b-atmosphere-20261016\\artifacts\\qa\\r4b-corrective-20261016\\target-parser",
+    "R4B_SAFETY_OUT": "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\r4-b-atmosphere-20261016\\artifacts\\qa\\r4b-corrective-20261016\\target-parser\\safety.json",
+    "SHORE_R2_RESULT": "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\r4-b-atmosphere-20261016\\artifacts\\qa\\r4b-corrective-20261016\\target-parser\\result.json"
+  },
+  "start_unix": 1792195715.0335388,
+  "runtime_hashes": {
+    "src/core/main.gd": "a176269b59d0e1cb52218f6d38b5c4fbf6c470b77aeb2c94a1d2c03087b74675",
+    "src/systems/atmosphere_warmup.gd": "a0e411e7e3ae2109fee8c49ddc4b43500ed3afe9ce058fde334634564c191aff"
+  },
+  "exit": 0,
+  "elapsed_s": 0.19768786430358887
+}

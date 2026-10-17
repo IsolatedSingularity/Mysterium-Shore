@@ -1,0 +1,37 @@
+{
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "index": 0,
+        "codec_name": "h264",
+        "width": 480,
+        "height": 270
+      },
+      {
+        "index": 1,
+        "codec_name": "aac",
+        "sample_rate": "48000",
+        "channels": 2
+      }
+    ],
+    "format": {
+      "duration": "12.833333"
+    }
+  },
+  "audio_signal": [
+    "[Parsed_volumedetect_0 @ 0000026311030e80] n_samples: 1232000",
+    "[Parsed_volumedetect_0 @ 0000026311030e80] mean_volume: -49.1 dB",
+    "[Parsed_volumedetect_0 @ 0000026311030e80] max_volume: -23.0 dB"
+  ],
+  "subjective_audition": false,
+  "inspected_pngs": [
+    "frame-0015.png",
+    "frame-0101.png",
+    "frame-0221.png"
+  ],
+  "observed_defect": "Sharp vertical boundary in the right-hand sky/fog region; cause not attributed.",
+  "raw_avi_sha256": "b921001698e01351efb9a95ae41cc2f279e949420f4cf4651930e673ae6b0e9e",
+  "runtime_commit": "1e77a1d80ee1db4ac7466ad0ffede23abd310752"
+}

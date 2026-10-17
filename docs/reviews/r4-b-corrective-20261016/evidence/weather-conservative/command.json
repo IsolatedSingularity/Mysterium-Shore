@@ -1,0 +1,33 @@
+{
+  "command": [
+    "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\.tools\\godot\\Godot_v4.7.1-stable_win64_console.exe",
+    "--path",
+    "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\r4-b-atmosphere-20261016",
+    "--log-file",
+    "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\r4-b-atmosphere-20261016\\artifacts\\qa\\r4b-corrective-20261016\\weather-conservative\\engine.log",
+    "--headless",
+    "--script",
+    "tests/integration/r4b_safety.gd",
+    "--",
+    "--atmosphere=conservative"
+  ],
+  "env": {
+    "R4B_STARTUP_TEST_OUT": "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\r4-b-atmosphere-20261016\\artifacts\\qa\\r4b-corrective-20261016\\weather-conservative",
+    "R4_PROFILE_OUT": "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\r4-b-atmosphere-20261016\\artifacts\\qa\\r4b-corrective-20261016\\weather-conservative",
+    "R4_PROFILE_CAP": "0",
+    "R4_PROFILE_SHORT": "0",
+    "SHORE_R3_OUT": "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\r4-b-atmosphere-20261016\\artifacts\\qa\\r4b-corrective-20261016\\weather-conservative\\route",
+    "R4B_TARGET_OUT": "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\r4-b-atmosphere-20261016\\artifacts\\qa\\r4b-corrective-20261016\\weather-conservative",
+    "R4B_SAFETY_OUT": "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\r4-b-atmosphere-20261016\\artifacts\\qa\\r4b-corrective-20261016\\weather-conservative\\safety.json",
+    "SHORE_R2_RESULT": "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\r4-b-atmosphere-20261016\\artifacts\\qa\\r4b-corrective-20261016\\weather-conservative\\result.json"
+  },
+  "start_unix": 1792197324.1943996,
+  "source_root": "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\r4-b-atmosphere-20261016",
+  "runtime_hashes": {
+    "src/core/main.gd": "a176269b59d0e1cb52218f6d38b5c4fbf6c470b77aeb2c94a1d2c03087b74675",
+    "src/systems/atmosphere_warmup.gd": "f9302c3dddb42621e18a37b09a8fc1280eae4b985015dd96279e400f59288fde"
+  },
+  "harness_sha256": "ac1bc5484ad89ef1a87359cc396c0c9b7ffa9d5f95e73f251577618fcfce391c",
+  "exit": 0,
+  "elapsed_s": 8.478144407272339
+}

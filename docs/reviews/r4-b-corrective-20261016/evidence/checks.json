@@ -1,0 +1,54 @@
+[
+  {
+    "name": "parser",
+    "exit": 0
+  },
+  {
+    "name": "startup-default",
+    "exit": 0
+  },
+  {
+    "name": "startup-advanced-valid",
+    "exit": 0
+  },
+  {
+    "name": "startup-headless",
+    "exit": 0
+  },
+  {
+    "name": "startup-cancel",
+    "exit": 0
+  },
+  {
+    "name": "startup-cancel-light",
+    "exit": 0
+  },
+  {
+    "name": "startup-watchdog",
+    "exit": 2
+  },
+  {
+    "name": "production-smoke",
+    "exit": 0
+  },
+  {
+    "name": "weather-intended",
+    "exit": 0
+  },
+  {
+    "name": "weather-conservative",
+    "exit": 0
+  },
+  {
+    "name": "water-response",
+    "exit": 0
+  },
+  {
+    "name": "integrated-water",
+    "exit": 0
+  },
+  {
+    "name": "hydra",
+    "exit": 0
+  }
+]

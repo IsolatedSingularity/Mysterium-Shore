@@ -1,0 +1,16 @@
+{
+  "commit": "1e77a1d80ee1db4ac7466ad0ffede23abd310752",
+  "source_hashes": {
+    "src/systems/atmosphere_warmup.gd": "f9302c3dddb42621e18a37b09a8fc1280eae4b985015dd96279e400f59288fde",
+    "tests/integration/r4b_startup_state.gd": "17eeb6a9733125d1f1af34a828461b3a7ee9fac8140a7f8648123590adb1b4d7",
+    "tests/integration/r4b_targeted_route.gd": "dc189ea51727b566df765e5d8dbe01c8721f8a4fb1394249188661c7396de9ea",
+    "tests/integration/r4b_continuous_route.gd": "9a3c24f4163e52d5643e2bad81dbe160337e4d5e2675135539124c709844a069",
+    "tests/integration/r4b_startup_observer.gd": "ffb982f3d935d85ac1d1cb7218e8f883da4a36c60e8444ffbb0f97abbb5696bf",
+    "src/core/main.gd": "a176269b59d0e1cb52218f6d38b5c4fbf6c470b77aeb2c94a1d2c03087b74675",
+    "project.godot": "3df50a251184fe4b34fe52a84c7b9070b6d0dfd8f9908af260da468afe9ecd7e"
+  },
+  "main": "941703f7bee4075e1a87e4822162bc35ccc9bccb",
+  "initial_candidate": "48ff51d7dd71d06ad2c50d356d54244b72c7eee9",
+  "exported": false,
+  "installed": false
+}

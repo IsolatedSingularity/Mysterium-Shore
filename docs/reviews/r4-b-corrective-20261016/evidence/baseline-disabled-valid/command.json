@@ -1,0 +1,36 @@
+{
+  "command": [
+    "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\.tools\\godot\\Godot_v4.7.1-stable_win64_console.exe",
+    "--path",
+    "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\r4-b-atmosphere-20261016",
+    "--log-file",
+    "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\r4-b-atmosphere-20261016\\artifacts\\qa\\r4b-corrective-20261016\\baseline-disabled-valid\\engine.log",
+    "--path",
+    "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\r4-b-atmosphere-20261016\\artifacts\\qa\\r4b-repair\\baseline-source",
+    "--script",
+    "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\r4-b-atmosphere-20261016\\tests\\integration\\r4b_targeted_route.gd",
+    "--resolution",
+    "1280x720",
+    "--windowed"
+  ],
+  "env": {
+    "R4B_DIAGNOSTIC_CACHE": "1",
+    "R4B_TARGET_VISITS": "1",
+    "R4B_STARTUP_TEST_OUT": "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\r4-b-atmosphere-20261016\\artifacts\\qa\\r4b-corrective-20261016\\baseline-disabled-valid",
+    "R4_PROFILE_OUT": "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\r4-b-atmosphere-20261016\\artifacts\\qa\\r4b-corrective-20261016\\baseline-disabled-valid",
+    "R4_PROFILE_CAP": "0",
+    "R4_PROFILE_SHORT": "0",
+    "SHORE_R3_OUT": "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\r4-b-atmosphere-20261016\\artifacts\\qa\\r4b-corrective-20261016\\baseline-disabled-valid\\route",
+    "R4B_TARGET_OUT": "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\r4-b-atmosphere-20261016\\artifacts\\qa\\r4b-corrective-20261016\\baseline-disabled-valid",
+    "R4B_SAFETY_OUT": "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\r4-b-atmosphere-20261016\\artifacts\\qa\\r4b-corrective-20261016\\baseline-disabled-valid\\safety.json",
+    "SHORE_R2_RESULT": "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\r4-b-atmosphere-20261016\\artifacts\\qa\\r4b-corrective-20261016\\baseline-disabled-valid\\result.json"
+  },
+  "start_unix": 1792197188.75817,
+  "source_root": "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\r4-b-atmosphere-20261016\\artifacts\\qa\\r4b-repair\\baseline-source",
+  "runtime_hashes": {
+    "src/core/main.gd": "cb2b0631a89d73f83162ad8d8d89451060a1968e5804499ee7c8bb95d5edb685"
+  },
+  "harness_sha256": "350acdc1b9508f2fd2749cad831baa2ea46df8ec53d923307f7d938df59e4585",
+  "exit": 0,
+  "elapsed_s": 26.157094955444336
+}

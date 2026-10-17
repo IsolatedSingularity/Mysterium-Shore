@@ -1,0 +1,1135 @@
+{
+  "after": {
+    "audio_clock": 0.0,
+    "eye": "[X: (1.0, 0.0, 0.0), Y: (0.0, 1.0, 0.0), Z: (0.0, 0.0, 1.0), O: (0.0, 0.64, 0.0)]",
+    "game_clock": 0.0,
+    "hints": true,
+    "impact_clock": 0.0,
+    "lens_arrival": 0.0,
+    "lens_rng": -2565200275795921785,
+    "ocean_clock": 0.0,
+    "player": "[X: (-1.0, 0.0, 0.0), Y: (0.0, 1.0, 0.0), Z: (-0.0, 0.0, -1.0), O: (-5.440029, 1.08, -31.0)]",
+    "progression": 0.0,
+    "ritual_age": -1.0,
+    "ritual_clock": 0.0,
+    "velocity": "(0.0, 0.0, 0.0)",
+    "water": [
+      0.0,
+      0.0,
+      0.0,
+      false
+    ],
+    "weather_clock": 0.0,
+    "weather_rng": 2606189776216946753
+  },
+  "audio_after": {
+    "Ambience/AftermathStress": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "Ambience/AftermathStructure": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "Ambience/ApproachCarAlarm": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "Ambience/CoastalWind": {
+      "paused": false,
+      "playback": -9223371824253885947,
+      "playing": true,
+      "position": 0.290666669607162
+    },
+    "Ambience/ContextScore/Ocean": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "Ambience/ContextScore/Red Sea": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "Ambience/ContextScore/Stairs": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "Ambience/ContextScore/Watch": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "Ambience/DistantCivilDefence": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "Ambience/FloodPressure": {
+      "paused": false,
+      "playback": -9223371824505544192,
+      "playing": true,
+      "position": 0.293151915073395
+    },
+    "Ambience/ForegroundRain": {
+      "paused": false,
+      "playback": -9223371824924974604,
+      "playing": true,
+      "position": 0.386031746864319
+    },
+    "Ambience/HydraInterference0": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "Ambience/HydraInterference1": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "Ambience/HydraMurmur0": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "Ambience/HydraMurmur1": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "Ambience/HydraMurmur2": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "Ambience/HydraMurmur3": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "Ambience/HydraMurmur4": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "Ambience/HydraMurmur5": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "Ambience/HydraMurmur6": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "Ambience/HydraMurmur7": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "Ambience/LooseGuardrail": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "Ambience/ShoreWash": {
+      "paused": false,
+      "playback": -9223371824002227697,
+      "playing": true,
+      "position": 0.0
+    },
+    "Ambience/ShoreWash1": {
+      "paused": false,
+      "playback": -9223371823901564395,
+      "playing": true,
+      "position": 3.71000003814697
+    },
+    "Ambience/ShoreWash2": {
+      "paused": false,
+      "playback": -9223371823800901093,
+      "playing": true,
+      "position": 7.42000007629395
+    },
+    "Ambience/ShoreWash3": {
+      "paused": false,
+      "playback": -9223371823700237791,
+      "playing": true,
+      "position": 11.1300001144409
+    },
+    "Ambience/ShoreWash4": {
+      "paused": false,
+      "playback": -9223371823599574489,
+      "playing": true,
+      "position": 14.8400001525879
+    },
+    "Ambience/ShoreWash5": {
+      "paused": false,
+      "playback": -9223371823498911187,
+      "playing": true,
+      "position": 18.5499992370605
+    },
+    "Ambience/ShoreWash6": {
+      "paused": false,
+      "playback": -9223371823398247885,
+      "playing": true,
+      "position": 22.2600002288818
+    },
+    "Ambience/ShoreWash7": {
+      "paused": false,
+      "playback": -9223371823297584583,
+      "playing": true,
+      "position": 25.9699993133545
+    },
+    "Ambience/SubmergedBubbles": {
+      "paused": false,
+      "playback": -9223371824706870789,
+      "playing": true,
+      "position": 0.38400000333786
+    },
+    "IndustrialAcoustics/Equipment0": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "IndustrialAcoustics/Equipment1": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "IndustrialAcoustics/Equipment10": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "IndustrialAcoustics/Equipment11": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "IndustrialAcoustics/Equipment12": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "IndustrialAcoustics/Equipment13": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "IndustrialAcoustics/Equipment2": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "IndustrialAcoustics/Equipment3": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "IndustrialAcoustics/Equipment4": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "IndustrialAcoustics/Equipment5": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "IndustrialAcoustics/Equipment6": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "IndustrialAcoustics/Equipment7": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "IndustrialAcoustics/Equipment8": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "IndustrialAcoustics/Equipment9": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "Player/FootstepAudio": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreExploration/SignalPickupChime": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreRitual/LighthouseWarning": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Abyss/DescentRoute/RedTidalBasin/AnswerFromBelow": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Abyss/RitualBreakoff/@AudioStreamPlayer3D@427": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Abyss/RitualBreakoff/@AudioStreamPlayer3D@428": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Abyss/RitualBreakoff/@AudioStreamPlayer3D@429": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Abyss/RitualBreakoff/@AudioStreamPlayer3D@430": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Abyss/RitualBreakoff/@AudioStreamPlayer3D@431": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Abyss/RitualBreakoff/@AudioStreamPlayer3D@432": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Abyss/RitualBreakoff/@AudioStreamPlayer3D@433": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Abyss/RitualBreakoff/@AudioStreamPlayer3D@434": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Abyss/RitualBreakoff/@AudioStreamPlayer3D@435": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Abyss/RitualBreakoff/@AudioStreamPlayer3D@436": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Abyss/RitualBreakoff/@AudioStreamPlayer3D@437": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Abyss/RitualBreakoff/@AudioStreamPlayer3D@438": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Abyss/RitualBreakoff/@AudioStreamPlayer3D@439": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Abyss/RitualBreakoff/@AudioStreamPlayer3D@440": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Abyss/RitualBreakoff/@AudioStreamPlayer3D@441": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Abyss/RitualBreakoff/@AudioStreamPlayer3D@442": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Abyss/RitualBreakoff/@AudioStreamPlayer3D@443": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Abyss/RitualBreakoff/@AudioStreamPlayer3D@444": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Abyss/RitualBreakoff/@AudioStreamPlayer3D@445": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Abyss/RitualBreakoff/@AudioStreamPlayer3D@446": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Abyss/RitualBreakoff/@AudioStreamPlayer3D@447": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Abyss/RitualBreakoff/@AudioStreamPlayer3D@448": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Abyss/RitualBreakoff/@AudioStreamPlayer3D@449": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Abyss/RitualBreakoff/@AudioStreamPlayer3D@450": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Abyss/RitualBreakoff/@AudioStreamPlayer3D@451": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Abyss/RitualBreakoff/@AudioStreamPlayer3D@452": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Abyss/RitualBreakoff/@AudioStreamPlayer3D@453": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Abyss/RitualBreakoff/@AudioStreamPlayer3D@454": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Abyss/RitualBreakoff/@AudioStreamPlayer3D@455": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Abyss/RitualBreakoff/@AudioStreamPlayer3D@456": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Abyss/RitualBreakoff/@AudioStreamPlayer3D@457": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Abyss/RitualBreakoff/@AudioStreamPlayer3D@458": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Ocean/MorrowMotorLaunch/HoodedPassenger/PassengerBreathing": {
+      "paused": false,
+      "playback": -9223371945100178943,
+      "playing": true,
+      "position": 0.0
+    },
+    "ShoreWorld/Props/ForestWitness/HillBreath": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    }
+  },
+  "audio_before": {
+    "Ambience/AftermathStress": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "Ambience/AftermathStructure": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "Ambience/ApproachCarAlarm": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "Ambience/CoastalWind": {
+      "paused": true,
+      "playback": -9223371824253885947,
+      "playing": false,
+      "position": 0.280000001192093
+    },
+    "Ambience/ContextScore/Ocean": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "Ambience/ContextScore/Red Sea": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "Ambience/ContextScore/Stairs": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "Ambience/ContextScore/Watch": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "Ambience/DistantCivilDefence": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "Ambience/FloodPressure": {
+      "paused": true,
+      "playback": -9223371824505544192,
+      "playing": false,
+      "position": 0.28154194355011
+    },
+    "Ambience/ForegroundRain": {
+      "paused": true,
+      "playback": -9223371824924974604,
+      "playing": false,
+      "position": 0.374421775341034
+    },
+    "Ambience/HydraInterference0": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "Ambience/HydraInterference1": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "Ambience/HydraMurmur0": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "Ambience/HydraMurmur1": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "Ambience/HydraMurmur2": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "Ambience/HydraMurmur3": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "Ambience/HydraMurmur4": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "Ambience/HydraMurmur5": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "Ambience/HydraMurmur6": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "Ambience/HydraMurmur7": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "Ambience/LooseGuardrail": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "Ambience/ShoreWash": {
+      "paused": false,
+      "playback": -9223371824002227697,
+      "playing": true,
+      "position": 0.0
+    },
+    "Ambience/ShoreWash1": {
+      "paused": false,
+      "playback": -9223371823901564395,
+      "playing": true,
+      "position": 3.71000003814697
+    },
+    "Ambience/ShoreWash2": {
+      "paused": false,
+      "playback": -9223371823800901093,
+      "playing": true,
+      "position": 7.42000007629395
+    },
+    "Ambience/ShoreWash3": {
+      "paused": false,
+      "playback": -9223371823700237791,
+      "playing": true,
+      "position": 11.1300001144409
+    },
+    "Ambience/ShoreWash4": {
+      "paused": false,
+      "playback": -9223371823599574489,
+      "playing": true,
+      "position": 14.8400001525879
+    },
+    "Ambience/ShoreWash5": {
+      "paused": false,
+      "playback": -9223371823498911187,
+      "playing": true,
+      "position": 18.5499992370605
+    },
+    "Ambience/ShoreWash6": {
+      "paused": false,
+      "playback": -9223371823398247885,
+      "playing": true,
+      "position": 22.2600002288818
+    },
+    "Ambience/ShoreWash7": {
+      "paused": false,
+      "playback": -9223371823297584583,
+      "playing": true,
+      "position": 25.9699993133545
+    },
+    "Ambience/SubmergedBubbles": {
+      "paused": true,
+      "playback": -9223371824706870789,
+      "playing": false,
+      "position": 0.373333334922791
+    },
+    "IndustrialAcoustics/Equipment0": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "IndustrialAcoustics/Equipment1": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "IndustrialAcoustics/Equipment10": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "IndustrialAcoustics/Equipment11": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "IndustrialAcoustics/Equipment12": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "IndustrialAcoustics/Equipment13": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "IndustrialAcoustics/Equipment2": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "IndustrialAcoustics/Equipment3": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "IndustrialAcoustics/Equipment4": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "IndustrialAcoustics/Equipment5": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "IndustrialAcoustics/Equipment6": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "IndustrialAcoustics/Equipment7": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "IndustrialAcoustics/Equipment8": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "IndustrialAcoustics/Equipment9": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "Player/FootstepAudio": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreExploration/SignalPickupChime": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreRitual/LighthouseWarning": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Abyss/DescentRoute/RedTidalBasin/AnswerFromBelow": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Abyss/RitualBreakoff/@AudioStreamPlayer3D@427": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Abyss/RitualBreakoff/@AudioStreamPlayer3D@428": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Abyss/RitualBreakoff/@AudioStreamPlayer3D@429": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Abyss/RitualBreakoff/@AudioStreamPlayer3D@430": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Abyss/RitualBreakoff/@AudioStreamPlayer3D@431": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Abyss/RitualBreakoff/@AudioStreamPlayer3D@432": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Abyss/RitualBreakoff/@AudioStreamPlayer3D@433": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Abyss/RitualBreakoff/@AudioStreamPlayer3D@434": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Abyss/RitualBreakoff/@AudioStreamPlayer3D@435": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Abyss/RitualBreakoff/@AudioStreamPlayer3D@436": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Abyss/RitualBreakoff/@AudioStreamPlayer3D@437": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Abyss/RitualBreakoff/@AudioStreamPlayer3D@438": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Abyss/RitualBreakoff/@AudioStreamPlayer3D@439": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Abyss/RitualBreakoff/@AudioStreamPlayer3D@440": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Abyss/RitualBreakoff/@AudioStreamPlayer3D@441": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Abyss/RitualBreakoff/@AudioStreamPlayer3D@442": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Abyss/RitualBreakoff/@AudioStreamPlayer3D@443": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Abyss/RitualBreakoff/@AudioStreamPlayer3D@444": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Abyss/RitualBreakoff/@AudioStreamPlayer3D@445": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Abyss/RitualBreakoff/@AudioStreamPlayer3D@446": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Abyss/RitualBreakoff/@AudioStreamPlayer3D@447": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Abyss/RitualBreakoff/@AudioStreamPlayer3D@448": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Abyss/RitualBreakoff/@AudioStreamPlayer3D@449": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Abyss/RitualBreakoff/@AudioStreamPlayer3D@450": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Abyss/RitualBreakoff/@AudioStreamPlayer3D@451": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Abyss/RitualBreakoff/@AudioStreamPlayer3D@452": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Abyss/RitualBreakoff/@AudioStreamPlayer3D@453": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Abyss/RitualBreakoff/@AudioStreamPlayer3D@454": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Abyss/RitualBreakoff/@AudioStreamPlayer3D@455": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Abyss/RitualBreakoff/@AudioStreamPlayer3D@456": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Abyss/RitualBreakoff/@AudioStreamPlayer3D@457": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Abyss/RitualBreakoff/@AudioStreamPlayer3D@458": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    },
+    "ShoreWorld/Ocean/MorrowMotorLaunch/HoodedPassenger/PassengerBreathing": {
+      "paused": false,
+      "playback": -9223371945100178943,
+      "playing": true,
+      "position": 0.0
+    },
+    "ShoreWorld/Props/ForestWitness/HillBreath": {
+      "paused": false,
+      "playback": 0,
+      "playing": false,
+      "position": 0.0
+    }
+  },
+  "before": {
+    "audio_clock": 0.0,
+    "eye": "[X: (1.0, 0.0, 0.0), Y: (0.0, 1.0, 0.0), Z: (0.0, 0.0, 1.0), O: (0.0, 0.64, 0.0)]",
+    "game_clock": 0.0,
+    "hints": true,
+    "impact_clock": 0.0,
+    "lens_arrival": 0.0,
+    "lens_rng": -2565200275795921785,
+    "ocean_clock": 0.0,
+    "player": "[X: (-1.0, 0.0, 0.0), Y: (0.0, 1.0, 0.0), Z: (-0.0, 0.0, -1.0), O: (-5.440029, 1.08, -31.0)]",
+    "progression": 0.0,
+    "ritual_age": -1.0,
+    "ritual_clock": 0.0,
+    "velocity": "(0.0, 0.0, 0.0)",
+    "water": [
+      0.0,
+      0.0,
+      0.0,
+      false
+    ],
+    "weather_clock": 0.0,
+    "weather_rng": 2606189776216946753
+  },
+  "failures": [],
+  "lights_after": {
+    "BeaconSurfaceLight": {
+      "energy": 0.0,
+      "id": 194900926492,
+      "transform": "[X: (1.0, 0.0, 0.0), Y: (0.0, 1.0, 0.0), Z: (0.0, 0.0, 1.0), O: (0.0, 0.0, 0.0)]",
+      "visible": true
+    },
+    "PredawnMoonlight": {
+      "energy": 0.920000016689301,
+      "id": 65666025066,
+      "transform": "[X: (0.798636, 0.0, 0.601815), Y: (0.447236, 0.669131, -0.593502), Z: (-0.402693, 0.743145, 0.534391), O: (0.0, 0.0, 0.0)]",
+      "visible": true
+    }
+  },
+  "lights_before": {
+    "BeaconSurfaceLight": {
+      "energy": 0.0,
+      "id": 194900926492,
+      "transform": "[X: (1.0, 0.0, 0.0), Y: (0.0, 1.0, 0.0), Z: (0.0, 0.0, 1.0), O: (0.0, 0.0, 0.0)]",
+      "visible": true
+    },
+    "PredawnMoonlight": {
+      "energy": 0.920000016689301,
+      "id": 65666025066,
+      "transform": "[X: (0.798636, 0.0, 0.601815), Y: (0.447236, 0.669131, -0.593502), Z: (-0.402693, 0.743145, 0.534391), O: (0.0, 0.0, 0.0)]",
+      "visible": true
+    }
+  },
+  "particles_after": {
+    "ChasmMineralDust": {
+      "emitting": true,
+      "fixed": false,
+      "id": 215973110395,
+      "mode": 0,
+      "preprocess": 9.0,
+      "ratio": 0.0,
+      "seed": 415436020,
+      "speed": 1.0,
+      "transform": "[X: (1.0, 0.0, 0.0), Y: (0.0, 1.0, 0.0), Z: (0.0, 0.0, 1.0), O: (-5.440029, 1.08, -31.0)]"
+    },
+    "GustDrivenRain": {
+      "emitting": true,
+      "fixed": false,
+      "id": 215302021737,
+      "mode": 0,
+      "preprocess": 1.45,
+      "ratio": 0.68639999628067,
+      "seed": 3139397234,
+      "speed": 1.0,
+      "transform": "[X: (1.0, 0.0, 0.0), Y: (0.0, 1.0, 0.0), Z: (0.0, 0.0, 1.0), O: (0.318396, 10.08, -32.68539)]"
+    }
+  },
+  "particles_before": {
+    "ChasmMineralDust": {
+      "emitting": true,
+      "fixed": false,
+      "id": 215973110395,
+      "mode": 0,
+      "preprocess": 9.0,
+      "ratio": 0.0,
+      "seed": 415436020,
+      "speed": 1.0,
+      "transform": "[X: (1.0, 0.0, 0.0), Y: (0.0, 1.0, 0.0), Z: (0.0, 0.0, 1.0), O: (-5.440029, 1.08, -31.0)]"
+    },
+    "GustDrivenRain": {
+      "emitting": true,
+      "fixed": false,
+      "id": 215302021737,
+      "mode": 0,
+      "preprocess": 1.45,
+      "ratio": 0.68639999628067,
+      "seed": 3139397234,
+      "speed": 1.0,
+      "transform": "[X: (1.0, 0.0, 0.0), Y: (0.0, 1.0, 0.0), Z: (0.0, 0.0, 1.0), O: (0.318396, 10.08, -32.68539)]"
+    }
+  },
+  "rng_actual": 0.102966517210007,
+  "rng_advance": "",
+  "rng_expected": 0.102966517210007,
+  "startup": {
+    "duration_ms": 0,
+    "effects": [],
+    "reason": "headless: no render warmup",
+    "success": true,
+    "views": []
+  }
+}
