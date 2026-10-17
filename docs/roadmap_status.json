@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "source_runtime_baseline": "62b8e08a73742c7e4c6c0ff1046d95c30bea3875",
+  "source_runtime_baseline": "7623534f93810fa975e49fb3cb3a37b0652646d9",
   "roadmap_contract_commit": "09612ad30cae7e1b989ffefad6fad7f9e2a09abd",
   "completed_phases": [
     "R0",
@@ -38,11 +38,11 @@
   "phase_baseline": "1133bcbca6ab3b2333178669849ccc15a8dd66b0",
   "next_phase": "R4",
   "next_phase_authorized": false,
-  "next_phase_state": "R4-B TECHNICAL HOLD / REVISE; R4-A OPTICAL ART HOLD; no implementation in consolidation",
+  "next_phase_state": "R4 OPEN / REVISE; no R5 authorization from installation",
   "next_phase_allowed_when": "Owning technical PASS and explicit bounded authorization after review; consolidation does not grant artistic acceptance or full phase PASS.",
   "blocking_issues": [],
   "review_report": "docs/R3_ENTRANCE_SEAM_REPAIR_2026_10_12.md",
-  "disposition": "Latest viable A/Hydra development may integrate on main under explicit 2026-10-16 user authorization. No new phase PASS or artistic acceptance. R4-B repair and R5 implementation excluded.",
+  "disposition": "PASS local source/install reconciliation only. R4 OPEN; artistic REVISE. No new runtime implementation or phase closure.",
   "accepted_R2_record": {
     "decision": "docs/visual_baselines/r2-integrated-approved-20261012/decision.json",
     "report": "docs/R2_TECHNICAL_CLOSURE_2026_10_12.md",
@@ -378,6 +378,21 @@
     ]
   },
   "current_workflow": {
+    "objective": "One unified playable local build",
+    "integration_authority": "main",
+    "status": "INSTALLED / FOCUSED TECHNICAL CHECKS PASS / ART UNACCEPTED",
+    "receipt": "docs/UNIFIED_PLAYABLE_BUILD_2026_10_16.md",
+    "runtime_source": "7623534f93810fa975e49fb3cb3a37b0652646d9",
+    "last_runtime_change": "1212aad48cac11417dc82889bdd8d6df8e5f63bf",
+    "exe_sha256": "ad8da3a86e01293036e921872ea39dd9fd0a2a56e09c0643416f0699dfbb676e",
+    "R4_B": "Installed development candidate; artistic REVISE; historical first-use/cache-disabled performance debt retained",
+    "R4_A": "Optical art HOLD; boat visibility and stair/wall flicker open",
+    "R5_implementation_authorized": false,
+    "integration_is_artistic_acceptance": false,
+    "remote_push_performed": false,
+    "rollback": "artifacts/unified-playable-20261016/rollback"
+  },
+  "previous_installation_workflow": {
     "objective": "Main consolidation, runtime preserving",
     "integration_authority": "main",
     "status": "CONVERGED",

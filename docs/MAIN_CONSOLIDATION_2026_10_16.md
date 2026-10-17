@@ -1,5 +1,7 @@
 # Main consolidation, 2026-10-16
 
+Historical receipt: the later [unified playable installation](UNIFIED_PLAYABLE_BUILD_2026_10_16.md) supersedes the installed-build and R4-B-exclusion status below. This original consolidation evidence and its A/Hydra identity remain preserved.
+
 Status: CONVERGED. Root is on `main`; integration commit `ca96dcd` was pushed non-forced to remote main. This final receipt/status update is a documentation-only descendant, not a build-producing commit. This is deterministic runtime-preserving integration, not phase closure or artistic approval.
 
 ## Authority and runtime

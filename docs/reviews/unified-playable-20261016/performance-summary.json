@@ -1,0 +1,20 @@
+{
+  "frames": 6978,
+  "p50_ms": 5.121,
+  "p95_ms": 10.91,
+  "p99_ms": 12.082,
+  "max_ms": 23.094,
+  "over_16_67": 2,
+  "over_33_3": 0,
+  "sections": [
+    "boat",
+    "forest",
+    "gallery",
+    "hill",
+    "red-entry",
+    "rim",
+    "shore-swim",
+    "walking"
+  ],
+  "scope": "Existing eight-section normal-cache ordinary-input harness; explicit teleports between sections, no encoder or other Godot process; not clean-driver-cache certification."
+}

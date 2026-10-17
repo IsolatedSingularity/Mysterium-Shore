@@ -1,0 +1,1 @@
+Reuse lifecycle section of committed tests/integration/aftermath_lighthouse_test.gd through R/P idempotence. Load configured production scene and wait for atmosphere_ready; add grounded fall recovery and cleared temporary-state assertions. Omit unrelated historical pose sweep; no claim of full historical test pass. Runtime unmodified.

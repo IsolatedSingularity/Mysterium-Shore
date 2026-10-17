@@ -45,8 +45,8 @@ try {
     }
     $rootFiles = @(Get-ChildItem -LiteralPath (@('src','shaders','assets','scenes') | ForEach-Object { Join-Path $projectRoot $_ }) -File -Recurse | Where-Object { $_.Extension -notin '.uid','.import' })
     if ($rootFiles.Count -ne $equivalence.runtime_count) { throw 'Root runtime inventory changed.' }
-    Write-Output "Root runtime equivalent to $($equivalence.runtime_source); original build identity retained."
-    Write-Output "REVIEW / UNACCEPTED / HOLD: $($manifest.source_commit) SHA256=$($manifest.sha256)"
+    Write-Output "Root runtime equivalent to $($equivalence.runtime_source); installed producing identity verified."
+    Write-Output "$($nomination.status): $($manifest.source_commit) SHA256=$($manifest.sha256)"
     Write-Output "Nominated source: $sourceRoot"
     exit 0
 } catch {

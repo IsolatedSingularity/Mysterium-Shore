@@ -1,0 +1,14 @@
+{
+  "protected_originals_verified_in_rollback": 224,
+  "protected_unchanged_in_place": 221,
+  "authorized_promoted_paths": [
+    "artifacts/releases/windows/MysteriumShore.exe",
+    "artifacts/releases/windows/build-manifest.json",
+    "artifacts/releases/windows/active-preview.json"
+  ],
+  "archives_unchanged": 2,
+  "root_bat_unchanged": true,
+  "observed_desktop_shortcuts_unchanged": 2,
+  "shortcut_limit": "No Mysterium-named shortcut found in user or public desktop directories; no shortcut was edited.",
+  "Horror_Audio": "No write, move, delete or cleanup operation performed in sibling authoring repository."
+}

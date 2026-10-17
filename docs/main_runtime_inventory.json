@@ -1,18 +1,19 @@
 {
-  "runtime_source": "62b8e08a73742c7e4c6c0ff1046d95c30bea3875",
+  "runtime_source": "7623534f93810fa975e49fb3cb3a37b0652646d9",
   "original_producing_identity": {
-    "source_commit": "5936698516fd7645ba7adae09bcf3ec50ddc1805",
-    "base_commit": "ea8ce4dd687535701927480d1ae5bcb6312d231c",
-    "runtime": "r4a-integrated-preserving-hydra-chasm",
-    "status": "REVIEW / UNACCEPTED / HOLD",
-    "runtime_inventory_sha256": "dfb90ad656c1337aa8d16a146d2883ab4224ddeda997837ca4c36115be89af25"
+    "source_commit": "7623534f93810fa975e49fb3cb3a37b0652646d9",
+    "runtime_commit": "1212aad48cac11417dc82889bdd8d6df8e5f63bf",
+    "base_commit": "941703f7bee4075e1a87e4822162bc35ccc9bccb",
+    "runtime": "r4b-coastal-unified-playable",
+    "status": "PLAYABLE DEVELOPMENT CANDIDATE / ART UNACCEPTED / R4 OPEN",
+    "runtime_inventory_sha256": "a0000c06322ca64f763f9e2abdce744d15cd84ed43d0b8064cb6db44e109a42d"
   },
-  "exe_sha256": "bc98581a52a0fe72221c3c63e0cf5f5c48d32b0d3eb3f02ea23349a0bf46dcb2",
-  "runtime_count": 305,
+  "exe_sha256": "ad8da3a86e01293036e921872ea39dd9fd0a2a56e09c0643416f0699dfbb676e",
+  "runtime_count": 321,
   "files": {
     "src/audio/ambience_director.gd": {
       "mode": "lf-utf8",
-      "sha256": "33d4d0de06c178cc523bb4719329e494ea98f8630e68005f89a25e0820c75ae8"
+      "sha256": "8bc73f8e79a8d61e2238a15534f324ed9a083a618cf2a3d23876550a74c6a802"
     },
     "src/audio/car_alarm.gd": {
       "mode": "lf-utf8",
@@ -44,7 +45,7 @@
     },
     "src/core/main.gd": {
       "mode": "lf-utf8",
-      "sha256": "516cb7ec24d84d7c47c5e20c02c5429e48a82e4e7f7b27600c3e8d2c91b6277c"
+      "sha256": "1f41e4d0b1997c1500710fa16db9da79066ddeb543c46a2fd9bab395718807ef"
     },
     "src/core/resource_catalog.gd": {
       "mode": "lf-utf8",
@@ -76,7 +77,7 @@
     },
     "src/systems/lens_rain.gd": {
       "mode": "lf-utf8",
-      "sha256": "a2dd0dd50bf7e24f3e63363e60581cb3e0bb3e4af35f2f0f662aafa63c7d2c21"
+      "sha256": "22bfab00beb353856a412a9e7d3896b47cbbaf65ab32393888089b7572ea40d3"
     },
     "src/systems/old_b_integrated_probe.gd": {
       "mode": "lf-utf8",
@@ -92,7 +93,7 @@
     },
     "src/systems/weather_director.gd": {
       "mode": "lf-utf8",
-      "sha256": "a885dcc08fd2bccaea6fca004fc68d162dd6316d53396aaf1162f4ff06483a05"
+      "sha256": "be90d6dcf4e02903b4909ee03cdf077a26d793427ac871962ed659df09871eca"
     },
     "src/world/abyss_system.gd": {
       "mode": "lf-utf8",
@@ -204,7 +205,7 @@
     },
     "src/world/prop_field.gd": {
       "mode": "lf-utf8",
-      "sha256": "7d25eeef890c50db764d3f2b585ad2855154c81a13ee7aebc28e8d839beac75d"
+      "sha256": "c6e4382fd6e05e2481f5e9536e9359d63e6e2a0aee8b360635592530952ed57a"
     },
     "src/world/red_sea_state.gd": {
       "mode": "lf-utf8",
@@ -224,7 +225,7 @@
     },
     "src/world/terrain_builder.gd": {
       "mode": "lf-utf8",
-      "sha256": "c1b3ac5bf777c26bc25c7f3d757021e75b1704c15c06286a9136271ea127fbad"
+      "sha256": "7ecd6d33c12c206e8ee7851e4c100929c09fef54b83f9650360c6ba570652b5e"
     },
     "src/world/water_interface.gd": {
       "mode": "lf-utf8",
@@ -236,7 +237,7 @@
     },
     "shaders/effects/air_fog.gdshaderinc": {
       "mode": "lf-utf8",
-      "sha256": "c8ad44de66130f030dd4d8ceead26671a61b9ea7c6a42ace6a135e809a98c4a6"
+      "sha256": "8398e5ad14075148cc198f7329359285a036a4d743a6dbd237dd301ecbf51c52"
     },
     "shaders/effects/coastal_fog.gdshader": {
       "mode": "lf-utf8",
@@ -268,11 +269,11 @@
     },
     "shaders/effects/rain_drop.gdshader": {
       "mode": "lf-utf8",
-      "sha256": "e2a3602dfc4fc7b186ed0730d4407e33b10babc396c279f27a13f662c95dd1f8"
+      "sha256": "aee9e5c1e2230922eba55548fba2206acea17550398374ddaeb9be289b1f104a"
     },
     "shaders/effects/rain_impact.gdshader": {
       "mode": "lf-utf8",
-      "sha256": "079e7c5009f96488397768a52d7d9dbcc55cec896f2f22267b49955c5854110a"
+      "sha256": "764c7fecf3ada4e1f23039eac6713153e5bc7aac496cf3dfa72c64d6f7449c90"
     },
     "shaders/effects/rain_overlay.gdshader": {
       "mode": "lf-utf8",
@@ -280,7 +281,7 @@
     },
     "shaders/effects/rain_strike.gdshader": {
       "mode": "lf-utf8",
-      "sha256": "1caa3b41c769470c830737b26d383d1e0b523cbd2f70a1fac61fb34f4e7f2072"
+      "sha256": "4f9158a79c824060f5a9036d73ab8b990e15b7a1568cf52ac15621b9a7fd498b"
     },
     "shaders/effects/signal_glow.gdshader": {
       "mode": "lf-utf8",
@@ -320,7 +321,7 @@
     },
     "shaders/environment/foliage.gdshader": {
       "mode": "lf-utf8",
-      "sha256": "ef67c3e2349184689d226039548c2a69fe19d7e1e2306faa5fb4af583ed1482f"
+      "sha256": "3e6bcdd625a23d2fb87ed70dd20b4a512c86bba77e8f93c28b63b71a8d6fdee3"
     },
     "shaders/environment/horizon_lighthouse.gdshader": {
       "mode": "lf-utf8",
@@ -336,7 +337,7 @@
     },
     "shaders/environment/ps1_surface.gdshader": {
       "mode": "lf-utf8",
-      "sha256": "6edebf96aaa34a0fe193d1fb83998e7e5a39a8aa201c7513e3826c4054fbef15"
+      "sha256": "d38256269755ca0b69ac1630e0207b97a73b72b84c524e25fc804a8857c16c9a"
     },
     "shaders/environment/red_tide.gdshader": {
       "mode": "lf-utf8",
@@ -352,7 +353,7 @@
     },
     "shaders/environment/shore_ground.gdshader": {
       "mode": "lf-utf8",
-      "sha256": "aafb44ea7ff825ebc74230785374774daf96b6de372f781eb1176373b15d1f0f"
+      "sha256": "908639362c30e2f4fe5a56abe4fc06238289b479eaa0ff35d0e7e11f5b40e058"
     },
     "shaders/environment/storm_sky.gdshader": {
       "mode": "lf-utf8",
@@ -368,7 +369,7 @@
     },
     "shaders/post/postprocess.gdshader": {
       "mode": "lf-utf8",
-      "sha256": "c716882ae5e7a98395d358f7e9c99e22b81d96d2bebf0924a0cb483f09eb7ae1"
+      "sha256": "ea59c9f7c640c05da0adf2dd32076c139a50c8b4af81a655a82d0373662fcdc7"
     },
     "shaders/README.md": {
       "mode": "lf-utf8",
@@ -1237,6 +1238,70 @@
     "export_presets.cfg": {
       "mode": "lf-utf8",
       "sha256": "67a573f545472662d290f9329af04b60cc3740fe360e08fe75be14d327537a27"
+    },
+    "assets/textures/environment/r4b/CC0-1.0.txt": {
+      "mode": "lf-utf8",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    "assets/textures/environment/r4b/README.md": {
+      "mode": "lf-utf8",
+      "sha256": "6ea59e175b174a34daf5710b75d9ad4aeffb292c9e5e3a67814dbe9177c1cc57"
+    },
+    "assets/textures/environment/r4b/asphalt_02_diff_1k.jpg": {
+      "mode": "bytes",
+      "sha256": "1aa5ce99f58a625c71d48cfc3e68b65ca85ccb00f39e045c0a928608a0ea25ed"
+    },
+    "assets/textures/environment/r4b/asphalt_02_nor_gl_1k.jpg": {
+      "mode": "bytes",
+      "sha256": "42a1c381b53204e83a982db2864479a30bc127bbdeebb1006f8ee51bff099df3"
+    },
+    "assets/textures/environment/r4b/asphalt_02_rough_1k.jpg": {
+      "mode": "bytes",
+      "sha256": "70ba3edc65525eb4dc366cf010ca7ae0bd34e0251ff0225c2dad627a873d0712"
+    },
+    "assets/textures/environment/r4b/provenance.json": {
+      "mode": "lf-utf8",
+      "sha256": "5d697d993984aaff046907c549bfb9a14e12ea724dfb4fb2fdf65f2631bc6092"
+    },
+    "assets/textures/environment/r4b/wood_planks_grey_diff_1k.jpg": {
+      "mode": "bytes",
+      "sha256": "d758be23e8fe7bfbd73bc4ab257cfd59406e1835f6557c12a67cd4fdb15de0d8"
+    },
+    "assets/textures/environment/r4b/wood_planks_grey_nor_gl_1k.jpg": {
+      "mode": "bytes",
+      "sha256": "5e570e57d688b016b217b9e8e0592f9a8b3364406e22bf6cd775da990452bdb6"
+    },
+    "assets/textures/environment/r4b/wood_planks_grey_rough_1k.jpg": {
+      "mode": "bytes",
+      "sha256": "ef640502cec94bd2b6500e252891a778a7a721be16b5536d4efc9fe4d99b12aa"
+    },
+    "shaders/effects/rain_puddle.gdshader": {
+      "mode": "lf-utf8",
+      "sha256": "da9c9e8c1998c9d97db365e05c97fff1abd5a4e2887f1d1fbdb338fad617ae1b"
+    },
+    "shaders/environment/weathered_material.gdshader": {
+      "mode": "lf-utf8",
+      "sha256": "fe6d9755281508d8562aecd026e8453c52032a248b0126d77505476b5d7a8ae1"
+    },
+    "src/systems/atmosphere_warmup.gd": {
+      "mode": "lf-utf8",
+      "sha256": "b3aaa2814fc9e7ea2347048d03e68aad9841110ceada5c395524151346a11b8a"
+    },
+    "src/systems/rain_accumulation.gd": {
+      "mode": "lf-utf8",
+      "sha256": "b97d60d442bc75d6ff7c79bcbc81806694bc135fed44d3406a65f9bb4c7a9d33"
+    },
+    "src/systems/rain_exposure.gd": {
+      "mode": "lf-utf8",
+      "sha256": "4108a6e329e39a7ace930f48251dea4a935e64e86d391e4347956624290a2047"
+    },
+    "src/systems/weather_materials.gd": {
+      "mode": "lf-utf8",
+      "sha256": "034bdd47e059925f8d04c6bb836f53ebf06ad159e2415911fd00316aea83b243"
+    },
+    "src/world/coastal_drainage.gd": {
+      "mode": "lf-utf8",
+      "sha256": "0dd6f583e323be8d389846c635d89c23b19ec293fb42a1f3eb72971431bec584"
     }
   }
 }
