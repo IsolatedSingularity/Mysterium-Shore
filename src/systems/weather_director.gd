@@ -38,6 +38,7 @@ var _intensity := 1.0
 var _foliage: Array[ShaderMaterial] = []
 var _wet_materials: Array[ShaderMaterial] = []
 var _drip_clock := 0.0
+var _pools: Node3D
 
 
 func configure(player: Node3D, world: Node3D, ambience: Node3D, environment: Environment) -> void:
@@ -56,6 +57,7 @@ func configure(player: Node3D, world: Node3D, ambience: Node3D, environment: Env
 	_wet_materials=preload("res://src/systems/weather_materials.gd").new().configure(world)
 	var pools := preload("res://src/systems/rain_accumulation.gd").new()
 	add_child(pools);pools.build(world)
+	_pools=pools
 	_wet_materials.append(pools.material)
 	_apply_weather()
 
@@ -92,6 +94,7 @@ func _process(delta: float) -> void:
 	_wetness=lerpf(_wetness,clampf(_current_rain*1.4,0.35,1.0),1.0-exp(-delta/100.0))
 	_film=lerpf(_film,_current_rain,1.0-exp(-delta/12.0))
 	_fog_offset+=_current_direction*delta*(0.3+_current_wind*0.55)
+	_pools.update_rain(delta,_current_rain,_clock)
 	_apply_weather()
 
 
@@ -388,8 +391,8 @@ func _apply_weather() -> void:
 		_fog_material.set_shader_parameter("fog_clock",_clock)
 		_fog_material.set_shader_parameter("fog_offset",_fog_offset)
 		_fog_material.set_shader_parameter("fog_shelter",1.0-_exposure)
-		_fog_material.set_shader_parameter("bank_strength",_intensity)
-		_fog_material.set_shader_parameter("density",(0.038+_current_rain*0.010)*0.75)
+		_fog_material.set_shader_parameter("bank_strength",_intensity*lerpf(0.36,1.0,smoothstep(0.12,0.84,_current_rain)))
+		_fog_material.set_shader_parameter("density",lerpf(0.012,0.034,smoothstep(0.12,0.84,_current_rain)))
 		var color := Color("75868d").lerp(Color("b2bdba"),_daylight)
 		_fog_material.set_shader_parameter("fog_color",Vector3(color.r,color.g,color.b))
 	if _world != null and _world.has_method("update_weather"):

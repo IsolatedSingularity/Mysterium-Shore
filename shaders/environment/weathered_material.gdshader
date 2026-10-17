@@ -44,7 +44,7 @@ void fragment() {
 	// Surface films drain off steep faces; rough pores remain matte when saturated.
 	float film=weather_film*film_capacity*exposure*mix(0.15,1.0,upward*upward);
 	film*=smoothstep(0.32,0.8,1.0-rough)*0.65+0.15;
-	ALBEDO=base*tint*(1.0-absorption*0.30);
+	ALBEDO=base*tint*(1.0-absorption*0.20);
 	ROUGHNESS=clamp(mix(max(rough,0.52),0.22,film),0.22,0.98);
 	SPECULAR=mix(0.18,0.5,film);
 }

@@ -10,6 +10,8 @@ const SHORE_SHADER_PATH := "res://shaders/environment/shore_ground.gdshader"
 
 var _road_curve: Callable
 var ground := ShoreGroundSurface.new()
+var drainage_triangles: Array = []
+const Drainage := preload("res://src/world/coastal_drainage.gd")
 
 
 func build(road_curve: Callable) -> void:
@@ -84,10 +86,17 @@ func _make_land_mesh(offsets: PackedFloat32Array, heights: PackedFloat32Array, n
 			var p10 := _land_point(lerpf(Z_MIN, end1, float(zi) / SEGMENT_COUNT), offsets[xi + 1], heights[xi + 1], noise_amount, xi + 1, cliff_side)
 			var p01 := _land_point(z1, offsets[xi], heights[xi], noise_amount, xi, cliff_side)
 			var p11 := _land_point(lerpf(Z_MIN, end1, float(zi + 1) / SEGMENT_COUNT), offsets[xi + 1], heights[xi + 1], noise_amount, xi + 1, cliff_side)
-			ground.add_triangle(p00,p01,p10)
-			ground.add_triangle(p10,p01,p11)
-			ShoreGeometry.add_triangle(st, p00, p01, p10)
-			ShoreGeometry.add_triangle(st, p10, p01, p11)
+			for tri in [[p00,p01,p10],[p10,p01,p11]]:
+				if not cliff_side and Drainage.intersects(tri[0],tri[1],tri[2]):
+					var refined: Array=[]
+					Drainage.subdivide(tri[0],tri[1],tri[2],4,refined)
+					for small in refined:
+						ground.add_triangle(small[0],small[1],small[2])
+						ShoreGeometry.add_triangle(st,small[0],small[1],small[2])
+						drainage_triangles.append(small)
+				else:
+					ground.add_triangle(tri[0],tri[1],tri[2])
+					ShoreGeometry.add_triangle(st,tri[0],tri[1],tri[2])
 	st.generate_normals()
 	return st.commit()
 

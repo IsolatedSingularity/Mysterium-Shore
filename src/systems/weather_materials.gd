@@ -21,7 +21,7 @@ func make_set(asset: String, metres: float, tint: Color, porosity: float, film: 
 
 func configure(world: Node3D) -> Array[ShaderMaterial]:
 	var road := world.get_node("Terrain/AsphaltBed") as MeshInstance3D
-	road.material_override=make_set("asphalt_02",3.0,Color(0.70,0.76,0.80),0.72,0.75)
+	road.material_override=make_set("asphalt_02",3.0,Color(0.90,0.94,0.95),0.72,0.75)
 	var wood := make_set("wood_planks_grey",1.5,Color(0.90,0.82,0.65),0.95,0.30)
 	wood.set_shader_parameter("timber",true)
 	var trail := world.get_node("Terrain/HillMaintenanceSteps")
@@ -35,4 +35,12 @@ func configure(world: Node3D) -> Array[ShaderMaterial]:
 	var shore: ShaderMaterial=world.get_node("Terrain/ShingleShore").material_override
 	shore.set_shader_parameter("sand_albedo",load("res://assets/textures/environment/sediment/damp_sand_diff_1k.jpg"))
 	materials.append(shore)
+	# Retain the existing rail's authored color/wear and geometry. Its zinc/steel
+	# surface sheds water without the porous asphalt darkening or tread texture.
+	for node in world.get_node("Terrain").get_children():
+		if node is MeshInstance3D and str(node.name).begins_with("WeatheredRail"):
+			var metal: ShaderMaterial=node.material_override.duplicate()
+			metal.set_shader_parameter("weather_metal",true)
+			node.material_override=metal
+			materials.append(metal)
 	return materials

@@ -8,6 +8,10 @@ uniform float wetness_value = 0.0;
 uniform float vertex_snap = 0.02;
 uniform float wind_sway = 0.0;
 uniform float rift_transition_strength = 0.0;
+uniform bool weather_metal = false;
+uniform float weather_film = 0.35;
+uniform float weather_saturation = 0.65;
+uniform float weather_clock = 0.0;
 varying vec3 world_position;
 float hash21(vec2 p) {
 	return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
@@ -42,4 +46,14 @@ void fragment() {
 	ALBEDO = color * (1.0 - damp * 0.17);
 	ROUGHNESS = mix(roughness_value, 0.48, damp);
 	SPECULAR = 0.16 + damp * 0.20;
+	if (weather_metal) {
+		// Gravity-aligned thin film; oxidized patches stay rough and nonmetallic.
+		float oxide=smoothstep(0.60,0.82,mineral);
+		float streak=0.6+0.4*noise(vec2((p.x+p.z)*9.0,p.y*0.5));
+		float film=weather_film*streak*(1.0-oxide*0.75);
+		ALBEDO=mix(color,vec3(0.12,0.07,0.035),oxide*0.25);
+		METALLIC=(1.0-oxide)*0.30;
+		ROUGHNESS=mix(0.55,0.25,film);
+		SPECULAR=0.5;
+	}
 }

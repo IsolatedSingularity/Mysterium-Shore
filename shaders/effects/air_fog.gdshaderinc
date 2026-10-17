@@ -25,9 +25,9 @@ vec4 integrate_air_fog(vec3 camera_position,vec3 ray,float scene_distance) {
 		float along = 2.0 + span*(a*a+b*b)*0.5;
 		vec3 p = camera_position + ray*along;
 		vec3 drift=vec3(fog_offset.x,0.0,fog_offset.y);
-		float bank=cloud((p-drift)*vec3(0.044,0.07,0.044));
+		float bank=cloud((p-drift)*vec3(0.024,0.09,0.040));
 		float detail=cloud((p+drift*0.35)*0.17);
-		float mass=smoothstep(0.20,0.77,bank*0.82+detail*0.18);
+		float mass=smoothstep(0.32,0.76,bank*0.82+detail*0.18);
 		float coast=smoothstep(-18.0,-3.0,p.y)*exp(-max(p.y-8.0,0.0)*0.075);
 		float hill=exp(-pow((p.y-34.0)/20.0,2.0))*smoothstep(8.0,38.0,p.x)*0.22;
 		coast+=hill;

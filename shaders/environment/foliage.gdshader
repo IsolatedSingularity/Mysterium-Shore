@@ -16,8 +16,14 @@ void vertex() {
 	float crown=sin(weather_clock*0.67+phase)*0.10+gust*0.22;
 	float branch=sin(weather_clock*2.2+phase*1.7+VERTEX.y*0.8)*0.035;
 	vec2 local_wind=(inverse(mat3(MODEL_MATRIX))*vec3(wind_direction.x,0.0,wind_direction.y)).xz;
+	vec3 root_position=MODEL_MATRIX[3].xyz;
+	float road_x=sin(root_position.z*0.031)*4.3+sin(root_position.z*0.078+0.6)*1.15;
+	float interior=smoothstep(10.0,30.0,root_position.x-road_x);
+	float ridge=smoothstep(30.0,44.0,root_position.y);
+	float local_exposure=mix(1.0,0.38,interior*(1.0-ridge));
+	local_exposure=mix(local_exposure,1.0,height*height*0.45);
 	// World wind transformed to each differently rotated authored instance.
-	VERTEX.xz += local_wind*(crown*height*height+branch*height*height*height)*wind_strength*sway_scale;
+	VERTEX.xz += local_wind*(crown*height*height+branch*height*height*height)*wind_strength*sway_scale*local_exposure;
 }
 void fragment() {
 	vec4 tex=texture(albedo_texture,UV);
