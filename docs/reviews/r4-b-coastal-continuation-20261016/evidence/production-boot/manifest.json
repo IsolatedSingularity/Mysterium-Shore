@@ -1,0 +1,958 @@
+{
+  "limits": "Normal engine main-scene boot with observer autoload and scripted production input. Fixed 30fps MovieWriter mix; not real-time latency or subjective listening evidence.",
+  "ready_frame": 101,
+  "samples": [
+    {
+      "cover": true,
+      "frame": 15,
+      "master_muted": false,
+      "position": "(-5.440029, 1.08, -31.0)",
+      "ready": false,
+      "voices": {
+        "Ambience/CoastalWind": {
+          "paused": true,
+          "playback": -9223371823465356829,
+          "playing": false,
+          "position": 0.375999987125397
+        },
+        "Ambience/ContextScore/Ocean": {
+          "paused": false,
+          "playback": 0,
+          "playing": false,
+          "position": 0.0
+        },
+        "Ambience/ForegroundRain": {
+          "paused": true,
+          "playback": -9223371824136445486,
+          "playing": false,
+          "position": 0.374421775341034
+        }
+      }
+    },
+    {
+      "cover": true,
+      "frame": 30,
+      "master_muted": false,
+      "position": "(-5.440029, 1.08, -31.0)",
+      "ready": false,
+      "voices": {
+        "Ambience/CoastalWind": {
+          "paused": true,
+          "playback": -9223371823465356829,
+          "playing": false,
+          "position": 0.375999987125397
+        },
+        "Ambience/ContextScore/Ocean": {
+          "paused": false,
+          "playback": 0,
+          "playing": false,
+          "position": 0.0
+        },
+        "Ambience/ForegroundRain": {
+          "paused": true,
+          "playback": -9223371824136445486,
+          "playing": false,
+          "position": 0.374421775341034
+        }
+      }
+    },
+    {
+      "cover": true,
+      "frame": 45,
+      "master_muted": false,
+      "position": "(-5.440029, 1.08, -31.0)",
+      "ready": false,
+      "voices": {
+        "Ambience/CoastalWind": {
+          "paused": true,
+          "playback": -9223371823465356829,
+          "playing": false,
+          "position": 0.375999987125397
+        },
+        "Ambience/ContextScore/Ocean": {
+          "paused": false,
+          "playback": 0,
+          "playing": false,
+          "position": 0.0
+        },
+        "Ambience/ForegroundRain": {
+          "paused": true,
+          "playback": -9223371824136445486,
+          "playing": false,
+          "position": 0.374421775341034
+        }
+      }
+    },
+    {
+      "cover": true,
+      "frame": 60,
+      "master_muted": false,
+      "position": "(-5.440029, 1.08, -31.0)",
+      "ready": false,
+      "voices": {
+        "Ambience/CoastalWind": {
+          "paused": true,
+          "playback": -9223371823465356829,
+          "playing": false,
+          "position": 0.375999987125397
+        },
+        "Ambience/ContextScore/Ocean": {
+          "paused": false,
+          "playback": 0,
+          "playing": false,
+          "position": 0.0
+        },
+        "Ambience/ForegroundRain": {
+          "paused": true,
+          "playback": -9223371824136445486,
+          "playing": false,
+          "position": 0.374421775341034
+        }
+      }
+    },
+    {
+      "cover": true,
+      "frame": 75,
+      "master_muted": false,
+      "position": "(-5.440029, 1.08, -31.0)",
+      "ready": false,
+      "voices": {
+        "Ambience/CoastalWind": {
+          "paused": true,
+          "playback": -9223371823465356829,
+          "playing": false,
+          "position": 0.375999987125397
+        },
+        "Ambience/ContextScore/Ocean": {
+          "paused": false,
+          "playback": 0,
+          "playing": false,
+          "position": 0.0
+        },
+        "Ambience/ForegroundRain": {
+          "paused": true,
+          "playback": -9223371824136445486,
+          "playing": false,
+          "position": 0.374421775341034
+        }
+      }
+    },
+    {
+      "cover": true,
+      "frame": 90,
+      "master_muted": false,
+      "position": "(-5.440029, 1.08, -31.0)",
+      "ready": false,
+      "voices": {
+        "Ambience/CoastalWind": {
+          "paused": true,
+          "playback": -9223371823465356829,
+          "playing": false,
+          "position": 0.375999987125397
+        },
+        "Ambience/ContextScore/Ocean": {
+          "paused": false,
+          "playback": 0,
+          "playing": false,
+          "position": 0.0
+        },
+        "Ambience/ForegroundRain": {
+          "paused": true,
+          "playback": -9223371824136445486,
+          "playing": false,
+          "position": 0.374421775341034
+        }
+      }
+    },
+    {
+      "cover": false,
+      "frame": 101,
+      "master_muted": false,
+      "position": "(-5.440029, 0.88, -31.0)",
+      "ready": true,
+      "voices": {
+        "Ambience/CoastalWind": {
+          "paused": false,
+          "playback": -9223371823465356829,
+          "playing": true,
+          "position": 0.450666666030884
+        },
+        "Ambience/ContextScore/Ocean": {
+          "paused": false,
+          "playback": 0,
+          "playing": false,
+          "position": 0.0
+        },
+        "Ambience/ForegroundRain": {
+          "paused": false,
+          "playback": -9223371824136445486,
+          "playing": true,
+          "position": 0.449886620044708
+        }
+      }
+    },
+    {
+      "cover": false,
+      "frame": 105,
+      "master_muted": false,
+      "position": "(-5.440029, 0.800486, -31.0)",
+      "ready": true,
+      "voices": {
+        "Ambience/CoastalWind": {
+          "paused": false,
+          "playback": -9223371823465356829,
+          "playing": true,
+          "position": 0.578666687011719
+        },
+        "Ambience/ContextScore/Ocean": {
+          "paused": false,
+          "playback": 0,
+          "playing": false,
+          "position": 0.0
+        },
+        "Ambience/ForegroundRain": {
+          "paused": false,
+          "playback": -9223371824136445486,
+          "playing": true,
+          "position": 0.573242604732513
+        }
+      }
+    },
+    {
+      "cover": false,
+      "frame": 120,
+      "master_muted": false,
+      "position": "(-5.440029, 0.800486, -31.0)",
+      "ready": true,
+      "voices": {
+        "Ambience/CoastalWind": {
+          "paused": false,
+          "playback": -9223371823465356829,
+          "playing": true,
+          "position": 0.717333316802979
+        },
+        "Ambience/ContextScore/Ocean": {
+          "paused": false,
+          "playback": 0,
+          "playing": false,
+          "position": 0.0
+        },
+        "Ambience/ForegroundRain": {
+          "paused": false,
+          "playback": -9223371824136445486,
+          "playing": true,
+          "position": 0.716916084289551
+        }
+      }
+    },
+    {
+      "cover": false,
+      "frame": 135,
+      "master_muted": false,
+      "position": "(-5.440029, 0.800486, -30.98667)",
+      "ready": true,
+      "voices": {
+        "Ambience/CoastalWind": {
+          "paused": false,
+          "playback": -9223371823465356829,
+          "playing": true,
+          "position": 0.845333337783813
+        },
+        "Ambience/ContextScore/Ocean": {
+          "paused": false,
+          "playback": 0,
+          "playing": false,
+          "position": 0.0
+        },
+        "Ambience/ForegroundRain": {
+          "paused": false,
+          "playback": -9223371824136445486,
+          "playing": true,
+          "position": 0.84462583065033
+        }
+      }
+    },
+    {
+      "cover": false,
+      "frame": 150,
+      "master_muted": false,
+      "position": "(-5.440029, 0.800486, -30.8)",
+      "ready": true,
+      "voices": {
+        "Ambience/CoastalWind": {
+          "paused": false,
+          "playback": -9223371823465356829,
+          "playing": true,
+          "position": 0.962666690349579
+        },
+        "Ambience/ContextScore/Ocean": {
+          "paused": false,
+          "playback": 0,
+          "playing": false,
+          "position": 0.0
+        },
+        "Ambience/ForegroundRain": {
+          "paused": false,
+          "playback": -9223371824136445486,
+          "playing": true,
+          "position": 0.960725605487823
+        }
+      }
+    },
+    {
+      "cover": false,
+      "frame": 165,
+      "master_muted": false,
+      "position": "(-5.440029, 0.800486, -30.3975)",
+      "ready": true,
+      "voices": {
+        "Ambience/CoastalWind": {
+          "paused": false,
+          "playback": -9223371823465356829,
+          "playing": true,
+          "position": 1.08000004291534
+        },
+        "Ambience/ContextScore/Ocean": {
+          "paused": false,
+          "playback": 0,
+          "playing": false,
+          "position": 0.0
+        },
+        "Ambience/ForegroundRain": {
+          "paused": false,
+          "playback": -9223371824136445486,
+          "playing": true,
+          "position": 1.0797278881073
+        }
+      }
+    },
+    {
+      "cover": false,
+      "frame": 180,
+      "master_muted": false,
+      "position": "(-5.440029, 0.800486, -29.91334)",
+      "ready": true,
+      "voices": {
+        "Ambience/CoastalWind": {
+          "paused": false,
+          "playback": -9223371823465356829,
+          "playing": true,
+          "position": 1.19733333587646
+        },
+        "Ambience/ContextScore/Ocean": {
+          "paused": false,
+          "playback": 0,
+          "playing": false,
+          "position": 0.0
+        },
+        "Ambience/ForegroundRain": {
+          "paused": false,
+          "playback": -9223371824136445486,
+          "playing": true,
+          "position": 1.19582772254944
+        }
+      }
+    },
+    {
+      "cover": false,
+      "frame": 195,
+      "master_muted": false,
+      "position": "(-5.440029, 0.800486, -29.36001)",
+      "ready": true,
+      "voices": {
+        "Ambience/CoastalWind": {
+          "paused": false,
+          "playback": -9223371823465356829,
+          "playing": true,
+          "position": 1.3253333568573
+        },
+        "Ambience/ContextScore/Ocean": {
+          "paused": false,
+          "playback": 0,
+          "playing": false,
+          "position": 0.0
+        },
+        "Ambience/ForegroundRain": {
+          "paused": false,
+          "playback": -9223371824136445486,
+          "playing": true,
+          "position": 1.32353746891022
+        }
+      }
+    },
+    {
+      "cover": false,
+      "frame": 210,
+      "master_muted": false,
+      "position": "(-5.440029, 0.800486, -28.87584)",
+      "ready": true,
+      "voices": {
+        "Ambience/CoastalWind": {
+          "paused": false,
+          "playback": -9223371823465356829,
+          "playing": true,
+          "position": 1.44266664981842
+        },
+        "Ambience/ContextScore/Ocean": {
+          "paused": false,
+          "playback": 0,
+          "playing": false,
+          "position": 0.0
+        },
+        "Ambience/ForegroundRain": {
+          "paused": false,
+          "playback": -9223371824136445486,
+          "playing": true,
+          "position": 1.44253969192505
+        }
+      }
+    },
+    {
+      "cover": false,
+      "frame": 225,
+      "master_muted": false,
+      "position": "(-5.440029, 0.800486, -28.11502)",
+      "ready": true,
+      "voices": {
+        "Ambience/CoastalWind": {
+          "paused": false,
+          "playback": -9223371823465356829,
+          "playing": true,
+          "position": 1.6453332901001
+        },
+        "Ambience/ContextScore/Ocean": {
+          "paused": false,
+          "playback": 0,
+          "playing": false,
+          "position": 0.0
+        },
+        "Ambience/ForegroundRain": {
+          "paused": false,
+          "playback": -9223371824136445486,
+          "playing": true,
+          "position": 1.64281177520752
+        }
+      }
+    },
+    {
+      "cover": false,
+      "frame": 240,
+      "master_muted": false,
+      "position": "(-5.440029, 0.800486, -27.4239)",
+      "ready": true,
+      "voices": {
+        "Ambience/CoastalWind": {
+          "paused": false,
+          "playback": -9223371823465356829,
+          "playing": true,
+          "position": 1.79466664791107
+        },
+        "Ambience/ContextScore/Ocean": {
+          "paused": false,
+          "playback": 0,
+          "playing": false,
+          "position": 0.0
+        },
+        "Ambience/ForegroundRain": {
+          "paused": false,
+          "playback": -9223371824136445486,
+          "playing": true,
+          "position": 1.79374146461487
+        }
+      }
+    },
+    {
+      "cover": false,
+      "frame": 255,
+      "master_muted": false,
+      "position": "(-5.440029, 0.800486, -26.95257)",
+      "ready": true,
+      "voices": {
+        "Ambience/CoastalWind": {
+          "paused": false,
+          "playback": -9223371823465356829,
+          "playing": true,
+          "position": 1.93333327770233
+        },
+        "Ambience/ContextScore/Ocean": {
+          "paused": false,
+          "playback": 0,
+          "playing": false,
+          "position": 0.0
+        },
+        "Ambience/ForegroundRain": {
+          "paused": false,
+          "playback": -9223371824136445486,
+          "playing": true,
+          "position": 1.93306124210358
+        }
+      }
+    },
+    {
+      "cover": false,
+      "frame": 270,
+      "master_muted": false,
+      "position": "(-5.440029, 0.800486, -26.63034)",
+      "ready": true,
+      "voices": {
+        "Ambience/CoastalWind": {
+          "paused": false,
+          "playback": -9223371823465356829,
+          "playing": true,
+          "position": 2.03999996185303
+        },
+        "Ambience/ContextScore/Ocean": {
+          "paused": false,
+          "playback": 0,
+          "playing": false,
+          "position": 0.0
+        },
+        "Ambience/ForegroundRain": {
+          "paused": false,
+          "playback": -9223371824136445486,
+          "playing": true,
+          "position": 2.0375509262085
+        }
+      }
+    },
+    {
+      "cover": false,
+      "frame": 285,
+      "master_muted": false,
+      "position": "(-5.440029, 0.800486, -26.5734)",
+      "ready": true,
+      "voices": {
+        "Ambience/CoastalWind": {
+          "paused": false,
+          "playback": -9223371823465356829,
+          "playing": true,
+          "position": 2.14666676521301
+        },
+        "Ambience/ContextScore/Ocean": {
+          "paused": false,
+          "playback": 0,
+          "playing": false,
+          "position": 0.0
+        },
+        "Ambience/ForegroundRain": {
+          "paused": false,
+          "playback": -9223371824136445486,
+          "playing": true,
+          "position": 2.14494323730469
+        }
+      }
+    },
+    {
+      "cover": false,
+      "frame": 300,
+      "master_muted": false,
+      "position": "(-5.440029, 0.800486, -26.5734)",
+      "ready": true,
+      "voices": {
+        "Ambience/CoastalWind": {
+          "paused": false,
+          "playback": -9223371823465356829,
+          "playing": true,
+          "position": 2.28533339500427
+        },
+        "Ambience/ContextScore/Ocean": {
+          "paused": false,
+          "playback": 0,
+          "playing": false,
+          "position": 0.0
+        },
+        "Ambience/ForegroundRain": {
+          "paused": false,
+          "playback": -9223371824136445486,
+          "playing": true,
+          "position": 2.28426313400269
+        }
+      }
+    },
+    {
+      "cover": false,
+      "frame": 315,
+      "master_muted": false,
+      "position": "(-5.440029, 0.800486, -26.5734)",
+      "ready": true,
+      "voices": {
+        "Ambience/CoastalWind": {
+          "paused": false,
+          "playback": -9223371823465356829,
+          "playing": true,
+          "position": 2.4026665687561
+        },
+        "Ambience/ContextScore/Ocean": {
+          "paused": false,
+          "playback": 0,
+          "playing": false,
+          "position": 0.0
+        },
+        "Ambience/ForegroundRain": {
+          "paused": false,
+          "playback": -9223371824136445486,
+          "playing": true,
+          "position": 2.39165544509888
+        }
+      }
+    },
+    {
+      "cover": false,
+      "frame": 330,
+      "master_muted": false,
+      "position": "(-5.440029, 0.800486, -26.5734)",
+      "ready": true,
+      "voices": {
+        "Ambience/CoastalWind": {
+          "paused": false,
+          "playback": -9223371823465356829,
+          "playing": true,
+          "position": 2.51999998092651
+        },
+        "Ambience/ContextScore/Ocean": {
+          "paused": false,
+          "playback": 0,
+          "playing": false,
+          "position": 0.0
+        },
+        "Ambience/ForegroundRain": {
+          "paused": false,
+          "playback": -9223371824136445486,
+          "playing": true,
+          "position": 2.51936507225037
+        }
+      }
+    }
+  ],
+  "startup": {
+    "cover_size": "(480.0, 270.0)",
+    "duration_ms": 1099,
+    "effects": [
+      {
+        "amount": 1400,
+        "kind": "particles",
+        "name": "GustDrivenRain",
+        "reused": true
+      },
+      {
+        "amount": 72,
+        "kind": "particles",
+        "name": "ChasmMineralDust",
+        "reused": true
+      },
+      {
+        "kind": "multimesh",
+        "name": "RainSurfaceImpacts",
+        "visible_instances": 2
+      },
+      {
+        "kind": "multimesh",
+        "name": "NearRainStrikes",
+        "visible_instances": 2
+      }
+    ],
+    "reason": "rendered real scene and effect instances",
+    "success": true,
+    "views": [
+      {
+        "draw_calls": 281.0,
+        "ms": 42.732,
+        "position": "(-5.440029, 1.72, -31.0)",
+        "yaw": 0.0
+      },
+      {
+        "draw_calls": 311.0,
+        "ms": 25.134,
+        "position": "(-5.440029, 1.72, -31.0)",
+        "yaw": 1.5707963267949
+      },
+      {
+        "draw_calls": 936.0,
+        "ms": 29.213,
+        "position": "(-5.440029, 1.72, -31.0)",
+        "yaw": 3.14159265358979
+      },
+      {
+        "draw_calls": 242.0,
+        "ms": 44.98,
+        "position": "(-5.440029, 1.72, -31.0)",
+        "yaw": 4.71238898038469
+      },
+      {
+        "draw_calls": 313.0,
+        "ms": 25.174,
+        "position": "(-2.351412, 2.3, -14.0)",
+        "yaw": 0.0
+      },
+      {
+        "draw_calls": 414.0,
+        "ms": 15.908,
+        "position": "(-2.351412, 2.3, -14.0)",
+        "yaw": 1.5707963267949
+      },
+      {
+        "draw_calls": 924.0,
+        "ms": 33.216,
+        "position": "(-2.351412, 2.3, -14.0)",
+        "yaw": 3.14159265358979
+      },
+      {
+        "draw_calls": 247.0,
+        "ms": 5.058,
+        "position": "(-2.351412, 2.3, -14.0)",
+        "yaw": 4.71238898038469
+      },
+      {
+        "draw_calls": 338.0,
+        "ms": 24.283,
+        "position": "(-20.0, -0.5, 28.0)",
+        "yaw": 0.0
+      },
+      {
+        "draw_calls": 461.0,
+        "ms": 11.858,
+        "position": "(-20.0, -0.5, 28.0)",
+        "yaw": 1.5707963267949
+      },
+      {
+        "draw_calls": 479.0,
+        "ms": 8.3,
+        "position": "(-20.0, -0.5, 28.0)",
+        "yaw": 3.14159265358979
+      },
+      {
+        "draw_calls": 340.0,
+        "ms": 13.455,
+        "position": "(-20.0, -0.5, 28.0)",
+        "yaw": 4.71238898038469
+      },
+      {
+        "draw_calls": 328.0,
+        "ms": 14.7,
+        "position": "(-30.0, -4.5, 28.0)",
+        "yaw": 0.0
+      },
+      {
+        "draw_calls": 377.0,
+        "ms": 6.081,
+        "position": "(-30.0, -4.5, 28.0)",
+        "yaw": 1.5707963267949
+      },
+      {
+        "draw_calls": 583.0,
+        "ms": 5.682,
+        "position": "(-30.0, -4.5, 28.0)",
+        "yaw": 3.14159265358979
+      },
+      {
+        "draw_calls": 477.0,
+        "ms": 12.144,
+        "position": "(-30.0, -4.5, 28.0)",
+        "yaw": 4.71238898038469
+      },
+      {
+        "draw_calls": 460.0,
+        "ms": 14.047,
+        "position": "(-74.0, -1.5, 54.0)",
+        "yaw": 0.0
+      },
+      {
+        "draw_calls": 156.0,
+        "ms": 5.065,
+        "position": "(-74.0, -1.5, 54.0)",
+        "yaw": 1.5707963267949
+      },
+      {
+        "draw_calls": 492.0,
+        "ms": 3.523,
+        "position": "(-74.0, -1.5, 54.0)",
+        "yaw": 3.14159265358979
+      },
+      {
+        "draw_calls": 573.0,
+        "ms": 14.183,
+        "position": "(-74.0, -1.5, 54.0)",
+        "yaw": 4.71238898038469
+      },
+      {
+        "draw_calls": 432.0,
+        "ms": 15.251,
+        "position": "(60.0, -112.2, 245.0)",
+        "yaw": 0.0
+      },
+      {
+        "draw_calls": 292.0,
+        "ms": 23.488,
+        "position": "(60.0, -112.2, 245.0)",
+        "yaw": 1.5707963267949
+      },
+      {
+        "draw_calls": 113.0,
+        "ms": 4.693,
+        "position": "(60.0, -112.2, 245.0)",
+        "yaw": 3.14159265358979
+      },
+      {
+        "draw_calls": 130.0,
+        "ms": 13.319,
+        "position": "(60.0, -112.2, 245.0)",
+        "yaw": 4.71238898038469
+      },
+      {
+        "draw_calls": 429.0,
+        "ms": 5.09,
+        "position": "(51.0, -116.0, 241.0)",
+        "yaw": 0.0
+      },
+      {
+        "draw_calls": 192.0,
+        "ms": 12.68,
+        "position": "(51.0, -116.0, 241.0)",
+        "yaw": 1.5707963267949
+      },
+      {
+        "draw_calls": 144.0,
+        "ms": 11.254,
+        "position": "(51.0, -116.0, 241.0)",
+        "yaw": 3.14159265358979
+      },
+      {
+        "draw_calls": 237.0,
+        "ms": 6.579,
+        "position": "(51.0, -116.0, 241.0)",
+        "yaw": 4.71238898038469
+      },
+      {
+        "draw_calls": 394.0,
+        "ms": 6.849,
+        "position": "(31.26863, 30.25684, 68.0)",
+        "yaw": 0.0
+      },
+      {
+        "draw_calls": 561.0,
+        "ms": 13.259,
+        "position": "(31.26863, 30.25684, 68.0)",
+        "yaw": 1.5707963267949
+      },
+      {
+        "draw_calls": 433.0,
+        "ms": 24.407,
+        "position": "(31.26863, 30.25684, 68.0)",
+        "yaw": 3.14159265358979
+      },
+      {
+        "draw_calls": 152.0,
+        "ms": 11.745,
+        "position": "(31.26863, 30.25684, 68.0)",
+        "yaw": 4.71238898038469
+      },
+      {
+        "draw_calls": 394.0,
+        "ms": 12.005,
+        "position": "(55.13288, 42.29543, 83.0)",
+        "yaw": 0.0
+      },
+      {
+        "draw_calls": 584.0,
+        "ms": 12.456,
+        "position": "(55.13288, 42.29543, 83.0)",
+        "yaw": 1.5707963267949
+      },
+      {
+        "draw_calls": 279.0,
+        "ms": 11.232,
+        "position": "(55.13288, 42.29543, 83.0)",
+        "yaw": 3.14159265358979
+      },
+      {
+        "draw_calls": 110.0,
+        "ms": 13.67,
+        "position": "(55.13288, 42.29543, 83.0)",
+        "yaw": 4.71238898038469
+      },
+      {
+        "draw_calls": 775.0,
+        "ms": 43.507,
+        "position": "(-4.99216, 2.3, 139.0)",
+        "yaw": 0.0
+      },
+      {
+        "draw_calls": 277.0,
+        "ms": 3.554,
+        "position": "(-4.99216, 2.3, 139.0)",
+        "yaw": 1.5707963267949
+      },
+      {
+        "draw_calls": 171.0,
+        "ms": 17.86,
+        "position": "(-4.99216, 2.3, 139.0)",
+        "yaw": 3.14159265358979
+      },
+      {
+        "draw_calls": 211.0,
+        "ms": 9.182,
+        "position": "(-4.99216, 2.3, 139.0)",
+        "yaw": 4.71238898038469
+      },
+      {
+        "draw_calls": 769.0,
+        "ms": 16.455,
+        "position": "(-69.53944, -53.975, 231.4321)",
+        "yaw": 0.0
+      },
+      {
+        "draw_calls": 47.0,
+        "ms": 13.722,
+        "position": "(-69.53944, -53.975, 231.4321)",
+        "yaw": 1.5707963267949
+      },
+      {
+        "draw_calls": 63.0,
+        "ms": 4.618,
+        "position": "(-69.53944, -53.975, 231.4321)",
+        "yaw": 3.14159265358979
+      },
+      {
+        "draw_calls": 310.0,
+        "ms": 8.593,
+        "position": "(-69.53944, -53.975, 231.4321)",
+        "yaw": 4.71238898038469
+      },
+      {
+        "draw_calls": 606.0,
+        "kind": "acquired_beacon",
+        "ms": 11.698,
+        "position": "(79.0692, -107.485, 226.0553)",
+        "yaw": 2.696
+      },
+      {
+        "draw_calls": 554.0,
+        "kind": "acquired_beacon",
+        "ms": 11.449,
+        "position": "(74.8513, -109.178, 234.1934)",
+        "yaw": 2.643
+      },
+      {
+        "draw_calls": 1088.0,
+        "kind": "acquired_beacon",
+        "ms": 13.136,
+        "position": "(66.9174, -110.56, 249.1199)",
+        "yaw": 1.092
+      },
+      {
+        "draw_calls": 466.0,
+        "kind": "acquired_beacon",
+        "ms": 18.852,
+        "position": "(57.6359, -23.37, 212.2069)",
+        "yaw": -0.25
+      },
+      {
+        "draw_calls": 816.0,
+        "kind": "acquired_beacon",
+        "ms": 27.084,
+        "position": "(56.6357, -17.971, 187.4464)",
+        "yaw": 0.36
+      }
+    ]
+  }
+}

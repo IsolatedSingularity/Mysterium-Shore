@@ -1,0 +1,15 @@
+{
+  "command": [
+    "Godot_v4.7.1-stable_win64_console.exe",
+    "--path",
+    "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\r4-b-coastal-continuation-20261016",
+    "--resolution",
+    "480x270",
+    "--windowed"
+  ],
+  "movie_writer": false,
+  "fixed_fps": false,
+  "observer_override_retained": "evidence/production-boot/observer-override.cfg",
+  "active_override_exists": false,
+  "manifest_limits_correction": "Inherited observer limits text mentions fixed-30fps MovieWriter; this run was uncapped normal WASAPI production boot, not MovieWriter. Preserve the raw manifest."
+}

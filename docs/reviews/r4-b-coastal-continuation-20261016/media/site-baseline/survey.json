@@ -1,0 +1,4049 @@
+{
+  "route_cover": [
+    {
+      "feet": "(-5.000735, 0.025, 140.0)",
+      "index": 0,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(-4.988424, 0.025, 142.0)",
+      "index": 1,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(-4.858393, -0.002148, 142.5647)",
+      "index": 2,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(-4.486636, -0.079687, 143.0628)",
+      "index": 3,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(-3.900653, -0.201758, 143.5001)",
+      "index": 4,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(-3.127945, -0.3625, 143.8823)",
+      "index": 5,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(-2.196014, -0.556055, 144.2155)",
+      "index": 6,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(-1.132361, -0.776563, 144.5053)",
+      "index": 7,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(0.035514, -1.018164, 144.7577)",
+      "index": 8,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(1.280108, -1.275, 144.9785)",
+      "index": 9,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(2.573921, -1.541211, 145.1734)",
+      "index": 10,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(3.889452, -1.810938, 145.3485)",
+      "index": 11,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(5.199199, -2.07832, 145.5094)",
+      "index": 12,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(6.475661, -2.3375, 145.6621)",
+      "index": 13,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(7.691338, -2.582617, 145.8123)",
+      "index": 14,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(8.818727, -2.807813, 145.966)",
+      "index": 15,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(9.830328, -3.007226, 146.1289)",
+      "index": 16,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(10.69864, -3.175, 146.3069)",
+      "index": 17,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(11.37329, -3.375, 146.3789)",
+      "index": 18,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(12.04875, -3.575, 146.4566)",
+      "index": 19,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(12.72488, -3.775, 146.5407)",
+      "index": 20,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(13.40149, -3.975, 146.6318)",
+      "index": 21,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(14.07837, -4.175, 146.7305)",
+      "index": 22,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(14.75524, -4.375, 146.8377)",
+      "index": 23,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(15.43181, -4.575, 146.9539)",
+      "index": 24,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(16.10775, -4.775, 147.08)",
+      "index": 25,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(16.78267, -4.975, 147.2164)",
+      "index": 26,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(17.45618, -5.175, 147.3638)",
+      "index": 27,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(18.12787, -5.375, 147.5229)",
+      "index": 28,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(18.79729, -5.575, 147.694)",
+      "index": 29,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(19.46399, -5.775, 147.8778)",
+      "index": 30,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(20.12752, -5.975, 148.0746)",
+      "index": 31,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(20.78741, -6.175, 148.2848)",
+      "index": 32,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(21.44321, -6.375, 148.5085)",
+      "index": 33,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(22.09448, -6.575, 148.7461)",
+      "index": 34,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(22.74079, -6.775, 148.9977)",
+      "index": 35,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(23.38171, -6.975, 149.2633)",
+      "index": 36,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(23.9849, -6.975, 149.6046)",
+      "index": 37,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(24.58266, -6.975, 149.9547)",
+      "index": 38,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(25.1749, -6.975, 150.3133)",
+      "index": 39,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(25.76155, -6.975, 150.6803)",
+      "index": 40,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(26.3425, -6.975, 151.0554)",
+      "index": 41,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(26.95003, -7.175, 151.385)",
+      "index": 42,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(27.55054, -7.375, 151.7274)",
+      "index": 43,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(28.14375, -7.575, 152.0826)",
+      "index": 44,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(28.72939, -7.775, 152.4503)",
+      "index": 45,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(29.30724, -7.975, 152.8301)",
+      "index": 46,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(29.87714, -8.175, 153.2219)",
+      "index": 47,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(30.43893, -8.375, 153.6251)",
+      "index": 48,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(30.99255, -8.575, 154.0395)",
+      "index": 49,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(31.53794, -8.775, 154.4644)",
+      "index": 50,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(32.07513, -8.975, 154.8995)",
+      "index": 51,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(32.60496, -9.175, 155.3433)",
+      "index": 52,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(33.12822, -9.375, 155.7944)",
+      "index": 53,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(33.64486, -9.575, 156.2527)",
+      "index": 54,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(34.15487, -9.775, 156.718)",
+      "index": 55,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(34.65827, -9.975, 157.19)",
+      "index": 56,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(35.1551, -10.175, 157.6685)",
+      "index": 57,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(35.64546, -10.375, 158.1533)",
+      "index": 58,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(36.12949, -10.575, 158.644)",
+      "index": 59,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(36.60735, -10.775, 159.1402)",
+      "index": 60,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(37.07931, -10.975, 159.6417)",
+      "index": 61,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(37.54565, -11.175, 160.148)",
+      "index": 62,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(38.00674, -11.375, 160.6588)",
+      "index": 63,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(38.46297, -11.575, 161.1736)",
+      "index": 64,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(38.91482, -11.775, 161.692)",
+      "index": 65,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(39.36282, -11.975, 162.2135)",
+      "index": 66,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(39.80753, -12.175, 162.7379)",
+      "index": 67,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(40.24957, -12.375, 163.2645)",
+      "index": 68,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(40.68958, -12.575, 163.7932)",
+      "index": 69,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(41.12825, -12.775, 164.3234)",
+      "index": 70,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(41.56625, -12.975, 164.8549)",
+      "index": 71,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(42.00426, -13.175, 165.3875)",
+      "index": 72,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(42.44297, -13.375, 165.9209)",
+      "index": 73,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(42.88301, -13.575, 166.455)",
+      "index": 74,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(43.32497, -13.775, 166.9896)",
+      "index": 75,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(43.76941, -13.975, 167.5249)",
+      "index": 76,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(44.15205, -13.975, 168.1017)",
+      "index": 77,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(44.53405, -13.975, 168.6794)",
+      "index": 78,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(44.91566, -13.975, 169.2581)",
+      "index": 79,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(45.29699, -13.975, 169.8379)",
+      "index": 80,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(45.67809, -13.975, 170.419)",
+      "index": 81,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(46.13074, -14.175, 170.9628)",
+      "index": 82,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(46.58687, -14.375, 171.5089)",
+      "index": 83,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(47.04612, -14.575, 172.0579)",
+      "index": 84,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(47.50802, -14.775, 172.6103)",
+      "index": 85,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(47.97197, -14.975, 173.1667)",
+      "index": 86,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(48.4372, -15.175, 173.7278)",
+      "index": 87,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(48.90285, -15.375, 174.2941)",
+      "index": 88,
+      "owner": "none",
+      "roof": "open"
+    },
+    {
+      "feet": "(49.36795, -15.575, 174.8664)",
+      "index": 89,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(49.36795, -4.334254, 174.8664)"
+    },
+    {
+      "feet": "(49.83139, -15.775, 175.4451)",
+      "index": 90,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(49.83139, -5.272156, 175.4451)"
+    },
+    {
+      "feet": "(50.29205, -15.975, 176.0308)",
+      "index": 91,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(50.29205, -6.478404, 176.0308)"
+    },
+    {
+      "feet": "(50.74867, -16.175, 176.6241)",
+      "index": 92,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(50.74867, -7.60432, 176.6241)"
+    },
+    {
+      "feet": "(51.2, -16.375, 177.2254)",
+      "index": 93,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(51.2, -8.568945, 177.2254)"
+    },
+    {
+      "feet": "(51.64476, -16.575, 177.8352)",
+      "index": 94,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(51.64476, -9.465763, 177.8352)"
+    },
+    {
+      "feet": "(52.08166, -16.775, 178.4536)",
+      "index": 95,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(52.08166, -9.499985, 178.4536)"
+    },
+    {
+      "feet": "(52.50945, -16.975, 179.081)",
+      "index": 96,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(52.50945, -9.499985, 179.081)"
+    },
+    {
+      "feet": "(52.92691, -17.175, 179.7176)",
+      "index": 97,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(52.92691, -9.499985, 179.7176)"
+    },
+    {
+      "feet": "(53.33291, -17.375, 180.3633)",
+      "index": 98,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(53.33291, -9.499985, 180.3633)"
+    },
+    {
+      "feet": "(53.7264, -17.575, 181.0183)",
+      "index": 99,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(53.7264, -9.499985, 181.0183)"
+    },
+    {
+      "feet": "(54.10643, -17.775, 181.6824)",
+      "index": 100,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(54.10643, -9.499985, 181.6824)"
+    },
+    {
+      "feet": "(54.47221, -17.975, 182.3554)",
+      "index": 101,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(54.47221, -9.499985, 182.3554)"
+    },
+    {
+      "feet": "(54.82303, -18.175, 183.0372)",
+      "index": 102,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(54.82303, -9.499985, 183.0372)"
+    },
+    {
+      "feet": "(55.15838, -18.375, 183.7275)",
+      "index": 103,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(55.15838, -9.499985, 183.7275)"
+    },
+    {
+      "feet": "(55.47787, -18.575, 184.4259)",
+      "index": 104,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(55.47787, -9.499984, 184.4259)"
+    },
+    {
+      "feet": "(55.78129, -18.775, 185.132)",
+      "index": 105,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(55.78129, -9.499985, 185.132)"
+    },
+    {
+      "feet": "(56.06857, -18.975, 185.8454)",
+      "index": 106,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(56.06857, -9.812263, 185.8454)"
+    },
+    {
+      "feet": "(56.33978, -19.175, 186.5656)",
+      "index": 107,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(56.33978, -11.10537, 186.5656)"
+    },
+    {
+      "feet": "(56.59516, -19.375, 187.2923)",
+      "index": 108,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(56.59516, -11.40328, 187.2923)"
+    },
+    {
+      "feet": "(56.83504, -19.575, 188.025)",
+      "index": 109,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(56.83504, -10.71879, 188.025)"
+    },
+    {
+      "feet": "(57.05991, -19.775, 188.7632)",
+      "index": 110,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(57.05991, -10.00719, 188.7632)"
+    },
+    {
+      "feet": "(57.27029, -19.975, 189.5065)",
+      "index": 111,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(57.27029, -9.499985, 189.5065)"
+    },
+    {
+      "feet": "(57.46682, -20.175, 190.2546)",
+      "index": 112,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(57.46682, -9.499985, 190.2546)"
+    },
+    {
+      "feet": "(57.65016, -20.375, 191.007)",
+      "index": 113,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(57.65016, -9.499985, 191.007)"
+    },
+    {
+      "feet": "(57.82101, -20.575, 191.7634)",
+      "index": 114,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(57.82101, -9.499985, 191.7634)"
+    },
+    {
+      "feet": "(57.98006, -20.775, 192.5236)",
+      "index": 115,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(57.98006, -9.499986, 192.5236)"
+    },
+    {
+      "feet": "(58.12796, -20.975, 193.2874)",
+      "index": 116,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(58.12796, -9.499985, 193.2874)"
+    },
+    {
+      "feet": "(58.14281, -20.975, 194.0585)",
+      "index": 117,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(58.14281, -9.499985, 194.0585)"
+    },
+    {
+      "feet": "(58.14875, -20.975, 194.8296)",
+      "index": 118,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(58.14875, -9.499985, 194.8296)"
+    },
+    {
+      "feet": "(58.14639, -20.975, 195.6004)",
+      "index": 119,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(58.14639, -9.499985, 195.6004)"
+    },
+    {
+      "feet": "(58.13629, -20.975, 196.371)",
+      "index": 120,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(58.13629, -9.499985, 196.371)"
+    },
+    {
+      "feet": "(58.11881, -20.975, 197.1413)",
+      "index": 121,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(58.11881, -9.499985, 197.1413)"
+    },
+    {
+      "feet": "(58.2131, -21.175, 197.9152)",
+      "index": 122,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(58.2131, -9.499984, 197.9152)"
+    },
+    {
+      "feet": "(58.29863, -21.375, 198.6919)",
+      "index": 123,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(58.29863, -9.499985, 198.6919)"
+    },
+    {
+      "feet": "(58.37506, -21.575, 199.4713)",
+      "index": 124,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(58.37506, -9.499986, 199.4713)"
+    },
+    {
+      "feet": "(58.44196, -21.775, 200.2533)",
+      "index": 125,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(58.44196, -9.499984, 200.2533)"
+    },
+    {
+      "feet": "(58.49868, -21.975, 201.0376)",
+      "index": 126,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(58.49868, -9.499984, 201.0376)"
+    },
+    {
+      "feet": "(58.54449, -22.175, 201.8242)",
+      "index": 127,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(58.54449, -10.15862, 201.8242)"
+    },
+    {
+      "feet": "(58.57851, -22.375, 202.6127)",
+      "index": 128,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(58.57851, -11.07532, 202.6127)"
+    },
+    {
+      "feet": "(58.59975, -22.575, 203.4029)",
+      "index": 129,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(58.59975, -11.38058, 203.4029)"
+    },
+    {
+      "feet": "(58.60715, -22.775, 204.1943)",
+      "index": 130,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(58.60715, -11.21351, 204.1943)"
+    },
+    {
+      "feet": "(58.59961, -22.975, 204.9866)",
+      "index": 131,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(58.59961, -10.92679, 204.9866)"
+    },
+    {
+      "feet": "(58.57598, -23.175, 205.7793)",
+      "index": 132,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(58.57598, -10.59463, 205.7793)"
+    },
+    {
+      "feet": "(58.53514, -23.375, 206.5717)",
+      "index": 133,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(58.53514, -10.36204, 206.5717)"
+    },
+    {
+      "feet": "(58.47601, -23.575, 207.3633)",
+      "index": 134,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(58.47601, -10.10436, 207.3633)"
+    },
+    {
+      "feet": "(58.39755, -23.775, 208.1534)",
+      "index": 135,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(58.39755, -10.00805, 208.1534)"
+    },
+    {
+      "feet": "(58.29887, -23.975, 208.9412)",
+      "index": 136,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(58.29887, -9.982436, 208.9412)"
+    },
+    {
+      "feet": "(58.17919, -24.175, 209.7262)",
+      "index": 137,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(58.17919, -9.934021, 209.7262)"
+    },
+    {
+      "feet": "(58.03789, -24.375, 210.5075)",
+      "index": 138,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(58.03789, -10.06606, 210.5075)"
+    },
+    {
+      "feet": "(57.87455, -24.575, 211.2844)",
+      "index": 139,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(57.87455, -10.2738, 211.2844)"
+    },
+    {
+      "feet": "(57.68896, -24.775, 212.0562)",
+      "index": 140,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(57.68896, -10.45487, 212.0562)"
+    },
+    {
+      "feet": "(57.48112, -24.975, 212.8223)",
+      "index": 141,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(57.48112, -10.67521, 212.8223)"
+    },
+    {
+      "feet": "(57.2513, -25.175, 213.582)",
+      "index": 142,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(57.2513, -10.85723, 213.582)"
+    },
+    {
+      "feet": "(56.99999, -25.375, 214.335)",
+      "index": 143,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(56.99999, -11.25607, 214.335)"
+    },
+    {
+      "feet": "(56.72793, -25.575, 215.0807)",
+      "index": 144,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(56.72793, -11.66817, 215.0807)"
+    },
+    {
+      "feet": "(56.43611, -25.775, 215.819)",
+      "index": 145,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(56.43611, -11.93748, 215.819)"
+    },
+    {
+      "feet": "(56.12575, -25.975, 216.5495)",
+      "index": 146,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(56.12575, -12.69049, 216.5495)"
+    },
+    {
+      "feet": "(55.79827, -26.175, 217.2724)",
+      "index": 147,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(55.79827, -13.40252, 217.2724)"
+    },
+    {
+      "feet": "(55.45531, -26.375, 217.9878)",
+      "index": 148,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(55.45531, -14.29932, 217.9878)"
+    },
+    {
+      "feet": "(55.09864, -26.575, 218.696)",
+      "index": 149,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(55.09864, -15.19236, 218.696)"
+    },
+    {
+      "feet": "(54.7302, -26.775, 219.3973)",
+      "index": 150,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(54.7302, -14.55484, 219.3973)"
+    },
+    {
+      "feet": "(54.35199, -26.975, 220.0926)",
+      "index": 151,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(54.35199, -13.77234, 220.0926)"
+    },
+    {
+      "feet": "(53.96611, -27.175, 220.7824)",
+      "index": 152,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(53.96611, -12.97424, 220.7824)"
+    },
+    {
+      "feet": "(53.57467, -27.375, 221.4678)",
+      "index": 153,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(53.57467, -12.12497, 221.4678)"
+    },
+    {
+      "feet": "(53.17972, -27.575, 222.1497)",
+      "index": 154,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(53.17972, -11.26372, 222.1497)"
+    },
+    {
+      "feet": "(52.7833, -27.775, 222.8292)",
+      "index": 155,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(52.7833, -10.37351, 222.8292)"
+    },
+    {
+      "feet": "(52.38732, -27.975, 223.5076)",
+      "index": 156,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(52.38732, -9.913494, 223.5076)"
+    },
+    {
+      "feet": "(51.91464, -27.975, 224.1434)",
+      "index": 157,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(51.91464, -9.544264, 224.1434)"
+    },
+    {
+      "feet": "(51.44687, -27.975, 224.7785)",
+      "index": 158,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(51.44687, -9.499983, 224.7785)"
+    },
+    {
+      "feet": "(50.98527, -27.975, 225.4141)",
+      "index": 159,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(50.98527, -9.499983, 225.4141)"
+    },
+    {
+      "feet": "(50.53083, -27.975, 226.0515)",
+      "index": 160,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(50.53083, -9.499987, 226.0515)"
+    },
+    {
+      "feet": "(50.08431, -27.975, 226.6917)",
+      "index": 161,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(50.08431, -9.499987, 226.6917)"
+    },
+    {
+      "feet": "(49.72195, -28.175, 227.3836)",
+      "index": 162,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(49.72195, -9.499987, 227.3836)"
+    },
+    {
+      "feet": "(49.36734, -28.375, 228.0825)",
+      "index": 163,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(49.36734, -9.499985, 228.0825)"
+    },
+    {
+      "feet": "(49.0205, -28.575, 228.7893)",
+      "index": 164,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(49.0205, -9.499983, 228.7893)"
+    },
+    {
+      "feet": "(48.68114, -28.775, 229.5045)",
+      "index": 165,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(48.68114, -9.489084, 229.5045)"
+    },
+    {
+      "feet": "(48.34866, -28.975, 230.2288)",
+      "index": 166,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(48.34866, -9.933811, 230.2288)"
+    },
+    {
+      "feet": "(48.0222, -29.175, 230.9622)",
+      "index": 167,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(48.0222, -10.65772, 230.9622)"
+    },
+    {
+      "feet": "(47.70065, -29.375, 231.7049)",
+      "index": 168,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(47.70065, -11.71507, 231.7049)"
+    },
+    {
+      "feet": "(47.38266, -29.575, 232.4566)",
+      "index": 169,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(47.38266, -13.00794, 232.4566)"
+    },
+    {
+      "feet": "(47.06668, -29.775, 233.2169)",
+      "index": 170,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(47.06668, -14.47784, 233.2169)"
+    },
+    {
+      "feet": "(46.75098, -29.975, 233.985)",
+      "index": 171,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(46.75098, -15.10684, 233.985)"
+    },
+    {
+      "feet": "(46.43372, -30.175, 234.7601)",
+      "index": 172,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(46.43372, -15.92203, 234.7601)"
+    },
+    {
+      "feet": "(46.11296, -30.375, 235.541)",
+      "index": 173,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(46.11296, -16.09572, 235.541)"
+    },
+    {
+      "feet": "(45.78672, -30.575, 236.3265)",
+      "index": 174,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(45.78672, -15.7587, 236.3265)"
+    },
+    {
+      "feet": "(45.45301, -30.775, 237.115)",
+      "index": 175,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(45.45301, -15.40716, 237.115)"
+    },
+    {
+      "feet": "(45.10987, -30.975, 237.9049)",
+      "index": 176,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(45.10987, -15.06496, 237.9049)"
+    },
+    {
+      "feet": "(44.75542, -31.175, 238.6945)",
+      "index": 177,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(44.75542, -14.7254, 238.6945)"
+    },
+    {
+      "feet": "(44.38792, -31.375, 239.4821)",
+      "index": 178,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(44.38792, -14.32078, 239.4821)"
+    },
+    {
+      "feet": "(44.00574, -31.575, 240.2657)",
+      "index": 179,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(44.00574, -13.85923, 240.2657)"
+    },
+    {
+      "feet": "(43.60744, -31.775, 241.0436)",
+      "index": 180,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(43.60744, -13.29944, 241.0436)"
+    },
+    {
+      "feet": "(43.19182, -31.975, 241.814)",
+      "index": 181,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(43.19182, -12.66741, 241.814)"
+    },
+    {
+      "feet": "(42.75785, -32.175, 242.5752)",
+      "index": 182,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(42.75785, -12.18939, 242.5752)"
+    },
+    {
+      "feet": "(42.30477, -32.375, 243.3257)",
+      "index": 183,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(42.30477, -12.26431, 243.3257)"
+    },
+    {
+      "feet": "(41.83207, -32.575, 244.064)",
+      "index": 184,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(41.83207, -12.30961, 244.064)"
+    },
+    {
+      "feet": "(41.33947, -32.775, 244.789)",
+      "index": 185,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(41.33947, -12.53457, 244.789)"
+    },
+    {
+      "feet": "(40.82696, -32.975, 245.4995)",
+      "index": 186,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(40.82696, -13.27104, 245.4995)"
+    },
+    {
+      "feet": "(40.29473, -33.175, 246.195)",
+      "index": 187,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(40.29473, -14.07972, 246.195)"
+    },
+    {
+      "feet": "(39.74324, -33.375, 246.8747)",
+      "index": 188,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(39.74324, -15.20292, 246.8747)"
+    },
+    {
+      "feet": "(39.17311, -33.575, 247.5386)",
+      "index": 189,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(39.17311, -18.08752, 247.5386)"
+    },
+    {
+      "feet": "(38.58516, -33.775, 248.1865)",
+      "index": 190,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(38.58516, -20.47771, 248.1865)"
+    },
+    {
+      "feet": "(37.98032, -33.975, 248.8187)",
+      "index": 191,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(37.98032, -21.85735, 248.8187)"
+    },
+    {
+      "feet": "(37.3597, -34.175, 249.4358)",
+      "index": 192,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(37.3597, -22.53069, 249.4358)"
+    },
+    {
+      "feet": "(36.72444, -34.375, 250.0384)",
+      "index": 193,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(36.72444, -22.27358, 250.0384)"
+    },
+    {
+      "feet": "(36.07576, -34.575, 250.6274)",
+      "index": 194,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(36.07576, -21.76731, 250.6274)"
+    },
+    {
+      "feet": "(35.41486, -34.775, 251.2041)",
+      "index": 195,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(35.41486, -20.99674, 251.2041)"
+    },
+    {
+      "feet": "(34.74298, -34.975, 251.7695)",
+      "index": 196,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(34.74298, -20.18787, 251.7695)"
+    },
+    {
+      "feet": "(33.98891, -34.975, 252.2054)",
+      "index": 197,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(33.98891, -19.21035, 252.2054)"
+    },
+    {
+      "feet": "(33.22816, -34.975, 252.629)",
+      "index": 198,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(33.22816, -18.53101, 252.629)"
+    },
+    {
+      "feet": "(32.4619, -34.975, 253.0418)",
+      "index": 199,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(32.4619, -17.82202, 253.0418)"
+    },
+    {
+      "feet": "(31.69115, -34.975, 253.4454)",
+      "index": 200,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(31.69115, -17.44523, 253.4454)"
+    },
+    {
+      "feet": "(30.91683, -34.975, 253.8413)",
+      "index": 201,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(30.91683, -17.43202, 253.8413)"
+    },
+    {
+      "feet": "(30.20567, -35.175, 254.3583)",
+      "index": 202,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(30.20567, -17.71935, 254.3583)"
+    },
+    {
+      "feet": "(29.48965, -35.375, 254.8734)",
+      "index": 203,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(29.48965, -18.39093, 254.8734)"
+    },
+    {
+      "feet": "(28.769, -35.575, 255.3875)",
+      "index": 204,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(28.769, -19.39139, 255.3875)"
+    },
+    {
+      "feet": "(28.04379, -35.775, 255.9011)",
+      "index": 205,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(28.04379, -20.31829, 255.9011)"
+    },
+    {
+      "feet": "(27.31393, -35.975, 256.4146)",
+      "index": 206,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(27.31393, -21.42533, 256.4146)"
+    },
+    {
+      "feet": "(26.57918, -36.175, 256.9279)",
+      "index": 207,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(26.57918, -22.7751, 256.9279)"
+    },
+    {
+      "feet": "(25.83918, -36.375, 257.4409)",
+      "index": 208,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(25.83918, -24.01062, 257.4409)"
+    },
+    {
+      "feet": "(25.09348, -36.575, 257.9528)",
+      "index": 209,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(25.09348, -25.43171, 257.9528)"
+    },
+    {
+      "feet": "(24.34151, -36.775, 258.463)",
+      "index": 210,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(24.34151, -26.85324, 258.463)"
+    },
+    {
+      "feet": "(23.5827, -36.975, 258.9701)",
+      "index": 211,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(23.5827, -28.09993, 258.9701)"
+    },
+    {
+      "feet": "(22.81639, -37.175, 259.4727)",
+      "index": 212,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(22.81639, -29.0605, 259.4727)"
+    },
+    {
+      "feet": "(22.04196, -37.375, 259.9691)",
+      "index": 213,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(22.04196, -29.37901, 259.9691)"
+    },
+    {
+      "feet": "(21.25879, -37.575, 260.4575)",
+      "index": 214,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(21.25879, -29.68505, 260.4575)"
+    },
+    {
+      "feet": "(20.46633, -37.775, 260.9356)",
+      "index": 215,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(20.46633, -29.69704, 260.9356)"
+    },
+    {
+      "feet": "(19.66409, -37.975, 261.4012)",
+      "index": 216,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(19.66409, -29.56797, 261.4012)"
+    },
+    {
+      "feet": "(18.85169, -38.175, 261.8521)",
+      "index": 217,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(18.85169, -29.41447, 261.8521)"
+    },
+    {
+      "feet": "(18.02884, -38.375, 262.2857)",
+      "index": 218,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(18.02884, -29.05883, 262.2857)"
+    },
+    {
+      "feet": "(17.19542, -38.575, 262.6998)",
+      "index": 219,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(17.19542, -28.91715, 262.6998)"
+    },
+    {
+      "feet": "(16.3514, -38.775, 263.092)",
+      "index": 220,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(16.3514, -28.73193, 263.092)"
+    },
+    {
+      "feet": "(15.49694, -38.975, 263.4603)",
+      "index": 221,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(15.49694, -28.42791, 263.4603)"
+    },
+    {
+      "feet": "(14.63233, -39.175, 263.8025)",
+      "index": 222,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(14.63233, -28.07982, 263.8025)"
+    },
+    {
+      "feet": "(13.75799, -39.375, 264.117)",
+      "index": 223,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(13.75799, -27.687, 264.117)"
+    },
+    {
+      "feet": "(12.87451, -39.575, 264.4023)",
+      "index": 224,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(12.87451, -27.68751, 264.4023)"
+    },
+    {
+      "feet": "(11.98258, -39.775, 264.6571)",
+      "index": 225,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(11.98258, -27.76672, 264.6571)"
+    },
+    {
+      "feet": "(11.083, -39.975, 264.8807)",
+      "index": 226,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(11.083, -27.79626, 264.8807)"
+    },
+    {
+      "feet": "(10.17667, -40.175, 265.0727)",
+      "index": 227,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(10.17667, -28.27915, 265.0727)"
+    },
+    {
+      "feet": "(9.264544, -40.375, 265.2329)",
+      "index": 228,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(9.264544, -28.77741, 265.2329)"
+    },
+    {
+      "feet": "(8.347632, -40.575, 265.3617)",
+      "index": 229,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(8.347632, -29.21453, 265.3617)"
+    },
+    {
+      "feet": "(7.426956, -40.775, 265.4599)",
+      "index": 230,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(7.426956, -30.03417, 265.4599)"
+    },
+    {
+      "feet": "(6.503525, -40.975, 265.5286)",
+      "index": 231,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(6.503525, -30.85008, 265.5286)"
+    },
+    {
+      "feet": "(5.578318, -41.175, 265.5693)",
+      "index": 232,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(5.578318, -31.5646, 265.5693)"
+    },
+    {
+      "feet": "(4.652249, -41.375, 265.5838)",
+      "index": 233,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(4.652249, -32.03302, 265.5838)"
+    },
+    {
+      "feet": "(3.72615, -41.575, 265.5744)",
+      "index": 234,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(3.72615, -32.28621, 265.5744)"
+    },
+    {
+      "feet": "(2.800748, -41.775, 265.5434)",
+      "index": 235,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(2.800748, -32.20337, 265.5434)"
+    },
+    {
+      "feet": "(1.876644, -41.975, 265.4934)",
+      "index": 236,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(1.876644, -31.70601, 265.4934)"
+    },
+    {
+      "feet": "(0.95254, -41.975, 265.2992)",
+      "index": 237,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(0.95254, -30.99391, 265.2992)"
+    },
+    {
+      "feet": "(0.033917, -41.975, 265.0945)",
+      "index": 238,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(0.033917, -30.2705, 265.0945)"
+    },
+    {
+      "feet": "(-0.879174, -41.975, 264.8824)",
+      "index": 239,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-0.879174, -29.80631, 264.8824)"
+    },
+    {
+      "feet": "(-1.786837, -41.975, 264.6659)",
+      "index": 240,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-1.786837, -29.35212, 264.6659)"
+    },
+    {
+      "feet": "(-2.689331, -41.975, 264.4481)",
+      "index": 241,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-2.689331, -28.89724, 264.4481)"
+    },
+    {
+      "feet": "(-3.593518, -42.175, 264.3544)",
+      "index": 242,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-3.593518, -28.89861, 264.3544)"
+    },
+    {
+      "feet": "(-4.496551, -42.375, 264.2618)",
+      "index": 243,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-4.496551, -28.90532, 264.2618)"
+    },
+    {
+      "feet": "(-5.39897, -42.575, 264.1726)",
+      "index": 244,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-5.39897, -28.92739, 264.1726)"
+    },
+    {
+      "feet": "(-6.301409, -42.775, 264.0886)",
+      "index": 245,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-6.301409, -29.25769, 264.0886)"
+    },
+    {
+      "feet": "(-7.204578, -42.975, 264.0117)",
+      "index": 246,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-7.204578, -29.60493, 264.0117)"
+    },
+    {
+      "feet": "(-8.109233, -43.175, 263.943)",
+      "index": 247,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-8.109233, -29.98502, 263.943)"
+    },
+    {
+      "feet": "(-9.016151, -43.375, 263.8836)",
+      "index": 248,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-9.016151, -30.67483, 263.8836)"
+    },
+    {
+      "feet": "(-9.926105, -43.575, 263.8337)",
+      "index": 249,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-9.926105, -31.37923, 263.8337)"
+    },
+    {
+      "feet": "(-10.83983, -43.775, 263.7937)",
+      "index": 250,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-10.83983, -32.14205, 263.7937)"
+    },
+    {
+      "feet": "(-11.75801, -43.975, 263.7631)",
+      "index": 251,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-11.75801, -33.132, 263.7631)"
+    },
+    {
+      "feet": "(-12.68123, -44.175, 263.7411)",
+      "index": 252,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-12.68123, -34.1431, 263.7411)"
+    },
+    {
+      "feet": "(-13.60997, -44.375, 263.7267)",
+      "index": 253,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-13.60997, -35.13631, 263.7267)"
+    },
+    {
+      "feet": "(-14.5446, -44.575, 263.7184)",
+      "index": 254,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-14.5446, -35.94314, 263.7184)"
+    },
+    {
+      "feet": "(-15.48532, -44.775, 263.7143)",
+      "index": 255,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-15.48532, -36.68391, 263.7143)"
+    },
+    {
+      "feet": "(-16.4322, -44.975, 263.7125)",
+      "index": 256,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-16.4322, -36.84894, 263.7125)"
+    },
+    {
+      "feet": "(-17.38511, -45.175, 263.7105)",
+      "index": 257,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-17.38511, -35.9887, 263.7105)"
+    },
+    {
+      "feet": "(-18.34379, -45.375, 263.7061)",
+      "index": 258,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-18.34379, -35.11938, 263.7061)"
+    },
+    {
+      "feet": "(-19.3078, -45.575, 263.6965)",
+      "index": 259,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-19.3078, -34.01519, 263.6965)"
+    },
+    {
+      "feet": "(-20.27653, -45.775, 263.679)",
+      "index": 260,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-20.27653, -33.05494, 263.679)"
+    },
+    {
+      "feet": "(-21.24924, -45.975, 263.6512)",
+      "index": 261,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-21.24924, -32.11016, 263.6512)"
+    },
+    {
+      "feet": "(-22.22505, -46.175, 263.6103)",
+      "index": 262,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-22.22505, -31.24552, 263.6103)"
+    },
+    {
+      "feet": "(-23.20297, -46.375, 263.5539)",
+      "index": 263,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-23.20297, -30.66343, 263.5539)"
+    },
+    {
+      "feet": "(-24.18193, -46.575, 263.4796)",
+      "index": 264,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-24.18193, -30.04582, 263.4796)"
+    },
+    {
+      "feet": "(-25.1608, -46.775, 263.3852)",
+      "index": 265,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-25.1608, -29.57628, 263.3852)"
+    },
+    {
+      "feet": "(-26.13838, -46.975, 263.269)",
+      "index": 266,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-26.13838, -29.49209, 263.269)"
+    },
+    {
+      "feet": "(-27.11352, -47.175, 263.1294)",
+      "index": 267,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-27.11352, -29.36744, 263.1294)"
+    },
+    {
+      "feet": "(-28.08505, -47.375, 262.965)",
+      "index": 268,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-28.08505, -29.39433, 262.965)"
+    },
+    {
+      "feet": "(-29.05189, -47.575, 262.7749)",
+      "index": 269,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-29.05189, -29.80224, 262.7749)"
+    },
+    {
+      "feet": "(-30.01301, -47.775, 262.5586)",
+      "index": 270,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-30.01301, -30.18534, 262.5586)"
+    },
+    {
+      "feet": "(-30.96751, -47.975, 262.3156)",
+      "index": 271,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-30.96751, -30.79571, 262.3156)"
+    },
+    {
+      "feet": "(-31.91462, -48.175, 262.0461)",
+      "index": 272,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-31.91462, -31.76767, 262.0461)"
+    },
+    {
+      "feet": "(-32.8537, -48.375, 261.7506)",
+      "index": 273,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-32.8537, -32.67674, 261.7506)"
+    },
+    {
+      "feet": "(-33.78431, -48.575, 261.4296)",
+      "index": 274,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-33.78431, -33.76052, 261.4296)"
+    },
+    {
+      "feet": "(-34.70616, -48.775, 261.0843)",
+      "index": 275,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-34.70616, -35.04598, 261.0843)"
+    },
+    {
+      "feet": "(-35.61915, -48.975, 260.7157)",
+      "index": 276,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-35.61915, -36.34668, 260.7157)"
+    },
+    {
+      "feet": "(-36.4742, -48.975, 260.2388)",
+      "index": 277,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-36.4742, -36.30186, 260.2388)"
+    },
+    {
+      "feet": "(-37.31769, -48.975, 259.7418)",
+      "index": 278,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-37.31769, -35.62934, 259.7418)"
+    },
+    {
+      "feet": "(-38.14997, -48.975, 259.2263)",
+      "index": 279,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-38.14997, -34.92953, 259.2263)"
+    },
+    {
+      "feet": "(-38.9715, -48.975, 258.6942)",
+      "index": 280,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-38.9715, -34.3967, 258.6942)"
+    },
+    {
+      "feet": "(-39.78293, -48.975, 258.1471)",
+      "index": 281,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-39.78293, -34.00461, 258.1471)"
+    },
+    {
+      "feet": "(-40.64177, -49.175, 257.6731)",
+      "index": 282,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-40.64177, -33.74112, 257.6731)"
+    },
+    {
+      "feet": "(-41.49537, -49.375, 257.1877)",
+      "index": 283,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-41.49537, -33.62598, 257.1877)"
+    },
+    {
+      "feet": "(-42.34468, -49.575, 256.6926)",
+      "index": 284,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-42.34468, -33.70248, 256.6926)"
+    },
+    {
+      "feet": "(-43.19072, -49.775, 256.1893)",
+      "index": 285,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-43.19072, -33.78453, 256.1893)"
+    },
+    {
+      "feet": "(-44.03445, -49.975, 255.6792)",
+      "index": 286,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-44.03445, -33.86868, 255.6792)"
+    },
+    {
+      "feet": "(-44.8768, -50.175, 255.1632)",
+      "index": 287,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-44.8768, -34.46835, 255.1632)"
+    },
+    {
+      "feet": "(-45.71865, -50.375, 254.6424)",
+      "index": 288,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-45.71865, -35.08967, 254.6424)"
+    },
+    {
+      "feet": "(-46.56075, -50.575, 254.1173)",
+      "index": 289,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-46.56075, -35.61953, 254.1173)"
+    },
+    {
+      "feet": "(-47.40368, -50.775, 253.5884)",
+      "index": 290,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-47.40368, -36.14064, 253.5884)"
+    },
+    {
+      "feet": "(-48.24791, -50.975, 253.0558)",
+      "index": 291,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-48.24791, -37.13391, 253.0558)"
+    },
+    {
+      "feet": "(-49.09368, -51.175, 252.5194)",
+      "index": 292,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-49.09368, -38.21527, 252.5194)"
+    },
+    {
+      "feet": "(-49.94106, -51.375, 251.9788)",
+      "index": 293,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-49.94106, -39.54198, 251.9788)"
+    },
+    {
+      "feet": "(-50.78989, -51.575, 251.4335)",
+      "index": 294,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-50.78989, -46.18704, 251.4335)"
+    },
+    {
+      "feet": "(-51.63978, -51.775, 250.8827)",
+      "index": 295,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-51.63978, -46.45617, 250.8827)"
+    },
+    {
+      "feet": "(-52.49012, -51.975, 250.3255)",
+      "index": 296,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-52.49012, -46.71728, 250.3255)"
+    },
+    {
+      "feet": "(-53.34011, -52.175, 249.7607)",
+      "index": 297,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-53.34011, -46.94162, 249.7607)"
+    },
+    {
+      "feet": "(-54.1887, -52.375, 249.1872)",
+      "index": 298,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-54.1887, -47.21807, 249.1872)"
+    },
+    {
+      "feet": "(-55.03469, -52.575, 248.6038)",
+      "index": 299,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-55.03469, -47.51817, 248.6038)"
+    },
+    {
+      "feet": "(-55.87669, -52.775, 248.0091)",
+      "index": 300,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-55.87669, -47.79972, 248.0091)"
+    },
+    {
+      "feet": "(-56.71319, -52.975, 247.4018)",
+      "index": 301,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-56.71319, -48.03143, 247.4018)"
+    },
+    {
+      "feet": "(-57.54255, -53.175, 246.7808)",
+      "index": 302,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-57.54255, -48.21422, 246.7808)"
+    },
+    {
+      "feet": "(-58.36305, -53.375, 246.1448)",
+      "index": 303,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-58.36305, -48.51799, 246.1448)"
+    },
+    {
+      "feet": "(-59.17297, -53.575, 245.4927)",
+      "index": 304,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-59.17297, -48.83706, 245.4927)"
+    },
+    {
+      "feet": "(-59.97054, -53.775, 244.8237)",
+      "index": 305,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-59.97054, -49.09401, 244.8237)"
+    },
+    {
+      "feet": "(-60.75407, -53.975, 244.1369)",
+      "index": 306,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-60.75407, -49.29171, 244.1369)"
+    },
+    {
+      "feet": "(-61.52192, -54.175, 243.4317)",
+      "index": 307,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-61.52192, -49.45168, 243.4317)"
+    },
+    {
+      "feet": "(-62.27258, -54.375, 242.7078)",
+      "index": 308,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-62.27258, -49.77401, 242.7078)"
+    },
+    {
+      "feet": "(-63.00467, -54.575, 241.9649)",
+      "index": 309,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-63.00467, -50.07142, 241.9649)"
+    },
+    {
+      "feet": "(-63.71699, -54.775, 241.2029)",
+      "index": 310,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-63.71699, -50.29909, 241.2029)"
+    },
+    {
+      "feet": "(-64.40857, -54.975, 240.4221)",
+      "index": 311,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-64.40857, -50.48465, 240.4221)"
+    },
+    {
+      "feet": "(-65.07865, -55.175, 239.6229)",
+      "index": 312,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-65.07865, -50.62751, 239.6229)"
+    },
+    {
+      "feet": "(-65.72673, -55.375, 238.8059)",
+      "index": 313,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-65.72673, -50.93385, 238.8059)"
+    },
+    {
+      "feet": "(-66.35254, -55.575, 237.9717)",
+      "index": 314,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-66.35254, -51.18954, 237.9717)"
+    },
+    {
+      "feet": "(-66.95611, -55.775, 237.1212)",
+      "index": 315,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-66.95611, -51.40528, 237.1212)"
+    },
+    {
+      "feet": "(-67.5377, -55.975, 236.2556)",
+      "index": 316,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-67.5377, -51.49997, 236.2556)"
+    },
+    {
+      "feet": "(-67.98, -55.975, 235.3076)",
+      "index": 317,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-67.98, -51.49997, 235.3076)"
+    },
+    {
+      "feet": "(-68.39996, -55.975, 234.3499)",
+      "index": 318,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-68.39996, -51.49997, 234.3499)"
+    },
+    {
+      "feet": "(-68.79885, -55.975, 233.3839)",
+      "index": 319,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-68.79885, -51.49997, 233.3839)"
+    },
+    {
+      "feet": "(-69.17814, -55.975, 232.4108)",
+      "index": 320,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-69.17814, -51.49997, 232.4108)"
+    },
+    {
+      "feet": "(-69.53944, -55.975, 231.4321)",
+      "index": 321,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-69.53944, -51.49997, 231.4321)"
+    },
+    {
+      "feet": "(-70.00673, -56.175, 230.5093)",
+      "index": 322,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-70.00673, -51.49997, 230.5093)"
+    },
+    {
+      "feet": "(-70.46066, -56.375, 229.5797)",
+      "index": 323,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-70.46066, -51.49997, 229.5797)"
+    },
+    {
+      "feet": "(-70.90289, -56.575, 228.6445)",
+      "index": 324,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-70.90289, -51.49997, 228.6445)"
+    },
+    {
+      "feet": "(-71.33513, -56.775, 227.7045)",
+      "index": 325,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-71.33513, -51.49997, 227.7045)"
+    },
+    {
+      "feet": "(-71.75904, -56.975, 226.7606)",
+      "index": 326,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-71.75904, -51.49997, 226.7606)"
+    },
+    {
+      "feet": "(-72.17624, -57.175, 225.8134)",
+      "index": 327,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-72.17624, -51.49997, 225.8134)"
+    },
+    {
+      "feet": "(-72.58824, -57.375, 224.8634)",
+      "index": 328,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-72.58824, -51.49997, 224.8634)"
+    },
+    {
+      "feet": "(-72.99643, -57.575, 223.9111)",
+      "index": 329,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-72.99643, -51.49997, 223.9111)"
+    },
+    {
+      "feet": "(-73.40199, -57.775, 222.9567)",
+      "index": 330,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-73.40199, -51.49997, 222.9567)"
+    },
+    {
+      "feet": "(-73.80596, -57.975, 222.0002)",
+      "index": 331,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-73.80596, -51.49997, 222.0002)"
+    },
+    {
+      "feet": "(-74.20911, -58.175, 221.0417)",
+      "index": 332,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-74.20911, -51.49997, 221.0417)"
+    },
+    {
+      "feet": "(-74.61199, -58.375, 220.0811)",
+      "index": 333,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-74.61199, -51.49997, 220.0811)"
+    },
+    {
+      "feet": "(-75.01492, -58.575, 219.1179)",
+      "index": 334,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-75.01492, -51.49997, 219.1179)"
+    },
+    {
+      "feet": "(-75.41788, -58.775, 218.152)",
+      "index": 335,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-75.41788, -51.49997, 218.152)"
+    },
+    {
+      "feet": "(-75.82069, -58.975, 217.1829)",
+      "index": 336,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-75.82069, -51.49997, 217.1829)"
+    },
+    {
+      "feet": "(-76.22282, -59.175, 216.2101)",
+      "index": 337,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-76.22282, -51.49997, 216.2101)"
+    },
+    {
+      "feet": "(-76.62357, -59.375, 215.2332)",
+      "index": 338,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-76.62357, -51.49997, 215.2332)"
+    },
+    {
+      "feet": "(-77.02197, -59.575, 214.2516)",
+      "index": 339,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-77.02197, -51.49997, 214.2516)"
+    },
+    {
+      "feet": "(-77.41681, -59.775, 213.2648)",
+      "index": 340,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-77.41681, -51.49997, 213.2648)"
+    },
+    {
+      "feet": "(-77.80676, -59.975, 212.2724)",
+      "index": 341,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-77.80676, -51.49997, 212.2724)"
+    },
+    {
+      "feet": "(-78.19029, -60.175, 211.2739)",
+      "index": 342,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-78.19029, -51.49997, 211.2739)"
+    },
+    {
+      "feet": "(-78.56577, -60.375, 210.269)",
+      "index": 343,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-78.56577, -51.49997, 210.269)"
+    },
+    {
+      "feet": "(-78.93147, -60.575, 209.2573)",
+      "index": 344,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-78.93147, -51.49997, 209.2573)"
+    },
+    {
+      "feet": "(-79.28561, -60.775, 208.2386)",
+      "index": 345,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-79.28561, -51.49997, 208.2386)"
+    },
+    {
+      "feet": "(-79.62643, -60.975, 207.2129)",
+      "index": 346,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-79.62643, -51.49997, 207.2129)"
+    },
+    {
+      "feet": "(-79.95213, -61.175, 206.1801)",
+      "index": 347,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-79.95213, -51.49997, 206.1801)"
+    },
+    {
+      "feet": "(-80.26102, -61.375, 205.1402)",
+      "index": 348,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-80.26102, -51.49997, 205.1402)"
+    },
+    {
+      "feet": "(-80.55148, -61.575, 204.0934)",
+      "index": 349,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-80.55148, -51.49997, 204.0934)"
+    },
+    {
+      "feet": "(-80.82204, -61.775, 203.0399)",
+      "index": 350,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-80.82204, -51.49997, 203.0399)"
+    },
+    {
+      "feet": "(-81.07134, -61.975, 201.9802)",
+      "index": 351,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-81.07134, -51.49997, 201.9802)"
+    },
+    {
+      "feet": "(-81.29821, -62.175, 200.9146)",
+      "index": 352,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-81.29821, -51.49997, 200.9146)"
+    },
+    {
+      "feet": "(-81.50169, -62.375, 199.8435)",
+      "index": 353,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-81.50169, -51.49997, 199.8435)"
+    },
+    {
+      "feet": "(-81.681, -62.575, 198.7676)",
+      "index": 354,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-81.681, -51.49997, 198.7676)"
+    },
+    {
+      "feet": "(-81.83559, -62.775, 197.6874)",
+      "index": 355,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-81.83559, -51.49997, 197.6874)"
+    },
+    {
+      "feet": "(-81.96511, -62.975, 196.6035)",
+      "index": 356,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-81.96511, -51.49997, 196.6035)"
+    },
+    {
+      "feet": "(-81.99191, -62.975, 195.517)",
+      "index": 357,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-81.99191, -51.49997, 195.517)"
+    },
+    {
+      "feet": "(-81.99624, -62.975, 194.4301)",
+      "index": 358,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-81.99624, -51.49997, 194.4301)"
+    },
+    {
+      "feet": "(-81.97828, -62.975, 193.3432)",
+      "index": 359,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-81.97828, -51.60236, 193.3432)"
+    },
+    {
+      "feet": "(-81.9384, -62.975, 192.2568)",
+      "index": 360,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-81.9384, -52.14541, 192.2568)"
+    },
+    {
+      "feet": "(-81.87713, -62.975, 191.1714)",
+      "index": 361,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-81.87713, -52.29513, 191.1714)"
+    },
+    {
+      "feet": "(-81.86873, -63.175, 190.0822)",
+      "index": 362,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-81.86873, -52.21385, 190.0822)"
+    },
+    {
+      "feet": "(-81.83801, -63.375, 188.993)",
+      "index": 363,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-81.83801, -51.94971, 188.993)"
+    },
+    {
+      "feet": "(-81.78597, -63.575, 187.9043)",
+      "index": 364,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-81.78597, -51.53964, 187.9043)"
+    },
+    {
+      "feet": "(-81.71367, -63.775, 186.8163)",
+      "index": 365,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-81.71367, -51.49997, 186.8163)"
+    },
+    {
+      "feet": "(-81.62217, -63.975, 185.7294)",
+      "index": 366,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-81.62217, -51.49997, 185.7294)"
+    },
+    {
+      "feet": "(-81.5126, -64.175, 184.6439)",
+      "index": 367,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-81.5126, -51.49997, 184.6439)"
+    },
+    {
+      "feet": "(-81.38603, -64.375, 183.5598)",
+      "index": 368,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-81.38603, -51.49997, 183.5598)"
+    },
+    {
+      "feet": "(-81.24354, -64.575, 182.4774)",
+      "index": 369,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-81.24354, -51.49997, 182.4774)"
+    },
+    {
+      "feet": "(-81.0861, -64.775, 181.3966)",
+      "index": 370,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-81.0861, -51.49997, 181.3966)"
+    },
+    {
+      "feet": "(-80.91463, -64.975, 180.3176)",
+      "index": 371,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-80.91463, -51.49997, 180.3176)"
+    },
+    {
+      "feet": "(-80.72997, -65.175, 179.2403)",
+      "index": 372,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-80.72997, -51.49997, 179.2403)"
+    },
+    {
+      "feet": "(-80.53278, -65.375, 178.1647)",
+      "index": 373,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-80.53278, -51.49997, 178.1647)"
+    },
+    {
+      "feet": "(-80.32365, -65.575, 177.0909)",
+      "index": 374,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-80.32365, -51.49997, 177.0909)"
+    },
+    {
+      "feet": "(-80.10305, -65.775, 176.0188)",
+      "index": 375,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-80.10305, -51.49997, 176.0188)"
+    },
+    {
+      "feet": "(-79.87128, -65.975, 174.9484)",
+      "index": 376,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-79.87128, -51.49997, 174.9484)"
+    },
+    {
+      "feet": "(-79.62853, -66.175, 173.8796)",
+      "index": 377,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-79.62853, -51.49997, 173.8796)"
+    },
+    {
+      "feet": "(-79.37488, -66.375, 172.8127)",
+      "index": 378,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-79.37488, -51.49997, 172.8127)"
+    },
+    {
+      "feet": "(-79.11025, -66.575, 171.7475)",
+      "index": 379,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-79.11025, -51.49998, 171.7475)"
+    },
+    {
+      "feet": "(-78.8345, -66.775, 170.6843)",
+      "index": 380,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-78.8345, -51.49997, 170.6843)"
+    },
+    {
+      "feet": "(-78.54736, -66.975, 169.6231)",
+      "index": 381,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-78.54736, -51.49997, 169.6231)"
+    },
+    {
+      "feet": "(-78.2485, -67.175, 168.5642)",
+      "index": 382,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-78.2485, -51.49997, 168.5642)"
+    },
+    {
+      "feet": "(-77.93753, -67.375, 167.5078)",
+      "index": 383,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-77.93753, -51.49997, 167.5078)"
+    },
+    {
+      "feet": "(-77.614, -67.575, 166.4542)",
+      "index": 384,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-77.614, -51.49997, 166.4542)"
+    },
+    {
+      "feet": "(-77.27744, -67.775, 165.4037)",
+      "index": 385,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-77.27744, -51.49997, 165.4037)"
+    },
+    {
+      "feet": "(-76.92738, -67.975, 164.3566)",
+      "index": 386,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-76.92738, -51.49997, 164.3566)"
+    },
+    {
+      "feet": "(-76.56336, -68.175, 163.3133)",
+      "index": 387,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-76.56336, -51.49997, 163.3133)"
+    },
+    {
+      "feet": "(-76.18494, -68.375, 162.2743)",
+      "index": 388,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-76.18494, -51.49997, 162.2743)"
+    },
+    {
+      "feet": "(-75.79171, -68.575, 161.2398)",
+      "index": 389,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-75.79171, -51.49997, 161.2398)"
+    },
+    {
+      "feet": "(-75.38334, -68.775, 160.2104)",
+      "index": 390,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-75.38334, -51.49997, 160.2104)"
+    },
+    {
+      "feet": "(-74.95956, -68.975, 159.1864)",
+      "index": 391,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-74.95956, -51.49997, 159.1864)"
+    },
+    {
+      "feet": "(-74.52017, -69.175, 158.1682)",
+      "index": 392,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-74.52017, -51.49997, 158.1682)"
+    },
+    {
+      "feet": "(-74.06506, -69.375, 157.1562)",
+      "index": 393,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-74.06506, -51.49997, 157.1562)"
+    },
+    {
+      "feet": "(-73.59419, -69.575, 156.1507)",
+      "index": 394,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-73.59419, -51.49997, 156.1507)"
+    },
+    {
+      "feet": "(-73.10764, -69.775, 155.152)",
+      "index": 395,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-73.10764, -51.49997, 155.152)"
+    },
+    {
+      "feet": "(-72.60554, -69.975, 154.1603)",
+      "index": 396,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-72.60554, -51.49997, 154.1603)"
+    },
+    {
+      "feet": "(-72.02781, -69.975, 153.2118)",
+      "index": 397,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-72.02781, -51.49997, 153.2118)"
+    },
+    {
+      "feet": "(-71.43433, -69.975, 152.2732)",
+      "index": 398,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-71.43433, -52.37294, 152.2732)"
+    },
+    {
+      "feet": "(-70.82555, -69.975, 151.3448)",
+      "index": 399,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-70.82555, -53.13927, 151.3448)"
+    },
+    {
+      "feet": "(-70.20197, -69.975, 150.4267)",
+      "index": 400,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-70.20197, -55.28743, 150.4267)"
+    },
+    {
+      "feet": "(-69.56419, -69.975, 149.5187)",
+      "index": 401,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-69.56419, -56.85073, 149.5187)"
+    },
+    {
+      "feet": "(-68.97495, -70.175, 148.5782)",
+      "index": 402,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-68.97495, -57.41252, 148.5782)"
+    },
+    {
+      "feet": "(-68.37327, -70.375, 147.645)",
+      "index": 403,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-68.37327, -58.24901, 147.645)"
+    },
+    {
+      "feet": "(-67.75971, -70.575, 146.7188)",
+      "index": 404,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-67.75971, -59.14801, 146.7188)"
+    },
+    {
+      "feet": "(-67.13486, -70.775, 145.7995)",
+      "index": 405,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-67.13486, -57.5664, 145.7995)"
+    },
+    {
+      "feet": "(-66.49925, -70.975, 144.8868)",
+      "index": 406,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-66.49925, -55.94917, 144.8868)"
+    },
+    {
+      "feet": "(-65.85343, -71.175, 143.9804)",
+      "index": 407,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-65.85343, -54.40536, 143.9804)"
+    },
+    {
+      "feet": "(-65.19786, -71.375, 143.08)",
+      "index": 408,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-65.19786, -53.39227, 143.08)"
+    },
+    {
+      "feet": "(-64.53298, -71.575, 142.1854)",
+      "index": 409,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-64.53298, -52.35728, 142.1854)"
+    },
+    {
+      "feet": "(-63.85918, -71.775, 141.2963)",
+      "index": 410,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-63.85918, -51.36949, 141.2963)"
+    },
+    {
+      "feet": "(-63.17675, -71.975, 140.4123)",
+      "index": 411,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-63.17675, -51.49997, 140.4123)"
+    },
+    {
+      "feet": "(-62.48594, -72.175, 139.5334)",
+      "index": 412,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-62.48594, -51.49998, 139.5334)"
+    },
+    {
+      "feet": "(-61.78691, -72.375, 138.6594)",
+      "index": 413,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-61.78691, -51.49997, 138.6594)"
+    },
+    {
+      "feet": "(-61.07978, -72.575, 137.79)",
+      "index": 414,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-61.07978, -51.49997, 137.79)"
+    },
+    {
+      "feet": "(-60.36455, -72.775, 136.9254)",
+      "index": 415,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-60.36455, -51.49997, 136.9254)"
+    },
+    {
+      "feet": "(-59.64119, -72.975, 136.0653)",
+      "index": 416,
+      "owner": "ConcreteCollarsCollision:<StaticBody3D#108481481932>",
+      "roof": "(-59.64119, -51.49997, 136.0653)"
+    },
+    {
+      "feet": "(-58.90958, -73.175, 135.21)",
+      "index": 417,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-58.90958, -52.03983, 135.21)"
+    },
+    {
+      "feet": "(-58.16957, -73.375, 134.3596)",
+      "index": 418,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-58.16957, -52.96028, 134.3596)"
+    },
+    {
+      "feet": "(-57.42093, -73.575, 133.5142)",
+      "index": 419,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-57.42093, -54.00064, 133.5142)"
+    },
+    {
+      "feet": "(-56.66339, -73.775, 132.6741)",
+      "index": 420,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-56.66339, -55.52434, 132.6741)"
+    },
+    {
+      "feet": "(-55.89667, -73.975, 131.8397)",
+      "index": 421,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-55.89667, -57.05859, 131.8397)"
+    },
+    {
+      "feet": "(-55.12042, -74.175, 131.0114)",
+      "index": 422,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-55.12042, -58.55151, 131.0114)"
+    },
+    {
+      "feet": "(-54.33432, -74.375, 130.1897)",
+      "index": 423,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-54.33432, -59.73802, 130.1897)"
+    },
+    {
+      "feet": "(-53.53801, -74.575, 129.375)",
+      "index": 424,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-53.53801, -60.91233, 129.375)"
+    },
+    {
+      "feet": "(-52.73114, -74.775, 128.5679)",
+      "index": 425,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-52.73114, -61.09161, 128.5679)"
+    },
+    {
+      "feet": "(-51.91339, -74.975, 127.7691)",
+      "index": 426,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-51.91339, -60.63573, 127.7691)"
+    },
+    {
+      "feet": "(-51.08442, -75.175, 126.9791)",
+      "index": 427,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-51.08442, -60.15467, 126.9791)"
+    },
+    {
+      "feet": "(-50.24395, -75.375, 126.1987)",
+      "index": 428,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-50.24395, -59.7798, 126.1987)"
+    },
+    {
+      "feet": "(-49.39171, -75.575, 125.4286)",
+      "index": 429,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-49.39171, -59.60485, 125.4286)"
+    },
+    {
+      "feet": "(-48.52748, -75.775, 124.6693)",
+      "index": 430,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-48.52748, -59.40462, 124.6693)"
+    },
+    {
+      "feet": "(-47.65109, -75.975, 123.9217)",
+      "index": 431,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-47.65109, -59.32817, 123.9217)"
+    },
+    {
+      "feet": "(-46.76239, -76.175, 123.1863)",
+      "index": 432,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-46.76239, -59.48243, 123.1863)"
+    },
+    {
+      "feet": "(-45.86129, -76.375, 122.4639)",
+      "index": 433,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-45.86129, -59.60992, 122.4639)"
+    },
+    {
+      "feet": "(-44.94774, -76.575, 121.755)",
+      "index": 434,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-44.94774, -59.86564, 121.755)"
+    },
+    {
+      "feet": "(-44.02177, -76.775, 121.0604)",
+      "index": 435,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-44.02177, -60.41699, 121.0604)"
+    },
+    {
+      "feet": "(-43.08341, -76.975, 120.3805)",
+      "index": 436,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-43.08341, -60.91432, 120.3805)"
+    },
+    {
+      "feet": "(-42.10026, -76.975, 119.7748)",
+      "index": 437,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-42.10026, -61.28519, 119.7748)"
+    },
+    {
+      "feet": "(-41.10775, -76.975, 119.1835)",
+      "index": 438,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-41.10775, -61.6306, 119.1835)"
+    },
+    {
+      "feet": "(-40.10605, -76.975, 118.6069)",
+      "index": 439,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-40.10605, -62.35045, 118.6069)"
+    },
+    {
+      "feet": "(-39.09536, -76.975, 118.0452)",
+      "index": 440,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-39.09536, -63.11562, 118.0452)"
+    },
+    {
+      "feet": "(-38.0759, -76.975, 117.4986)",
+      "index": 441,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-38.0759, -63.78708, 117.4986)"
+    },
+    {
+      "feet": "(-37.07488, -77.175, 116.9098)",
+      "index": 442,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-37.07488, -64.75266, 116.9098)"
+    },
+    {
+      "feet": "(-36.06284, -77.375, 116.3383)",
+      "index": 443,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-36.06284, -65.54296, 116.3383)"
+    },
+    {
+      "feet": "(-35.04008, -77.575, 115.7845)",
+      "index": 444,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-35.04008, -66.14449, 115.7845)"
+    },
+    {
+      "feet": "(-34.00693, -77.775, 115.2487)",
+      "index": 445,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-34.00693, -66.46278, 115.2487)"
+    },
+    {
+      "feet": "(-32.96372, -77.975, 114.7311)",
+      "index": 446,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-32.96372, -65.72559, 114.7311)"
+    },
+    {
+      "feet": "(-31.91081, -78.175, 114.2321)",
+      "index": 447,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-31.91081, -64.45081, 114.2321)"
+    },
+    {
+      "feet": "(-30.84855, -78.375, 113.7517)",
+      "index": 448,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-30.84855, -63.22709, 113.7517)"
+    },
+    {
+      "feet": "(-29.77733, -78.575, 113.2903)",
+      "index": 449,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-29.77733, -62.20207, 113.2903)"
+    },
+    {
+      "feet": "(-28.69751, -78.775, 112.8479)",
+      "index": 450,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-28.69751, -61.30263, 112.8479)"
+    },
+    {
+      "feet": "(-27.60949, -78.975, 112.4249)",
+      "index": 451,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-27.60949, -60.36649, 112.4249)"
+    },
+    {
+      "feet": "(-26.51366, -79.175, 112.0212)",
+      "index": 452,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-26.51366, -59.7305, 112.0212)"
+    },
+    {
+      "feet": "(-25.4104, -79.375, 111.6372)",
+      "index": 453,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-25.4104, -59.26097, 111.6372)"
+    },
+    {
+      "feet": "(-24.30012, -79.575, 111.2728)",
+      "index": 454,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-24.30012, -58.75924, 111.2728)"
+    },
+    {
+      "feet": "(-23.18323, -79.775, 110.9283)",
+      "index": 455,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-23.18323, -58.5755, 110.9283)"
+    },
+    {
+      "feet": "(-22.06012, -79.975, 110.6038)",
+      "index": 456,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-22.06012, -58.51565, 110.6038)"
+    },
+    {
+      "feet": "(-20.9312, -80.175, 110.2993)",
+      "index": 457,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-20.9312, -58.42104, 110.2993)"
+    },
+    {
+      "feet": "(-19.79689, -80.375, 110.0149)",
+      "index": 458,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-19.79689, -58.67038, 110.0149)"
+    },
+    {
+      "feet": "(-18.6576, -80.575, 109.7507)",
+      "index": 459,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-18.6576, -59.01048, 109.7507)"
+    },
+    {
+      "feet": "(-17.51375, -80.775, 109.5068)",
+      "index": 460,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-17.51375, -59.31851, 109.5068)"
+    },
+    {
+      "feet": "(-16.36575, -80.975, 109.283)",
+      "index": 461,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-16.36575, -59.93347, 109.283)"
+    },
+    {
+      "feet": "(-15.21402, -81.175, 109.0795)",
+      "index": 462,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-15.21402, -60.70266, 109.0795)"
+    },
+    {
+      "feet": "(-14.05898, -81.375, 108.8962)",
+      "index": 463,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-14.05898, -61.42078, 108.8962)"
+    },
+    {
+      "feet": "(-12.90105, -81.575, 108.7331)",
+      "index": 464,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-12.90105, -62.41367, 108.7331)"
+    },
+    {
+      "feet": "(-11.74064, -81.775, 108.59)",
+      "index": 465,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-11.74064, -63.41438, 108.59)"
+    },
+    {
+      "feet": "(-10.57816, -81.975, 108.4667)",
+      "index": 466,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-10.57816, -64.33934, 108.4667)"
+    },
+    {
+      "feet": "(-9.41401, -82.175, 108.3633)",
+      "index": 467,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-9.41401, -64.33859, 108.3633)"
+    },
+    {
+      "feet": "(-8.248594, -82.375, 108.2794)",
+      "index": 468,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-8.248594, -63.99585, 108.2794)"
+    },
+    {
+      "feet": "(-7.082298, -82.575, 108.2149)",
+      "index": 469,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-7.082298, -63.6284, 108.2149)"
+    },
+    {
+      "feet": "(-5.915498, -82.775, 108.1695)",
+      "index": 470,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-5.915498, -63.12079, 108.1695)"
+    },
+    {
+      "feet": "(-4.748558, -82.975, 108.1429)",
+      "index": 471,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-4.748558, -62.64207, 108.1429)"
+    },
+    {
+      "feet": "(-3.581828, -83.175, 108.1349)",
+      "index": 472,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-3.581828, -62.1779, 108.1349)"
+    },
+    {
+      "feet": "(-2.415646, -83.375, 108.1451)",
+      "index": 473,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-2.415646, -61.33472, 108.1451)"
+    },
+    {
+      "feet": "(-1.250328, -83.575, 108.1732)",
+      "index": 474,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-1.250328, -60.42345, 108.1732)"
+    },
+    {
+      "feet": "(-0.086179, -83.775, 108.2189)",
+      "index": 475,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(-0.086179, -59.36966, 108.2189)"
+    },
+    {
+      "feet": "(1.076519, -83.975, 108.2818)",
+      "index": 476,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(1.076519, -58.60347, 108.2818)"
+    },
+    {
+      "feet": "(2.23777, -83.975, 108.3508)",
+      "index": 477,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(2.23777, -57.88894, 108.3508)"
+    },
+    {
+      "feet": "(3.397382, -83.975, 108.4352)",
+      "index": 478,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(3.397382, -57.1484, 108.4352)"
+    },
+    {
+      "feet": "(4.555159, -83.975, 108.5347)",
+      "index": 479,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(4.555159, -56.87887, 108.5347)"
+    },
+    {
+      "feet": "(5.71091, -83.975, 108.6494)",
+      "index": 480,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(5.71091, -56.60251, 108.6494)"
+    },
+    {
+      "feet": "(6.86445, -83.975, 108.7789)",
+      "index": 481,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(6.86445, -56.32761, 108.7789)"
+    },
+    {
+      "feet": "(8.01462, -84.175, 108.9339)",
+      "index": 482,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(8.01462, -56.54939, 108.9339)"
+    },
+    {
+      "feet": "(9.161874, -84.375, 109.1041)",
+      "index": 483,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(9.161874, -56.74304, 109.1041)"
+    },
+    {
+      "feet": "(10.30604, -84.575, 109.2894)",
+      "index": 484,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(10.30604, -56.92353, 109.2894)"
+    },
+    {
+      "feet": "(11.44694, -84.775, 109.4894)",
+      "index": 485,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(11.44694, -57.56713, 109.4894)"
+    },
+    {
+      "feet": "(12.58444, -84.975, 109.7038)",
+      "index": 486,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(12.58444, -58.1353, 109.7038)"
+    },
+    {
+      "feet": "(13.71839, -85.175, 109.9325)",
+      "index": 487,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(13.71839, -58.66857, 109.9325)"
+    },
+    {
+      "feet": "(14.84864, -85.375, 110.1751)",
+      "index": 488,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(14.84864, -59.02744, 110.1751)"
+    },
+    {
+      "feet": "(15.97508, -85.575, 110.4314)",
+      "index": 489,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(15.97508, -59.09772, 110.4314)"
+    },
+    {
+      "feet": "(17.09758, -85.775, 110.7014)",
+      "index": 490,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(17.09758, -59.06874, 110.7014)"
+    },
+    {
+      "feet": "(18.21601, -85.975, 110.9847)",
+      "index": 491,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(18.21601, -58.38098, 110.9847)"
+    },
+    {
+      "feet": "(19.33027, -86.175, 111.2812)",
+      "index": 492,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(19.33027, -57.67727, 111.2812)"
+    },
+    {
+      "feet": "(20.44026, -86.375, 111.5907)",
+      "index": 493,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(20.44026, -56.99998, 111.5907)"
+    },
+    {
+      "feet": "(21.54586, -86.575, 111.9131)",
+      "index": 494,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(21.54586, -56.55812, 111.9131)"
+    },
+    {
+      "feet": "(22.64699, -86.775, 112.2482)",
+      "index": 495,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(22.64699, -56.09884, 112.2482)"
+    },
+    {
+      "feet": "(23.74355, -86.975, 112.5958)",
+      "index": 496,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(23.74355, -55.70491, 112.5958)"
+    },
+    {
+      "feet": "(24.83546, -87.175, 112.9559)",
+      "index": 497,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(24.83546, -55.58121, 112.9559)"
+    },
+    {
+      "feet": "(25.92264, -87.375, 113.3282)",
+      "index": 498,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(25.92264, -55.44, 113.3282)"
+    },
+    {
+      "feet": "(27.00502, -87.575, 113.7125)",
+      "index": 499,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(27.00502, -55.3853, 113.7125)"
+    },
+    {
+      "feet": "(28.08254, -87.775, 114.1088)",
+      "index": 500,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(28.08254, -55.62969, 114.1088)"
+    },
+    {
+      "feet": "(29.15515, -87.975, 114.5168)",
+      "index": 501,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(29.15515, -55.85622, 114.5168)"
+    },
+    {
+      "feet": "(30.2228, -88.175, 114.9364)",
+      "index": 502,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(30.2228, -56.11358, 114.9364)"
+    },
+    {
+      "feet": "(31.28544, -88.375, 115.3674)",
+      "index": 503,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(31.28544, -56.33401, 115.3674)"
+    },
+    {
+      "feet": "(32.34305, -88.575, 115.8097)",
+      "index": 504,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(32.34305, -56.69283, 115.8097)"
+    },
+    {
+      "feet": "(33.3956, -88.775, 116.263)",
+      "index": 505,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(33.3956, -57.45779, 116.263)"
+    },
+    {
+      "feet": "(34.44307, -88.975, 116.7272)",
+      "index": 506,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(34.44307, -57.83585, 116.7272)"
+    },
+    {
+      "feet": "(35.48544, -89.175, 117.2023)",
+      "index": 507,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(35.48544, -58.66917, 117.2023)"
+    },
+    {
+      "feet": "(36.52267, -89.375, 117.688)",
+      "index": 508,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(36.52267, -59.49198, 117.688)"
+    },
+    {
+      "feet": "(37.55476, -89.575, 118.1843)",
+      "index": 509,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(37.55476, -60.03508, 118.1843)"
+    },
+    {
+      "feet": "(38.58167, -89.775, 118.6911)",
+      "index": 510,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(38.58167, -60.8284, 118.6911)"
+    },
+    {
+      "feet": "(39.60336, -89.975, 119.2082)",
+      "index": 511,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(39.60336, -60.31142, 119.2082)"
+    },
+    {
+      "feet": "(40.62004, -90.175, 119.7353)",
+      "index": 512,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(40.62004, -58.9162, 119.7353)"
+    },
+    {
+      "feet": "(41.63194, -90.375, 120.2718)",
+      "index": 513,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(41.63194, -57.57807, 120.2718)"
+    },
+    {
+      "feet": "(42.63901, -90.575, 120.8177)",
+      "index": 514,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(42.63901, -56.37162, 120.8177)"
+    },
+    {
+      "feet": "(43.64117, -90.775, 121.3732)",
+      "index": 515,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(43.64117, -55.36606, 121.3732)"
+    },
+    {
+      "feet": "(44.63831, -90.975, 121.9383)",
+      "index": 516,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(44.63831, -54.46711, 121.9383)"
+    },
+    {
+      "feet": "(45.62898, -90.975, 122.5154)",
+      "index": 517,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(45.62898, -53.79669, 122.5154)"
+    },
+    {
+      "feet": "(46.61317, -90.975, 123.1043)",
+      "index": 518,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(46.61317, -53.34831, 123.1043)"
+    },
+    {
+      "feet": "(47.59069, -90.975, 123.7049)",
+      "index": 519,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(47.59069, -52.88906, 123.7049)"
+    },
+    {
+      "feet": "(48.56134, -90.975, 124.3173)",
+      "index": 520,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(48.56134, -52.63615, 124.3173)"
+    },
+    {
+      "feet": "(49.52487, -90.975, 124.9417)",
+      "index": 521,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(49.52487, -52.61055, 124.9417)"
+    },
+    {
+      "feet": "(50.48466, -91.175, 125.5731)",
+      "index": 522,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(50.48466, -52.60807, 125.5731)"
+    },
+    {
+      "feet": "(51.43793, -91.375, 126.2154)",
+      "index": 523,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(51.43793, -52.84909, 126.2154)"
+    },
+    {
+      "feet": "(52.38433, -91.575, 126.8688)",
+      "index": 524,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(52.38433, -53.33117, 126.8688)"
+    },
+    {
+      "feet": "(53.3235, -91.775, 127.5338)",
+      "index": 525,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(53.3235, -53.81408, 127.5338)"
+    },
+    {
+      "feet": "(54.25502, -91.975, 128.2105)",
+      "index": 526,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(54.25502, -54.55798, 128.2105)"
+    },
+    {
+      "feet": "(55.17851, -92.175, 128.8992)",
+      "index": 527,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(55.17851, -55.66814, 128.8992)"
+    },
+    {
+      "feet": "(56.09354, -92.375, 129.6002)",
+      "index": 528,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(56.09354, -56.8716, 129.6002)"
+    },
+    {
+      "feet": "(56.99967, -92.575, 130.3137)",
+      "index": 529,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(56.99967, -58.37222, 130.3137)"
+    },
+    {
+      "feet": "(57.89648, -92.775, 131.0398)",
+      "index": 530,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(57.89648, -60.00485, 131.0398)"
+    },
+    {
+      "feet": "(58.78358, -92.975, 131.7787)",
+      "index": 531,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(58.78358, -62.03436, 131.7787)"
+    },
+    {
+      "feet": "(59.66055, -93.175, 132.5304)",
+      "index": 532,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(59.66055, -62.6125, 132.5304)"
+    },
+    {
+      "feet": "(60.52704, -93.375, 133.2951)",
+      "index": 533,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(60.52704, -62.42154, 133.2951)"
+    },
+    {
+      "feet": "(61.38271, -93.575, 134.0725)",
+      "index": 534,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(61.38271, -61.87746, 134.0725)"
+    },
+    {
+      "feet": "(62.22727, -93.775, 134.8628)",
+      "index": 535,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(62.22727, -61.53047, 134.8628)"
+    },
+    {
+      "feet": "(63.06045, -93.975, 135.6657)",
+      "index": 536,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(63.06045, -61.26548, 135.6657)"
+    },
+    {
+      "feet": "(63.88206, -94.175, 136.4811)",
+      "index": 537,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(63.88206, -60.97604, 136.4811)"
+    },
+    {
+      "feet": "(64.69196, -94.375, 137.3088)",
+      "index": 538,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(64.69196, -60.76441, 137.3088)"
+    },
+    {
+      "feet": "(65.49002, -94.575, 138.1484)",
+      "index": 539,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(65.49002, -60.55954, 138.1484)"
+    },
+    {
+      "feet": "(66.27621, -94.775, 138.9997)",
+      "index": 540,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(66.27621, -60.32181, 138.9997)"
+    },
+    {
+      "feet": "(67.05054, -94.975, 139.8624)",
+      "index": 541,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(67.05054, -59.97931, 139.8624)"
+    },
+    {
+      "feet": "(67.81306, -95.175, 140.7361)",
+      "index": 542,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(67.81306, -59.33134, 140.7361)"
+    },
+    {
+      "feet": "(68.56387, -95.375, 141.6204)",
+      "index": 543,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(68.56387, -58.63148, 141.6204)"
+    },
+    {
+      "feet": "(69.30306, -95.575, 142.515)",
+      "index": 544,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(69.30306, -58.55758, 142.515)"
+    },
+    {
+      "feet": "(70.03082, -95.775, 143.4194)",
+      "index": 545,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(70.03082, -58.72091, 143.4194)"
+    },
+    {
+      "feet": "(70.74731, -95.975, 144.3333)",
+      "index": 546,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(70.74731, -58.84017, 144.3333)"
+    },
+    {
+      "feet": "(71.45271, -96.175, 145.2564)",
+      "index": 547,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(71.45271, -59.68359, 145.2564)"
+    },
+    {
+      "feet": "(72.14719, -96.375, 146.1883)",
+      "index": 548,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(72.14719, -60.90188, 146.1883)"
+    },
+    {
+      "feet": "(72.8309, -96.575, 147.1288)",
+      "index": 549,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(72.8309, -62.1367, 147.1288)"
+    },
+    {
+      "feet": "(73.50396, -96.775, 148.0777)",
+      "index": 550,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(73.50396, -64.14286, 148.0777)"
+    },
+    {
+      "feet": "(74.16644, -96.975, 149.0346)",
+      "index": 551,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(74.16644, -66.3176, 149.0346)"
+    },
+    {
+      "feet": "(74.81837, -97.175, 149.9995)",
+      "index": 552,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(74.81837, -68.27248, 149.9995)"
+    },
+    {
+      "feet": "(75.4597, -97.375, 150.9724)",
+      "index": 553,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(75.4597, -66.90044, 150.9724)"
+    },
+    {
+      "feet": "(76.09029, -97.575, 151.953)",
+      "index": 554,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(76.09029, -65.06022, 151.953)"
+    },
+    {
+      "feet": "(76.70995, -97.775, 152.9414)",
+      "index": 555,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(76.70995, -64.13164, 152.9414)"
+    },
+    {
+      "feet": "(77.31837, -97.975, 153.9376)",
+      "index": 556,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(77.31837, -63.09176, 153.9376)"
+    },
+    {
+      "feet": "(77.92375, -97.975, 154.9372)",
+      "index": 557,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(77.92375, -62.01856, 154.9372)"
+    },
+    {
+      "feet": "(78.51942, -97.975, 155.9438)",
+      "index": 558,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(78.51942, -60.90163, 155.9438)"
+    },
+    {
+      "feet": "(79.10481, -97.975, 156.9576)",
+      "index": 559,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(79.10481, -60.37283, 156.9576)"
+    },
+    {
+      "feet": "(79.67928, -97.975, 157.9789)",
+      "index": 560,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(79.67928, -59.85716, 157.9789)"
+    },
+    {
+      "feet": "(80.24203, -97.975, 159.0079)",
+      "index": 561,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(80.24203, -59.35891, 159.0079)"
+    },
+    {
+      "feet": "(80.77853, -98.175, 160.0509)",
+      "index": 562,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(80.77853, -59.4003, 160.0509)"
+    },
+    {
+      "feet": "(81.29898, -98.375, 161.1027)",
+      "index": 563,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(81.29898, -59.40595, 161.1027)"
+    },
+    {
+      "feet": "(81.80235, -98.575, 162.1634)",
+      "index": 564,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(81.80235, -59.3974, 162.1634)"
+    },
+    {
+      "feet": "(82.28761, -98.775, 163.233)",
+      "index": 565,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(82.28761, -59.96787, 163.233)"
+    },
+    {
+      "feet": "(82.75364, -98.975, 164.3115)",
+      "index": 566,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(82.75364, -60.53875, 164.3115)"
+    },
+    {
+      "feet": "(83.19939, -99.175, 165.3989)",
+      "index": 567,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(83.19939, -61.09087, 165.3989)"
+    },
+    {
+      "feet": "(83.62378, -99.375, 166.495)",
+      "index": 568,
+      "owner": "PrototypeCollision:<StaticBody3D#222868546313>",
+      "roof": "(83.62378, -91.75026, 166.495)"
+    },
+    {
+      "feet": "(84.02582, -99.575, 167.5997)",
+      "index": 569,
+      "owner": "PrototypeCollision:<StaticBody3D#222868546313>",
+      "roof": "(84.02582, -91.75038, 167.5997)"
+    },
+    {
+      "feet": "(84.40453, -99.775, 168.7127)",
+      "index": 570,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(84.40453, -64.25477, 168.7127)"
+    },
+    {
+      "feet": "(84.75909, -99.975, 169.8336)",
+      "index": 571,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(84.75909, -65.69331, 169.8336)"
+    },
+    {
+      "feet": "(85.0887, -100.175, 170.9621)",
+      "index": 572,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(85.0887, -67.0705, 170.9621)"
+    },
+    {
+      "feet": "(85.39275, -100.375, 172.0977)",
+      "index": 573,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(85.39275, -68.1378, 172.0977)"
+    },
+    {
+      "feet": "(85.67075, -100.575, 173.2398)",
+      "index": 574,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(85.67075, -68.38254, 173.2398)"
+    },
+    {
+      "feet": "(85.92235, -100.775, 174.3879)",
+      "index": 575,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(85.92235, -68.19876, 174.3879)"
+    },
+    {
+      "feet": "(86.14741, -100.975, 175.5413)",
+      "index": 576,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(86.14741, -67.7933, 175.5413)"
+    },
+    {
+      "feet": "(86.34592, -101.175, 176.6994)",
+      "index": 577,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(86.34592, -66.55707, 176.6994)"
+    },
+    {
+      "feet": "(86.5181, -101.375, 177.8614)",
+      "index": 578,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(86.5181, -65.28158, 177.8614)"
+    },
+    {
+      "feet": "(86.66428, -101.575, 179.0266)",
+      "index": 579,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(86.66428, -63.5568, 179.0266)"
+    },
+    {
+      "feet": "(86.78503, -101.775, 180.1943)",
+      "index": 580,
+      "owner": "PrototypeCollision:<StaticBody3D#222868546313>",
+      "roof": "(86.78503, -91.73531, 180.1943)"
+    },
+    {
+      "feet": "(86.88104, -101.975, 181.3636)",
+      "index": 581,
+      "owner": "PrototypeCollision:<StaticBody3D#222868546313>",
+      "roof": "(86.88104, -91.7347, 181.3636)"
+    },
+    {
+      "feet": "(86.9532, -102.175, 182.5341)",
+      "index": 582,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(86.9532, -59.21303, 182.5341)"
+    },
+    {
+      "feet": "(87.00252, -102.375, 183.7048)",
+      "index": 583,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(87.00252, -58.35852, 183.7048)"
+    },
+    {
+      "feet": "(87.0301, -102.575, 184.8753)",
+      "index": 584,
+      "owner": "PrototypeCollision:<StaticBody3D#222197457633>",
+      "roof": "(87.0301, -92.00019, 184.8753)"
+    },
+    {
+      "feet": "(87.03719, -102.775, 186.0449)",
+      "index": 585,
+      "owner": "PrototypeCollision:<StaticBody3D#222197457633>",
+      "roof": "(87.03719, -92.00019, 186.0449)"
+    },
+    {
+      "feet": "(87.02509, -102.975, 187.2131)",
+      "index": 586,
+      "owner": "PrototypeCollision:<StaticBody3D#222197457633>",
+      "roof": "(87.02509, -92.00019, 187.2131)"
+    },
+    {
+      "feet": "(86.99514, -103.175, 188.3793)",
+      "index": 587,
+      "owner": "PrototypeCollision:<StaticBody3D#222197457633>",
+      "roof": "(86.99514, -92.00019, 188.3793)"
+    },
+    {
+      "feet": "(86.94872, -103.375, 189.5434)",
+      "index": 588,
+      "owner": "PrototypeCollision:<StaticBody3D#222197457633>",
+      "roof": "(86.94872, -92.00019, 189.5434)"
+    },
+    {
+      "feet": "(86.8872, -103.575, 190.7048)",
+      "index": 589,
+      "owner": "PrototypeCollision:<StaticBody3D#222197457633>",
+      "roof": "(86.8872, -92.00019, 190.7048)"
+    },
+    {
+      "feet": "(86.81187, -103.775, 191.8633)",
+      "index": 590,
+      "owner": "PrototypeCollision:<StaticBody3D#222197457633>",
+      "roof": "(86.81187, -92.00019, 191.8633)"
+    },
+    {
+      "feet": "(86.72404, -103.975, 193.0189)",
+      "index": 591,
+      "owner": "PrototypeCollision:<StaticBody3D#222197457633>",
+      "roof": "(86.72404, -90.30031, 193.0189)"
+    },
+    {
+      "feet": "(86.62484, -104.175, 194.1713)",
+      "index": 592,
+      "owner": "PrototypeCollision:<StaticBody3D#222197457633>",
+      "roof": "(86.62484, -90.30031, 194.1713)"
+    },
+    {
+      "feet": "(86.51532, -104.375, 195.3205)",
+      "index": 593,
+      "owner": "PrototypeCollision:<StaticBody3D#222197457633>",
+      "roof": "(86.51532, -90.29562, 195.3205)"
+    },
+    {
+      "feet": "(86.39641, -104.575, 196.4665)",
+      "index": 594,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(86.39641, -59.90255, 196.4665)"
+    },
+    {
+      "feet": "(86.26884, -104.775, 197.6094)",
+      "index": 595,
+      "owner": "PrototypeCollision:<StaticBody3D#222868546313>",
+      "roof": "(86.26884, -91.74171, 197.6094)"
+    },
+    {
+      "feet": "(86.13321, -104.975, 198.7492)",
+      "index": 596,
+      "owner": "PrototypeCollision:<StaticBody3D#222868546313>",
+      "roof": "(86.13321, -91.7411, 198.7492)"
+    },
+    {
+      "feet": "(86.01904, -104.975, 199.8873)",
+      "index": 597,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(86.01904, -61.68733, 199.8873)"
+    },
+    {
+      "feet": "(85.89552, -104.975, 201.0232)",
+      "index": 598,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(85.89552, -61.0551, 201.0232)"
+    },
+    {
+      "feet": "(85.76247, -104.975, 202.1569)",
+      "index": 599,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(85.76247, -60.40976, 202.1569)"
+    },
+    {
+      "feet": "(85.61961, -104.975, 203.2885)",
+      "index": 600,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(85.61961, -59.88008, 203.2885)"
+    },
+    {
+      "feet": "(85.46646, -104.975, 204.4177)",
+      "index": 601,
+      "owner": "PrototypeCollision:<StaticBody3D#222935655181>",
+      "roof": "(85.46646, -88.5901, 204.4177)"
+    },
+    {
+      "feet": "(85.27718, -105.175, 205.5418)",
+      "index": 602,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(85.27718, -59.03942, 205.5418)"
+    },
+    {
+      "feet": "(85.07854, -105.375, 206.6631)",
+      "index": 603,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(85.07854, -58.63776, 206.6631)"
+    },
+    {
+      "feet": "(84.86983, -105.575, 207.7814)",
+      "index": 604,
+      "owner": "PrototypeCollision:<StaticBody3D#222197457633>",
+      "roof": "(84.86983, -90.69381, 207.7814)"
+    },
+    {
+      "feet": "(84.65022, -105.775, 208.8966)",
+      "index": 605,
+      "owner": "PrototypeCollision:<StaticBody3D#222197457633>",
+      "roof": "(84.65022, -90.69144, 208.8966)"
+    },
+    {
+      "feet": "(84.4188, -105.975, 210.0086)",
+      "index": 606,
+      "owner": "PrototypeCollision:<StaticBody3D#222197457633>",
+      "roof": "(84.4188, -90.68851, 210.0086)"
+    },
+    {
+      "feet": "(84.17466, -106.175, 211.117)",
+      "index": 607,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(84.17466, -57.29626, 211.117)"
+    },
+    {
+      "feet": "(83.91686, -106.375, 212.2216)",
+      "index": 608,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(83.91686, -57.10014, 212.2216)"
+    },
+    {
+      "feet": "(83.64449, -106.575, 213.3219)",
+      "index": 609,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(83.64449, -56.93004, 213.3219)"
+    },
+    {
+      "feet": "(83.35672, -106.775, 214.4177)",
+      "index": 610,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(83.35672, -56.75594, 214.4177)"
+    },
+    {
+      "feet": "(83.05276, -106.975, 215.5085)",
+      "index": 611,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(83.05276, -56.55957, 215.5085)"
+    },
+    {
+      "feet": "(82.73201, -107.175, 216.5939)",
+      "index": 612,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(82.73201, -56.72321, 216.5939)"
+    },
+    {
+      "feet": "(82.39395, -107.375, 217.6733)",
+      "index": 613,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(82.39395, -57.0779, 217.6733)"
+    },
+    {
+      "feet": "(82.03828, -107.575, 218.7464)",
+      "index": 614,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(82.03828, -57.35009, 218.7464)"
+    },
+    {
+      "feet": "(81.66483, -107.775, 219.8128)",
+      "index": 615,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(81.66483, -57.96855, 219.8128)"
+    },
+    {
+      "feet": "(81.27369, -107.975, 220.8721)",
+      "index": 616,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(81.27369, -58.64553, 220.8721)"
+    },
+    {
+      "feet": "(80.86512, -108.175, 221.924)",
+      "index": 617,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(80.86512, -59.23396, 221.924)"
+    },
+    {
+      "feet": "(80.43959, -108.375, 222.9684)",
+      "index": 618,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(80.43959, -59.18385, 222.9684)"
+    },
+    {
+      "feet": "(79.9978, -108.575, 224.005)",
+      "index": 619,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(79.9978, -58.64164, 224.005)"
+    },
+    {
+      "feet": "(79.54065, -108.775, 225.034)",
+      "index": 620,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(79.54065, -58.07562, 225.034)"
+    },
+    {
+      "feet": "(79.0692, -108.975, 226.0553)",
+      "index": 621,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(79.0692, -57.40836, 226.0553)"
+    },
+    {
+      "feet": "(78.58469, -109.175, 227.0693)",
+      "index": 622,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(78.58469, -56.6933, 227.0693)"
+    },
+    {
+      "feet": "(78.08851, -109.375, 228.0762)",
+      "index": 623,
+      "owner": "PrototypeCollision:<StaticBody3D#222197457633>",
+      "roof": "(78.08851, -92.00019, 228.0762)"
+    },
+    {
+      "feet": "(77.58216, -109.575, 229.0766)",
+      "index": 624,
+      "owner": "PrototypeCollision:<StaticBody3D#222197457633>",
+      "roof": "(77.58216, -92.00019, 229.0766)"
+    },
+    {
+      "feet": "(77.06722, -109.775, 230.0711)",
+      "index": 625,
+      "owner": "PrototypeCollision:<StaticBody3D#222197457633>",
+      "roof": "(77.06722, -92.00019, 230.0711)"
+    },
+    {
+      "feet": "(76.54533, -109.975, 231.0603)",
+      "index": 626,
+      "owner": "PrototypeCollision:<StaticBody3D#222197457633>",
+      "roof": "(76.54533, -92.00019, 231.0603)"
+    },
+    {
+      "feet": "(76.0181, -110.175, 232.0453)",
+      "index": 627,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(76.0181, -54.63395, 232.0453)"
+    },
+    {
+      "feet": "(75.48716, -110.375, 233.0267)",
+      "index": 628,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(75.48716, -54.61969, 233.0267)"
+    },
+    {
+      "feet": "(74.95403, -110.575, 234.0058)",
+      "index": 629,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(74.95403, -54.60144, 234.0058)"
+    },
+    {
+      "feet": "(74.42015, -110.775, 234.9835)",
+      "index": 630,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(74.42015, -54.90465, 234.9835)"
+    },
+    {
+      "feet": "(73.88682, -110.975, 235.9609)",
+      "index": 631,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(73.88682, -55.27932, 235.9609)"
+    },
+    {
+      "feet": "(73.35513, -111.175, 236.9391)",
+      "index": 632,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(73.35513, -55.66162, 236.9391)"
+    },
+    {
+      "feet": "(72.826, -111.375, 237.9191)",
+      "index": 633,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(72.826, -56.36836, 237.9191)"
+    },
+    {
+      "feet": "(72.30009, -111.575, 238.902)",
+      "index": 634,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(72.30009, -57.11986, 238.902)"
+    },
+    {
+      "feet": "(71.77783, -111.775, 239.8886)",
+      "index": 635,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(71.77783, -57.86787, 239.8886)"
+    },
+    {
+      "feet": "(71.25936, -111.975, 240.8798)",
+      "index": 636,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(71.25936, -58.87859, 240.8798)"
+    },
+    {
+      "feet": "(70.72683, -111.975, 241.8648)",
+      "index": 637,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(70.72683, -59.86732, 241.8648)"
+    },
+    {
+      "feet": "(70.19764, -111.975, 242.8548)",
+      "index": 638,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(70.19764, -61.01102, 242.8548)"
+    },
+    {
+      "feet": "(69.67126, -111.975, 243.8502)",
+      "index": 639,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(69.67126, -61.47832, 243.8502)"
+    },
+    {
+      "feet": "(69.14691, -111.975, 244.8512)",
+      "index": 640,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(69.14691, -61.8772, 244.8512)"
+    },
+    {
+      "feet": "(68.62355, -111.975, 245.8579)",
+      "index": 641,
+      "owner": "ExcavatedThroatCollision:<StaticBody3D#104723385374>",
+      "roof": "(68.62355, -61.95562, 245.8579)"
+    }
+  ],
+  "sites": [
+    {
+      "gradient": "(0.202525, 0.040414)",
+      "normal": "(-0.19834, 0.979334, -0.039579)",
+      "offset": -7.0,
+      "position": "(-6.601922, -0.632394, 104.0)",
+      "roof": "open"
+    },
+    {
+      "gradient": "(0.160515, 0.03126)",
+      "normal": "(-0.158411, 0.986891, -0.03085)",
+      "offset": -9.0,
+      "position": "(-8.601922, -1.003198, 104.0)",
+      "roof": "open"
+    },
+    {
+      "gradient": "(0.142763, 0.02565)",
+      "normal": "(-0.141285, 0.989643, -0.025384)",
+      "offset": -11.0,
+      "position": "(-10.60192, -1.322991, 104.0)",
+      "roof": "open"
+    },
+    {
+      "gradient": "(0.204447, 0.043933)",
+      "normal": "(-0.200118, 0.978828, -0.043003)",
+      "offset": -7.0,
+      "position": "(-7.861651, -0.635022, 110.0)",
+      "roof": "open"
+    },
+    {
+      "gradient": "(0.16309, 0.034126)",
+      "normal": "(-0.160872, 0.986401, -0.033661)",
+      "offset": -9.0,
+      "position": "(-9.861651, -1.010251, 110.0)",
+      "roof": "open"
+    },
+    {
+      "gradient": "(0.145244, 0.030957)",
+      "normal": "(-0.143668, 0.989152, -0.030621)",
+      "offset": -11.0,
+      "position": "(-11.86165, -1.336344, 110.0)",
+      "roof": "open"
+    },
+    {
+      "gradient": "(0.207388, 0.043518)",
+      "normal": "(-0.202883, 0.978277, -0.042573)",
+      "offset": -7.0,
+      "position": "(-9.141977, -0.638462, 116.0)",
+      "roof": "open"
+    },
+    {
+      "gradient": "(0.121288, 0.028681)",
+      "normal": "(-0.120357, 0.992323, -0.028461)",
+      "offset": -9.0,
+      "position": "(-11.14198, -0.983926, 116.0)",
+      "roof": "open"
+    },
+    {
+      "gradient": "(0.152416, 0.058874)",
+      "normal": "(-0.150422, 0.986913, -0.058104)",
+      "offset": -11.0,
+      "position": "(-13.14198, -1.221489, 116.0)",
+      "roof": "open"
+    },
+    {
+      "gradient": "(0.210068, 0.036907)",
+      "normal": "(-0.205447, 0.978002, -0.036095)",
+      "offset": -7.0,
+      "position": "(-10.30245, -0.641064, 122.0)",
+      "roof": "open"
+    },
+    {
+      "gradient": "(0.094143, -0.015054)",
+      "normal": "(-0.093718, 0.995486, 0.014986)",
+      "offset": -9.0,
+      "position": "(-12.30245, -0.970091, 122.0)",
+      "roof": "open"
+    },
+    {
+      "gradient": "(0.140002, -0.011229)",
+      "normal": "(-0.138641, 0.99028, 0.01112)",
+      "offset": -11.0,
+      "position": "(-14.30245, -1.158766, 122.0)",
+      "roof": "open"
+    },
+    {
+      "gradient": "(0.213144, 0.023808)",
+      "normal": "(-0.208405, 0.977766, -0.023279)",
+      "offset": -7.0,
+      "position": "(-11.21662, -0.644495, 128.0)",
+      "roof": "open"
+    },
+    {
+      "gradient": "(0.166205, -0.001298)",
+      "normal": "(-0.163956, 0.986467, 0.00128)",
+      "offset": -9.0,
+      "position": "(-13.21662, -1.040696, 128.0)",
+      "roof": "open"
+    },
+    {
+      "gradient": "(0.108221, -0.009918)",
+      "normal": "(-0.107587, 0.994147, 0.00986)",
+      "offset": -11.0,
+      "position": "(-15.21662, -1.372193, 128.0)",
+      "roof": "open"
+    }
+  ],
+  "views": [
+    {
+      "camera": "[X: (-1.0, 0.0, 0.0), Y: (0.0, 0.9992, 0.039989), Z: (-0.0, 0.039989, -0.9992), O: (-5.440029, 1.440486, -31.0)]",
+      "name": "opening",
+      "weather": {
+        "chasm_influence": 0.0,
+        "clock": 0.550390333333334,
+        "cover_queries": 8,
+        "daylight": 0.85,
+        "film": 0.353344180662269,
+        "gust": 0.0163371293778423,
+        "intensity": 1.0,
+        "rain_exposure": 1.0,
+        "rain_intensity": 0.261533097975581,
+        "region": "coast",
+        "saturation": 0.649704650992433,
+        "weather_state": "LULL",
+        "wind_direction": "(-0.992126, 0.125246)",
+        "wind_exposure": 1.0,
+        "wind_strength": 0.296954498419669
+      }
+    },
+    {
+      "camera": "[X: (-0.3159, 0.0, -0.948792), Y: (-0.252779, 0.963856, 0.084163), Z: (0.9145, 0.266422, -0.304482), O: (-5.541977, 1.49, 116.0)]",
+      "name": "site",
+      "weather": {
+        "chasm_influence": 0.101057459790074,
+        "clock": 0.724442666666668,
+        "cover_queries": 9,
+        "daylight": 0.4476932812906,
+        "film": 0.351552741425472,
+        "gust": 0.0388902494794869,
+        "intensity": 1.0,
+        "rain_exposure": 1.0,
+        "rain_intensity": 0.208910910564472,
+        "region": "coast",
+        "saturation": 0.64918346175686,
+        "weather_state": "LULL",
+        "wind_direction": "(-0.996388, 0.084913)",
+        "wind_exposure": 1.0,
+        "wind_strength": 0.26240604594257
+      }
+    },
+    {
+      "camera": "[X: (-0.900682, 0.0, 0.434479), Y: (0.023903, 0.998486, 0.049551), Z: (-0.433821, 0.055015, -0.899318), O: (-5.000735, 1.515, 140.0)]",
+      "name": "shelter-entry",
+      "weather": {
+        "chasm_influence": 0.209300879159895,
+        "clock": 0.902639333333333,
+        "cover_queries": 8,
+        "daylight": 0.258097096764279,
+        "film": 0.3491954923475,
+        "gust": 0.0804219777406145,
+        "intensity": 1.0,
+        "rain_exposure": 1.0,
+        "rain_intensity": 0.179881465418986,
+        "region": "coast",
+        "saturation": 0.648650801533124,
+        "weather_state": "LULL",
+        "wind_direction": "(-0.998814, 0.048685)",
+        "wind_exposure": 1.0,
+        "wind_strength": 0.245698082053985
+      }
+    },
+    {
+      "camera": "[X: (-0.12515, 0.0, 0.992138), Y: (0.155643, 0.987618, 0.019633), Z: (-0.979853, 0.156876, -0.1236), O: (5.199199, -0.58832, 145.5094)]",
+      "name": "shelter-inner",
+      "weather": {
+        "chasm_influence": 0.3158645300022,
+        "clock": 1.10369706060606,
+        "cover_queries": 8,
+        "daylight": 0.255,
+        "film": 0.346224063605753,
+        "gust": 0.158690527605466,
+        "intensity": 1.0,
+        "rain_exposure": 1.0,
+        "rain_intensity": 0.165305695013364,
+        "region": "forest",
+        "saturation": 0.648050944250862,
+        "weather_state": "LULL",
+        "wind_direction": "(-0.99991, 0.013396)",
+        "wind_exposure": 0.55,
+        "wind_strength": 0.241481380412774
+      }
+    }
+  ]
+}

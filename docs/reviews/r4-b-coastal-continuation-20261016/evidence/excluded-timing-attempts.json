@@ -1,0 +1,5 @@
+{
+  "candidate-cold": "Invalid: brief FFmpeg reference-frame extraction, then overlap with candidate-cold-clean. All raw frames retained.",
+  "candidate-cold-clean": "Invalid and interrupted: started while candidate-cold process still active. No performance conclusion.",
+  "valid_candidate_runs": "candidate-serial-cold and candidate-serial-warm only, serial after confirmed process exit."
+}
