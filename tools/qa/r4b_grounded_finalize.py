@@ -52,7 +52,7 @@ for p in RAW.glob('*.log'):
 for p in RAW.glob('*.txt'):
     shutil.copy2(p,EV/p.name)
 for name in ['build-manifest.json','active-preview.json','Verify-Staged.ps1','Launch_Staged_Review.bat','review-launch.log']:
-    dest=EV/'staged';dest.mkdir(exist_ok=True);shutil.copy2(RAW/'staged'/name,dest/name)
+    dest=EV/'staged';dest.mkdir(exist_ok=True);shutil.copy2(RAW/'staged'/name,dest/name.replace('.log','.txt'))
 # Avoid replacing the ordinary staged startup proof with a later Hydra log.
 for name in ['diagnostic.gd','diagnostic-cull.gd']:
     dest=EV/'diagnostics';dest.mkdir(exist_ok=True);shutil.copy2(RAW/name,dest/name)

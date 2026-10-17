@@ -14,7 +14,7 @@
 | Staged EXE SHA256 | `dc34bcc52767b1f08e054691022ba91f3f70d7734a7c5780d0c5fe9cad5b49b7` |
 | Unchanged installed EXE SHA256 | `ad8da3a86e01293036e921872ea39dd9fd0a2a56e09c0643416f0699dfbb676e` |
 
-Branch: `codex/r4-b-grounded-weather-20261017`, isolated from b5b8683. That baseline changed metadata/tooling, not runtime. The final documentation/tooling publication identity is in the delivery chat. Remote main is unchanged.
+Branch: `codex/r4-b-grounded-weather-20261017`, isolated from b5b8683. That baseline changed metadata/tooling, not runtime. The final local documentation/tooling identity is in the delivery chat. Automatic approval review rejected remote publication because it did not recognize the attached request as explicit destination/egress authorization. Push awaits direct confirmation; remote main is unchanged.
 
 The staged EXE binds embedded identity, 322 runtime inputs, configuration, engine/template and package hashes. Its verified launcher passes startup/Hydra. The actual root BAT verifies and boots the preserved installation. [Staged receipt](evidence/staged/build-manifest.json), [preservation](evidence/preservation.json).
 

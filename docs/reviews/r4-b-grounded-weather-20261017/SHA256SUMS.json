@@ -271,7 +271,7 @@
     "sha256": "cb73512bae42aefaedf4a9c7bbc5c87d4539c1a83365f284d2c04c323e73781f",
     "mode": "raw"
   },
-  "evidence/staged/review-launch.log": {
+  "evidence/staged/review-launch.txt": {
     "sha256": "8738f6bd97f6b6bcf92326f7987323dbe22192118fc958723a45655c0c38540b",
     "mode": "raw"
   },
@@ -612,7 +612,7 @@
     "mode": "lf-utf8"
   },
   "REPORT.md": {
-    "sha256": "acd259be36c426cdae07941c6188f2726b49933af389b472b16e9d29484bdb7e",
+    "sha256": "4099c4d92188888733d128ebf36cfbe1312d9c02b8d76bedaa55148f75c1e74c",
     "mode": "lf-utf8"
   },
   "REPRODUCE.md": {
