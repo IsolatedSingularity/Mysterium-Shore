@@ -1,0 +1,9 @@
+{
+  "same_cameras": true,
+  "same_fov": true,
+  "baseline_raster": "(480, 270)",
+  "candidate_raster": "(480, 270)",
+  "bearing_count": 50,
+  "maximum_exposed_bearing_m": 6.090009061803751,
+  "all_bearings_embedded": true
+}

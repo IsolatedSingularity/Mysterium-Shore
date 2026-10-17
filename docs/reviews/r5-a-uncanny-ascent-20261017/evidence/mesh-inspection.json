@@ -1,0 +1,4590 @@
+{
+  "brain": {
+    "file": "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\r5-a-uncanny-ascent-20261017\\artifacts\\r5a\\source-research\\ccf-3d-reference-object-library\\VH_Female\\v1.0\\Allen_F_Brain_v1.0.glb",
+    "bounds_min": [
+      -0.06908942013978958,
+      -0.09145959466695786,
+      0.7051413655281067
+    ],
+    "bounds_max": [
+      0.0667213425040245,
+      0.0765426903963089,
+      0.8501356840133667
+    ],
+    "meshes": [
+      {
+        "name": "Allen_olfactory_bulb_L",
+        "vertices": 6,
+        "triangles": 8,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.004403882194310427,
+          0.00934442039579153,
+          0.004054407123476267
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_anterior_olfactory_nucleus_L",
+        "vertices": 9,
+        "triangles": 14,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.0050641573034226894,
+          0.008085519075393677,
+          0.007646903861314058
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_piriform_region_L",
+        "vertices": 217,
+        "triangles": 462,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.014862817712128162,
+          0.006546285934746265,
+          0.01423728745430708
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_frontal_agranular_insular_cortex_area_Fl_L",
+        "vertices": 46,
+        "triangles": 88,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.007735101971775293,
+          0.00249054585583508,
+          0.004018095787614584
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_temporal_agranular_insular_cortex_area_Tl_L",
+        "vertices": 242,
+        "triangles": 480,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.01264351699501276,
+          0.004604721907526255,
+          0.011462529189884663
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_head_of_caudate_L",
+        "vertices": 1235,
+        "triangles": 2466,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.015430623665452003,
+          0.025219548493623734,
+          0.028011206537485123
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_body_of_caudate_L",
+        "vertices": 856,
+        "triangles": 1708,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.014083467423915863,
+          0.03781115636229515,
+          0.013492299243807793
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_tail_of_caudate_L",
+        "vertices": 307,
+        "triangles": 609,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.017668740823864937,
+          0.02677013911306858,
+          0.027351897209882736
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_putamen_L",
+        "vertices": 1051,
+        "triangles": 2098,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.018967874348163605,
+          0.0413665771484375,
+          0.024054771289229393
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_nucleus_accumbens_L",
+        "vertices": 238,
+        "triangles": 472,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.01576903462409973,
+          0.009969978593289852,
+          0.012918666005134583
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_external_segment_of_globus_pallidus_L",
+        "vertices": 321,
+        "triangles": 638,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.015314466319978237,
+          0.02309235744178295,
+          0.012670124880969524
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_internal_segment_of_globus_pallidus_L",
+        "vertices": 229,
+        "triangles": 454,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.01257992535829544,
+          0.013543892651796341,
+          0.008215277455747128
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_claustrum_L",
+        "vertices": 1595,
+        "triangles": 3232,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.014540957286953926,
+          0.039075493812561035,
+          0.037285540252923965
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_basal_forebrain_L",
+        "vertices": 436,
+        "triangles": 868,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.022274700924754143,
+          0.013901771046221256,
+          0.015513070859014988
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_septal_nuclei_L",
+        "vertices": 451,
+        "triangles": 899,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.003744926303625107,
+          0.030913807451725006,
+          0.021147631108760834
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_amygdaloid_complex_L",
+        "vertices": 337,
+        "triangles": 656,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.019520753994584084,
+          0.017275495454669,
+          0.014067200012505054
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_anterior_amygdaloid_area_L",
+        "vertices": 85,
+        "triangles": 166,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.008781159296631813,
+          0.006394439376890659,
+          0.005866244900971651
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_central_nuclear_group_L",
+        "vertices": 48,
+        "triangles": 92,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.004877268336713314,
+          0.007251009810715914,
+          0.004917518701404333
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_lateral_nucleus_L",
+        "vertices": 251,
+        "triangles": 498,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.01268894411623478,
+          0.0092568164691329,
+          0.011441743932664394
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_basolateral_nucleus_basal_nucleus_L",
+        "vertices": 214,
+        "triangles": 424,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.01438391674309969,
+          0.01070649828761816,
+          0.01030480582267046
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_basomedial_nucleus_accessory_basal_nucleus_L",
+        "vertices": 77,
+        "triangles": 150,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.007478130981326103,
+          0.008548845537006855,
+          0.006172516383230686
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_anterior_cortical_nucleus_L",
+        "vertices": 92,
+        "triangles": 180,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.008856432512402534,
+          0.007309412118047476,
+          0.0072873374447226524
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_posterior_cortical_nucleus_L",
+        "vertices": 53,
+        "triangles": 102,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.006844787392765284,
+          0.0050712949596345425,
+          0.005148569121956825
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_medial_nucleus_L",
+        "vertices": 45,
+        "triangles": 86,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.0049759033136069775,
+          0.006139413453638554,
+          0.004217967391014099
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_amygdalohippocampal_area_L",
+        "vertices": 55,
+        "triangles": 106,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.007580660283565521,
+          0.0049921260215342045,
+          0.004550220910459757
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_bed_nucleus_of_stria_terminalis_L",
+        "vertices": 286,
+        "triangles": 573,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.00997841265052557,
+          0.01721060276031494,
+          0.022651106119155884
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_thalamus_L",
+        "vertices": 2709,
+        "triangles": 5595,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.024401305243372917,
+          0.03358929604291916,
+          0.028600430116057396
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_anterior_nuclear_complex_of_thalamus_L",
+        "vertices": 124,
+        "triangles": 244,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.005585075356066227,
+          0.010790533386170864,
+          0.009253546595573425
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_lateral_dorsal_nucleus_of_thalamus_L",
+        "vertices": 113,
+        "triangles": 222,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.008201999589800835,
+          0.014940040186047554,
+          0.008009638637304306
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_mediodorsal_nucleus_of_thalamus_L",
+        "vertices": 382,
+        "triangles": 760,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.00893495324999094,
+          0.018404614180326462,
+          0.01323659811168909
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_reuniens_nucleus_medioventral_nucleus_of_thalamus_L",
+        "vertices": 82,
+        "triangles": 160,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.00381669239141047,
+          0.009299482218921185,
+          0.005897359922528267
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_lateral_posterior_nucleus_of_thalamus_L",
+        "vertices": 192,
+        "triangles": 380,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.010368412360548973,
+          0.011892559006810188,
+          0.008368444629013538
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_pulvinar_of_thalamus_L",
+        "vertices": 449,
+        "triangles": 894,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.01700100302696228,
+          0.01147546712309122,
+          0.01734360307455063
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_ventral_anterior_nucleus_of_thalamus_L",
+        "vertices": 409,
+        "triangles": 819,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.013406646437942982,
+          0.01784086599946022,
+          0.01808079704642296
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_ventral_lateral_nucleus_of_thalamus_L",
+        "vertices": 441,
+        "triangles": 878,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.011337896808981895,
+          0.01654157042503357,
+          0.01812623254954815
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_ventral_posterior_lateral_nucleus_L",
+        "vertices": 223,
+        "triangles": 442,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.011699993163347244,
+          0.012667124159634113,
+          0.013001745566725731
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_ventral_posterior_medial_nucleus_L",
+        "vertices": 95,
+        "triangles": 186,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.006537849549204111,
+          0.007803117390722036,
+          0.008566352538764477
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_dorsal_lateral_geniculate_nucleus_L",
+        "vertices": 87,
+        "triangles": 170,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.006439862307161093,
+          0.007900252938270569,
+          0.006598812527954578
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_medial_geniculate_nuclei_L",
+        "vertices": 62,
+        "triangles": 120,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.006577433552592993,
+          0.005526185967028141,
+          0.00587530666962266
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_centromedian_nucleus_of_thalamus_L",
+        "vertices": 125,
+        "triangles": 246,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.006776002235710621,
+          0.011675333604216576,
+          0.007088099140673876
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_parafascicular_nucleus_of_thalamus_L",
+        "vertices": 58,
+        "triangles": 111,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.005331186577677727,
+          0.010116307064890862,
+          0.004798761568963528
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_habenular_nuclei_L",
+        "vertices": 57,
+        "triangles": 110,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.0048295725136995316,
+          0.005264347419142723,
+          0.007912934757769108
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_pineal_body_L",
+        "vertices": 51,
+        "triangles": 98,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.0032973962370306253,
+          0.0075962357223033905,
+          0.004095978569239378
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_zona_incerta_L",
+        "vertices": 159,
+        "triangles": 314,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.014499424025416374,
+          0.015595448203384876,
+          0.01123274676501751
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_subthalamic_nucleus_L",
+        "vertices": 104,
+        "triangles": 204,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.00815690029412508,
+          0.009299157187342644,
+          0.006611169781535864
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_hypothalamus_L",
+        "vertices": 67,
+        "triangles": 144,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.0059203836135566235,
+          0.004877917002886534,
+          0.009799930267035961
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_preoptic_region_of_HTH_L",
+        "vertices": 113,
+        "triangles": 222,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.007117819972336292,
+          0.006999230477958918,
+          0.012020573019981384
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_supraoptic_region_of_HTH_L",
+        "vertices": 170,
+        "triangles": 337,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.009725741110742092,
+          0.00625557079911232,
+          0.013781714253127575
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_tuberal_region_of_HTH_L",
+        "vertices": 321,
+        "triangles": 642,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.013867642730474472,
+          0.01187844481319189,
+          0.018116537481546402
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_mammillary_region_of_HTH_L",
+        "vertices": 233,
+        "triangles": 462,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.013574634678661823,
+          0.007620893884450197,
+          0.014187288470566273
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_white_matter_of_forebrain_L",
+        "vertices": 20870,
+        "triangles": 43583,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.06567772477865219,
+          0.16111856698989868,
+          0.12866225838661194
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_anterior_commissure_L",
+        "vertices": 139,
+        "triangles": 274,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.029840251430869102,
+          0.011336598545312881,
+          0.011258094571530819
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_corpus_callosum_L",
+        "vertices": 3019,
+        "triangles": 6034,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.015416732057929039,
+          0.07773000001907349,
+          0.033113010227680206
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_fornix_L",
+        "vertices": 326,
+        "triangles": 644,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.015760332345962524,
+          0.037599608302116394,
+          0.028484905138611794
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_mammillothalamic_tract_L",
+        "vertices": 64,
+        "triangles": 124,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.005169281270354986,
+          0.003150821663439274,
+          0.019420204684138298
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_optic_tract_L",
+        "vertices": 140,
+        "triangles": 276,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.021451609209179878,
+          0.024019701406359673,
+          0.007720794063061476
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_anterior_horn_of_lateral_ventricle_L",
+        "vertices": 1356,
+        "triangles": 2708,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.017102640122175217,
+          0.044291578233242035,
+          0.026303235441446304
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_body_of_lateral_ventricle_L",
+        "vertices": 774,
+        "triangles": 1544,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.024505577981472015,
+          0.03182164207100868,
+          0.026320725679397583
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_posterior_horn_of_lateral_ventricle_L",
+        "vertices": 211,
+        "triangles": 418,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.012921256013214588,
+          0.022314995527267456,
+          0.010221727192401886
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_inferior_horn_of_lateral_ventricle_L",
+        "vertices": 667,
+        "triangles": 1327,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.0205719992518425,
+          0.037841010838747025,
+          0.02453816495835781
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_third_ventricle_L",
+        "vertices": 586,
+        "triangles": 1168,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.003674904117360711,
+          0.03487285599112511,
+          0.020200807601213455
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_cerebellar_vermis_L",
+        "vertices": 2363,
+        "triangles": 4728,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.005738564766943455,
+          0.036749523133039474,
+          0.0502898208796978
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_cerebellar_deep_nuclei_L",
+        "vertices": 329,
+        "triangles": 654,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.014189242385327816,
+          0.014533168636262417,
+          0.014426766894757748
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_white_matter_of_hindbrain_L",
+        "vertices": 7045,
+        "triangles": 14162,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.047256581485271454,
+          0.052557170391082764,
+          0.04072093963623047
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_olfactory_tract_L",
+        "vertices": 73,
+        "triangles": 142,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.007139396388083696,
+          0.029048165306448936,
+          0.005142041947692633
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_precentral_gyrus_L",
+        "vertices": 5543,
+        "triangles": 11082,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.05702367424964905,
+          0.05851423740386963,
+          0.07178852707147598
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_superior_frontal_gyrus_L",
+        "vertices": 10150,
+        "triangles": 20297,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.03228513151407242,
+          0.09594544768333435,
+          0.059915922582149506
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_middle_frontal_gyrus_L",
+        "vertices": 6733,
+        "triangles": 13462,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.03438227251172066,
+          0.078737773001194,
+          0.0568426251411438
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_inferior_frontal_gyrus_triangular_part_L",
+        "vertices": 2550,
+        "triangles": 5096,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.030055290088057518,
+          0.029017020016908646,
+          0.03146992623806
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_inferior_frontal_gyrus_opercular_part_L",
+        "vertices": 1489,
+        "triangles": 2974,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.030769096687436104,
+          0.019127510488033295,
+          0.03343227133154869
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_gyrus_rectus_straight_gyrus_L",
+        "vertices": 935,
+        "triangles": 1866,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.012622004374861717,
+          0.04990439489483833,
+          0.019760822877287865
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_medial_orbital_gyrus_L",
+        "vertices": 1205,
+        "triangles": 2406,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.019362417981028557,
+          0.04789793863892555,
+          0.019968489184975624
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_anterior_intermediate_orbital_gyrus_L",
+        "vertices": 583,
+        "triangles": 1162,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.023018423467874527,
+          0.023786740377545357,
+          0.01650843769311905
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_posterior_intermediate_orbital_gyrus_L",
+        "vertices": 971,
+        "triangles": 1938,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.024905474856495857,
+          0.028033262118697166,
+          0.023231266066432
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_lateral_orbital_gyrus_L",
+        "vertices": 1495,
+        "triangles": 2986,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.026766570284962654,
+          0.035166166722774506,
+          0.02252265252172947
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_paracentral_lobule_rostral_part_L",
+        "vertices": 1543,
+        "triangles": 3082,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.017252054065465927,
+          0.02594698965549469,
+          0.038540538400411606
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_frontal_operculum_L",
+        "vertices": 667,
+        "triangles": 1330,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.017593467608094215,
+          0.030276164412498474,
+          0.02064598724246025
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_postcentral_gyrus_L",
+        "vertices": 4544,
+        "triangles": 9084,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.06039869785308838,
+          0.059609610587358475,
+          0.06329935789108276
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_supraparietal_lobule_L",
+        "vertices": 4637,
+        "triangles": 9278,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.036903318017721176,
+          0.04626525938510895,
+          0.05237548425793648
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_supramarginal_gyrus_L",
+        "vertices": 2369,
+        "triangles": 4734,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.034857284277677536,
+          0.03834862262010574,
+          0.042461294680833817
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_angular_gyrus_L",
+        "vertices": 3125,
+        "triangles": 6246,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.03688190504908562,
+          0.03612396866083145,
+          0.04703553393483162
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_precuneus_L",
+        "vertices": 4684,
+        "triangles": 9366,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.026696955785155296,
+          0.04152296856045723,
+          0.07171064615249634
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_paracentral_lobule_caudal_part_L",
+        "vertices": 1012,
+        "triangles": 2020,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.017727062106132507,
+          0.020421450957655907,
+          0.034657422453165054
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_superior_temporal_gyrus_L",
+        "vertices": 2100,
+        "triangles": 4195,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.0312778502702713,
+          0.07327841967344284,
+          0.04471178725361824
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_middle_temporal_gyrus_L",
+        "vertices": 5158,
+        "triangles": 10312,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.03935558348894119,
+          0.09456293284893036,
+          0.047281477600336075
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_inferior_temporal_gyrus_L",
+        "vertices": 3530,
+        "triangles": 7057,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.030732758343219757,
+          0.08025039732456207,
+          0.0333271399140358
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_occipitotemporal_fusiform_gyrus_temporal_part_L",
+        "vertices": 2294,
+        "triangles": 4584,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.029665935784578323,
+          0.04096943885087967,
+          0.022615429013967514
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_transverse_temporal_gyrus_Heschls_gyrus_L",
+        "vertices": 719,
+        "triangles": 1434,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.029858019202947617,
+          0.02794630452990532,
+          0.01770513318479061
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_planum_temporale_L",
+        "vertices": 825,
+        "triangles": 1646,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.024451231583952904,
+          0.030922243371605873,
+          0.01923389360308647
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_temporal_pole_L",
+        "vertices": 1287,
+        "triangles": 2570,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.032440707087516785,
+          0.021201452240347862,
+          0.03540754318237305
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_planum_polare_L",
+        "vertices": 1170,
+        "triangles": 2336,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.02415013685822487,
+          0.044243231415748596,
+          0.02646292932331562
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_occipital_pole_L",
+        "vertices": 759,
+        "triangles": 1518,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.023587847128510475,
+          0.017292367294430733,
+          0.035288214683532715
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_cuneus_L",
+        "vertices": 3013,
+        "triangles": 6032,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.02533102221786976,
+          0.03880010545253754,
+          0.04557223618030548
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_lingual_gyrus_medial_occipitotemporal_gyrus_L",
+        "vertices": 3705,
+        "triangles": 7406,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.03228768706321716,
+          0.06359656155109406,
+          0.03385533392429352
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_lateral_occipitotemporal_fusiform_gyrus_occipital_part_L",
+        "vertices": 956,
+        "triangles": 1908,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.02963998168706894,
+          0.015786876901984215,
+          0.018506521359086037
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_inferior_occipital_gyrus_L",
+        "vertices": 2314,
+        "triangles": 4628,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.03908303752541542,
+          0.039459407329559326,
+          0.040739063173532486
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_superior_occipital_gyrus_L",
+        "vertices": 3008,
+        "triangles": 6024,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.04110701382160187,
+          0.03274700045585632,
+          0.050043243914842606
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_cingulate_gyrus_rostral_anterior_part_L",
+        "vertices": 1756,
+        "triangles": 3508,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.014088883064687252,
+          0.054738834500312805,
+          0.05094919353723526
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_cingulate_gyrus_caudal_posterior_part_L",
+        "vertices": 2143,
+        "triangles": 4306,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.024614637717604637,
+          0.04741514474153519,
+          0.05356685444712639
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_ingulo_parahippocampal_isthmus_L",
+        "vertices": 125,
+        "triangles": 246,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.013307361863553524,
+          0.011712970212101936,
+          0.011548777110874653
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_subcallosal_gyrus_parolfactory_gyrus_L",
+        "vertices": 205,
+        "triangles": 406,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.006704337429255247,
+          0.018450036644935608,
+          0.017160017043352127
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_anterior_parahippocampal_gyrus_L",
+        "vertices": 673,
+        "triangles": 1342,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.019205376505851746,
+          0.029628949239850044,
+          0.018730347976088524
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_posterior_parahippocampal_gyrus_L",
+        "vertices": 557,
+        "triangles": 1110,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.020146308466792107,
+          0.02306254766881466,
+          0.01992957852780819
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_gyrus_ambiens_L",
+        "vertices": 92,
+        "triangles": 180,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.006554721854627132,
+          0.01358282845467329,
+          0.00783638283610344
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_head_of_hippocampus_L",
+        "vertices": 260,
+        "triangles": 516,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.023898355662822723,
+          0.015310896560549736,
+          0.01431257277727127
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_body_of_hippocampus_L",
+        "vertices": 217,
+        "triangles": 430,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.019230037927627563,
+          0.013080564327538013,
+          0.011940092779695988
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_tail_of_hippocampus_L",
+        "vertices": 264,
+        "triangles": 524,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.023669935762882233,
+          0.014687612652778625,
+          0.016908815130591393
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_long_insular_gyri_L",
+        "vertices": 611,
+        "triangles": 1218,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.015215829946100712,
+          0.03776703029870987,
+          0.03256142884492874
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_short_insular_gyri_L",
+        "vertices": 742,
+        "triangles": 1480,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.020549936220049858,
+          0.04161316528916359,
+          0.035016924142837524
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_limen_insula_L",
+        "vertices": 34,
+        "triangles": 64,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.008189346641302109,
+          0.004114140290766954,
+          0.006099829915910959
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_pretectal_region_L",
+        "vertices": 30,
+        "triangles": 56,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.011462650261819363,
+          0.00723673403263092,
+          0.009476802311837673
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_midbrain_tegmentum_L",
+        "vertices": 358,
+        "triangles": 722,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.015549233183264732,
+          0.025273410603404045,
+          0.018271606415510178
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_red_nucleus_L",
+        "vertices": 52,
+        "triangles": 100,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.007467099465429783,
+          0.009349935688078403,
+          0.009758422151207924
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_substantia_nigra_L",
+        "vertices": 61,
+        "triangles": 118,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.009185109287500381,
+          0.01286220457404852,
+          0.010402143932878971
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_superior_colliculus_L",
+        "vertices": 38,
+        "triangles": 72,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.010380438528954983,
+          0.008059561252593994,
+          0.007433977443724871
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_inferior_colliculus_L",
+        "vertices": 86,
+        "triangles": 168,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.010795298963785172,
+          0.010269777849316597,
+          0.008634475991129875
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_cerebral_peduncle_crus_cerebri_L",
+        "vertices": 233,
+        "triangles": 462,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.016613276675343513,
+          0.019762149080634117,
+          0.015889430418610573
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_superior_cerebellar_peduncle_brachium_conjunctivum_L",
+        "vertices": 131,
+        "triangles": 258,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.0054291728883981705,
+          0.011675333604216576,
+          0.016962744295597076
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_cerebral_aqueduct_L",
+        "vertices": 40,
+        "triangles": 76,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.003236235585063696,
+          0.01058904454112053,
+          0.018901703879237175
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_paravermis_of_cerebellum_L",
+        "vertices": 1699,
+        "triangles": 3417,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.014757774770259857,
+          0.05470379441976547,
+          0.05956941097974777
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_lateral_hemisphere_of_cerebellum_L",
+        "vertices": 5953,
+        "triangles": 11927,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.040065497159957886,
+          0.05940974876284599,
+          0.0485701858997345
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_basilar_part_of_pons_L",
+        "vertices": 472,
+        "triangles": 940,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.01946312189102173,
+          0.021741999313235283,
+          0.027859371155500412
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_pontine_tegmentum_L",
+        "vertices": 266,
+        "triangles": 527,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.012348017655313015,
+          0.013898525387048721,
+          0.029092315584421158
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_pyramidal_part_of_medulla_oblongata_L",
+        "vertices": 60,
+        "triangles": 116,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.0054435706697404385,
+          0.005777966231107712,
+          0.022603070363402367
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_tegmentum_of_medulla_oblongata_L",
+        "vertices": 318,
+        "triangles": 632,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.010545425117015839,
+          0.014479956589639187,
+          0.026496579870581627
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_inferior_olive_L",
+        "vertices": 64,
+        "triangles": 124,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.004271178040653467,
+          0.006817533168941736,
+          0.013237928971648216
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_inferior_cerebellar_peduncle_L",
+        "vertices": 58,
+        "triangles": 112,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.005306203383952379,
+          0.008511209860444069,
+          0.016830362379550934
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_middle_cerebellar_peduncle_L",
+        "vertices": 168,
+        "triangles": 332,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.014649973250925541,
+          0.013772636651992798,
+          0.013873918913304806
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_fourth_ventricle_L",
+        "vertices": 215,
+        "triangles": 426,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.013802893459796906,
+          0.016386479139328003,
+          0.038984451442956924
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_central_canal_of_medulla_oblongata_L",
+        "vertices": 8,
+        "triangles": 12,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.0014863671967759728,
+          0.0025074193254113197,
+          0.009749360382556915
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_midline_nuclear_complex_L",
+        "vertices": 126,
+        "triangles": 248,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.004785527009516954,
+          0.018253417685627937,
+          0.014099709689617157
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_lateral_olfactory_gyrus_L",
+        "vertices": 67,
+        "triangles": 130,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.01399846002459526,
+          0.006420395337045193,
+          0.008313882164657116
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_parietal_operculum_L",
+        "vertices": 619,
+        "triangles": 1234,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.030460214242339134,
+          0.037874750792980194,
+          0.017902977764606476
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_optic_ratiation_L",
+        "vertices": 44,
+        "triangles": 84,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.008690311573445797,
+          0.012758702971041203,
+          0.008624146692454815
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_posteroventral_putamen_L",
+        "vertices": 1052,
+        "triangles": 2100,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.015437780879437923,
+          0.07858524471521378,
+          0.054143086075782776
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_atrium_of_lateral_ventricle_L",
+        "vertices": 313,
+        "triangles": 622,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.012598440051078796,
+          0.03641728311777115,
+          0.020542122423648834
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_paracingulate_gyrus_L",
+        "vertices": 414,
+        "triangles": 824,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.03479953110218048,
+          0.019893232733011246,
+          0.027994288131594658
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_rostral_gyrus_L",
+        "vertices": 582,
+        "triangles": 1160,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.027321072295308113,
+          0.01864730939269066,
+          0.03769954293966293
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_frontomarginal_gyrus_L",
+        "vertices": 544,
+        "triangles": 1084,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.023407770320773125,
+          0.04661567881703377,
+          0.02728833630681038
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_frontal_pole_L",
+        "vertices": 1060,
+        "triangles": 2116,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.025132596492767334,
+          0.0637088268995285,
+          0.029354481026530266
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_perirhinal_gyrus_rostral_part_of_FuGt_L",
+        "vertices": 47,
+        "triangles": 90,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.017096394672989845,
+          0.021640118211507797,
+          0.021492179483175278
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_olfactory_bulb_R",
+        "vertices": 6,
+        "triangles": 8,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.00448532123118639,
+          0.009339227341115475,
+          0.004059666767716408
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_anterior_olfactory_nucleus_R",
+        "vertices": 9,
+        "triangles": 14,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.0051251547411084175,
+          0.008088115602731705,
+          0.007662429474294186
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_piriform_region_R",
+        "vertices": 217,
+        "triangles": 462,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.014908242970705032,
+          0.006552775390446186,
+          0.014260607771575451
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_frontal_agranular_insular_cortex_area_Fl_R",
+        "vertices": 46,
+        "triangles": 88,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.007667616009712219,
+          0.0024970374070107937,
+          0.004038881044834852
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_temporal_agranular_insular_cortex_area_Tl_R",
+        "vertices": 242,
+        "triangles": 480,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.012565650045871735,
+          0.004599531646817923,
+          0.011446939781308174
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_head_of_caudate_R",
+        "vertices": 1235,
+        "triangles": 2466,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.015700573101639748,
+          0.025242913514375687,
+          0.027945049107074738
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_body_of_caudate_R",
+        "vertices": 856,
+        "triangles": 1708,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.01418729592114687,
+          0.037781305611133575,
+          0.013618217781186104
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_tail_of_caudate_R",
+        "vertices": 307,
+        "triangles": 609,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.017034098505973816,
+          0.026795772835612297,
+          0.027710068970918655
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_putamen_R",
+        "vertices": 1051,
+        "triangles": 2098,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.018980853259563446,
+          0.04132894426584244,
+          0.023936014622449875
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_nucleus_accumbens_R",
+        "vertices": 238,
+        "triangles": 472,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.015611669979989529,
+          0.010008911602199078,
+          0.01308672595769167
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_external_segment_of_globus_pallidus_R",
+        "vertices": 321,
+        "triangles": 638,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.015341072343289852,
+          0.02304786629974842,
+          0.012818730436265469
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_internal_segment_of_globus_pallidus_R",
+        "vertices": 229,
+        "triangles": 454,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.012572137638926506,
+          0.013504633679986,
+          0.008355453610420227
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_claustrum_R",
+        "vertices": 1595,
+        "triangles": 3232,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.014470872469246387,
+          0.03905221447348595,
+          0.037319254130125046
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_basal_forebrain_R",
+        "vertices": 436,
+        "triangles": 868,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.022127758711576462,
+          0.013826497830450535,
+          0.01578429900109768
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_septal_nuclei_R",
+        "vertices": 451,
+        "triangles": 899,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.003506692359223962,
+          0.030910562723875046,
+          0.02115865796804428
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_amygdaloid_complex_R",
+        "vertices": 337,
+        "triangles": 656,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.019518155604600906,
+          0.017268681898713112,
+          0.0141191640868783
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_anterior_amygdaloid_area_R",
+        "vertices": 85,
+        "triangles": 166,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.008682524785399437,
+          0.006416501943022013,
+          0.005980439018458128
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_central_nuclear_group_R",
+        "vertices": 48,
+        "triangles": 92,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.004853906575590372,
+          0.007251009810715914,
+          0.0049694194458425045
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_lateral_nucleus_R",
+        "vertices": 251,
+        "triangles": 498,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.012792769819498062,
+          0.009249676950275898,
+          0.0113638611510396
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_basolateral_nucleus_basal_nucleus_R",
+        "vertices": 214,
+        "triangles": 424,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.014485148712992668,
+          0.010687030851840973,
+          0.0101257199421525
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_basomedial_nucleus_accessory_basal_nucleus_R",
+        "vertices": 77,
+        "triangles": 150,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.0075235553085803986,
+          0.008535219356417656,
+          0.006120615638792515
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_anterior_cortical_nucleus_R",
+        "vertices": 92,
+        "triangles": 180,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.008859029039740562,
+          0.00730551965534687,
+          0.007238034624606371
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_posterior_cortical_nucleus_R",
+        "vertices": 53,
+        "triangles": 102,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.006886318325996399,
+          0.005060912575572729,
+          0.005117390770465136
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_medial_nucleus_R",
+        "vertices": 45,
+        "triangles": 86,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.005005753133445978,
+          0.006127733271569014,
+          0.004212771076709032
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_amygdalohippocampal_area_R",
+        "vertices": 55,
+        "triangles": 106,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.007565085776150227,
+          0.004990179557353258,
+          0.00461251474916935
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_bed_nucleus_of_stria_terminalis_R",
+        "vertices": 286,
+        "triangles": 573,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.010411890223622322,
+          0.017205413430929184,
+          0.022582348436117172
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_thalamus_R",
+        "vertices": 2709,
+        "triangles": 5595,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.02439485676586628,
+          0.03354906290769577,
+          0.028626348823308945
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_anterior_nuclear_complex_of_thalamus_R",
+        "vertices": 124,
+        "triangles": 244,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.005710154306143522,
+          0.010797671042382717,
+          0.009167931973934174
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_lateral_dorsal_nucleus_of_thalamus_R",
+        "vertices": 113,
+        "triangles": 222,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.008153006434440613,
+          0.014910838566720486,
+          0.0081147076562047
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_mediodorsal_nucleus_of_thalamus_R",
+        "vertices": 382,
+        "triangles": 760,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.008995789103209972,
+          0.018386444076895714,
+          0.01325865089893341
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_reuniens_nucleus_medioventral_nucleus_of_thalamus_R",
+        "vertices": 82,
+        "triangles": 160,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.003791222581639886,
+          0.009306134656071663,
+          0.005932403728365898
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_lateral_posterior_nucleus_of_thalamus_R",
+        "vertices": 192,
+        "triangles": 380,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.010329477488994598,
+          0.011875687167048454,
+          0.008450193330645561
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_pulvinar_of_thalamus_R",
+        "vertices": 449,
+        "triangles": 894,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.01694195345044136,
+          0.011472872458398342,
+          0.017532510682940483
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_ventral_anterior_nucleus_of_thalamus_R",
+        "vertices": 409,
+        "triangles": 819,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.013660211116075516,
+          0.01781296357512474,
+          0.017915967851877213
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_ventral_lateral_nucleus_of_thalamus_R",
+        "vertices": 441,
+        "triangles": 878,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.011567613109946251,
+          0.016530537977814674,
+          0.01797889545559883
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_ventral_posterior_lateral_nucleus_R",
+        "vertices": 223,
+        "triangles": 442,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.01189077366143465,
+          0.012631352059543133,
+          0.012863470241427422
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_ventral_posterior_medial_nucleus_R",
+        "vertices": 95,
+        "triangles": 186,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.0066501121036708355,
+          0.00778867956250906,
+          0.008497594855725765
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_dorsal_lateral_geniculate_nucleus_R",
+        "vertices": 87,
+        "triangles": 170,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.006435969844460487,
+          0.007904470898211002,
+          0.0066481782123446465
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_medial_geniculate_nuclei_R",
+        "vertices": 62,
+        "triangles": 120,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.006529413163661957,
+          0.005545004270970821,
+          0.005843494553118944
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_centromedian_nucleus_of_thalamus_R",
+        "vertices": 125,
+        "triangles": 246,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.006821426562964916,
+          0.011669817380607128,
+          0.007033029571175575
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_parafascicular_nucleus_of_thalamus_R",
+        "vertices": 58,
+        "triangles": 111,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.005325346253812313,
+          0.010104302316904068,
+          0.004826011136174202
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_habenular_nuclei_R",
+        "vertices": 57,
+        "triangles": 110,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.0047521889209747314,
+          0.00525785842910409,
+          0.00795121118426323
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_pineal_body_R",
+        "vertices": 51,
+        "triangles": 98,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.0033071297220885754,
+          0.007597531657665968,
+          0.004084254615008831
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_zona_incerta_R",
+        "vertices": 159,
+        "triangles": 314,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.014512402936816216,
+          0.01554158702492714,
+          0.011278183199465275
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_subthalamic_nucleus_R",
+        "vertices": 104,
+        "triangles": 204,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.008193239569664001,
+          0.00927774328738451,
+          0.006517760921269655
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_hypothalamus_R",
+        "vertices": 67,
+        "triangles": 144,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.006010137032717466,
+          0.004881648346781731,
+          0.009801261126995087
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_preoptic_region_of_HTH_R",
+        "vertices": 113,
+        "triangles": 222,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.0070718275383114815,
+          0.007005719002336264,
+          0.012025769799947739
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_supraoptic_region_of_HTH_R",
+        "vertices": 170,
+        "triangles": 337,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.009725984185934067,
+          0.006254271604120731,
+          0.01374800130724907
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_tuberal_region_of_HTH_R",
+        "vertices": 321,
+        "triangles": 642,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.014074464328587055,
+          0.011871306225657463,
+          0.018042519688606262
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_mammillary_region_of_HTH_R",
+        "vertices": 233,
+        "triangles": 462,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.01365254633128643,
+          0.00762251578271389,
+          0.0141191640868783
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_white_matter_of_forebrain_R",
+        "vertices": 20870,
+        "triangles": 43583,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.06553667038679123,
+          0.16109780967235565,
+          0.12843388319015503
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_anterior_commissure_R",
+        "vertices": 139,
+        "triangles": 274,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.02963697724044323,
+          0.011263919062912464,
+          0.011899915523827076
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_corpus_callosum_R",
+        "vertices": 3019,
+        "triangles": 6034,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.015703288838267326,
+          0.07772740721702576,
+          0.03308962658047676
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_fornix_R",
+        "vertices": 326,
+        "triangles": 644,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.015739647671580315,
+          0.037543803453445435,
+          0.028565386310219765
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_mammillothalamic_tract_R",
+        "vertices": 64,
+        "triangles": 124,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.005492928437888622,
+          0.003157959785312414,
+          0.019305313006043434
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_optic_tract_R",
+        "vertices": 140,
+        "triangles": 276,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.02165958657860756,
+          0.023932747542858124,
+          0.007440504617989063
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_anterior_horn_of_lateral_ventricle_R",
+        "vertices": 1356,
+        "triangles": 2708,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.01692475751042366,
+          0.044339921325445175,
+          0.026063820347189903
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_body_of_lateral_ventricle_R",
+        "vertices": 774,
+        "triangles": 1544,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.024356652051210403,
+          0.03179049491882324,
+          0.02637851983308792
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_posterior_horn_of_lateral_ventricle_R",
+        "vertices": 211,
+        "triangles": 418,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.012875830754637718,
+          0.022351333871483803,
+          0.010019954293966293
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_inferior_horn_of_lateral_ventricle_R",
+        "vertices": 667,
+        "triangles": 1327,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.020639490336179733,
+          0.03780856356024742,
+          0.024446720257401466
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_third_ventricle_R",
+        "vertices": 586,
+        "triangles": 1168,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.003888398176059127,
+          0.03487285599112511,
+          0.020146941766142845
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_cerebellar_vermis_R",
+        "vertices": 2363,
+        "triangles": 4728,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.005709262099117041,
+          0.03673136234283447,
+          0.05029374733567238
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_cerebellar_deep_nuclei_R",
+        "vertices": 329,
+        "triangles": 654,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.013990674167871475,
+          0.014540955424308777,
+          0.014657753519713879
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_white_matter_of_hindbrain_R",
+        "vertices": 7045,
+        "triangles": 14162,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.04692591726779938,
+          0.052539002150297165,
+          0.04100382700562477
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_olfactory_tract_R",
+        "vertices": 73,
+        "triangles": 142,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.007356783840805292,
+          0.029019614681601524,
+          0.005014793016016483
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_precentral_gyrus_R",
+        "vertices": 5543,
+        "triangles": 11082,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.05560319125652313,
+          0.05869853124022484,
+          0.07266975939273834
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_superior_frontal_gyrus_R",
+        "vertices": 10150,
+        "triangles": 20297,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.0322251096367836,
+          0.09596548229455948,
+          0.06011579558253288
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_middle_frontal_gyrus_R",
+        "vertices": 6733,
+        "triangles": 13462,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.03430569916963577,
+          0.07876308262348175,
+          0.057019174098968506
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_inferior_frontal_gyrus_triangular_part_R",
+        "vertices": 2550,
+        "triangles": 5096,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.030109796673059464,
+          0.028954723849892616,
+          0.03135313466191292
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_inferior_frontal_gyrus_opercular_part_R",
+        "vertices": 1489,
+        "triangles": 2974,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.030844373628497124,
+          0.019174229353666306,
+          0.033393360674381256
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_gyrus_rectus_straight_gyrus_R",
+        "vertices": 935,
+        "triangles": 1866,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.012858999893069267,
+          0.049888815730810165,
+          0.019636299461126328
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_medial_orbital_gyrus_R",
+        "vertices": 1205,
+        "triangles": 2406,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.01946689374744892,
+          0.04785121604800224,
+          0.02009313926100731
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_anterior_intermediate_orbital_gyrus_R",
+        "vertices": 583,
+        "triangles": 1162,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.02302880398929119,
+          0.023771163076162338,
+          0.016370922327041626
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_posterior_intermediate_orbital_gyrus_R",
+        "vertices": 971,
+        "triangles": 1938,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.024954792112112045,
+          0.0280773863196373,
+          0.02312093786895275
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_lateral_orbital_gyrus_R",
+        "vertices": 1495,
+        "triangles": 2986,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.02669648639857769,
+          0.03512722998857498,
+          0.022830255329608917
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_paracentral_lobule_rostral_part_R",
+        "vertices": 1543,
+        "triangles": 3082,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.01676512137055397,
+          0.02593466080725193,
+          0.038807835429906845
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_frontal_operculum_R",
+        "vertices": 667,
+        "triangles": 1330,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.01741696335375309,
+          0.030332051217556,
+          0.020884769037365913
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_postcentral_gyrus_R",
+        "vertices": 4544,
+        "triangles": 9084,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.05905738100409508,
+          0.05977962911128998,
+          0.06442717462778091
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_supraparietal_lobule_R",
+        "vertices": 4637,
+        "triangles": 9278,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.03717651218175888,
+          0.04631717503070831,
+          0.05261686071753502
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_supramarginal_gyrus_R",
+        "vertices": 2369,
+        "triangles": 4734,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.03452762961387634,
+          0.03837612643837929,
+          0.04213816672563553
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_angular_gyrus_R",
+        "vertices": 3125,
+        "triangles": 6246,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.03638094291090965,
+          0.036165498197078705,
+          0.04726202040910721
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_precuneus_R",
+        "vertices": 4684,
+        "triangles": 9366,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.02599269710481167,
+          0.04151517525315285,
+          0.071889728307724
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_paracentral_lobule_caudal_part_R",
+        "vertices": 1012,
+        "triangles": 2020,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.017142711207270622,
+          0.020470768213272095,
+          0.034937772899866104
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_superior_temporal_gyrus_R",
+        "vertices": 2100,
+        "triangles": 4195,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.032269395887851715,
+          0.07315902411937714,
+          0.044112104922533035
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_middle_temporal_gyrus_R",
+        "vertices": 5158,
+        "triangles": 10312,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.04025108367204666,
+          0.0945032387971878,
+          0.04716721922159195
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_inferior_temporal_gyrus_R",
+        "vertices": 3530,
+        "triangles": 7057,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.03132976219058037,
+          0.08019328862428665,
+          0.03326940909028053
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_occipitotemporal_fusiform_gyrus_temporal_part_R",
+        "vertices": 2294,
+        "triangles": 4584,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.02960883267223835,
+          0.04102589562535286,
+          0.022910039871931076
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_transverse_temporal_gyrus_Heschls_gyrus_R",
+        "vertices": 719,
+        "triangles": 1434,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.029572492465376854,
+          0.028023524209856987,
+          0.01787446066737175
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_planum_temporale_R",
+        "vertices": 825,
+        "triangles": 1646,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.02444344572722912,
+          0.030965719372034073,
+          0.019448023289442062
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_temporal_pole_R",
+        "vertices": 1287,
+        "triangles": 2570,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.033019546419382095,
+          0.021201448515057564,
+          0.03499094396829605
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_planum_polare_R",
+        "vertices": 1170,
+        "triangles": 2336,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.024692630395293236,
+          0.04428216814994812,
+          0.02607218362390995
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_occipital_pole_R",
+        "vertices": 759,
+        "triangles": 1518,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.023406798020005226,
+          0.017302751541137695,
+          0.035391952842473984
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_cuneus_R",
+        "vertices": 3013,
+        "triangles": 6032,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.025091856718063354,
+          0.03885721042752266,
+          0.04544302076101303
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_lingual_gyrus_medial_occipitotemporal_gyrus_R",
+        "vertices": 3705,
+        "triangles": 7406,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.032152410596609116,
+          0.06360176205635071,
+          0.03408568724989891
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_lateral_occipitotemporal_fusiform_gyrus_occipital_part_R",
+        "vertices": 956,
+        "triangles": 1908,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.02955951727926731,
+          0.015843985602259636,
+          0.01876083016395569
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_inferior_occipital_gyrus_R",
+        "vertices": 2314,
+        "triangles": 4628,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.03942307084798813,
+          0.03952689468860626,
+          0.0401914119720459
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_superior_occipital_gyrus_R",
+        "vertices": 3008,
+        "triangles": 6024,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.04093959182500839,
+          0.03278852999210358,
+          0.04989660158753395
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_cingulate_gyrus_rostral_anterior_part_R",
+        "vertices": 1756,
+        "triangles": 3508,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.014375339262187481,
+          0.05473104491829872,
+          0.0510244145989418
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_cingulate_gyrus_caudal_posterior_part_R",
+        "vertices": 2143,
+        "triangles": 4306,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.023806756362318993,
+          0.047417737543582916,
+          0.05374594032764435
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_ingulo_parahippocampal_isthmus_R",
+        "vertices": 125,
+        "triangles": 246,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.013180823065340519,
+          0.011729842983186245,
+          0.011728560552001
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_subcallosal_gyrus_parolfactory_gyrus_R",
+        "vertices": 205,
+        "triangles": 406,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.00661206990480423,
+          0.018455227836966515,
+          0.017178140580654144
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_anterior_parahippocampal_gyrus_R",
+        "vertices": 673,
+        "triangles": 1342,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.019211867824196815,
+          0.029573790729045868,
+          0.018829016014933586
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_posterior_parahippocampal_gyrus_R",
+        "vertices": 557,
+        "triangles": 1110,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.020182650536298752,
+          0.023048920556902885,
+          0.019869884476065636
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_gyrus_ambiens_R",
+        "vertices": 92,
+        "triangles": 180,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.006553424056619406,
+          0.013587046414613724,
+          0.007877890951931477
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_head_of_hippocampus_R",
+        "vertices": 260,
+        "triangles": 516,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.023939883336424828,
+          0.01530927512794733,
+          0.014403383247554302
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_body_of_hippocampus_R",
+        "vertices": 217,
+        "triangles": 430,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.019145676866173744,
+          0.013085432350635529,
+          0.012037429958581924
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_tail_of_hippocampus_R",
+        "vertices": 264,
+        "triangles": 524,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.023362349718809128,
+          0.014752504415810108,
+          0.017161918804049492
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_long_insular_gyri_R",
+        "vertices": 611,
+        "triangles": 1218,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.014925113879144192,
+          0.03780726343393326,
+          0.032614659518003464
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_short_insular_gyri_R",
+        "vertices": 742,
+        "triangles": 1480,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.02085103653371334,
+          0.04160992056131363,
+          0.03483517840504646
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_limen_insula_R",
+        "vertices": 34,
+        "triangles": 64,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.008191943168640137,
+          0.004095970652997494,
+          0.006011554040014744
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_pretectal_region_R",
+        "vertices": 30,
+        "triangles": 56,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.011327027343213558,
+          0.007241276558488607,
+          0.009608549997210503
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_midbrain_tegmentum_R",
+        "vertices": 358,
+        "triangles": 722,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.01564766652882099,
+          0.025299368426203728,
+          0.018227500841021538
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_red_nucleus_R",
+        "vertices": 52,
+        "triangles": 100,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.00755373015999794,
+          0.00934490654617548,
+          0.00972597673535347
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_substantia_nigra_R",
+        "vertices": 61,
+        "triangles": 118,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.009314894676208496,
+          0.012844684533774853,
+          0.01035677082836628
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_superior_colliculus_R",
+        "vertices": 38,
+        "triangles": 72,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.010353629477322102,
+          0.008082923479378223,
+          0.007470985874533653
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_inferior_colliculus_R",
+        "vertices": 86,
+        "triangles": 168,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.010826812125742435,
+          0.010298328474164009,
+          0.00849955901503563
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_cerebral_peduncle_crus_cerebri_R",
+        "vertices": 233,
+        "triangles": 462,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.016765771433711052,
+          0.019755661487579346,
+          0.015902359038591385
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_superior_cerebellar_peduncle_brachium_conjunctivum_R",
+        "vertices": 131,
+        "triangles": 258,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.005435662344098091,
+          0.011685715988278389,
+          0.01705615222454071
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_cerebral_aqueduct_R",
+        "vertices": 40,
+        "triangles": 76,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.003139059990644455,
+          0.010593587532639503,
+          0.018909497186541557
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_paravermis_of_cerebellum_R",
+        "vertices": 1699,
+        "triangles": 3417,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.015077083371579647,
+          0.0547063834965229,
+          0.059682972729206085
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_lateral_hemisphere_of_cerebellum_R",
+        "vertices": 5953,
+        "triangles": 11927,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.04026147350668907,
+          0.05944478511810303,
+          0.04874154180288315
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_basilar_part_of_pons_R",
+        "vertices": 472,
+        "triangles": 940,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.019461944699287415,
+          0.021716689690947533,
+          0.027882691472768784
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_pontine_tegmentum_R",
+        "vertices": 266,
+        "triangles": 527,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.012108385562896729,
+          0.013866729103028774,
+          0.028908032923936844
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_pyramidal_part_of_medulla_oblongata_R",
+        "vertices": 60,
+        "triangles": 116,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.005717779044061899,
+          0.0057805622927844524,
+          0.022566823288798332
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_tegmentum_of_medulla_oblongata_R",
+        "vertices": 318,
+        "triangles": 632,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.010772688314318657,
+          0.01449034083634615,
+          0.026543347164988518
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_inferior_olive_R",
+        "vertices": 64,
+        "triangles": 124,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.004286103416234255,
+          0.006809745449572802,
+          0.013227535411715508
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_inferior_cerebellar_peduncle_R",
+        "vertices": 58,
+        "triangles": 112,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.0051459199748933315,
+          0.008516400121152401,
+          0.016845950856804848
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_middle_cerebellar_peduncle_R",
+        "vertices": 168,
+        "triangles": 332,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.014626612886786461,
+          0.013789508491754532,
+          0.013951738364994526
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_fourth_ventricle_R",
+        "vertices": 215,
+        "triangles": 426,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.013621844351291656,
+          0.016352735459804535,
+          0.03899477794766426
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_central_canal_of_medulla_oblongata_R",
+        "vertices": 8,
+        "triangles": 12,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.0013983171666041017,
+          0.0025022279005497694,
+          0.009733770973980427
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_midline_nuclear_complex_R",
+        "vertices": 126,
+        "triangles": 248,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.004618451464921236,
+          0.018252767622470856,
+          0.014121065847575665
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_lateral_olfactory_gyrus_R",
+        "vertices": 67,
+        "triangles": 130,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.01399846002459526,
+          0.006394437048584223,
+          0.00824125949293375
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_parietal_operculum_R",
+        "vertices": 619,
+        "triangles": 1234,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.030444638803601265,
+          0.037903301417827606,
+          0.018169071525335312
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_optic_ratiation_R",
+        "vertices": 44,
+        "triangles": 84,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.008760393597185612,
+          0.012744101695716381,
+          0.008595566265285015
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_posteroventral_putamen_R",
+        "vertices": 1052,
+        "triangles": 2100,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.01565997488796711,
+          0.07860039919614792,
+          0.054057471454143524
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_atrium_of_lateral_ventricle_R",
+        "vertices": 313,
+        "triangles": 622,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.012771985493600368,
+          0.03642766550183296,
+          0.020481159910559654
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_paracingulate_gyrus_R",
+        "vertices": 414,
+        "triangles": 824,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.035110361874103546,
+          0.01984131522476673,
+          0.02760690078139305
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_rostral_gyrus_R",
+        "vertices": 582,
+        "triangles": 1160,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.02746107615530491,
+          0.018652500584721565,
+          0.03753991052508354
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_frontomarginal_gyrus_R",
+        "vertices": 544,
+        "triangles": 1084,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.02367253229022026,
+          0.04657933488488197,
+          0.027236372232437134
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_frontal_pole_R",
+        "vertices": 1060,
+        "triangles": 2116,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.02487562783062458,
+          0.06380227208137512,
+          0.02962830662727356
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "Allen_perirhinal_gyrus_rostral_part_of_FuGt_R",
+        "vertices": 47,
+        "triangles": 90,
+        "uv_layers": 0,
+        "materials": [
+          "Allen_brain3"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.016801785677671432,
+          0.02162325009703636,
+          0.021778995171189308
+        ],
+        "modifiers": []
+      }
+    ],
+    "textures": []
+  },
+  "eye": {
+    "file": "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\r5-a-uncanny-ascent-20261017\\artifacts\\r5a\\source-research\\makehuman\\makehuman\\data\\eyes\\high-poly\\high-poly.obj",
+    "bounds_min": [
+      -0.45080000162124634,
+      -1.462798833847046,
+      15.595199584960938
+    ],
+    "bounds_max": [
+      0.45080000162124634,
+      -1.2211987972259521,
+      15.906000137329102
+    ],
+    "meshes": [
+      {
+        "name": "high-poly",
+        "vertices": 1064,
+        "triangles": 2040,
+        "uv_layers": 1,
+        "materials": [],
+        "shape_keys": [],
+        "dimensions": [
+          0.9016000032424927,
+          0.31080055236816406,
+          0.24160003662109375
+        ],
+        "modifiers": []
+      }
+    ],
+    "textures": []
+  },
+  "body": {
+    "file": "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\r5-a-uncanny-ascent-20261017\\artifacts\\r5a\\source-research\\makehuman\\makehuman\\data\\3dobjs\\base.obj",
+    "bounds_min": [
+      -4.973199844360352,
+      -3.2564008235931396,
+      -8.448800086975098
+    ],
+    "bounds_max": [
+      4.973199844360352,
+      1.1034005880355835,
+      8.496700286865234
+    ],
+    "meshes": [
+      {
+        "name": "base",
+        "vertices": 19158,
+        "triangles": 36972,
+        "uv_layers": 1,
+        "materials": [],
+        "shape_keys": [],
+        "dimensions": [
+          9.946399688720703,
+          16.945499420166016,
+          4.359800338745117
+        ],
+        "modifiers": []
+      }
+    ],
+    "textures": []
+  }
+}

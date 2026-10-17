@@ -1,0 +1,592 @@
+MYSTERIUM SHORE — R5-A: THE UNCANNY ASCENT
+17 October 2026
+Codex / Astra High / NEW CHAT
+
+REPOSITORY
+IsolatedSingularity/Mysterium-Shore
+
+VERIFIED REMOTE STATE
+
+main:
+941703f7bee4075e1a87e4822162bc35ccc9bccb
+
+Latest R4-B atmospheric review:
+codex/r4-b-environmental-believability-20261017
+ca68cb4fb705af65d73b3762ce15fe2504cef220
+
+Latest R4-B producing runtime:
+cae41933b42b4fd07699f33a40b7ad4ad07c72f0
+
+The review branch is 22 ahead and 0 behind remote
+main. Remote main has not been promoted.
+
+Codex subsequently reported updating the normal root
+BAT to launch the latest R4-B candidate. Browser cannot
+independently inspect that local installation.
+
+Before implementation, verify local main, installed EXE,
+embedded source identity, active preview, receipts,
+root BAT, dirty files and all active worktrees.
+
+OBJECTIVE
+
+Create one coherent R5-A artistic foundation:
+
+A believable, unsettling coastal-to-mountain journey,
+with natural timber ascent, two related ominous figures
+and the first two anatomically convincing living objects.
+
+Deliver:
+1. Terrain-fitting mountain stairs and environmental context.
+2. Replacement art for the boat passenger and hill witness.
+3. Oversized living shore brain.
+4. Exposed living boat eye.
+5. Heavy but readable moving object-local censorship.
+
+This is one ambitious R5-A half-phase candidate.
+It is NOT R5 closure or permission to start R5-B.
+
+USER'S APPROVED CREATIVE DIRECTION
+
+DECISION 1A — MOUNTAIN ROUTE
+
+Use weathered timber construction fitted naturally
+into the actual slope.
+
+Shorter contour-following flights, believable shelves,
+stone/soil-supported landings, anchored stringers,
+continuous guards, drainage and selective repairs.
+
+Small details should reveal construction, neglect,
+wind exposure and the site's history.
+
+Remove the entire LOOKOUT sign and its support.
+
+No stiff alternating diagonal staircase suspended over
+the hillside. No arbitrary decorative props concealing
+missing structural support.
+
+DECISION 2A — TWO RELATED MANIFESTATIONS
+
+Replace the existing HoodedPassenger and ForestWitness
+with two DISTINCT visual manifestations of an implied
+machine–flesh–lighthouse phenomenon.
+
+The boat presence should be intimate, unnerving and
+physically situated in the real boat.
+
+The mountain presence should be taller, more distant,
+initially ambiguous and uncomfortable to approach.
+
+They must not appear as generic horror NPCs, duplicate
+mannequins, shapeless blobs or disconnected machinery.
+
+Their relationship should be suggested by carefully
+shared visual traits, not explanatory text or identical
+models.
+
+Preserve the existing encounters, game signals, player
+agency, sound ownership and reset semantics.
+
+DECISION 3A — CENSORED ANATOMY
+
+Both the shore brain and boat eye must have substantial
+animated OBJECT-LOCAL censorship.
+
+Nevertheless, their actual anatomy must remain
+recognizable, detailed and convincing.
+
+Do not hide weak models behind the censorship.
+
+The effect must stay attached to each object's form,
+not drift across the camera or surrounding world.
+
+LOCKED R4 PRESENTATION — PRESERVE EXACTLY
+
+- Coastal/general ordered Bayer amplitude 0.96.
+- Existing distinct deep-chasm endpoint 1.08.
+- Native 480x270 raster and 69-degree FOV.
+- Stronger layered mountain/forest fog.
+- Relatively clearer chasm approach.
+- Improved real rain interacting with moving sea.
+- Current better sand/substrate foundation.
+- Receding-water wet-mark behavior, though its
+  visible blocky breakup remains unresolved.
+- Existing lighthouse/hydra and eight-tower scene.
+- Accepted R1/R2 presentation, ritual and score.
+- R3 approved descent route structure and safety.
+- Godot 4.7.1 Compatibility/Jolt.
+
+Do not silently change frozen lighthouse scale,
+geometry, materials, movement or megalophobic framing.
+
+R4 remains technically/artisticly OPEN for separately
+recorded defects. R5-A sampling does not close R4.
+
+RESEARCH FIRST — NO PRODUCTION EDITS YET
+
+Read the actual latest source and:
+
+AGENTS.md
+docs/ROADMAP.md
+docs/CONTRACTS.md
+docs/VISUAL_WORKFLOW.md
+docs/ASSET_STRATEGY.md
+docs/world_layout.json
+
+docs/research/r4-r6-20261015/R5_ASCENT_ITEMS_UI.md
+docs/research/deep-roadmap-20261015/FOREST_COAST_SITE.md
+docs/research/deep-roadmap-20261015/ASSETS_EVIDENCE.md
+
+Read recent R4-B acceptance/review evidence and fixed
+native-renderer references. Do not let historical,
+unaccepted branch variants displace current source.
+
+Survey the actual topography and collision along the
+full existing hill route before selecting new anchors.
+
+Inspect actual professional coastal timber walkways,
+terrain-supported switchbacks and construction details.
+
+References:
+https://tcl.net.au/projects/innes-national-park
+https://contek.com.au/info/project/cape-schanck-boardwalk
+https://www.fs.usda.gov/t-d/pubs/htmlpubs/htm07232806/toc.htm
+
+Apply research to real support locations, route
+topology, drainage, guard continuity and scene composition,
+rather than merely citing references.
+
+Research and preview legitimate existing 3D anatomy
+and suitable figure foundations BEFORE modeling substitutes.
+
+Prioritized leads:
+
+Eye/core figure anatomy, MakeHuman:
+https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html
+https://static.makehumancommunity.org/about/license.html
+
+Human Reference Atlas:
+https://github.com/hubmapconsortium/ccf-3d-reference-object-library
+
+Known repository leads:
+VH_Female/v1.0/Allen_F_Brain_v1.0.glb
+VH_Female/v1.4/3d-vh-f-eye-l.glb
+VH_Female/v1.4/3d-vh-f-eye-r.glb
+
+The HRA models are CC BY 4.0 leads.
+MakeHuman core assets are CC0 leads.
+Do not assume either delivers finished wet PBR art.
+
+Godot glTF documentation:
+https://docs.godotengine.org/en/4.7/tutorials/assets_pipeline/importing_3d_scenes/available_formats.html
+
+Evaluate actual source mesh anatomy, scale, completeness,
+topology, UVs, materials, morph targets, deformation,
+import behavior and native in-game appearance.
+
+Verify exact author, asset version, license, textures,
+redistribution rights, archive contents and hashes.
+
+No copyrighted rips, unclear licenses, signups,
+purchases or paid tools without authorization.
+
+Do not download enormous general-purpose packs if
+individual usable assets are available.
+
+For figure bodies, prefer an inspectable legal authored
+anatomical/rigged foundation and deliberate asymmetric
+customization over a procedural collection of cylinders.
+
+If bespoke anatomy or surfaces are needed, use an
+approved DCC workflow with editable source and a
+reproducible game GLB. Do not require an unauthorized
+new production dependency.
+
+Record investigated methods, rejected alternatives,
+their costs and exact remaining gaps.
+
+PHASE 1 — CONVINCING MOUNTAIN CONSTRUCTION
+
+Source owners include:
+
+src/world/hill_route.gd
+src/core/experience.gd
+src/world/terrain_builder.gd
+src/world/ground_surface.gd
+src/world/prop_field.gd
+
+The existing route uses HILL_WAYPOINTS, 2.7 m timber
+treads, 3 m landings and hidden smooth collision.
+
+Preserve recognizable timber construction as an initial
+design foundation, not the unnatural existing path.
+
+Survey:
+- slopes along full flight widths;
+- current unsupported or buried steps;
+- existing landings and turn geometry;
+- terrain and collision intersections;
+- ascent/descent direction;
+- footing, guard and return risks.
+
+First construct ONE complete representative switchback
+with an incoming flight, genuine turning shelf,
+outgoing flight, structural support and real terrain fit.
+
+Show actual native renderer previews BEFORE expanding
+that solution to the rest of the route.
+
+Use plausible timber grain direction, post anchoring,
+end-grain, wear, wetness, stone/soil contact and
+restrained maintenance details.
+
+Use existing authored assets and licensed PBR maps
+where they improve realism.
+
+Extend the accepted structure only when the first
+representative area actually looks convincing.
+
+No long floating trestle, spline-warped tread ribbon,
+stretched textures, invisible teleport solutions or
+unnecessary terrain-wide regrading.
+
+Remove BOTH the LOOKOUT label and wooden sign assembly.
+Preserve the functional entry and route discoverability
+through world composition, not another large sign.
+
+Maintain collision-free ordinary-player ascent and
+descent, landings, corners, exposed edges and return.
+
+Do not modify the separate R3 chasm stair geometry.
+
+PHASE 2 — RELATED BUT DISTINCT FIGURES
+
+Inspect:
+
+src/world/boat_passenger.gd
+src/world/motor_launch.gd
+src/world/forest_witness.gd
+src/world/prop_field.gd
+
+HoodedPassenger is in the existing motor launch.
+ForestWitness is the existing distant hill figure.
+
+Do not confuse the two with the R5 anatomical items.
+
+Replace the crude figure geometry with genuine,
+professionally sourced/customized, well-supported art.
+
+For the boat manifestation:
+- Physically credible interaction with actual seating,
+  floor or boat structure.
+- Disturbing recognizable silhouette and asymmetry.
+- One or two restrained, intentional motion gestures.
+- Keep sound attached to the correct moving boat owner.
+- Do not obstruct the boat eye's important camera view
+  or its eventual interaction anchor.
+
+For the mountain manifestation:
+- Preserve distant witness placement and visibility
+  opportunities unless a measured change improves them.
+- Make the silhouette distinctive and readable.
+- Retain the existing look-away/disappearance semantics.
+- One convincing held pose and delayed response is
+  preferable to constant twitching.
+- No unauthorized chase, teleporting in view or R8
+  full creature locomotion implementation.
+
+Their common visual grammar can suggest worn structure,
+organic strain and imperfect human familiarity.
+
+Keep each figure different in mass, posture, apparent
+distance, attention and movement character.
+
+Capture neutral-lit structural/art previews AND
+their genuine ordinary in-game appearance.
+
+PHASE 3 — BRAIN AND EYE AS REAL HERO OBJECTS
+
+Relevant source:
+
+src/world/maritime_relics.gd
+src/world/ocean_system.gd
+src/systems/shore_exploration.gd
+
+Preserve the three existing one-time collectible IDs,
+water/boat integration and ritual ownership.
+
+R5-A replaces the current GREEN shoreline anchor and
+AMBER boat lens with two living objects.
+
+GREEN / SHORE: OVERSIZED BRAIN
+
+- Actual recognizable paired cerebral hemispheres.
+- Strong anatomical folds and meaningful surface mass.
+- Subtle abnormal coloration, no bright magical glow.
+- Organic moist variation, selective highlights.
+- Small irregular regional motion, not a single
+  uniformly scaling sphere.
+- Readable apparent size from the shore approach.
+
+AMBER / BOAT: EXPOSED HUMAN EYE
+
+- Unmistakable sclera, iris, pupil and corneal structure.
+- Credible exposed anatomical tissue around the back.
+- No glass enclosure, radio, eyeball decal or
+  undifferentiated smooth sphere.
+- Irregular rapid saccades, held gazes, failed turns,
+  distinct small local tissue pulse.
+- Causally believable reactions, not perpetual spinning.
+- Readable while the actual boat pitches and rolls.
+- Boat passenger does not obscure the item.
+- Existing reachable pickup behavior preserved.
+
+Both heroes require a neutral-lit uncensored inspection
+before any censorship can be evaluated as art.
+
+Implement substantial moving object-local censorship
+in stable mesh/object coordinates.
+
+Prefer opaque local material quantization and blackened
+patches rather than alpha holes, unstable screen-space
+glitching or whole-world postprocessing.
+
+Preserve material identity, scene depth, object silhouette
+and actual moving-anatomy visibility in 480x270 gameplay.
+
+Check during player camera motion, wave motion and
+changing weather/light. Avoid rapid flashing and moire.
+
+Do not change the accepted global Bayer amplitude.
+
+If a source cannot produce convincing anatomy, report
+the gap and STOP rather than silently substituting a
+primitive or medical low-detail blob.
+
+PICKUP/STATE PRESERVATION
+
+GREEN and AMBER remain exactly once-per-session roles.
+Retain the selected interaction contract, 2.5 m range,
+facing conditions, source placement and collection state.
+
+Do not introduce a new inventory or quest system.
+Do not duplicate collected items after respawn.
+Do not alter flood/ritual progression.
+
+Keep existing interaction text functional for the test.
+Minimal keycap/title/UI redesign belongs to R5-B.
+
+A new R6 sound event owner may later read the actual
+organ motions; expose clean local motion/event data
+without implementing R6's new audio engine or sounds.
+
+PRESERVE / FORBID
+
+PRESERVE:
+- Original lighthouse and Hydra baseline.
+- Eight distant towers and accepted far compositions.
+- Ocean, red-water physics, camera and boat flotation.
+- R3 chasm route/safety/collision.
+- Current R4-B fog, rain and weather presentation.
+- Current beach and wet-road material foundations.
+- Score, ritual and one-time pickup semantics.
+- Existing gameplay FOV, dither and 480x270 raster.
+- Root BAT, current installed EXE and complete rollback.
+- All 224 historically protected owner files, two
+  historical archives and Horror-Audio assets/workspaces.
+
+FORBID:
+- R4 water/interface rewrite.
+- Nihei architectural retry or elevator implementation.
+- Hydra remotion/bifurcation redesign.
+- Lighthouse beam or global lighting redesign.
+- New global sound design or R6 audio integration.
+- Giant heart production, title selection or new UI.
+- New permanent HUD, menus, save system or tutorial.
+- Unlicensed models or invisible placeholders passed
+  as finished art.
+- Modifying another active Codex worktree.
+- Deleting root/untracked files or recovery history.
+
+ACCEPTANCE EVIDENCE
+
+Actual Godot 4.7.1 Compatibility/Jolt renderer.
+
+Compare baseline and candidate at the same real FOV,
+resolution, daylight and region/weather state.
+
+MOUNTAIN:
+- Road-to-ascent entrance.
+- First flight and turn from player eye height.
+- Full-width side/support view.
+- Upper ascent and final lookout.
+- Downhill return.
+- One continuous input-driven up/down route capture.
+
+FIGURES:
+- Boat approach and near seated view, with item visible.
+- Distant and middle-distance mountain witness view.
+- Front/side/neutral views of both models.
+- Brief clips of their two distinct behavior phrases.
+
+ORGANS:
+- Neutral-lit uncensored brain and eye.
+- Actual forest/shore brain discovery.
+- Boat eye from real player position in moving sea.
+- Both normal/censored material comparisons.
+- Censorship pattern in camera/object motion.
+- Before/after interaction and respawn verification.
+
+All gameplay stills at actual 480x270.
+360p supplementary frames only if labeled.
+No synthetic or retouched game evidence.
+
+MINIMUM QA BEFORE ART REVIEW
+
+- Import/parser and actual graphical startup.
+- Valid source assets, UV/materials and GLB import.
+- Finite transforms and physically supported geometry.
+- Route endpoints, edge/landing and collider checks.
+- Ordinary two-way player route.
+- Existing figure encounter completion/withdrawal.
+- Boat passenger remains attached through motion.
+- Green/amber selection and once-only collection.
+- Reset, ritual and red-item preservation sanity.
+- Startup RNG and accepted R4 atmosphere regression.
+- One native playback/video proof per component.
+
+Performance target Radeon 860M, 480x270:
+normal-cache p95 <=16.67 ms, 60 fps minimum.
+6.94 ms is the 144 fps stretch.
+
+Do not introduce reproducible severe ordinary-play
+spikes above 33.3 ms.
+
+The inherited ~175 ms red-water transition is open
+technical debt; do not conceal it, newly worsen it,
+or claim to have fixed it without testing.
+
+Avoid exhaustive route/performance QA before the
+first visually convincing real-renderer proof.
+
+ONE ARTISTIC ITERATION LIMIT
+
+One integrated R5-A candidate.
+At most one bounded artistic correction.
+
+STOP after native-renderer review for Jeff.
+
+If component art cannot meet the asset/proof bar,
+report HOLD for that component. Do not quietly
+promote a placeholder.
+
+No automatic R5-B authorization or full phase PASS.
+
+INSTALLATION / GIT
+
+Use a new isolated owned branch/worktree based on the
+latest verified integrated development source.
+
+Audit local installation first. Remote branch history
+and reported local installer are not interchangeable.
+
+Prepare a source-scoped rollback and preserve current
+installed EXE/receipt/nomination.
+
+After focused technical QA, a review build may use
+the SINGLE existing normal root BAT promotion workflow.
+
+Staged production artifacts should not create
+multiple permanent launcher BATs.
+
+Verify embedded source/build identity, root verifier
+and actual launched EXE after any authorized promotion.
+
+Current previous EXE and all owner's untracked changes
+must remain recoverable.
+
+The user authorizes this R5-A bounded exploration.
+Use isolated GitHub review publication only within
+authorized destination/scope; no force push and no
+automatic remote-main merge.
+
+Do not claim this build is artistically accepted.
+
+OPEN DEBT MUST BE CARRIED FORWARD — NOT LOST
+
+R4 ARTISTIC / TECHNICAL:
+- Pixelated receding-water shoreline residue patches.
+- Abrupt/underdeveloped local beach boundaries.
+- Excessive or wrong transparency beneath ocean waves.
+- Boat underside and wave/mesh gaps.
+- Slow water-entry and emergence optical transition.
+- Red-water opacity and underwater visibility.
+- Chasm entrance tread/terrain flicker and clipping.
+- Weak wet-metal appearance and drainage legibility.
+- Known transition spike ~175 ms, historical startup
+  stalls and 144 fps stretch debt.
+
+These belong to a dedicated R4 optical/seam or
+micro-fix review, NOT silent R5 implementation.
+
+R5-B:
+- Monumental whole chasm heart replacing the old fork.
+- Contextual E prompts and short underwater hints.
+- No spawn movement tutorial or permanent clutter.
+- Two competing title treatments, no premature choice.
+
+HYDRA SEPARATE ARTISTIC REVISION:
+- Much lower split between two branches.
+- Longer invasive secondary body/head.
+- Secondary head extremely close/predatory.
+- Original head agitated and visibly resisting.
+- Genuinely separate, causal head behaviors.
+- Stronger spatially dense TV-static treatment.
+- Identify and reposition right-side obstructing tower,
+  preserving the agreed eight-tower skyline.
+- Fix delayed red-to-blue aftermath recovery reveal.
+
+LIGHTHOUSE VISUAL DEBT:
+- Larger, thicker lighthouse beam proportionate to scale.
+- Natural sweeping/revolving optical motion.
+- Preserve original R1 lighthouse geometry and optics.
+
+R6-A/B SOUND:
+- Genuine distinct physical sounds for meaningful
+  material contacts and interactions.
+- Sand, stone, asphalt, wood, steel, wet surface and
+  shallow-water footsteps.
+- Rain on sand, car metal, rails, timber, water/roof.
+- Wind through trees and exposed coastal structures.
+- Surf, siren, ambient weather and contextual silence.
+- Deep, long, heavy lighthouse motion/load/looking sounds.
+- Separate Hydra personality sounds, static and distress.
+- Brain, eye and heart specific motion/interaction sounds.
+- Physics/zone-aware propagation, headphone listening.
+- No generic click library or one monotonous bass drone.
+
+R7/R8+ remain distinct later tasks.
+Nihei redesign/elevator remains deferred.
+
+No previous user-requested defect is deemed closed
+merely because R5-A's checks pass.
+
+FINAL REPORT
+
+Give exact local and remote branch/commit identities,
+producing source, installed build identity if changed,
+files edited, assets/authors/licenses/version/hashes,
+representative native images and motion comparisons,
+route/figure/item test results, performance and
+preservation checks, rollback steps, positive/negative
+art findings, and a compact R4/R5/R6 debt register.
+
+Clearly separate:
+PROTOTYPE,
+FOUNDATION CANDIDATE,
+TECHNICAL PASS,
+USER ARTISTIC ACCEPTANCE.
+
+STOP for Browser and Jeff review.
+No R5-B, R6 or unrelated phase implementation.

@@ -1,0 +1,386 @@
+{
+  "hra-eye": {
+    "file": "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\r5-a-uncanny-ascent-20261017\\artifacts\\r5a\\source-research\\ccf-3d-reference-object-library\\VH_Female\\v1.4\\3d-vh-f-eye-l.glb",
+    "bounds_min": [
+      0.019289324060082436,
+      -0.03251679241657257,
+      0.7527117729187012
+    ],
+    "bounds_max": [
+      0.04374537989497185,
+      -0.006768436171114445,
+      0.7771238684654236
+    ],
+    "meshes": [
+      {
+        "name": "VH_F_retina_L",
+        "vertices": 21561,
+        "triangles": 10778,
+        "uv_layers": 0,
+        "materials": [
+          "retina_mat"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.02188790589570999,
+          0.018414583057165146,
+          0.021994173526763916
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "VH_F_fovea_L",
+        "vertices": 482,
+        "triangles": 226,
+        "uv_layers": 0,
+        "materials": [
+          "fovea_mat"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.001081535592675209,
+          0.00047549232840538025,
+          0.001040816307067871
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "VH_F_macula_lutea_L",
+        "vertices": 4594,
+        "triangles": 2224,
+        "uv_layers": 0,
+        "materials": [
+          "macula_mat"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.0038858838379383087,
+          0.000681024044752121,
+          0.003795623779296875
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "VH_F_optic_disc_L",
+        "vertices": 24700,
+        "triangles": 12418,
+        "uv_layers": 0,
+        "materials": [
+          "retina_mat"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.002407411113381386,
+          0.0012509012594819069,
+          0.0026665925979614258
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "VH_F_palpebral_conjunctiva_of_left_upper_eyelid",
+        "vertices": 17964,
+        "triangles": 8984,
+        "uv_layers": 0,
+        "materials": [
+          "pasted__pasted__pasted__conjunctiva_Mat1"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.017408497631549835,
+          0.004959605634212494,
+          0.008251190185546875
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "VH_F_palpebral_conjunctiva_of_left_lower_eyelid",
+        "vertices": 17386,
+        "triangles": 8694,
+        "uv_layers": 0,
+        "materials": [
+          "pasted__pasted__pasted__conjunctiva_Mat1"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.017817581072449684,
+          0.005056656897068024,
+          0.009393274784088135
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "VH_F_vitreous_humor_L",
+        "vertices": 74911,
+        "triangles": 37464,
+        "uv_layers": 0,
+        "materials": [
+          "eye_edits_012022:humor_mat"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.021038854494690895,
+          0.01833123341202736,
+          0.021071791648864746
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "VH_F_cornea_L",
+        "vertices": 19572,
+        "triangles": 9788,
+        "uv_layers": 0,
+        "materials": [
+          "eye_edits_012024:Cornea_mat"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.012163862586021423,
+          0.003750437870621681,
+          0.012257397174835205
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "VH_F_bulbar_conjunctiva_L",
+        "vertices": 32111,
+        "triangles": 16062,
+        "uv_layers": 0,
+        "materials": [
+          "eye_edits_012024:Bone_Mat"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.01752481795847416,
+          0.0024150703102350235,
+          0.017347097396850586
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "VH_F_iris_L",
+        "vertices": 65660,
+        "triangles": 32829,
+        "uv_layers": 0,
+        "materials": [
+          "iris_mat"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.010483697056770325,
+          0.0013050362467765808,
+          0.010484278202056885
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "VH_F_trabecular_meshwork_L",
+        "vertices": 49075,
+        "triangles": 24552,
+        "uv_layers": 0,
+        "materials": [
+          "eye_edits_012022:meniscus_mat"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.010934222489595413,
+          0.0006902068853378296,
+          0.010862767696380615
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "VH_F_ciliary_body_L",
+        "vertices": 31768,
+        "triangles": 15886,
+        "uv_layers": 0,
+        "materials": [
+          "eye_edits_012022:lung_mat"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.015026003122329712,
+          0.0021159928292036057,
+          0.015012681484222412
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "VH_F_ciliary_muscle_L",
+        "vertices": 112813,
+        "triangles": 54614,
+        "uv_layers": 0,
+        "materials": [
+          "eye_edits_012022:lung_mat.001"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.014889314770698547,
+          0.001966085284948349,
+          0.014905989170074463
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "VH_F_aqueous_humor_L",
+        "vertices": 11395,
+        "triangles": 5697,
+        "uv_layers": 0,
+        "materials": [
+          "humours_mat"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.010018780827522278,
+          0.0032116882503032684,
+          0.010691344738006592
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "VH_F_schlemms_canal_L",
+        "vertices": 50451,
+        "triangles": 25232,
+        "uv_layers": 0,
+        "materials": [
+          "eye_edits_012022:Skin_Mat"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.0105747040361166,
+          0.0004928968846797943,
+          0.01056748628616333
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "VH_F_lens_L",
+        "vertices": 3368,
+        "triangles": 1684,
+        "uv_layers": 0,
+        "materials": [
+          "eye_edits_012022:lens1"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.007721489295363426,
+          0.003791259601712227,
+          0.007913351058959961
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "VH_F_corneo_scleral_junction_L",
+        "vertices": 9855,
+        "triangles": 4928,
+        "uv_layers": 0,
+        "materials": [
+          "eye_edits_012022:limbus1"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.012198733165860176,
+          0.0013565924018621445,
+          0.012269437313079834
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "VH_F_ora_serrata_of_retina_L",
+        "vertices": 30273,
+        "triangles": 13326,
+        "uv_layers": 0,
+        "materials": [
+          "eye_edits_012022:Ora_serrata_Mat"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.015223817899823189,
+          0.0008882489055395126,
+          0.015233874320983887
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "VH_F_suspensory_ligament_of_lens_L",
+        "vertices": 31366,
+        "triangles": 10456,
+        "uv_layers": 0,
+        "materials": [
+          "eye_edits_012022:iris_mat"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.014783140271902084,
+          0.0017077643424272537,
+          0.014791727066040039
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "VH_F_ciliary_processes_L",
+        "vertices": 76608,
+        "triangles": 25536,
+        "uv_layers": 0,
+        "materials": [
+          "eye_edits_012022:brain_mat1"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.012928539887070656,
+          0.0013856496661901474,
+          0.012871861457824707
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "VH_F_pupil_L",
+        "vertices": 1977,
+        "triangles": 960,
+        "uv_layers": 1,
+        "materials": [
+          "pupil_mat"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.003200409933924675,
+          0.00014416687190532684,
+          0.003200054168701172
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "VH_F_optic_choroid_L",
+        "vertices": 24867,
+        "triangles": 12100,
+        "uv_layers": 0,
+        "materials": [
+          "choroid_mat"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.02236369252204895,
+          0.0191413015127182,
+          0.022323906421661377
+        ],
+        "modifiers": []
+      },
+      {
+        "name": "VH_F_sclera_L",
+        "vertices": 24383,
+        "triangles": 12192,
+        "uv_layers": 0,
+        "materials": [
+          "eye_edits_012043:Eyeball_Mat"
+        ],
+        "shape_keys": [],
+        "dimensions": [
+          0.024456055834889412,
+          0.022519715130329132,
+          0.024412095546722412
+        ],
+        "modifiers": []
+      }
+    ],
+    "textures": []
+  }
+}

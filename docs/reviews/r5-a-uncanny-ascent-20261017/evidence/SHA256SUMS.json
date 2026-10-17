@@ -1,0 +1,178 @@
+{
+  "ASSETS.md": {
+    "sha256": "3d9fb0214685fc66de71f5a7dce1d99cadacddaeec83d913a7003e7b13798abe",
+    "mode": "lf"
+  },
+  "REPORT.md": {
+    "sha256": "df4ddcf2bdbde2b42ab6fc1ed175c25acb19b1a7069968c894bedd8ad2bca01d",
+    "mode": "lf"
+  },
+  "REPRODUCE.md": {
+    "sha256": "e464546b6cf7677d6ab8f28629c4212971be05f07e417133b426755b11ea3280",
+    "mode": "lf"
+  },
+  "REQUEST.txt": {
+    "sha256": "6b1d2c60d2a71c171cf6004c74d7289defc86ea1994061c6bf15311cbd6e7630",
+    "mode": "lf"
+  },
+  "evidence/baseline.json": {
+    "sha256": "695e63b5a3b25d0adb9b5ae0b0c1601138711c2fecd152848383a7e06318d908",
+    "mode": "lf"
+  },
+  "evidence/candidate.json": {
+    "sha256": "22074295f54f142900459462776042e056d7a72c28ffb8a84f1d884a7545deaa",
+    "mode": "lf"
+  },
+  "evidence/ccf-3d-reference-object-library-ledger.json": {
+    "sha256": "d034b0788d7382cba79bd07617578bc2afef283f8a182be335d00128a7219309",
+    "mode": "lf"
+  },
+  "evidence/changed-files.json": {
+    "sha256": "22924f238c41583481c29d22ee555cfa9a4c16ea5592ce379da218800f4734a4",
+    "mode": "lf"
+  },
+  "evidence/fixture-comparison.json": {
+    "sha256": "d19e045499b2e6cf03ddff86285a05ca5cb174c8197632d01fb3aa3665e774ce",
+    "mode": "lf"
+  },
+  "evidence/hra-eye-ledger.json": {
+    "sha256": "e6adf4b57ab8937316a5551e3338e439e6a92fd64c85f40733c52667ddc66055",
+    "mode": "lf"
+  },
+  "evidence/installed-smoke.log": {
+    "sha256": "f6355c849e77c992908a124df1df80afc14c3f2d409fe6f4dbd1604d0c368b56",
+    "mode": "lf"
+  },
+  "evidence/makehuman-ledger.json": {
+    "sha256": "6a85caae7d134f8632a3a1ef6506da2b4bba08cc1cefa7035eba6eae87ddb60e",
+    "mode": "lf"
+  },
+  "evidence/mechanical.json": {
+    "sha256": "6d7a378e08d6cdbbd4d9b42d2b89291e5157ba8b5b6cfa94168369660e580e33",
+    "mode": "lf"
+  },
+  "evidence/mesh-inspection-hra-eye.json": {
+    "sha256": "a5984d9d82bc9b1df33ea5c1c2143732bda937c5c1c7c4ee4ebda8748a3b5185",
+    "mode": "lf"
+  },
+  "evidence/mesh-inspection.json": {
+    "sha256": "99ff9a1f8baea9df9b9250c5d666d1b0dcfa081471e43100e96da7517df34065",
+    "mode": "lf"
+  },
+  "evidence/motion.json": {
+    "sha256": "df9212646e25d635e7585494903a12c3c474c6212f99efc0dae9809d99241b47",
+    "mode": "lf"
+  },
+  "evidence/native-baseline.log": {
+    "sha256": "7e4d30e1b4feef7ef4b93a339570f91c71f6867875ee95010d7c48465467e22f",
+    "mode": "lf"
+  },
+  "evidence/native-candidate-2.log": {
+    "sha256": "b0e9f4b5a40141098a467743d6a10028b4619fce0b2929d5b4b5086c6249dc15",
+    "mode": "lf"
+  },
+  "evidence/native-candidate.log": {
+    "sha256": "ad28e87ce2c3c348bde1fa2bca2fc7adb0c1908bf436422ae237638d8c621cfe",
+    "mode": "lf"
+  },
+  "evidence/native-motion.log": {
+    "sha256": "69ae4724bc6776a4e4f42309be279c9a6350fd210c2c940c2d92ee9b709c2a15",
+    "mode": "lf"
+  },
+  "evidence/preservation-after.json": {
+    "sha256": "a6c6e55d0455110d2373f4535465244374aeb8e6cb7478018fa7c1fb8216f103",
+    "mode": "lf"
+  },
+  "evidence/sample-headless-2.log": {
+    "sha256": "3de4ab71dd243a572d17e11af6278f3233d453f0a4eba34d760d2780382dba11",
+    "mode": "lf"
+  },
+  "evidence/sample-headless-3.log": {
+    "sha256": "4d4b5fe7c762f746817c3b20ea1ca5e4e408cb9765ccfd1601cd41226ac0e4c3",
+    "mode": "lf"
+  },
+  "evidence/sample-headless-4.log": {
+    "sha256": "23f21cde392bd48e4f0c85bf743cdbdd6fd858737d35ed15ddaf1b0ae116a485",
+    "mode": "lf"
+  },
+  "evidence/sample-headless.log": {
+    "sha256": "6d224d82c2c6365ed79dccd0535802c3ba2903afaea9946583b2bb4ce8129a6b",
+    "mode": "lf"
+  },
+  "evidence/survey-summary.json": {
+    "sha256": "7a066577a828fb48f1d6bcdf2c5a8c358366ff899e8a29da5059095b1462c795",
+    "mode": "lf"
+  },
+  "media/incoming-comparison.png": {
+    "sha256": "411314a03844bec19d6dc56173d017eddc9043578b5315f010343a81e5013429",
+    "mode": "bytes"
+  },
+  "media/motion-samples.png": {
+    "sha256": "2c8cb5c936e1942ed8a4e0dd8914738e6784c19368463f0186e0fe5e77d99cb2",
+    "mode": "bytes"
+  },
+  "media/switchback-walk.mp4": {
+    "sha256": "c66716230214f245c0b379786660f2ba6d8169b211ac9a0c82b08f8771aa8b7a",
+    "mode": "bytes"
+  },
+  "media/baseline/entrance.png": {
+    "sha256": "a440c8ce1b4f30d9c712f451e6730626a70724759eec7e8afc5aefaba1f699b9",
+    "mode": "bytes"
+  },
+  "media/baseline/incoming.png": {
+    "sha256": "f0acae1637c75853ce469d8cbc9b71129c90d931d5a3604b6423237ef6d5bd3c",
+    "mode": "bytes"
+  },
+  "media/baseline/return.png": {
+    "sha256": "dc38e14a4760dec2d4be0111bdc079c228e0f4f97729048843388486131d5190",
+    "mode": "bytes"
+  },
+  "media/baseline/support.png": {
+    "sha256": "6a28850004f830856a4684e1e0e1218d0223f0299a29c597d52d63e348fb1ade",
+    "mode": "bytes"
+  },
+  "media/baseline/turn.png": {
+    "sha256": "36f5449868da9e294294815635cb5208e2536fd0b64ebd852e9bda79f88f0b0c",
+    "mode": "bytes"
+  },
+  "media/candidate/entrance.png": {
+    "sha256": "10d4f9c4683c23ab457043f9ef99ba8e5ec34cf7dc79f5362c9e433a283bcefc",
+    "mode": "bytes"
+  },
+  "media/candidate/incoming.png": {
+    "sha256": "8c595f155a0ef9d432d179273f0b140f91d19239e52de0a448150ac446e8caf7",
+    "mode": "bytes"
+  },
+  "media/candidate/return.png": {
+    "sha256": "0275076cfadb2846d09627ba6316010e282c1ec0c5844d73542fe1e0024b67c1",
+    "mode": "bytes"
+  },
+  "media/candidate/support.png": {
+    "sha256": "36767b466b9bd3b4e699c1ca10e2fdd137a37b7a0de6eca75bb5f06240acd489",
+    "mode": "bytes"
+  },
+  "media/candidate/turn.png": {
+    "sha256": "a4b2fd4324cf41f46d64c55bbbb2aa7851ba056327b9d7d9db7fa704700f1984",
+    "mode": "bytes"
+  },
+  "media/sources/body-front.png": {
+    "sha256": "031aface6cdcb264d2372b2d37c5df1829115550cee669b29121dde8ff1b0a73",
+    "mode": "bytes"
+  },
+  "media/sources/brain-front.png": {
+    "sha256": "89223640a8d307e66e20e283a8313d38312bf81c0d478dcf14c90236195dae9d",
+    "mode": "bytes"
+  },
+  "media/sources/brain-side.png": {
+    "sha256": "1b584461e7dbc28161474e29b176c16469c391f93975bec83c8eddd4fc432726",
+    "mode": "bytes"
+  },
+  "media/sources/eye-front.png": {
+    "sha256": "8f21390d66dfbfb585e6039f310f81cb3f4512ab7c2ae5ba4d6ae9a68037209a",
+    "mode": "bytes"
+  },
+  "media/sources/hra-eye-side-clip-corrected.png": {
+    "sha256": "447082352a2cdde089baa5b51d6dd6ab6ddccf959740c43672384a3609d98a82",
+    "mode": "bytes"
+  }
+}
