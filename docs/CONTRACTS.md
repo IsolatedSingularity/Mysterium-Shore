@@ -88,7 +88,7 @@ A scalar “water rose 24 m” test is necessary but not sufficient.
 
 ## C6 — Presentation
 
-- User direction on 2026-10-12 fixes gameplay FOV at 69 degrees through chasm,
+- User direction on 2026-10-17 widens gameplay FOV minimally to 71 degrees (superseding 69) through chasm,
   ritual, recovery and aftermath, without compensating landmark geometry changes.
 - Bounded actual-camera-depth dithering in the chasm retains the explicitly authorized 2026-10-17 coast amplitude of 0.96
   (20% above 0.80) and the distinct deep endpoint of 1.08, with the stationary Bayer matrix, tonal steps and 480x270 viewport. Depth
