@@ -118,11 +118,12 @@ def promote():
 
 def verify_after():
     old=json.loads((RAW/'before.json').read_text())
-    permitted={'artifacts/releases/windows/MysteriumShore.exe',
+    permitted={'Launch_Mysterium_Shore.bat','artifacts/releases/windows/MysteriumShore.exe',
                'artifacts/releases/windows/build-manifest.json',
                'artifacts/releases/windows/active-preview.json'}
     changed=[p for p,h in old['protected'].items() if sha(ROOT/p)!=h]
     assert set(changed)<=permitted,changed
+    assert (ROOT/'Launch_Mysterium_Shore.bat').read_text()==(TASK/'Launch_Mysterium_Shore.bat').read_text()
     for p,h in old['root_untracked'].items(): assert sha(ROOT/p)==h,p
     for p,h in old['pre_promotion_copies'].items(): assert sha(RAW/'pre-promotion'/p)==h,p
     for a in old['archives']: assert sha(Path(a['archive']))==a['archive_sha256']

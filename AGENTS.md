@@ -1,10 +1,10 @@
 # Working in Mysterium Shore
 
-Current installation authority, 2026-10-16: local `main` integrates the exact R4-B coastal continuation `7623534f93810fa975e49fb3cb3a37b0652646d9` (last runtime change `1212aad48cac11417dc82889bdd8d6df8e5f63bf`). The existing root BAT launches its verified exported executable. See `docs/UNIFIED_PLAYABLE_BUILD_2026_10_16.md` for identity, focused checks and independent A/Hydra rollback. This supersedes earlier statements that R4-B is excluded from the local installed game; it does not grant artistic acceptance or close R4.
+Current installation authority, 2026-10-17: local `main` integrates the grounded-weather candidate and the rain-response continuation, producing runtime `7038f240b2276bb8623611228fb7170efd586430`. The existing root BAT launches its verified exported executable. See `docs/UNIFIED_PLAYABLE_BUILD_2026_10_17.md` for identity, focused checks and independent rollback. This is a playable REVIEW installation, not artistic acceptance or R4 closure.
 
 R4-B remains an unaccepted development candidate. Normal-cache focused checks passed; historical first-use/cache-disabled stalls, pool/drainage and wet-metal readability, R4-A optics, boat visibility and stair/wall flicker remain disclosed debt. Hydra is FOUNDATION FROZEN, with the eight distant towers preserved. Nihei architecture remains rejected. Architecture/elevator work waits until AFTER R6 and a new design review; preserve playable stairs and dependencies.
 
-Sequence remains R4 atmosphere, R5 ascent/organs/UI, R6 targeted audio, R7 renderer experiment. No new visual/audio/gameplay implementation or phase PASS is authorized by this installation. Remote publication is separate; this reconciliation does not push.
+Sequence remains R4 atmosphere, R5 ascent/organs/UI, R6 targeted audio, R7 renderer experiment. No new visual/audio/gameplay implementation or phase PASS is authorized by this installation. Jeff explicitly authorized publication of `codex/r4-b-grounded-weather-20261017` and `codex/r4-b-rain-response-20261017` with review evidence to the existing Mysterium-Shore repository. Remote main and EXE upload are excluded; this authorization does not extend to future publication.
 
 
 **Future numbering:** R4 whole-island atmospheric visuals; R5 mountain stairs,

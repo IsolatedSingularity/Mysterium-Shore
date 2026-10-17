@@ -1,6 +1,6 @@
 # R4-B rain response review, 17 October 2026
 
-Disposition: **REVISE current phase. Playable review candidate, art unaccepted, R4 OPEN.** Codex / GPT-6 / SAME CHAT. This continues the existing R4-B half after Jeff's consultation, not a new roadmap phase. Local installation is prepared; completion evidence follows in this packet. Browser review starts with [MEDIA.md](MEDIA.md).
+Disposition: **REVISE current phase. Playable review candidate, art unaccepted, R4 OPEN.** Codex / GPT-6 / SAME CHAT. This continues the existing R4-B half after Jeff's consultation, not a new roadmap phase. The normal root BAT/EXE installation is complete and verified against the exact producing source; local main contains both candidates. Browser review starts with [MEDIA.md](MEDIA.md).
 
 Jeff chose nearby rain response before a separate water-optics correction, the existing bleak natural style, puddles/wet materials plus falling/screen rain, and meaningful wind influence. The prior grounded branch was audited and retained. Its wet-metal and drainage weaknesses were real; passing contact tests did not establish visual quality.
 
@@ -20,8 +20,10 @@ Mechanical verification:
 - Staged BAT identity check, actual exported EXE startup and Hydra probes passed. Actual EXE opening p95: 10.51/11.18 ms over two 1,440-frame runs.
 - Eight-section source profiles: baseline p95 9.93/9.94 ms, candidate 10.04/9.94 ms. Final embedded-content p95 10.40/10.22 ms, maxima 25.44/28.19 ms, no frames over 33.3 ms. These use the matching full engine because the release EXE cannot execute external scripts; they are not independent release-EXE route timings. Raw profiles and source identities are included.
 
-Historical cache-disabled/first-use stalls remain disclosed. The first exported startup took 10.133 seconds behind its cover. No clean-cache or 144 fps certification is claimed. Static validation still fails the unchanged `src/core/main.gd` 548-line count against its 520-line cap; it was not waived.
+Historical cache-disabled/first-use stalls remain disclosed. The first exported startup took 10.133 seconds behind its cover; the installed smoke startup took 5.015 seconds, with individual warmup views as high as 532 ms. These startup stalls are retained, not counted as ordinary-play profile frames. No clean-cache or 144 fps certification is claimed. Static validation still fails the unchanged `src/core/main.gd` 548-line count against its 520-line cap; it was not waived.
 
 Twelve matched fixed views and nine real-renderer clips show the final embedded content at native 480x270. Motion uses continuous 1x weather with explicit location cuts. Sampled frames were inspected; no full continuous human viewing or subjective audio-listening claim is made. [Reproduction and rollback](REPRODUCE.md) retain the independent October 16 build and older A/Hydra rollback.
 
 Jeff explicitly authorized both named review branches and their evidence to `https://github.com/IsolatedSingularity/Mysterium-Shore`. Remote main and EXE upload are excluded. Visual acceptance remains Jeff's decision; the separate water-optics correction follows review.
+
+Installed delivery: normal BAT verification and actual EXE smoke passed, as did the independent previous-build rollback smoke. Preservation rechecked 220 unchanged protected originals, the four authorized BAT/EXE/receipt/nomination replacements, 58 original untracked files, 20 exact pre-promotion copies, two archives, 550 rollback entries and 12 preserved source owners. See `evidence/preservation-after.json` and installed/rollback logs.

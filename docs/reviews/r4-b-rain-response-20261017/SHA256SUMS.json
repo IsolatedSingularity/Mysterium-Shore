@@ -16,6 +16,8 @@
   "evidence/exe-opening-repeat.txt": "c142ee338debef5ed7989749aed249b69cca63ac38c1afd68ba98b7b8d0888c2",
   "evidence/export-console.txt": "dc8e660feb7dced482493ab545673f2ec4239e4057cd1383bd9b0c77aca37341",
   "evidence/first-candidate-views.json": "1b8a193a668f5ce234974ed133e206dd06e43efbe5c11af3c87096235ec2415a",
+  "evidence/installed-smoke.txt": "36ebc88cff4c122677a185731b6a1f0c628f2ac726cfa50b12a9f03f6c12ba45",
+  "evidence/installed-verification.txt": "e2f4fec94f0f201197be431bb1e689e6988bf7b48f48558339dbc3eb7e907c87",
   "evidence/media-provenance.json": "142277eeaaa5ca7c62d0a45d50943d752caa3233c6addce7f6d010a0468af577",
   "evidence/metadata-tests.txt": "711311ed19cd0bb9829c98649f2b4d8f2193e4ac94b58e52b10f3f0f20c3e129",
   "evidence/mip-diagnostic-console.txt": "2e557d54faedacf579e5ed41a59b9485ed443d83cc4785fdf97fe6505f4e1472",
@@ -24,7 +26,9 @@
   "evidence/packed-content-first.json.gz": "476fc4787721f6266bc2166c6791189a59515c889ce61b4044e3a9f3d407f9f5",
   "evidence/packed-content-repeat.json.gz": "125a629496b54d3a0a5bca4e21b726780da9a0ac0c2d5b5243c08556ac71d63e",
   "evidence/performance.json": "8a961c509015b430587ae83bcff5b1c949dcaa7803dec86127710553a3d95de1",
+  "evidence/preservation-after.json": "96459c8cd4ae9190039f960e2087111994c107ff1325ce737170200bfcaa240b",
   "evidence/rain-response.json": "c7edc636c82021a203012cba2b929dcfe4a37a0ccae1c8ce822f3ace924ff0b8",
+  "evidence/rollback-smoke.txt": "208352f1e09f78e48774886c248223a8f62fbb4ca4e52685198ec447a68a2b21",
   "evidence/runtime-forward.patch": "ffc96535b82bf2320b314996fc031defabdb2652c402422e27aa1cfea99dec8c",
   "evidence/safety.json": "9e169799611f44b85bba25a0f3e230265cee1c306a5f9c76a5114f41415fb628",
   "evidence/staged-hydra.txt": "e224fde6f1227dbd97ce9e37c9a5eadfb0c371119dc93b0d1047613f8bc03402",
@@ -81,6 +85,6 @@
   "media/wet-metal.mp4": "35525b8f0bc60b9eafeda1576d5902cf6afc75812d5b44bf3c0bec09e9bc1e61",
   "MEDIA.md": "d6330a1c32ade3f4d42693c567026ce3e2b559d863b234b07d3d613a4493ec00",
   "PLAN.md": "0096f4a04499fdea6e2575e717e5db6cd0afeb20c6c6c67d750a68483ac67d28",
-  "REPORT.md": "35e1862bd02982d08b3646b736b181b4e96ee853302eab72ca7b9c36036790d4",
+  "REPORT.md": "c95b6b6d9f67cc48b75199db697c73d7c6cdab2bdbe9103010be0434780cd721",
   "REPRODUCE.md": "fbc517e7a2decfb524c716faabd6967a11c60b9359c366bf338c4cb0c8dacecf"
 }
