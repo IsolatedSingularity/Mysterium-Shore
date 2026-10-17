@@ -18,6 +18,7 @@ func run() -> void:
 	weather._apply_weather()
 	var visible_road:=0
 	var max_contact_error:=0.0
+	var worst_contact: Dictionary={}
 	var shelter_errors:=0
 	for location in ["road","gallery","underwater"]:
 		if location=="road":
@@ -45,7 +46,10 @@ func run() -> void:
 				q.exclude=[player.get_rid()]
 				var hit: Dictionary=space.intersect_ray(q)
 				if location=="road" and not hit.is_empty():
-					max_contact_error=maxf(max_contact_error,absf(at.distance_to(hit.position)-0.018))
+					var error:=absf(at.distance_to(hit.position)-0.018)
+					if error>max_contact_error:
+						max_contact_error=error
+						worst_contact={"at":str(at),"normal":str(normal),"retraced":str(hit.position),"collider":str(hit.collider.get_path()),"surface":String(hit.collider.get_meta("footstep_surface","")),"data":str(data)}
 					if String(hit.collider.get_meta("footstep_surface",""))=="asphalt": visible_road+=1
 				q.from=at+normal*0.06;q.to=at-weather._rain_process_material.direction*120.0
 				if not space.intersect_ray(q).is_empty(): shelter_errors+=1
@@ -63,6 +67,6 @@ func run() -> void:
 	for i in range(0,vertices.size(),3):
 		if (vertices[i+1]-vertices[i]).cross(vertices[i+2]-vertices[i]).y>=0.0: facing_failures+=1
 	check(facing_failures==0,"free-water triangles face upward in Godot's clockwise winding")
-	FileAccess.open(OS.get_environment("R4B_GROUNDED_CONTACT_OUT"),FileAccess.WRITE).store_string(JSON.stringify({"failures":failures,"observations":rows,"asphalt_sample_contacts":visible_road,"max_contact_error_m":max_contact_error,"blocked_contacts":shelter_errors,"water_triangles":vertices.size()/3},"  "))
+	FileAccess.open(OS.get_environment("R4B_GROUNDED_CONTACT_OUT"),FileAccess.WRITE).store_string(JSON.stringify({"failures":failures,"observations":rows,"asphalt_sample_contacts":visible_road,"max_contact_error_m":max_contact_error,"worst_contact":worst_contact,"blocked_contacts":shelter_errors,"water_triangles":vertices.size()/3},"  "))
 	print("R4B_GROUNDED_CONTACT_","PASS" if failures.is_empty() else "FAIL",failures)
 	await game._quit_cleanly(0 if failures.is_empty() else 2)

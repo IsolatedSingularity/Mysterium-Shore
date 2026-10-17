@@ -66,14 +66,15 @@ void fragment() {
 		ROUGHNESS=mix(0.51,0.20,film);
 		SPECULAR=0.5;
 		vec3 world_normal=normalize(mat3(INV_VIEW_MATRIX)*NORMAL);
+		vec3 to_eye=normalize(CAMERA_POSITION_WORLD-p);
+		if(dot(world_normal,to_eye)<0.0) world_normal=-world_normal;
 		// Existing flat strips cannot produce rolled edge highlights. Retain the
 		// mesh and use its narrow band coordinate for a restrained film normal.
 		float band=clamp(mod(p.y-0.65,0.28)/0.26,0.0,1.0);
 		float edge=smoothstep(0.72,1.0,band);
 		world_normal=normalize(world_normal+vec3(0.0,edge*0.65,0.0));
 		NORMAL=normalize(mat3(VIEW_MATRIX)*world_normal);
-		vec3 to_eye=normalize(CAMERA_POSITION_WORLD-p);
 		float fresnel=0.05+0.95*pow(1.0-max(dot(world_normal,to_eye),0.0),5.0);
-		EMISSION=reflected_wet_sky(reflect(-to_eye,world_normal),ROUGHNESS)*film*fresnel;
+		EMISSION=reflected_wet_sky(reflect(-to_eye,world_normal),ROUGHNESS,film*fresnel);
 	}
 }

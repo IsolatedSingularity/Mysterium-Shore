@@ -39,6 +39,8 @@ var _foliage: Array[ShaderMaterial] = []
 var _wet_materials: Array[ShaderMaterial] = []
 var _drip_clock := 0.0
 var _pools: Node3D
+var _rain_velocity := Vector3(-8.0,-27.0,2.0)
+var _rain_surfaces: Array[ShaderMaterial] = []
 
 
 func configure(player: Node3D, world: Node3D, ambience: Node3D, environment: Environment) -> void:
@@ -51,6 +53,9 @@ func configure(player: Node3D, world: Node3D, ambience: Node3D, environment: Env
 	_intensity=0.68 if "--atmosphere=conservative" in OS.get_cmdline_user_args() else 1.0
 	_build_spatial_rain()
 	_build_surface_impacts()
+	_rain_surfaces=[_rain_material,_impacts.multimesh.mesh.surface_get_material(0),_strikes.multimesh.mesh.material]
+	for material in _rain_surfaces:
+		material.set_shader_parameter("rain_waves",PackedVector4Array(ShoreSeaState.WAVES))
 	_build_fog()
 	_build_chasm_motes()
 	_foliage=world.get_node("Props")._foliage_materials
@@ -82,6 +87,7 @@ func _process(delta: float) -> void:
 	wind_target *= _intensity
 	wind_target = clampf(wind_target, 0.12, 1.0)
 	var coastal_angle := -2.86 + sin(_clock * 0.009) * 0.28 + sin(_clock * 0.031) * 0.12
+	coastal_angle += _gust*sin(_clock*0.71)*0.18
 	var coastal_direction := Vector2(cos(coastal_angle), sin(coastal_angle))
 	var void_direction := Vector2(-0.08 + sin(_clock * 0.21) * 0.08, 1.0).normalized()
 	var direction_target := coastal_direction.lerp(void_direction, _chasm_influence * 0.12).normalized()
@@ -100,7 +106,12 @@ func _process(delta: float) -> void:
 
 func _physics_process(delta: float) -> void:
 	if _player != null:
+		_cover.rain_direction=_rain_velocity.normalized()
 		_cover.update(delta,_player,_current_direction,_current_wind,_world)
+		var ocean := _world.get_node("Ocean")
+		for material in _rain_surfaces:
+			material.set_shader_parameter("rain_sea_clock",ocean._clock)
+			material.set_shader_parameter("rain_sea_wind",ocean._wind)
 		_update_surface_impacts(delta)
 		_update_roof_drips(delta)
 
@@ -244,6 +255,7 @@ func _update_surface_impacts(delta: float) -> void:
 	var drops := _strikes.multimesh.mesh.material as ShaderMaterial
 	drops.set_shader_parameter("impact_clock",_impact_clock)
 	drops.set_shader_parameter("fall_direction",_rain_process_material.direction)
+	drops.set_shader_parameter("fall_speed",_rain_velocity.length())
 	if _impact_spawn_clock < 0.05: return
 	_impact_spawn_clock = 0.0
 	if _player.camera_water_depth>0.0: return
@@ -265,10 +277,22 @@ func _update_surface_impacts(delta: float) -> void:
 		var normal := Vector3.UP
 		var valid := not hit.is_empty()
 		var surface := "rock"
+		var water_kind := 0.0
 		if valid:
 			at = hit.position
 			normal = hit.normal
 			surface=String(hit.collider.get_meta("footstep_surface","rock"))
+			if surface=="asphalt":
+				# The smooth road collision bed overlaps the raised gravel shoulder.
+				# Oblique rain can hit that hidden support underneath the visible lip.
+				# One bounded local query resolves the upper surface without changing
+				# player collision or tolerating buried splashes.
+				var upper := PhysicsRayQueryParameters3D.create(at+Vector3.UP*0.12,at-Vector3.UP*0.02)
+				upper.exclude=[_player.get_rid()]
+				var top := space.intersect_ray(upper)
+				if not top.is_empty():
+					at=top.position;normal=top.normal
+					surface=String(top.collider.get_meta("footstep_surface","rock"))
 		var ocean := _world.get_node("Ocean")
 		var water_at := at if valid else target
 		if ocean.has_method("contains_water") and ocean.contains_water(water_at):
@@ -278,6 +302,7 @@ func _update_surface_impacts(delta: float) -> void:
 				normal = Vector3.UP
 				valid = true
 				surface="water"
+				water_kind=2.0
 		if valid:
 			var cover_query := PhysicsRayQueryParameters3D.create(at+normal*0.06,at-fall*120.0)
 			cover_query.exclude=[_player.get_rid()]
@@ -285,10 +310,11 @@ func _update_surface_impacts(delta: float) -> void:
 			# The surveyed standing-water level has priority over its solid bed.
 			if valid and _pools.contains_surface(at):
 				at.y=_pools.level;normal=Vector3.UP;surface="water"
+				water_kind=1.0
 		var transform := Transform3D(Basis.IDENTITY.scaled(Vector3.ZERO),Vector3.ZERO)
 		if valid: transform = Transform3D(Basis(Quaternion(Vector3.UP,normal)),at+normal*0.018)
 		var response: float={"water":1.0,"asphalt":0.82,"metal":0.92,"wood":0.48,"rock":0.64,"gravel":0.36,"grass":0.10,"sand":0.08}.get(surface,0.36)
-		var data := Color(_impact_clock,_impact_rng.randf_range(0.12,0.22) if valid else 0.0,response,1.0 if surface=="water" else 0.0)
+		var data := Color(_impact_clock,_impact_rng.randf_range(0.12,0.22) if valid else 0.0,response,water_kind)
 		_impacts.multimesh.set_instance_transform(_impact_cursor,transform)
 		_impacts.multimesh.set_instance_custom_data(_impact_cursor,data)
 		_strikes.multimesh.set_instance_transform(_impact_cursor,transform)
@@ -340,7 +366,7 @@ func get_rain_particles() -> GPUParticles3D:
 
 
 func get_state() -> Dictionary:
-	return {"wind_strength": _current_wind, "rain_intensity": _current_rain, "wind_direction": _current_direction, "chasm_influence": _chasm_influence, "daylight": _daylight, "gust": _gust, "weather_state": _weather_state,"rain_exposure":_exposure,"wind_exposure":_cover.wind_exposure,"region":_cover.region,"saturation":_wetness,"film":_film,"clock":_clock,"intensity":_intensity,"cover_queries":_cover.queries_last_tick}
+	return {"wind_strength": _current_wind, "rain_intensity": _current_rain, "wind_direction": _current_direction, "chasm_influence": _chasm_influence, "daylight": _daylight, "gust": _gust, "weather_state": _weather_state,"rain_exposure":_exposure,"wind_exposure":_cover.wind_exposure,"region":_cover.region,"saturation":_wetness,"film":_film,"clock":_clock,"intensity":_intensity,"cover_queries":_cover.queries_last_tick,"rain_velocity":_rain_velocity}
 
 
 func _build_spatial_rain() -> void:
@@ -377,6 +403,9 @@ func _build_spatial_rain() -> void:
 
 func _apply_weather() -> void:
 	var red_immersion: float=_player.camera_immersion
+	# One wind vector drives trajectories, contact rays, shelter and lens arrival.
+	var drift := _current_direction*(2.0+_current_wind*12.0+_gust*7.0)
+	_rain_velocity=Vector3(drift.x,-27.0,drift.y)
 	if _motes != null:
 		_motes.global_position=_player.global_position
 		_motes.amount_ratio=smoothstep(5.0,25.0,-_player.position.y)
@@ -386,16 +415,19 @@ func _apply_weather() -> void:
 		var mote_material := _motes.draw_pass_1.material as StandardMaterial3D
 		mote_material.albedo_color=Color(0.55,0.48,0.34,0.24).lerp(Color(0.62,0.22,0.16,RED_SEDIMENT_OPACITY),red_immersion)
 	if _rain_particles != null:
-		_rain_particles.global_position = _player.global_position + Vector3(-_current_direction.x * 6.0, 9.0, -_current_direction.y * 6.0)
+		_rain_particles.global_position = _player.global_position + Vector3(-drift.x*0.34,9.0,-drift.y*0.34)
 		# Keep exterior rain visible from shelter. Geometry clips individual visible streaks.
 		_rain_particles.amount_ratio = _current_rain*0.88
 	if _rain_process_material != null:
-		var fall_direction := Vector3(_current_direction.x * _current_wind * 0.48, -1.0, _current_direction.y * _current_wind * 0.48).normalized()
+		var fall_direction := _rain_velocity.normalized()
 		_rain_process_material.direction = fall_direction
-		_rain_process_material.initial_velocity_min = 24.0
-		_rain_process_material.initial_velocity_max = 30.0
-		_rain_process_material.angle_min = -18.0 - _gust * 14.0
-		_rain_process_material.angle_max = 18.0 + _gust * 14.0
+		_rain_process_material.initial_velocity_min = _rain_velocity.length()*0.90
+		_rain_process_material.initial_velocity_max = _rain_velocity.length()*1.10
+		# Acceleration bends already airborne drops; direction alone changes births.
+		_rain_process_material.gravity=Vector3(drift.x*_gust*0.55,-1.8,drift.y*_gust*0.55)
+		_rain_process_material.spread=lerpf(4.0,10.0,_gust)
+		_rain_process_material.angle_min=0.0
+		_rain_process_material.angle_max=0.0
 	if _rain_material != null:
 		_rain_material.set_shader_parameter("opacity", lerpf(0.13, 0.38, _current_rain))
 		_rain_material.set_shader_parameter("fall_direction", _rain_process_material.direction)

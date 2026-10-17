@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode depth_draw_never;
+render_mode unshaded, blend_premul_alpha, depth_draw_never;
 uniform float weather_film = 0.35;
 uniform float weather_saturation = 0.65;
 uniform float weather_clock = 0.0;
@@ -41,11 +41,16 @@ void fragment() {
 	if(runoff) slope+=vec2(0.012*sin(p.x*24.0+weather_clock*6.0),0.008*cos(p.x*19.0+weather_clock*7.0))*wet;
 	vec3 n=normalize(bed_normal+vec3(slope.x,0,slope.y));
 	NORMAL=normalize(mat3(VIEW_MATRIX)*n);
-	ALBEDO=vec3(0.065,0.080,0.082);
 	ROUGHNESS=runoff ? 0.26 : 0.12;
-	SPECULAR=0.5;
 	float fresnel=0.02+0.98*pow(1.0-clamp(dot(NORMAL,VIEW),0.0,1.0),5.0);
 	vec3 to_eye=normalize(CAMERA_POSITION_WORLD-world_position);
-	EMISSION=reflected_wet_sky(reflect(-to_eye,n),ROUGHNESS)*fresnel;
-	ALPHA=edge*(runoff ? wet*0.72 : 0.88);
+	// This shallow film transmits the actual rendered bed instead of covering it
+	// with nearly opaque dark albedo. Reflection replaces only its Fresnel share.
+	float absorption=runoff ? 0.025 : 1.0-exp(-max(0.0,water_level-bed_height)*1.2);
+	float coverage=clamp(fresnel+absorption*(1.0-fresnel),0.0,0.95);
+	float film_edge=edge*(runoff ? wet : 1.0);
+	// Premultiply in radiance space before Compatibility output encoding. A
+	// second alpha multiply of the encoded reflection makes shallow water vanish.
+	ALBEDO=reflected_wet_sky(reflect(-to_eye,n),ROUGHNESS,fresnel*film_edge);
+	ALPHA=film_edge*coverage;
 }

@@ -12,6 +12,7 @@ var wind_exposure := 1.0
 var region := "coast"
 var roof_contact := Vector3.ZERO
 var has_roof := false
+var rain_direction := Vector3(-0.2,-1.0,0.0).normalized()
 var queries_last_tick := 0
 var _image: Image
 var _cells: Dictionary = {}
@@ -60,7 +61,7 @@ func update(delta: float, player: Node3D, direction: Vector2, strength: float, w
 	_eye_age+=delta
 	if _eye_age>=0.1:
 		_eye_age=0.0
-		var upstream := Vector3(-direction.x*strength*0.48,1.0,-direction.y*strength*0.48)
+		var upstream := -rain_direction
 		var cover := PhysicsRayQueryParameters3D.create(p,p+upstream*120.0)
 		cover.exclude=_exclude
 		var hit := space.intersect_ray(cover)

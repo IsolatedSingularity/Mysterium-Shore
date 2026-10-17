@@ -4,6 +4,7 @@ uniform float opacity = 0.24;
 uniform vec3 fall_direction = vec3(-0.2,-1.0,0.0);
 uniform sampler2D cover_height : filter_nearest,repeat_disable;
 uniform vec2 cover_origin = vec2(0.0);
+#include "res://shaders/effects/rain_water.gdshaderinc"
 varying vec3 world_position;
 float road(float z) { return sin(z*0.031)*4.3+sin(z*0.078+0.6)*1.15; }
 float surface(float x,float z) {
@@ -18,7 +19,8 @@ float surface(float x,float z) {
 	return rise+(head-ravine+shelf)*smoothstep(1.0,20.0,inland);
 }
 void vertex() {
-	vec3 axis=normalize(mat3(VIEW_MATRIX)*fall_direction);
+	// ALIGN_Y follows each particle's actual velocity, including airborne gusts.
+	vec3 axis=normalize(mat3(VIEW_MATRIX)*normalize(MODEL_MATRIX[1].xyz));
 	vec3 across=normalize(cross(axis,vec3(0.0,0.0,1.0)));
 	float sx=length(MODEL_MATRIX[0].xyz);
 	float sy=length(MODEL_MATRIX[1].xyz);
@@ -34,6 +36,8 @@ void fragment() {
 	float roof=max(max(texelFetch(cover_height,cell,0).r,texelFetch(cover_height,cell+ivec2(1,0),0).r),
 		max(texelFetch(cover_height,cell+ivec2(0,1),0).r,texelFetch(cover_height,cell+ivec2(1,1),0).r));
 	if(world_position.y<roof+0.12) discard;
+	if(world_position.x<-10.0 && length(world_position.xz-vec2(0.0,196.0))>112.0
+		&& world_position.y<ocean_height(world_position.xz,rain_sea_clock,rain_sea_wind,rain_waves)) discard;
 	float edge=142.0+smoothstep(9.0,50.0,abs(world_position.x))*(sin(world_position.x*0.043)*11.0+sin(world_position.x*0.117)*3.0);
 	if(world_position.z<edge && world_position.y<surface(world_position.x,world_position.z)) { discard; }
 	float line=1.0-smoothstep(0.12,0.5,abs(UV.x-0.5));

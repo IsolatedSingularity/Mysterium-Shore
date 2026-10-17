@@ -33,8 +33,9 @@ func run() -> void:
 		player.position=at
 		for i in 70: await physics_frame
 		var eye: Vector3=player.get_node("FirstPersonCamera").global_position
-		var direction: Vector2=weather._current_direction
-		var upstream := Vector3(-direction.x*weather._current_wind*0.48,1.0,-direction.y*weather._current_wind*0.48)
+		# Independent collision query uses the published physical rain vector,
+		# rather than the superseded fixed 0.48 wind/slant approximation.
+		var upstream: Vector3=-weather.get_state().rain_velocity.normalized()
 		var query := PhysicsRayQueryParameters3D.create(eye,eye+upstream*120.0);query.exclude=[player.get_rid()]
 		var hit: Dictionary=world.get_world_3d().direct_space_state.intersect_ray(query)
 		check((weather._cover.eye_exposure==1.0)==hit.is_empty(),"cover agrees with actual geometry")

@@ -54,5 +54,5 @@ void fragment() {
 	SPECULAR=0.5;
 	vec3 to_eye=normalize(CAMERA_POSITION_WORLD-world_position);
 	float fresnel=0.02+0.98*pow(1.0-max(dot(wet_normal,to_eye),0.0),5.0);
-	EMISSION=reflected_wet_sky(reflect(-to_eye,wet_normal),ROUGHNESS)*fresnel*film;
+	EMISSION=reflected_wet_sky(reflect(-to_eye,wet_normal),ROUGHNESS,fresnel*film);
 }

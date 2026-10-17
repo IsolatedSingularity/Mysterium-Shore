@@ -11,6 +11,7 @@ uniform float attention_pulse = 0.0;
 uniform float chasm_depth : hint_range(0.0, 1.0) = 0.0;
 uniform float deep_dither_amplitude : hint_range(0.8, 1.1) = 1.08;
 uniform vec4 drops[16];
+uniform float drop_slant = 0.0;
 void fragment() {
 	vec2 uv=SCREEN_UV;
 	vec2 displacement=vec2(0.0);
@@ -19,6 +20,7 @@ void fragment() {
 	for(int i=0;i<16;i++){
 		vec4 drop=drops[i];
 		vec2 q=(uv-drop.xy)*vec2(1.77778,1.0);
+		q.x-=q.y*drop_slant;
 		float radius=max(drop.z,0.0001);
 		vec2 bead=q/vec2(radius,radius*1.3);
 		float d=length(bead);
