@@ -1,3 +1,19 @@
+# Current root-launch installation: timber, fog and FOV
+
+17 October 2026 follow-up: the original root `Launch_Mysterium_Shore.bat` now launches the latest playable review. Timber boards, member-aligned grain and continuous flight rails are integrated on the existing full hill route; LOOKOUT signage is removed. Existing R4 weather remains, with air fog density +6%; gameplay FOV is 71 degrees rather than 69.
+
+Producing source: `854223d959c826f4731a9a991581a23b2ebe8bc8`. Installed EXE SHA256: `f2c663088727ce69229d1a2b350e1bb099de2fa355a83afc8f1f543dd776749c`. The unchanged verifier checks nominated source, receipt, executable and all 340 root runtime files. Local source and installation only; no publication.
+
+Verification: actual configured scene rendered and walked continuously from spawn to lookout and back, including the existing witness encounter (`HILL_ROUTE_PASS`). Entry, rising flight and upper landing images inspected. Exported executable headless smoke passed. The original root BAT graphical smoke exited 0 and logged the new source identity plus `SMOKE_PASS`. Evidence: `artifacts/root-r5a-install-20261017/`; route images: `artifacts/r5-a-uncanny-ascent-20261017/artifacts/qa/root-install/`.
+
+Rollback: `artifacts/root-r5a-install-20261017/rollback/` retains the prior EXE, receipt, nomination, BAT, inventory and replaced source. All 58 pre-existing untracked owner files were verified unchanged. Prior R4 source worktree and historical rollback remain preserved. To roll back, restore those recorded files together and remove only the newly introduced runtime files listed in promotion.json, then rerun Verify-InstalledBuild.ps1. Do not mix receipts or binaries from different installations.
+
+Limitations: the isolated sample was not substituted for the full playable route. This bounded integration preserves the old centerline and collision; long trestle spans, junction appearance and full R5 natural site-fit remain under review. Rails add visible construction, not new collision barriers. Figures/organs remain unimplemented. No phase PASS or artistic acceptance. See [scope](reviews/r5-a-uncanny-ascent-20261017/ROOT_INSTALL.md).
+
+Future completion gate: export and install every authorized playable update behind this same root BAT, verify both source and EXE identity, then run the BAT itself before handoff. A source-only preview or worktree launch does not satisfy installation. Retain rollback and report any blocker explicitly.
+
+## Previous installation record (historical)
+
 # Latest root-launch review installation, 17 October 2026
 
 Jeff explicitly requested that the normal root launch always expose the latest completed playable update. This standing preference is recorded in AGENTS.md. The existing `Launch_Mysterium_Shore.bat` now launches the environmental-believability candidate; no artifacts-folder navigation is required.

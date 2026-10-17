@@ -114,7 +114,7 @@ func _setup_camera() -> void:
 	_camera = Camera3D.new()
 	_camera.name = "FirstPersonCamera"
 	_camera.position.y = CAMERA_EYE_HEIGHT
-	_camera.fov = 69.0
+	_camera.fov = 71.0
 	_camera.near = 0.16
 	_camera.far = 240000.0
 	_camera.current = true
@@ -252,7 +252,7 @@ func set_abyss_influence(influence: float) -> void:
 		attention_pulse=1.0
 		_attention_armed=false
 	if _camera != null:
-		_camera.fov = 69.0
+		_camera.fov = 71.0
 
 func update_camera_water_state() -> void:
 	# Called at pre-draw after physics, head bob and all water clocks/state.

@@ -4,11 +4,16 @@ extends Node3D
 ## Solid timber treads and stringers, batched once; smooth concealed collision
 ## follows the tread tops so the capsule never needs to jump up individual risers.
 var route: PackedVector3Array = []
+var _serial := 0
 
 func build(terrain: ShoreTerrain, road: Callable) -> void:
 	name="HillMaintenanceSteps"
-	var wood := ShoreGeometry.make_ps1_material(Color("584c39"),Color("202b28"),2.8,0.0,0.48)
+	var wood := ShaderMaterial.new()
+	wood.shader=load("res://shaders/environment/trail_timber.gdshader")
+	wood.set_shader_parameter("timber",load("res://assets/textures/environment/r4b/wood_planks_grey_diff_1k.jpg"))
+	wood.set_shader_parameter("roughness_map",load("res://assets/textures/environment/r4b/wood_planks_grey_rough_1k.jpg"))
 	var timber := SurfaceTool.new(); timber.begin(Mesh.PRIMITIVE_TRIANGLES)
+	timber.set_color(Color(0,0.72,0,1)); timber.set_normal(Vector3.UP); timber.set_uv(Vector2.ZERO)
 	var support := SurfaceTool.new(); support.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for v in ShoreExperience.HILL_WAYPOINTS:
 		var x: float = float(road.call(v.y))+v.x
@@ -58,6 +63,16 @@ func build(terrain: ShoreTerrain, road: Callable) -> void:
 			finish.y=a.y if k==0 else b.y
 			ShoreGeometry.add_triangle(support,start-side*1.35,start+side*1.35,finish-side*1.35)
 			ShoreGeometry.add_triangle(support,start+side*1.35,finish+side*1.35,finish-side*1.35)
+		for k in 3:
+			var start := a+direction*float(distances[k])
+			var finish := a+direction*float(distances[k+1])
+			start.y=a.y if k<2 else b.y
+			finish.y=a.y if k==0 else b.y
+			if k==0: start+=direction*1.65
+			if k==2: finish-=direction*1.65
+			for sign_side in [-1.0,1.0]:
+				for h in [0.48,1.04]:
+					_member(timber,start+side*1.26*sign_side+Vector3.UP*h,finish+side*1.26*sign_side+Vector3.UP*h,0.11,0.13)
 		var last := a
 		for i in steps:
 			var t := float(i+1)/steps
@@ -71,26 +86,19 @@ func build(terrain: ShoreTerrain, road: Callable) -> void:
 				for s in [-1.0,1.0]:
 					var post: Vector3 = center+side*1.22*s
 					var base := terrain.ground.height(post.x,post.z)-0.45
-					var high := top+0.9
+					var high := top+1.10
 					_box(timber,Vector3(0.13,high-base,0.13),Vector3(post.x,(base+high)*0.5,post.z),0.0)
 			last=next
 		for s in [-1.0,1.0]:
-			var beam := BoxMesh.new(); beam.size=Vector3(0.13,0.15,a.distance_to(b))
-			var transform := Transform3D(Basis.looking_at((b-a).normalized()),(a+b)*0.5+side*1.2*s+Vector3.DOWN*0.27)
-			timber.append_from(beam,0,transform)
+			_member(timber,a+side*1.2*s+Vector3.DOWN*0.27,b+side*1.2*s+Vector3.DOWN*0.27,0.18,0.30)
 		# Broad level joints cover switchback corners and their capsule footprint.
-		_box(timber,Vector3(3.0,0.22,3.0),a-Vector3.UP*0.11,0.0)
+		_landing_boards(timber,a)
 		var body := ShoreGeometry.add_box_collider(self,"TimberLanding",a-Vector3.UP*0.11,Vector3(3,0.22,3))
 		body.set_meta("footstep_surface","wood")
 	var end := route[-1]
-	_box(timber,Vector3(3.0,0.22,3.0),end-Vector3.UP*0.11,0.0)
+	_landing_boards(timber,end)
 	var final_landing := ShoreGeometry.add_box_collider(self,"LookoutLanding",end-Vector3.UP*0.11,Vector3(3,0.22,3))
 	final_landing.set_meta("footstep_surface","wood")
-	# The direction text belongs to a timber sign, not a floating world label.
-	var sign_at := route[0]+Vector3(0,1.3,-1.6)
-	var sign_base := terrain.ground.height(sign_at.x,sign_at.z)-0.25
-	_box(timber,Vector3(0.14,0.75,0.85),sign_at,0.0)
-	_box(timber,Vector3(0.14,sign_at.y-sign_base,0.14),Vector3(sign_at.x,(sign_at.y+sign_base)*0.5,sign_at.z),0.0)
 	timber.generate_normals(); support.generate_normals()
 	ShoreGeometry.add_static_mesh(self,"TimberTreadsAndPosts",timber.commit(),wood,false)
 	var collision := ShoreGeometry.add_static_mesh(self,"TrailFooting",support.commit(),wood,true)
@@ -100,11 +108,33 @@ func build(terrain: ShoreTerrain, road: Callable) -> void:
 	var lamp := OmniLight3D.new(); lamp.position=route[0]+Vector3(0,1.4,0)
 	lamp.light_color=Color("c3a06e"); lamp.light_energy=1.4; lamp.omni_range=9.0
 	add_child(lamp)
-	var sign := Label3D.new(); sign.text="LOOKOUT\n↑"; sign.font_size=28; sign.pixel_size=0.005
-	sign.position=sign_at+Vector3(-0.08,0,0); sign.rotation.y=-PI*0.5
-	sign.modulate=Color("a7a48c"); sign.outline_size=4
-	add_child(sign)
+
+func _landing_boards(st: SurfaceTool,at: Vector3) -> void:
+	for i in 13:
+		_box(st,Vector3(3.0,0.22,3.0/13-0.008),at+Vector3(0,-0.11,-1.5+(i+0.5)*3.0/13),0.0)
 
 func _box(st: SurfaceTool,size: Vector3,at: Vector3,yaw: float) -> void:
-	var mesh := BoxMesh.new(); mesh.size=size
-	st.append_from(mesh,0,Transform3D(Basis(Vector3.UP,yaw),at))
+	_timber_box(st,size,Transform3D(Basis(Vector3.UP,yaw),at),0 if size.x>size.y else 1,0.72)
+
+func _member(st: SurfaceTool,a: Vector3,b: Vector3,width: float,depth: float) -> void:
+	_timber_box(st,Vector3(width,depth,a.distance_to(b)),Transform3D(Basis.looking_at((b-a).normalized()),(a+b)/2),2,0.68)
+
+func _timber_box(st: SurfaceTool,size: Vector3,pose: Transform3D,grain_axis: int,tint: float) -> void:
+	var mesh:=BoxMesh.new();mesh.size=size
+	var arrays:=mesh.surface_get_arrays(0)
+	var vertices: PackedVector3Array=arrays[Mesh.ARRAY_VERTEX]
+	var normals: PackedVector3Array=arrays[Mesh.ARRAY_NORMAL]
+	var indices: PackedInt32Array=arrays[Mesh.ARRAY_INDEX]
+	_serial+=1
+	for i in indices:
+		var v:=vertices[i];var n:=normals[i]
+		var across:=(grain_axis+1)%3
+		if absf(n[across])>0.5: across=(grain_axis+2)%3
+		var end:=absf(n[grain_axis])>0.5
+		var u:=0.03+(v[across]/maxf(size[across],0.01)+0.5)*0.15
+		var length_uv: float=v[grain_axis]/2.14+(_serial%7)*0.137
+		if end: length_uv=v[(grain_axis+2)%3]/2.14
+		st.set_uv(Vector2(u,length_uv))
+		st.set_color(Color(1.0 if end else 0.0,tint,0,1))
+		st.set_normal((pose.basis*n).normalized())
+		st.add_vertex(pose*v)
