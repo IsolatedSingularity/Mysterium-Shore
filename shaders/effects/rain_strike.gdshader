@@ -10,7 +10,8 @@ void vertex() {
 	age = impact_clock-INSTANCE_CUSTOM.r;
 	fall_time = INSTANCE_CUSTOM.g;
 	vec3 direction = INSTANCE_CUSTOM.b<0.0 ? vec3(0.0,-1.0,0.0) : normalize(fall_direction);
-	vec3 center = rain_contact(MODEL_MATRIX[3].xyz,INSTANCE_CUSTOM.a)-direction*max(0.0,fall_time-age)*fall_speed;
+	float speed = INSTANCE_CUSTOM.b<0.0 ? 27.0 : fall_speed;
+	vec3 center = rain_contact(MODEL_MATRIX[3].xyz,INSTANCE_CUSTOM.a)-direction*max(0.0,fall_time-age)*speed;
 	vec3 axis = normalize(mat3(VIEW_MATRIX)*direction);
 	vec3 across = normalize(cross(axis,vec3(0.0,0.0,1.0)));
 	vec3 p = (VIEW_MATRIX*vec4(center,1.0)).xyz+across*VERTEX.x+axis*VERTEX.y;
