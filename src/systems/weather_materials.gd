@@ -7,6 +7,7 @@ var materials: Array[ShaderMaterial] = []
 func make_set(asset: String, metres: float, tint: Color, porosity: float, film: float, path_root: String=ROOT) -> ShaderMaterial:
 	var mat := ShaderMaterial.new()
 	mat.shader=load(SHADER)
+	mat.set_shader_parameter("wet_sky",load("res://assets/sky/cannon_1k.hdr"))
 	mat.set_shader_parameter("albedo_map",load(path_root+asset+"_diff_1k.jpg"))
 	mat.set_shader_parameter("normal_map",load(path_root+asset+"_nor_gl_1k.jpg"))
 	var rough := path_root+asset+"_rough_1k.jpg"
@@ -35,12 +36,19 @@ func configure(world: Node3D) -> Array[ShaderMaterial]:
 	var shore: ShaderMaterial=world.get_node("Terrain/ShingleShore").material_override
 	shore.set_shader_parameter("sand_albedo",load("res://assets/textures/environment/sediment/damp_sand_diff_1k.jpg"))
 	materials.append(shore)
+	shore.set_shader_parameter("drainage_center",preload("res://src/world/coastal_drainage.gd").CENTER)
 	# Retain the existing rail's authored color/wear and geometry. Its zinc/steel
 	# surface sheds water without the porous asphalt darkening or tread texture.
 	for node in world.get_node("Terrain").get_children():
 		if node is MeshInstance3D and str(node.name).begins_with("WeatheredRail"):
 			var metal: ShaderMaterial=node.material_override.duplicate()
 			metal.set_shader_parameter("weather_metal",true)
+			metal.set_shader_parameter("wet_sky",load("res://assets/sky/cannon_1k.hdr"))
 			node.material_override=metal
 			materials.append(metal)
+	for node in world.get_node("Terrain").get_children():
+		if node is MeshInstance3D and str(node.name).begins_with("ShoulderGravel"):
+			var gravel: ShaderMaterial=node.material_override.duplicate()
+			gravel.set_shader_parameter("rain_gravel",true)
+			node.material_override=gravel;materials.append(gravel)
 	return materials

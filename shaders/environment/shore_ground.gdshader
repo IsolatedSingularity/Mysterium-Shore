@@ -11,6 +11,7 @@ uniform sampler2D sand_albedo : source_color,filter_linear_mipmap,repeat_enable;
 uniform float weather_saturation=0.65;
 uniform float weather_film=0.35;
 uniform float weather_clock=0.0;
+uniform vec2 drainage_center=vec2(-12.30245,122.0);
 #include "res://shaders/environment/coastal_surf.gdshaderinc"
 varying vec3 world_position;
 float hash21(vec2 p) { return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
@@ -67,4 +68,11 @@ void fragment() {
 	ROUGHNESS = mix(mix(0.96,0.60,damp),0.24,wet);
 	ROUGHNESS=mix(ROUGHNESS,max(0.82,ROUGHNESS),sand*(1.0-wet));
 	SPECULAR = mix(mix(0.10,0.26,damp),0.50,wet);
+	// Rain response is restricted above the existing tidal optical band.
+	float rain_zone=smoothstep(-2.0,-1.7,world_position.y);
+	float pocket=1.0-smoothstep(0.9,1.8,length((p-drainage_center)/vec2(1.0,1.35)));
+	ALBEDO*=1.0-pocket*weather_saturation*0.18;
+	float film=weather_film*(0.12+pocket*0.28)*(1.0-pebble*0.75)*rain_zone;
+	ROUGHNESS=mix(ROUGHNESS,0.28,film);
+	SPECULAR=mix(SPECULAR,0.50,clamp(weather_film*rain_zone,0.0,1.0));
 }

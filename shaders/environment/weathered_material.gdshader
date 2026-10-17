@@ -13,6 +13,7 @@ uniform float weather_film = 0.35;
 uniform float weather_clock = 0.0;
 uniform float material_exposure = 1.0;
 uniform bool timber = false;
+#include "res://shaders/environment/wet_sky.gdshaderinc"
 varying vec3 world_position;
 varying vec3 world_normal;
 void vertex() {
@@ -37,14 +38,21 @@ void fragment() {
 	vec3 nz=texture(normal_map,uz).rgb*2.0-1.0;
 	vec3 mapped=normalize(vec3(nx.z*sign(n.x),nx.y,nx.x)*weights.x+vec3(ny.x,ny.z*sign(n.y),ny.y)*weights.y+vec3(nz.x,nz.y,nz.z*sign(n.z))*weights.z);
 	float detail=1.0-smoothstep(5.0,25.0,distance(CAMERA_POSITION_WORLD,world_position));
-	NORMAL=normalize(mat3(VIEW_MATRIX)*normalize(mix(n,mapped,detail*0.25)));
 	float upward=max(0.0,n.y);
 	float exposure=material_exposure*mix(0.22,1.0,upward);
 	float absorption=weather_saturation*porosity*exposure;
 	// Surface films drain off steep faces; rough pores remain matte when saturated.
 	float film=weather_film*film_capacity*exposure*mix(0.15,1.0,upward*upward);
-	film*=smoothstep(0.32,0.8,1.0-rough)*0.65+0.15;
+	// Authored roughness identifies smoother pores first; it must not suppress
+	// nearly all rain film on a rough asphalt scan.
+	film*=mix(0.45,1.0,smoothstep(0.20,0.75,1.0-rough));
+	film=clamp(film*1.65,0.0,0.8);
+	vec3 wet_normal=normalize(mix(n,mapped,detail*mix(0.25,0.10,film)));
+	NORMAL=normalize(mat3(VIEW_MATRIX)*wet_normal);
 	ALBEDO=base*tint*(1.0-absorption*0.20);
-	ROUGHNESS=clamp(mix(max(rough,0.52),0.22,film),0.22,0.98);
-	SPECULAR=mix(0.18,0.5,film);
+	ROUGHNESS=clamp(mix(max(rough,0.52),0.20,film),0.20,0.98);
+	SPECULAR=0.5;
+	vec3 to_eye=normalize(CAMERA_POSITION_WORLD-world_position);
+	float fresnel=0.02+0.98*pow(1.0-max(dot(wet_normal,to_eye),0.0),5.0);
+	EMISSION=reflected_wet_sky(reflect(-to_eye,wet_normal),ROUGHNESS)*fresnel*film;
 }

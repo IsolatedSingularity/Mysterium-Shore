@@ -17,6 +17,7 @@ func build(world: Node3D) -> void:
 	_ground=terrain.ground
 	material=ShaderMaterial.new()
 	material.shader=load("res://shaders/effects/rain_puddle.gdshader")
+	material.set_shader_parameter("wet_sky",load("res://assets/sky/cannon_1k.hdr"))
 	material.set_shader_parameter("pool_center",Site.CENTER)
 	material.set_shader_parameter("water_level",level)
 	var surface:=SurfaceTool.new();surface.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -31,7 +32,9 @@ func build(world: Node3D) -> void:
 			if (a.y<Site.LEVEL+0.015)!=(b.y<Site.LEVEL+0.015):
 				clipped.append(a.lerp(b,(Site.LEVEL+0.015-a.y)/(b.y-a.y)))
 		for k in range(1,clipped.size()-1):
-			for p in [clipped[0],clipped[k],clipped[k+1]]:
+			# Terrain is double-sided. Its inherited triangle order faces down in
+			# Godot's clockwise convention; the single-sided free surface must not.
+			for p in [clipped[0],clipped[k+1],clipped[k]]:
 				surface.set_normal(Vector3.UP)
 				surface.set_uv2(Vector2(p.y,0.0))
 				surface.add_vertex(Vector3(p.x,Site.LEVEL,p.z))
@@ -53,6 +56,7 @@ func build(world: Node3D) -> void:
 func _build_runoff() -> void:
 	runoff_material=ShaderMaterial.new()
 	runoff_material.shader=load("res://shaders/effects/rain_puddle.gdshader")
+	runoff_material.set_shader_parameter("wet_sky",load("res://assets/sky/cannon_1k.hdr"))
 	runoff_material.set_shader_parameter("runoff",true)
 	runoff_material.set_shader_parameter("pool_center",Site.CENTER)
 	var st:=SurfaceTool.new();st.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -64,9 +68,11 @@ func _build_runoff() -> void:
 				var x:=Site.CENTER.x+dx
 				var z: float=Site.CENTER.y+0.10*sin(dx*1.8)+side.y*0.13
 				corners.append(Vector3(x,_ground.height(x,z)+0.006,z))
-			for tri in [[0,2,1],[1,2,3]]:
+			for tri in [[0,1,2],[1,3,2]]:
 				for k in tri:
-					st.set_normal(Vector3.UP);st.set_uv2(Vector2(corners[k].y-0.01,0.0))
+					var normal: Vector3=(corners[tri[1]]-corners[tri[0]]).cross(corners[tri[2]]-corners[tri[0]]).normalized()
+					if normal.y<0.0: normal=-normal
+					st.set_normal(normal);st.set_uv2(Vector2(corners[k].y-0.01,0.0))
 					st.add_vertex(corners[k])
 	var mesh:=MeshInstance3D.new();mesh.name="PocketInletAndDownhillOutlet"
 	mesh.mesh=st.commit();mesh.material_override=runoff_material
@@ -89,3 +95,8 @@ func update_rain(delta: float,rain: float,clock: float) -> void:
 	runoff_material.set_shader_parameter("rain_strength",rain)
 	runoff_material.set_shader_parameter("outflow",smoothstep(0.0,0.008,level-spill))
 	runoff_material.set_shader_parameter("weather_clock",clock)
+	runoff_material.set_shader_parameter("wet_sky_energy",material.get_shader_parameter("wet_sky_energy"))
+
+func contains_surface(at: Vector3) -> bool:
+	var p:=Vector2(at.x,at.z)-Site.CENTER
+	return Vector2(p.x/1.1,p.y/1.5).length()<1.0 and at.y<level and _ground.height(at.x,at.z)<level

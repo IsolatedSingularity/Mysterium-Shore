@@ -29,7 +29,7 @@ vec4 integrate_air_fog(vec3 camera_position,vec3 ray,float scene_distance) {
 		float detail=cloud((p+drift*0.35)*0.17);
 		float mass=smoothstep(0.32,0.76,bank*0.82+detail*0.18);
 		float coast=smoothstep(-18.0,-3.0,p.y)*exp(-max(p.y-8.0,0.0)*0.075);
-		float hill=exp(-pow((p.y-34.0)/20.0,2.0))*smoothstep(8.0,38.0,p.x)*0.22;
+		float hill=exp(-pow((p.y-34.0)/20.0,2.0))*smoothstep(8.0,38.0,p.x)*0.26;
 		coast+=hill;
 		float shaft=(1.0-smoothstep(-30.0,-5.0,p.y))*0.035;
 		// Looking up through the excavation should reveal the approaching crown.

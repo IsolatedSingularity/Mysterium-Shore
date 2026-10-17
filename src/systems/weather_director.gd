@@ -149,11 +149,20 @@ func _build_surface_impacts() -> void:
 	var batch := MultiMesh.new()
 	batch.transform_format = MultiMesh.TRANSFORM_3D
 	batch.use_custom_data = true
-	var mesh := PlaneMesh.new()
-	mesh.size = Vector2(0.38, 0.38)
+	# A ground sheet plus a small upright splash share each pooled contact.
+	# Flat rings alone project to less than a pixel at an ordinary walking eye.
+	var surface := SurfaceTool.new()
+	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for upright in 2:
+		for uv in [Vector2(0,0),Vector2(0,1),Vector2(1,0),Vector2(1,0),Vector2(0,1),Vector2(1,1)]:
+			surface.set_uv(uv)
+			surface.set_uv2(Vector2(float(upright),0))
+			surface.set_normal(Vector3.UP)
+			surface.add_vertex(Vector3((uv.x-0.5)*0.38,0,(uv.y-0.5)*0.38))
+	var mesh := surface.commit()
 	var material := ShaderMaterial.new()
 	material.shader = ShoreResourceCatalog.get_resource("res://shaders/effects/rain_impact.gdshader") as Shader
-	mesh.material = material
+	mesh.surface_set_material(0,material)
 	batch.mesh = mesh
 	batch.instance_count = 96
 	batch.visible_instance_count = 96
@@ -231,17 +240,23 @@ func _build_chasm_motes() -> void:
 func _update_surface_impacts(delta: float) -> void:
 	_impact_clock += delta
 	_impact_spawn_clock += delta
-	(_impacts.multimesh.mesh.material as ShaderMaterial).set_shader_parameter("impact_clock",_impact_clock)
+	(_impacts.multimesh.mesh.surface_get_material(0) as ShaderMaterial).set_shader_parameter("impact_clock",_impact_clock)
 	var drops := _strikes.multimesh.mesh.material as ShaderMaterial
 	drops.set_shader_parameter("impact_clock",_impact_clock)
 	drops.set_shader_parameter("fall_direction",_rain_process_material.direction)
 	if _impact_spawn_clock < 0.05: return
 	_impact_spawn_clock = 0.0
+	if _player.camera_water_depth>0.0: return
 	# One bounded query chooses BOTH the drop endpoint and the splash normal.
 	var space := get_world_3d().direct_space_state
-	for _i in int(4.0+_current_rain*3.0):
-		var p := _player.global_position + Vector3(_impact_rng.randf_range(-7,7),12,_impact_rng.randf_range(-7,7))
+	var eye: Camera3D=_player.get_node("FirstPersonCamera")
+	var forward := -eye.global_basis.z
+	forward.y=0.0;forward=forward.normalized()
+	var right := Vector3(-forward.z,0,forward.x)
+	for _i in int(2.0+_current_rain*5.0):
 		var fall: Vector3=_rain_process_material.direction
+		var target := _player.global_position+forward*_impact_rng.randf_range(1.0,8.5)+right*_impact_rng.randf_range(-4.5,4.5)
+		var p := target-fall*12.0
 		# Start above local cover. A second bounded upstream query rejects sheltered contacts.
 		var query := PhysicsRayQueryParameters3D.create(p,p+fall*40.0)
 		query.exclude = [_player.get_rid()]
@@ -255,21 +270,25 @@ func _update_surface_impacts(delta: float) -> void:
 			normal = hit.normal
 			surface=String(hit.collider.get_meta("footstep_surface","rock"))
 		var ocean := _world.get_node("Ocean")
-		if ocean.has_method("contains_water") and ocean.contains_water(p):
-			var sea_y: float = ocean.surface_height(p)
+		var water_at := at if valid else target
+		if ocean.has_method("contains_water") and ocean.contains_water(water_at):
+			var sea_y: float = ocean.surface_height(water_at)
 			if (not valid or sea_y>at.y) and sea_y<p.y:
-				at = Vector3(p.x,sea_y,p.z)
+				at = Vector3(water_at.x,sea_y,water_at.z)
 				normal = Vector3.UP
 				valid = true
 				surface="water"
 		if valid:
 			var cover_query := PhysicsRayQueryParameters3D.create(at+normal*0.06,at-fall*120.0)
 			cover_query.exclude=[_player.get_rid()]
-			valid=space.intersect_ray(cover_query).is_empty()
+			valid=normal.y>0.45 and space.intersect_ray(cover_query).is_empty()
+			# The surveyed standing-water level has priority over its solid bed.
+			if valid and _pools.contains_surface(at):
+				at.y=_pools.level;normal=Vector3.UP;surface="water"
 		var transform := Transform3D(Basis.IDENTITY.scaled(Vector3.ZERO),Vector3.ZERO)
 		if valid: transform = Transform3D(Basis(Quaternion(Vector3.UP,normal)),at+normal*0.018)
-		var response: float={"water":1.0,"metal":0.8,"wood":0.5,"rock":0.65,"gravel":0.22,"grass":0.12,"sand":0.08}.get(surface,0.22)
-		var data := Color(_impact_clock,0.22 if valid else 0.0,response,1.0 if surface=="water" else 0.0)
+		var response: float={"water":1.0,"asphalt":0.82,"metal":0.92,"wood":0.48,"rock":0.64,"gravel":0.36,"grass":0.10,"sand":0.08}.get(surface,0.36)
+		var data := Color(_impact_clock,_impact_rng.randf_range(0.12,0.22) if valid else 0.0,response,1.0 if surface=="water" else 0.0)
 		_impacts.multimesh.set_instance_transform(_impact_cursor,transform)
 		_impacts.multimesh.set_instance_custom_data(_impact_cursor,data)
 		_strikes.multimesh.set_instance_transform(_impact_cursor,transform)
@@ -391,8 +410,8 @@ func _apply_weather() -> void:
 		_fog_material.set_shader_parameter("fog_clock",_clock)
 		_fog_material.set_shader_parameter("fog_offset",_fog_offset)
 		_fog_material.set_shader_parameter("fog_shelter",1.0-_exposure)
-		_fog_material.set_shader_parameter("bank_strength",_intensity*lerpf(0.36,1.0,smoothstep(0.12,0.84,_current_rain)))
-		_fog_material.set_shader_parameter("density",lerpf(0.012,0.034,smoothstep(0.12,0.84,_current_rain)))
+		_fog_material.set_shader_parameter("bank_strength",_intensity*lerpf(0.45,1.0,smoothstep(0.12,0.84,_current_rain)))
+		_fog_material.set_shader_parameter("density",lerpf(0.0145,0.034,smoothstep(0.12,0.84,_current_rain)))
 		var color := Color("75868d").lerp(Color("b2bdba"),_daylight)
 		_fog_material.set_shader_parameter("fog_color",Vector3(color.r,color.g,color.b))
 	if _world != null and _world.has_method("update_weather"):
@@ -406,6 +425,7 @@ func _apply_weather() -> void:
 		material.set_shader_parameter("weather_film",_film)
 		material.set_shader_parameter("weather_saturation",_wetness)
 		material.set_shader_parameter("weather_clock",_clock)
+		material.set_shader_parameter("wet_sky_energy",lerpf(0.075,0.65,_daylight))
 
 func sync_camera_immersion() -> void:
 	if _fog_material==null: return

@@ -9,6 +9,8 @@ uniform float vertex_snap = 0.02;
 uniform float wind_sway = 0.0;
 uniform float rift_transition_strength = 0.0;
 uniform bool weather_metal = false;
+uniform bool rain_gravel = false;
+#include "res://shaders/environment/wet_sky.gdshaderinc"
 uniform float weather_film = 0.35;
 uniform float weather_saturation = 0.65;
 uniform float weather_clock = 0.0;
@@ -46,14 +48,32 @@ void fragment() {
 	ALBEDO = color * (1.0 - damp * 0.17);
 	ROUGHNESS = mix(roughness_value, 0.48, damp);
 	SPECULAR = 0.16 + damp * 0.20;
+	if(rain_gravel) {
+		float film=weather_film*(1.0-smoothstep(0.30,0.64,mineral))*0.32;
+		ALBEDO*=1.0-weather_saturation*0.12;
+		ROUGHNESS=mix(0.91,0.40,film);
+		SPECULAR=0.5;
+	}
 	if (weather_metal) {
 		// Gravity-aligned thin film; oxidized patches stay rough and nonmetallic.
 		float oxide=smoothstep(0.60,0.82,mineral);
 		float streak=0.6+0.4*noise(vec2((p.x+p.z)*9.0,p.y*0.5));
 		float film=weather_film*streak*(1.0-oxide*0.75);
 		ALBEDO=mix(color,vec3(0.12,0.07,0.035),oxide*0.25);
-		METALLIC=(1.0-oxide)*0.30;
-		ROUGHNESS=mix(0.55,0.25,film);
+		// Retain the original weathered coating. Making its entire blue-grey
+		// face bare metal removes diffuse response and crushes it under storm light.
+		METALLIC=(1.0-oxide)*0.08;
+		ROUGHNESS=mix(0.51,0.20,film);
 		SPECULAR=0.5;
+		vec3 world_normal=normalize(mat3(INV_VIEW_MATRIX)*NORMAL);
+		// Existing flat strips cannot produce rolled edge highlights. Retain the
+		// mesh and use its narrow band coordinate for a restrained film normal.
+		float band=clamp(mod(p.y-0.65,0.28)/0.26,0.0,1.0);
+		float edge=smoothstep(0.72,1.0,band);
+		world_normal=normalize(world_normal+vec3(0.0,edge*0.65,0.0));
+		NORMAL=normalize(mat3(VIEW_MATRIX)*world_normal);
+		vec3 to_eye=normalize(CAMERA_POSITION_WORLD-p);
+		float fresnel=0.05+0.95*pow(1.0-max(dot(world_normal,to_eye),0.0),5.0);
+		EMISSION=reflected_wet_sky(reflect(-to_eye,world_normal),ROUGHNESS)*film*fresnel;
 	}
 }
