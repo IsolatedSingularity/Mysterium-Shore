@@ -18,7 +18,7 @@ const WATER_CARRIER_RESPONSE_SECONDS := 0.9
 const AFTERMATH_TOWERS := 8
 const CROWN_STRETCH := 1.5
 const RELIC_SCALE := 14.0
-const HILL_WAYPOINTS := [Vector2(4.8,62),Vector2(17,99),Vector2(28,68),Vector2(41,106),Vector2(52,83),Vector2(58,108)]
+const HILL_WAYPOINTS := [Vector2(4.8,62),Vector2(5.5,73),Vector2(5.5,84),Vector2(10.5,84),Vector2(15.3,92),Vector2(15.3,94),Vector2(18.7,94),Vector2(18.7,92),Vector2(20.5,84),Vector2(20.5,72),Vector2(27,94),Vector2(32,108),Vector2(38,98),Vector2(45,106),Vector2(51,99),Vector2(58,108)]
 
 static func flood_fraction(age: float) -> float:
 	return smoothstep(WATER_RISE_START_SECONDS,WATER_RISE_END_SECONDS,age)

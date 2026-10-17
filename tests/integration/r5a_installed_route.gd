@@ -2,9 +2,11 @@ extends SceneTree
 var game: Node3D
 var player: ShorePlayer
 var failed := false
-const OUT := "res://artifacts/qa/root-install/"
+var OUT := "res://artifacts/qa/geometry-correction/"
 func _initialize() -> void: call_deferred("run")
 func run() -> void:
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--out="):OUT=arg.trim_prefix("--out=")
 	DirAccess.make_dir_recursive_absolute(OUT)
 	game=(load(ProjectSettings.get_setting("application/run/main_scene")) as PackedScene).instantiate(); root.add_child(game)
 	player=game.get_node("Player")
@@ -17,6 +19,14 @@ func run() -> void:
 	for z in range(-27,63,4): await walk(Vector2(world.road_center(z),z))
 	var trail := world.get_node("Terrain/HillMaintenanceSteps") as ShoreHillRoute
 	print("TRAIL_ROUTE ",trail.route)
+	if trail.route.size()<25 or trail.shelf.distance_to(Vector3(19.11672,4.481457,94))>0.01:fail("Previewed switchback is missing from production")
+	if not is_equal_approx(player.get_node("FirstPersonCamera").fov,71.0):fail("Gameplay FOV changed unexpectedly")
+	var buoy=world.get_node("Props/MaritimeBuoy")
+	var boat=world.get_node("Ocean/MorrowMotorLaunch")
+	if not buoy.scale.is_equal_approx(Vector3.ONE*3.0):fail("Buoy enlargement missing")
+	if Vector2(buoy.position.x-boat.position.x,buoy.position.z-boat.position.z).length()<110:fail("Boat and buoy separation missing")
+	var density: float=game._weather._fog_material.get_shader_parameter("density")
+	if density<0.0192 or density>0.04506:fail("Fog density outside updated weather range")
 	await capture("trail-entry",trail.route[1])
 	for i in trail.route.size():
 		var at := trail.route[i]
