@@ -1,7 +1,7 @@
 extends Node
 ## Owns a bounded startup transaction. Gameplay is disabled before its children
 ## are built; only this loader runs. Player/world clocks remain frozen.
-## HOLD: effect-node construction consumes global RNG; the regression stays failing.
+## Reuse startup particle instances: constructing copies consumes global RNG.
 signal completed(success: bool)
 var game: Node3D
 var previous_mode: ProcessMode
@@ -13,6 +13,8 @@ var _layer: CanvasLayer
 var _camera: Camera3D
 var _eye: Camera3D
 var _samples: Array[Node3D] = []
+var _particles: Array[Dictionary] = []
+var _lights: Array[Dictionary] = []
 
 func _ready() -> void:
 	process_mode=Node.PROCESS_MODE_ALWAYS
@@ -49,16 +51,15 @@ func _run() -> void:
 	_camera.fov=_eye.fov;_camera.near=_eye.near;_camera.far=_eye.far
 	add_child(_camera);_camera.make_current()
 	var weather=game.get_node("WeatherDirector")
-	# Paused production particles and zero-scale impact pools cannot establish
-	# first-draw coverage. Only these effect instances are copied, not the world.
+	# These are newly built, paused startup emitters, not live gameplay effects.
+	# Warm their actual renderer resources and retain the authored seed/settings.
+	# GPUParticles3D.new()/duplicate() calls Math::rand() in Godot 4.7.1.
 	for source in [weather._rain_particles,weather._motes]:
-		var copy := source.duplicate(0) as GPUParticles3D
-		copy.process_mode=Node.PROCESS_MODE_ALWAYS
-		copy.use_fixed_seed=true;copy.seed=711;copy.preprocess=0.0
-		copy.amount_ratio=1.0;copy.emitting=true
-		add_child(copy);_samples.append(copy)
-		copy.request_particles_process(minf(copy.lifetime,1.0))
-		report.effects.append({"kind":"particles","name":str(source.name),"amount":copy.amount})
+		_particles.append({"node":source,"transform":source.transform,"mode":source.process_mode,"preprocess":source.preprocess,"ratio":source.amount_ratio,"emitting":source.emitting})
+		source.process_mode=Node.PROCESS_MODE_ALWAYS
+		source.preprocess=0.0;source.amount_ratio=1.0;source.emitting=true
+		source.request_particles_process(minf(source.lifetime,1.0))
+		report.effects.append({"kind":"particles","name":str(source.name),"amount":source.amount,"reused":true})
 	for source in [weather._impacts,weather._strikes]:
 		var copy := MultiMeshInstance3D.new()
 		copy.multimesh=source.multimesh.duplicate()
@@ -80,20 +81,70 @@ func _run() -> void:
 			_camera.rotation=Vector3(-0.15,yaw,0)
 			for sample in _samples:
 				sample.global_position=at-_camera.global_basis.z*3.0
+			for saved in _particles:
+				saved.node.global_position=at-_camera.global_basis.z*3.0
 			var start := Time.get_ticks_usec()
 			for i in 2:
 				await RenderingServer.frame_post_draw
 				if finished:return
 			report.views.append({"position":str(at),"yaw":yaw,"ms":(Time.get_ticks_usec()-start)/1000.0,"draw_calls":Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)})
+	await _prime_acquired_light(world)
+	if finished:return
 	phase="restore"
+	_restore_lights()
 	_eye.make_current()
 	_camera.queue_free();_camera=null
 	for sample in _samples: sample.queue_free()
 	_samples.clear()
+	_restore_particles()
 	# Complete one restored gameplay-camera draw while the cover still exists.
 	await RenderingServer.frame_post_draw
 	if finished:return
 	_finish(true,"rendered real scene and effect instances")
+
+func _prime_acquired_light(world: Node3D) -> void:
+	phase="lighting"
+	# Retained lower-entry/gallery/dry-return spikes occur with the acquired
+	# beacon. Gameplay is frozen above, so its zero-energy startup state never
+	# exercises that light/shadow path. Only these measured views are added.
+	var lighthouse=world.get_node("LighthouseLandmark")
+	var beacon: SpotLight3D=lighthouse._contact_light
+	var sun: DirectionalLight3D=game._moonlight
+	for light in [beacon,sun]:
+		_lights.append({"node":light,"transform":light.transform,"energy":light.light_energy,"visible":light.visible})
+	# This is the exact orientation used by main._process during gameplay.
+	sun.look_at(Vector3(9000,-4000,3500))
+	beacon.visible=true;beacon.light_energy=1.25
+	var poses := [Vector3(79.0692,-107.485,226.0553),Vector3(74.8513,-109.178,234.1934),Vector3(66.9174,-110.560,249.1199),Vector3(57.6359,-23.370,212.2069),Vector3(56.6357,-17.971,187.4464)]
+	var yaws := [2.696,2.643,1.092,-0.25,0.36]
+	for i in poses.size():
+		_camera.position=poses[i];_camera.rotation=Vector3(0,yaws[i],0)
+		var observing: Vector3=(poses[i]-lighthouse._watch_origin.global_position).normalized()
+		beacon.global_position=poses[i]-observing*65.0
+		beacon.look_at(poses[i],Vector3.FORWARD if absf(observing.y)>0.98 else Vector3.UP)
+		var start:=Time.get_ticks_usec()
+		for frame in 2:
+			await RenderingServer.frame_post_draw
+			if finished:return
+		report.views.append({"kind":"acquired_beacon","position":str(poses[i]),"yaw":yaws[i],"ms":(Time.get_ticks_usec()-start)/1000.0,"draw_calls":Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)})
+
+func _restore_lights() -> void:
+	for saved in _lights:
+		if is_instance_valid(saved.node):
+			saved.node.transform=saved.transform;saved.node.light_energy=saved.energy;saved.node.visible=saved.visible
+	_lights.clear()
+
+func _restore_particles() -> void:
+	for saved in _particles:
+		var particle := saved.node as GPUParticles3D
+		if not is_instance_valid(particle):continue
+		particle.transform=saved.transform
+		particle.preprocess=saved.preprocess;particle.amount_ratio=saved.ratio
+		# Reset only the never-played startup simulation. keep_seed avoids a second
+		# global RNG draw and restores the original authored pre-roll on first use.
+		particle.restart(true)
+		particle.emitting=saved.emitting;particle.process_mode=saved.mode
+	_particles.clear()
 
 func _finish(success: bool, reason: String) -> void:
 	if finished:return
@@ -103,6 +154,8 @@ func _finish(success: bool, reason: String) -> void:
 	for sample in _samples:
 		if is_instance_valid(sample):sample.queue_free()
 	_samples.clear()
+	_restore_particles()
+	_restore_lights()
 	if is_instance_valid(_layer):_layer.free()
 	report["success"]=success;report["reason"]=reason
 	report["duration_ms"]=Time.get_ticks_msec()-_started
