@@ -1,0 +1,903 @@
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Started Project initialization (5 steps)[39m[0m
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Scanning file structure...[39m[0m
+WARNING: Detected another project.godot at res://artifacts/grounded-20261017/rollback/nominated-source. The folder will be ignored.
+   at: _should_skip_directory (editor/file_system/editor_file_system.cpp:3497)
+[  16% ] [90m[1mfirst_scan_filesystem[22m | Loading global class names...[39m[0m
+[  33% ] [90m[1mfirst_scan_filesystem[22m | Verifying GDExtensions...[39m[0m
+[  50% ] [90m[1mfirst_scan_filesystem[22m | Creating autoload scripts...[39m[0m
+[  66% ] [90m[1mfirst_scan_filesystem[22m | Initializing plugins...[39m[0m
+[  83% ] [90m[1mfirst_scan_filesystem[22m | Starting file scan...[39m[0m
+[92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+[0m
+WARNING: UID duplicate detected between res://assets/audio/abyss/abyss_wind.wav and res://artifacts/grounded-20261017/rollback/assets/audio/abyss/abyss_wind.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/abyss/creepy_drone.wav and res://artifacts/grounded-20261017/rollback/assets/audio/abyss/creepy_drone.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/abyss/earth_groan.wav and res://artifacts/grounded-20261017/rollback/assets/audio/abyss/earth_groan.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/abyss/geological_drone.wav and res://artifacts/grounded-20261017/rollback/assets/audio/abyss/geological_drone.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/abyss/lighthouse_pressure.wav and res://artifacts/grounded-20261017/rollback/assets/audio/abyss/lighthouse_pressure.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/abyss/metallic_chasm.wav and res://artifacts/grounded-20261017/rollback/assets/audio/abyss/metallic_chasm.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/abyss/relic_response.wav and res://artifacts/grounded-20261017/rollback/assets/audio/abyss/relic_response.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/abyss/water_belches.wav and res://artifacts/grounded-20261017/rollback/assets/audio/abyss/water_belches.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/abyss/water_howl.wav and res://artifacts/grounded-20261017/rollback/assets/audio/abyss/water_howl.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/aftermath/hydra_static.wav and res://artifacts/grounded-20261017/rollback/assets/audio/aftermath/hydra_static.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/aftermath/murmur_0.wav and res://artifacts/grounded-20261017/rollback/assets/audio/aftermath/murmur_0.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/aftermath/murmur_1.wav and res://artifacts/grounded-20261017/rollback/assets/audio/aftermath/murmur_1.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/aftermath/murmur_2.wav and res://artifacts/grounded-20261017/rollback/assets/audio/aftermath/murmur_2.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/aftermath/murmur_3.wav and res://artifacts/grounded-20261017/rollback/assets/audio/aftermath/murmur_3.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/aftermath/murmur_4.wav and res://artifacts/grounded-20261017/rollback/assets/audio/aftermath/murmur_4.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/aftermath/murmur_5.wav and res://artifacts/grounded-20261017/rollback/assets/audio/aftermath/murmur_5.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/aftermath/murmur_6.wav and res://artifacts/grounded-20261017/rollback/assets/audio/aftermath/murmur_6.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/aftermath/murmur_7.wav and res://artifacts/grounded-20261017/rollback/assets/audio/aftermath/murmur_7.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/aftermath/performance_voice_0.wav and res://artifacts/grounded-20261017/rollback/assets/audio/aftermath/performance_voice_0.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/aftermath/performance_voice_1.wav and res://artifacts/grounded-20261017/rollback/assets/audio/aftermath/performance_voice_1.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/aftermath/performance_voice_2.wav and res://artifacts/grounded-20261017/rollback/assets/audio/aftermath/performance_voice_2.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/aftermath/performance_voice_3.wav and res://artifacts/grounded-20261017/rollback/assets/audio/aftermath/performance_voice_3.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/aftermath/performance_voice_4.wav and res://artifacts/grounded-20261017/rollback/assets/audio/aftermath/performance_voice_4.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/aftermath/performance_voice_5.wav and res://artifacts/grounded-20261017/rollback/assets/audio/aftermath/performance_voice_5.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/aftermath/performance_voice_6.wav and res://artifacts/grounded-20261017/rollback/assets/audio/aftermath/performance_voice_6.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/aftermath/performance_voice_7.wav and res://artifacts/grounded-20261017/rollback/assets/audio/aftermath/performance_voice_7.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/aftermath/structural_hum.wav and res://artifacts/grounded-20261017/rollback/assets/audio/aftermath/structural_hum.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/aftermath/structural_stress.wav and res://artifacts/grounded-20261017/rollback/assets/audio/aftermath/structural_stress.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/aftermath/v5_voice_0.wav and res://artifacts/grounded-20261017/rollback/assets/audio/aftermath/v5_voice_0.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/aftermath/v5_voice_1.wav and res://artifacts/grounded-20261017/rollback/assets/audio/aftermath/v5_voice_1.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/aftermath/v5_voice_2.wav and res://artifacts/grounded-20261017/rollback/assets/audio/aftermath/v5_voice_2.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/aftermath/v5_voice_3.wav and res://artifacts/grounded-20261017/rollback/assets/audio/aftermath/v5_voice_3.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/aftermath/v5_voice_4.wav and res://artifacts/grounded-20261017/rollback/assets/audio/aftermath/v5_voice_4.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/aftermath/v5_voice_5.wav and res://artifacts/grounded-20261017/rollback/assets/audio/aftermath/v5_voice_5.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/aftermath/v5_voice_6.wav and res://artifacts/grounded-20261017/rollback/assets/audio/aftermath/v5_voice_6.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/aftermath/v5_voice_7.wav and res://artifacts/grounded-20261017/rollback/assets/audio/aftermath/v5_voice_7.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/ambience/cliff_resonance.ogg and res://artifacts/grounded-20261017/rollback/assets/audio/ambience/cliff_resonance.ogg.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/ambience/shore.mp3 and res://artifacts/grounded-20261017/rollback/assets/audio/ambience/shore.mp3.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/ambience/wind.ogg and res://artifacts/grounded-20261017/rollback/assets/audio/ambience/wind.ogg.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/destruction/sources/347149.mp3 and res://artifacts/grounded-20261017/rollback/assets/audio/destruction/sources/347149.mp3.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/destruction/sources/389303.mp3 and res://artifacts/grounded-20261017/rollback/assets/audio/destruction/sources/389303.mp3.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/destruction/sources/565110.mp3 and res://artifacts/grounded-20261017/rollback/assets/audio/destruction/sources/565110.mp3.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/destruction/fracture.wav and res://artifacts/grounded-20261017/rollback/assets/audio/destruction/fracture.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/destruction/impact_a.wav and res://artifacts/grounded-20261017/rollback/assets/audio/destruction/impact_a.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/destruction/impact_b.wav and res://artifacts/grounded-20261017/rollback/assets/audio/destruction/impact_b.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/destruction/impact_c.wav and res://artifacts/grounded-20261017/rollback/assets/audio/destruction/impact_c.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/destruction/mass.wav and res://artifacts/grounded-20261017/rollback/assets/audio/destruction/mass.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/destruction/secondary.wav and res://artifacts/grounded-20261017/rollback/assets/audio/destruction/secondary.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/destruction/settle.wav and res://artifacts/grounded-20261017/rollback/assets/audio/destruction/settle.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/destruction/strain.wav and res://artifacts/grounded-20261017/rollback/assets/audio/destruction/strain.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/footsteps/asphalt/0.wav and res://artifacts/grounded-20261017/rollback/assets/audio/footsteps/asphalt/0.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/footsteps/asphalt/1.wav and res://artifacts/grounded-20261017/rollback/assets/audio/footsteps/asphalt/1.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/footsteps/asphalt/2.wav and res://artifacts/grounded-20261017/rollback/assets/audio/footsteps/asphalt/2.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/footsteps/asphalt/3.wav and res://artifacts/grounded-20261017/rollback/assets/audio/footsteps/asphalt/3.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/footsteps/grass/0.wav and res://artifacts/grounded-20261017/rollback/assets/audio/footsteps/grass/0.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/footsteps/grass/1.wav and res://artifacts/grounded-20261017/rollback/assets/audio/footsteps/grass/1.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/footsteps/grass/2.wav and res://artifacts/grounded-20261017/rollback/assets/audio/footsteps/grass/2.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/footsteps/grass/3.wav and res://artifacts/grounded-20261017/rollback/assets/audio/footsteps/grass/3.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/footsteps/gravel/0.wav and res://artifacts/grounded-20261017/rollback/assets/audio/footsteps/gravel/0.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/footsteps/gravel/1.wav and res://artifacts/grounded-20261017/rollback/assets/audio/footsteps/gravel/1.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/footsteps/gravel/2.wav and res://artifacts/grounded-20261017/rollback/assets/audio/footsteps/gravel/2.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/footsteps/gravel/3.wav and res://artifacts/grounded-20261017/rollback/assets/audio/footsteps/gravel/3.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/footsteps/metal/0.wav and res://artifacts/grounded-20261017/rollback/assets/audio/footsteps/metal/0.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/footsteps/metal/1.wav and res://artifacts/grounded-20261017/rollback/assets/audio/footsteps/metal/1.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/footsteps/metal/2.wav and res://artifacts/grounded-20261017/rollback/assets/audio/footsteps/metal/2.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/footsteps/metal/3.wav and res://artifacts/grounded-20261017/rollback/assets/audio/footsteps/metal/3.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/footsteps/water/0.wav and res://artifacts/grounded-20261017/rollback/assets/audio/footsteps/water/0.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/footsteps/water/1.wav and res://artifacts/grounded-20261017/rollback/assets/audio/footsteps/water/1.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/footsteps/water/2.wav and res://artifacts/grounded-20261017/rollback/assets/audio/footsteps/water/2.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/footsteps/water/3.wav and res://artifacts/grounded-20261017/rollback/assets/audio/footsteps/water/3.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/footsteps/wood/0.wav and res://artifacts/grounded-20261017/rollback/assets/audio/footsteps/wood/0.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/footsteps/wood/1.wav and res://artifacts/grounded-20261017/rollback/assets/audio/footsteps/wood/1.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/footsteps/wood/2.wav and res://artifacts/grounded-20261017/rollback/assets/audio/footsteps/wood/2.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/footsteps/wood/3.wav and res://artifacts/grounded-20261017/rollback/assets/audio/footsteps/wood/3.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/industrial/drain.wav and res://artifacts/grounded-20261017/rollback/assets/audio/industrial/drain.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/industrial/pressure.wav and res://artifacts/grounded-20261017/rollback/assets/audio/industrial/pressure.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/industrial/settle.wav and res://artifacts/grounded-20261017/rollback/assets/audio/industrial/settle.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/maritime/polish/passenger.wav and res://artifacts/grounded-20261017/rollback/assets/audio/maritime/polish/passenger.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/maritime/polish/ritual_climax.wav and res://artifacts/grounded-20261017/rollback/assets/audio/maritime/polish/ritual_climax.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/maritime/polish/watch_horn.wav and res://artifacts/grounded-20261017/rollback/assets/audio/maritime/polish/watch_horn.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/maritime/polish/witness.wav and res://artifacts/grounded-20261017/rollback/assets/audio/maritime/polish/witness.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/maritime/ritual/ritual_climax.wav and res://artifacts/grounded-20261017/rollback/assets/audio/maritime/ritual/ritual_climax.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/maritime/ritual/underwater.wav and res://artifacts/grounded-20261017/rollback/assets/audio/maritime/ritual/underwater.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/maritime/ritual/watch_horn.wav and res://artifacts/grounded-20261017/rollback/assets/audio/maritime/ritual/watch_horn.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/maritime/anchor_pickup.wav and res://artifacts/grounded-20261017/rollback/assets/audio/maritime/anchor_pickup.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/maritime/civil_defense_siren.ogg and res://artifacts/grounded-20261017/rollback/assets/audio/maritime/civil_defense_siren.ogg.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/maritime/foghorn_echo.wav and res://artifacts/grounded-20261017/rollback/assets/audio/maritime/foghorn_echo.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/maritime/lens_pickup.wav and res://artifacts/grounded-20261017/rollback/assets/audio/maritime/lens_pickup.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/maritime/signal_pickup.wav and res://artifacts/grounded-20261017/rollback/assets/audio/maritime/signal_pickup.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/score/counterweight-vault.wav and res://artifacts/grounded-20261017/rollback/assets/audio/score/counterweight-vault.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/score/dead-letter-circuit.wav and res://artifacts/grounded-20261017/rollback/assets/audio/score/dead-letter-circuit.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/score/lacuna-relay.wav and res://artifacts/grounded-20261017/rollback/assets/audio/score/lacuna-relay.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/score/listening-membrane.wav and res://artifacts/grounded-20261017/rollback/assets/audio/score/listening-membrane.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/vehicles/engine_tick.wav and res://artifacts/grounded-20261017/rollback/assets/audio/vehicles/engine_tick.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/vehicles/hazard_relay.wav and res://artifacts/grounded-20261017/rollback/assets/audio/vehicles/hazard_relay.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/vehicles/recorded_car_alarm.wav and res://artifacts/grounded-20261017/rollback/assets/audio/vehicles/recorded_car_alarm.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/weather/rain_field.ogg and res://artifacts/grounded-20261017/rollback/assets/audio/weather/rain_field.ogg.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+WARNING: UID duplicate detected between res://assets/audio/weather/wire_wind.wav and res://artifacts/grounded-20261017/rollback/assets/audio/weather/wire_wind.wav.
+   at: _process_file_system (editor/file_system/editor_file_system.cpp:1405)
+[   0% ] [90m[1mupdate_scripts_classes[22m | Started Registering global classes... (6 steps)[39m[0m
+[   0% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  14% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  28% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  42% ] [90m[1mupdate_scripts_classes[22m | ShoreWeatherDirector[39m[0m
+[  57% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  71% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[92m[ DONE ][39m [1mupdate_scripts_classes[22m
+[0m
+[   0% ] [90m[1m_update_scan_actions[22m | Started Scanning actions... (47 steps)[39m[0m
+[   0% ] [90m[1m_update_scan_actions[22m | coast-lull.png[39m[0m
+[   2% ] [90m[1m_update_scan_actions[22m | coast-squall.png[39m[0m
+[   4% ] [90m[1m_update_scan_actions[22m | drainage.png[39m[0m
+[   6% ] [90m[1m_update_scan_actions[22m | forest.png[39m[0m
+[   8% ] [90m[1m_update_scan_actions[22m | hill.png[39m[0m
+[  10% ] [90m[1m_update_scan_actions[22m | junction.png[39m[0m
+[  12% ] [90m[1m_update_scan_actions[22m | metal.png[39m[0m
+[  14% ] [90m[1m_update_scan_actions[22m | opening.png[39m[0m
+[  16% ] [90m[1m_update_scan_actions[22m | rim.png[39m[0m
+[  18% ] [90m[1m_update_scan_actions[22m | road-squall.png[39m[0m
+[  20% ] [90m[1m_update_scan_actions[22m | shelter-inside.png[39m[0m
+[  22% ] [90m[1m_update_scan_actions[22m | shelter-outside.png[39m[0m
+[  25% ] [90m[1m_update_scan_actions[22m | coast-lull.png[39m[0m
+[  27% ] [90m[1m_update_scan_actions[22m | coast-squall.png[39m[0m
+[  29% ] [90m[1m_update_scan_actions[22m | drainage.png[39m[0m
+[  31% ] [90m[1m_update_scan_actions[22m | forest.png[39m[0m
+[  33% ] [90m[1m_update_scan_actions[22m | hill.png[39m[0m
+[  35% ] [90m[1m_update_scan_actions[22m | junction.png[39m[0m
+[  37% ] [90m[1m_update_scan_actions[22m | metal.png[39m[0m
+[  39% ] [90m[1m_update_scan_actions[22m | opening.png[39m[0m
+[  41% ] [90m[1m_update_scan_actions[22m | rim.png[39m[0m
+[  43% ] [90m[1m_update_scan_actions[22m | road-squall.png[39m[0m
+[  45% ] [90m[1m_update_scan_actions[22m | shelter-inside.png[39m[0m
+[  47% ] [90m[1m_update_scan_actions[22m | shelter-outside.png[39m[0m
+[  50% ] [90m[1m_update_scan_actions[22m | drainage.png[39m[0m
+[  52% ] [90m[1m_update_scan_actions[22m | metal.png[39m[0m
+[  54% ] [90m[1m_update_scan_actions[22m | pocket-white-diagnostic.png[39m[0m
+[  56% ] [90m[1m_update_scan_actions[22m | drainage.png[39m[0m
+[  58% ] [90m[1m_update_scan_actions[22m | metal.png[39m[0m
+[  60% ] [90m[1m_update_scan_actions[22m | pocket-white-cull-back.png[39m[0m
+[  62% ] [90m[1m_update_scan_actions[22m | coast-natural-building.png[39m[0m
+[  64% ] [90m[1m_update_scan_actions[22m | coast-natural-easing.png[39m[0m
+[  66% ] [90m[1m_update_scan_actions[22m | coast-natural-lull.png[39m[0m
+[  68% ] [90m[1m_update_scan_actions[22m | coast-natural-squall.png[39m[0m
+[  70% ] [90m[1m_update_scan_actions[22m | drainage-input-walk.png[39m[0m
+[  72% ] [90m[1m_update_scan_actions[22m | drainage-natural.png[39m[0m
+[  75% ] [90m[1m_update_scan_actions[22m | drainage-walking-distance.png[39m[0m
+[  77% ] [90m[1m_update_scan_actions[22m | forest-wind-natural.png[39m[0m
+[  79% ] [90m[1m_update_scan_actions[22m | gravel-shoulder-input-walk.png[39m[0m
+[  81% ] [90m[1m_update_scan_actions[22m | ground-contact-squall.png[39m[0m
+[  83% ] [90m[1m_update_scan_actions[22m | opening-natural.png[39m[0m
+[  85% ] [90m[1m_update_scan_actions[22m | road-material-walk.png[39m[0m
+[  87% ] [90m[1m_update_scan_actions[22m | road-squall-input-walk.png[39m[0m
+[  89% ] [90m[1m_update_scan_actions[22m | sheltered-natural.png[39m[0m
+[  91% ] [90m[1m_update_scan_actions[22m | storm-to-lull-continuous-1x.png[39m[0m
+[  93% ] [90m[1m_update_scan_actions[22m | timber-rock-natural.png[39m[0m
+[  95% ] [90m[1m_update_scan_actions[22m | wet-metal-natural.png[39m[0m
+[92m[ DONE ][39m [1m_update_scan_actions[22m
+[0m
+[   0% ] [90m[1mreimport[22m | Started (Re)Importing Assets (47 steps)[39m[0m
+[   0% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   2% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   4% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   6% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   8% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  10% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  12% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  14% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  16% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  18% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  20% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  22% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  25% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  27% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  29% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  31% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  33% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  35% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  37% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  39% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  41% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  43% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  45% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  47% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  50% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  52% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  54% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  56% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  58% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  60% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  62% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  64% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  66% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  68% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  70% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  72% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  75% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  77% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  79% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  81% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  83% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  85% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  87% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  89% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  91% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  93% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  95% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   0% ] [90m[1mreimport[22m | Executing pre-reimport operations...[39m[0m
+[   0% ] [90m[1mreimport[22m | drainage.png[39m[0m
+[   2% ] [90m[1mreimport[22m | metal.png[39m[0m
+[   4% ] [90m[1mreimport[22m | pocket-white-diagnostic.png[39m[0m
+[   6% ] [90m[1mreimport[22m | drainage.png[39m[0m
+[   8% ] [90m[1mreimport[22m | metal.png[39m[0m
+[  10% ] [90m[1mreimport[22m | pocket-white-cull-back.png[39m[0m
+[  12% ] [90m[1mreimport[22m | coast-natural-building.png[39m[0m
+[  14% ] [90m[1mreimport[22m | coast-natural-easing.png[39m[0m
+[  16% ] [90m[1mreimport[22m | coast-natural-lull.png[39m[0m
+[  18% ] [90m[1mreimport[22m | coast-natural-squall.png[39m[0m
+[  20% ] [90m[1mreimport[22m | drainage-input-walk.png[39m[0m
+[  22% ] [90m[1mreimport[22m | drainage-natural.png[39m[0m
+[  25% ] [90m[1mreimport[22m | drainage-walking-distance.png[39m[0m
+[  27% ] [90m[1mreimport[22m | forest-wind-natural.png[39m[0m
+[  29% ] [90m[1mreimport[22m | gravel-shoulder-input-walk.png[39m[0m
+[  31% ] [90m[1mreimport[22m | ground-contact-squall.png[39m[0m
+[  33% ] [90m[1mreimport[22m | opening-natural.png[39m[0m
+[  35% ] [90m[1mreimport[22m | road-material-walk.png[39m[0m
+[  37% ] [90m[1mreimport[22m | road-squall-input-walk.png[39m[0m
+[  39% ] [90m[1mreimport[22m | sheltered-natural.png[39m[0m
+[  41% ] [90m[1mreimport[22m | storm-to-lull-continuous-1x.png[39m[0m
+[  43% ] [90m[1mreimport[22m | timber-rock-natural.png[39m[0m
+[  45% ] [90m[1mreimport[22m | wet-metal-natural.png[39m[0m
+[  47% ] [90m[1mreimport[22m | coast-lull.png[39m[0m
+[  50% ] [90m[1mreimport[22m | coast-squall.png[39m[0m
+[  52% ] [90m[1mreimport[22m | drainage.png[39m[0m
+[  54% ] [90m[1mreimport[22m | forest.png[39m[0m
+[  56% ] [90m[1mreimport[22m | hill.png[39m[0m
+[  58% ] [90m[1mreimport[22m | junction.png[39m[0m
+[  60% ] [90m[1mreimport[22m | metal.png[39m[0m
+[  62% ] [90m[1mreimport[22m | opening.png[39m[0m
+[  64% ] [90m[1mreimport[22m | rim.png[39m[0m
+[  66% ] [90m[1mreimport[22m | road-squall.png[39m[0m
+[  68% ] [90m[1mreimport[22m | shelter-inside.png[39m[0m
+[  70% ] [90m[1mreimport[22m | shelter-outside.png[39m[0m
+[  72% ] [90m[1mreimport[22m | coast-lull.png[39m[0m
+[  75% ] [90m[1mreimport[22m | coast-squall.png[39m[0m
+[  77% ] [90m[1mreimport[22m | drainage.png[39m[0m
+[  79% ] [90m[1mreimport[22m | forest.png[39m[0m
+[  81% ] [90m[1mreimport[22m | hill.png[39m[0m
+[  83% ] [90m[1mreimport[22m | junction.png[39m[0m
+[  85% ] [90m[1mreimport[22m | metal.png[39m[0m
+[  87% ] [90m[1mreimport[22m | opening.png[39m[0m
+[  89% ] [90m[1mreimport[22m | rim.png[39m[0m
+[  91% ] [90m[1mreimport[22m | road-squall.png[39m[0m
+[  93% ] [90m[1mreimport[22m | shelter-inside.png[39m[0m
+[  95% ] [90m[1mreimport[22m | shelter-outside.png[39m[0m
+[  97% ] [90m[1mreimport[22m | Finalizing Asset Import...[39m[0m
+[92m[ DONE ][39m [1mreimport[22m
+[0m
+[   0% ] [90m[1mreimport[22m | Started (Re)Importing Assets (47 steps)[39m[0m
+[   0% ] [90m[1mreimport[22m | Executing post-reimport operations...[39m[0m
+[92m[ DONE ][39m [1mreimport[22m
+[0m
+[   0% ] [90m[1msavepack[22m | Started Packing (102 steps)[39m[0m
+[   1% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/lacuna-relay.wav-952990a6ca6b3f211da47534b1e982e7.sample[39m[0m
+[   1% ] [90m[1msavepack[22m | Storing File: res://assets/audio/score/lacuna-relay.wav.import[39m[0m
+[   1% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/listening-membrane.wav-8a93fab00ffa2a9e0d1bf493876924a4.sample[39m[0m
+[   1% ] [90m[1msavepack[22m | Storing File: res://assets/audio/score/listening-membrane.wav.import[39m[0m
+[   1% ] [90m[1msavepack[22m | Storing File: res://assets/audio/score/membrane-sources.json[39m[0m
+[   2% ] [90m[1msavepack[22m | Storing File: res://assets/audio/score/provenance.json[39m[0m
+[   2% ] [90m[1msavepack[22m | Storing File: res://assets/audio/score/sc-sources.json[39m[0m
+[   2% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/engine_tick.wav-81f61f29b1847358bdeaeb6257cbd0f5.sample[39m[0m
+[   2% ] [90m[1msavepack[22m | Storing File: res://assets/audio/vehicles/engine_tick.wav.import[39m[0m
+[   3% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/hazard_relay.wav-d8e7113cdf83d517455de97de98e6463.sample[39m[0m
+[   3% ] [90m[1msavepack[22m | Storing File: res://assets/audio/vehicles/hazard_relay.wav.import[39m[0m
+[   3% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/recorded_car_alarm.wav-9b01713cc710e2d3feb0f400df5e3975.sample[39m[0m
+[   3% ] [90m[1msavepack[22m | Storing File: res://assets/audio/vehicles/recorded_car_alarm.wav.import[39m[0m
+[   3% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/rain_field.ogg-c74bd0b29e1969897d6f06880fe529e4.oggvorbisstr[39m[0m
+[   3% ] [90m[1msavepack[22m | Storing File: res://assets/audio/weather/rain_field.ogg.import[39m[0m
+[   4% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/wire_wind.wav-3529b7c697d27c26147ba4495733b184.sample[39m[0m
+[   4% ] [90m[1msavepack[22m | Storing File: res://assets/audio/weather/wire_wind.wav.import[39m[0m
+[   4% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/SpaceGrotesk.ttf-ef722feb52caa018961f3d70a3a89996.fontdata[39m[0m
+[   4% ] [90m[1msavepack[22m | Storing File: res://assets/fonts/SpaceGrotesk.ttf.import[39m[0m
+[   4% ] [90m[1msavepack[22m | Storing File: res://assets/icons/lighthouse.ico[39m[0m
+[   5% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/lighthouse.png-a3ca1817185c637d24f1c7cf8bd7c2d3.ctex[39m[0m
+[   5% ] [90m[1msavepack[22m | Storing File: res://assets/icons/lighthouse.png.import[39m[0m
+[   5% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/collector_gallery.glb-e5317c653eaf4b385df8e76aa772f5a1.scn[39m[0m
+[   5% ] [90m[1msavepack[22m | Storing File: res://assets/models/collector_gallery/collector_gallery.glb.import[39m[0m
+[   5% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/collector_gallery_Diffuse.jpg-3cada6d7b93954b6160ed2a2c414746e.ctex[39m[0m
+[   5% ] [90m[1msavepack[22m | Storing File: res://assets/models/collector_gallery/collector_gallery_Diffuse.jpg.import[39m[0m
+[   6% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/collector_gallery_Diffuse_4.jpg-aeaf5e010d9192ad5899cc56c810df6d.ctex[39m[0m
+[   6% ] [90m[1msavepack[22m | Storing File: res://assets/models/collector_gallery/collector_gallery_Diffuse_4.jpg.import[39m[0m
+[   6% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/collector_gallery_nor_gl.jpg-538699aa3a336f6d595f250a86d76721.ctex[39m[0m
+[   6% ] [90m[1msavepack[22m | Storing File: res://assets/models/collector_gallery/collector_gallery_nor_gl.jpg.import[39m[0m
+[   6% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/collector_gallery_nor_gl_3.jpg-2695e9fc4477bcf4746fc18b8c183caf.ctex[39m[0m
+[   6% ] [90m[1msavepack[22m | Storing File: res://assets/models/collector_gallery/collector_gallery_nor_gl_3.jpg.import[39m[0m
+[   7% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/collector_gallery_overhead_crane_arm_1k.jpg-2f06a9e152b568be52af8d2ece0f17d8.ctex[39m[0m
+[   7% ] [90m[1msavepack[22m | Storing File: res://assets/models/collector_gallery/collector_gallery_overhead_crane_arm_1k.jpg.import[39m[0m
+[   7% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/collector_gallery_overhead_crane_diff_1k.jpg-f2a76cdcd61a253899407f86caa98f6b.ctex[39m[0m
+[   7% ] [90m[1msavepack[22m | Storing File: res://assets/models/collector_gallery/collector_gallery_overhead_crane_diff_1k.jpg.import[39m[0m
+[   7% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/collector_gallery_overhead_crane_nor_gl_1k.jpg-dd38881a3b41a64832502c19c4fde7a5.ctex[39m[0m
+[   7% ] [90m[1msavepack[22m | Storing File: res://assets/models/collector_gallery/collector_gallery_overhead_crane_nor_gl_1k.jpg.import[39m[0m
+[   8% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/collector_gallery_overhead_crane_trim_arm_1k.jpg-8fea1120dee1ad539d2fac0c27880909.ctex[39m[0m
+[   8% ] [90m[1msavepack[22m | Storing File: res://assets/models/collector_gallery/collector_gallery_overhead_crane_trim_arm_1k.jpg.import[39m[0m
+[   8% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/collector_gallery_overhead_crane_trim_diff_1k.jpg-665e1bd4079a6c8f8ddd77ae65744a03.ctex[39m[0m
+[   8% ] [90m[1msavepack[22m | Storing File: res://assets/models/collector_gallery/collector_gallery_overhead_crane_trim_diff_1k.jpg.import[39m[0m
+[   8% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/collector_gallery_overhead_crane_trim_nor_gl_1k.jpg-f45e17f4d05525d4ec2aae26fe9ddb30.ctex[39m[0m
+[   8% ] [90m[1msavepack[22m | Storing File: res://assets/models/collector_gallery/collector_gallery_overhead_crane_trim_nor_gl_1k.jpg.import[39m[0m
+[   9% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/collector_gallery_Rough.png-378037c2c1b53ed9c0d4abdf5023c252.ctex[39m[0m
+[   9% ] [90m[1msavepack[22m | Storing File: res://assets/models/collector_gallery/collector_gallery_Rough.png.import[39m[0m
+[   9% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/collector_gallery_Rough_5.png-51153ee82bb0cdade2f2eb5513e4d64b.ctex[39m[0m
+[   9% ] [90m[1msavepack[22m | Storing File: res://assets/models/collector_gallery/collector_gallery_Rough_5.png.import[39m[0m
+[   9% ] [90m[1msavepack[22m | Storing File: res://assets/models/drowned_relic/authored-profile.json[39m[0m
+[  10% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/drowned_relic.glb-257c05ce374a549bfeab939aa14056f2.scn[39m[0m
+[  10% ] [90m[1msavepack[22m | Storing File: res://assets/models/drowned_relic/drowned_relic.glb.import[39m[0m
+[  10% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/Bark_DeadTree.png-371bc5be50a42e95dd24d3807497004f.ctex[39m[0m
+[  10% ] [90m[1msavepack[22m | Storing File: res://assets/models/environment/nature/Bark_DeadTree.png.import[39m[0m
+[  10% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/Bark_DeadTree_Normal.png-f12a71229bf001f31164b56a825e5fac.ctex[39m[0m
+[  10% ] [90m[1msavepack[22m | Storing File: res://assets/models/environment/nature/Bark_DeadTree_Normal.png.import[39m[0m
+[  11% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/Bark_NormalTree.png-f65515084e9f36b287ad14bbeb60caeb.ctex[39m[0m
+[  11% ] [90m[1msavepack[22m | Storing File: res://assets/models/environment/nature/Bark_NormalTree.png.import[39m[0m
+[  11% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/Bark_NormalTree_Normal.png-ceb026ac1461e9e3d29d54b1edd52db3.ctex[39m[0m
+[  11% ] [90m[1msavepack[22m | Storing File: res://assets/models/environment/nature/Bark_NormalTree_Normal.png.import[39m[0m
+[  11% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/DeadTree_2.gltf-7df48a84fd9c45cf85771d90790ef4cb.scn[39m[0m
+[  11% ] [90m[1msavepack[22m | Storing File: res://assets/models/environment/nature/DeadTree_2.gltf.import[39m[0m
+[  12% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/DeadTree_4.gltf-9e727a4a952cb5a6517004d17335ad56.scn[39m[0m
+[  12% ] [90m[1msavepack[22m | Storing File: res://assets/models/environment/nature/DeadTree_4.gltf.import[39m[0m
+[  12% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/Grass.png-56bf9e902b3d0f33ebe41bcb0505c1b2.ctex[39m[0m
+[  12% ] [90m[1msavepack[22m | Storing File: res://assets/models/environment/nature/Grass.png.import[39m[0m
+[  12% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/Grass_Wispy_Tall.gltf-5a9fe363c66623329e9c6dde5e41262a.scn[39m[0m
+[  12% ] [90m[1msavepack[22m | Storing File: res://assets/models/environment/nature/Grass_Wispy_Tall.gltf.import[39m[0m
+[  13% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/Leaf_Pine_C.png-cfdadcde011f41dee306781b1b59f556.ctex[39m[0m
+[  13% ] [90m[1msavepack[22m | Storing File: res://assets/models/environment/nature/Leaf_Pine_C.png.import[39m[0m
+[  13% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/Pine_2.gltf-062d75cff182118504ff644ac114329c.scn[39m[0m
+[  13% ] [90m[1msavepack[22m | Storing File: res://assets/models/environment/nature/Pine_2.gltf.import[39m[0m
+[  14% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/Pine_4.gltf-068a179a1bdbfd7862f2323e66fc8fce.scn[39m[0m
+[  14% ] [90m[1msavepack[22m | Storing File: res://assets/models/environment/nature/Pine_4.gltf.import[39m[0m
+[  14% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/Rocks_Diffuse.png-04c6d2c61a440d5ff64b6862213f8f41.ctex[39m[0m
+[  14% ] [90m[1msavepack[22m | Storing File: res://assets/models/environment/nature/Rocks_Diffuse.png.import[39m[0m
+[  14% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/Rock_Medium_1.gltf-edabbdf4b150fc7f7869d3828017ce36.scn[39m[0m
+[  14% ] [90m[1msavepack[22m | Storing File: res://assets/models/environment/nature/Rock_Medium_1.gltf.import[39m[0m
+[  15% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/Rock_Medium_2.gltf-1ce68068d56a619c4cd5e181ebb88572.scn[39m[0m
+[  15% ] [90m[1msavepack[22m | Storing File: res://assets/models/environment/nature/Rock_Medium_2.gltf.import[39m[0m
+[  15% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/Rock_Medium_3.gltf-0c05b8be63109a73f3943f44a85edd0f.scn[39m[0m
+[  15% ] [90m[1msavepack[22m | Storing File: res://assets/models/environment/nature/Rock_Medium_3.gltf.import[39m[0m
+[  15% ] [90m[1msavepack[22m | Storing File: res://assets/models/old_b_integrated/fixtures.json[39m[0m
+[  16% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/old_b_integrated.glb-5b99fbadb8d23d47303a84eab8be3c93.scn[39m[0m
+[  16% ] [90m[1msavepack[22m | Storing File: res://assets/models/old_b_integrated/old_b_integrated.glb.import[39m[0m
+[  16% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/old_b_integrated_Diffuse.jpg-3c2ed821b799df58649ef2df9d014364.ctex[39m[0m
+[  16% ] [90m[1msavepack[22m | Storing File: res://assets/models/old_b_integrated/old_b_integrated_Diffuse.jpg.import[39m[0m
+[  16% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/old_b_integrated_Diffuse_4.jpg-70cda58a910cdecd31cab4cb2c568811.ctex[39m[0m
+[  16% ] [90m[1msavepack[22m | Storing File: res://assets/models/old_b_integrated/old_b_integrated_Diffuse_4.jpg.import[39m[0m
+[  17% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/old_b_integrated_modular_industrial_pipes_01_group02_arm_1k.jpg-b19687332b8a49cb719cc2500fe80b9f.ctex[39m[0m
+[  17% ] [90m[1msavepack[22m | Storing File: res://assets/models/old_b_integrated/old_b_integrated_modular_industrial_pipes_01_group02_arm_1k.jpg.import[39m[0m
+[  17% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/old_b_integrated_modular_industrial_pipes_01_group02_diff_1k.jpg-9e8242d3810f4e99ebf37643cc53cf71.ctex[39m[0m
+[  17% ] [90m[1msavepack[22m | Storing File: res://assets/models/old_b_integrated/old_b_integrated_modular_industrial_pipes_01_group02_diff_1k.jpg.import[39m[0m
+[  17% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/old_b_integrated_modular_industrial_pipes_01_group02_nor_gl_1k.jpg-e5aedef82b83a31870f3b0ba67c159a1.ctex[39m[0m
+[  17% ] [90m[1msavepack[22m | Storing File: res://assets/models/old_b_integrated/old_b_integrated_modular_industrial_pipes_01_group02_nor_gl_1k.jpg.import[39m[0m
+[  18% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/old_b_integrated_nor_gl.jpg-be563a8f8d317fe7ef205b7731ab9b1a.ctex[39m[0m
+[  18% ] [90m[1msavepack[22m | Storing File: res://assets/models/old_b_integrated/old_b_integrated_nor_gl.jpg.import[39m[0m
+[  18% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/old_b_integrated_nor_gl_3.jpg-634a3f083489d9a95c9e11c1beedd51d.ctex[39m[0m
+[  18% ] [90m[1msavepack[22m | Storing File: res://assets/models/old_b_integrated/old_b_integrated_nor_gl_3.jpg.import[39m[0m
+[  18% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/old_b_integrated_Rough.png-e06dd713877d54a0489a37f0738375c1.ctex[39m[0m
+[  18% ] [90m[1msavepack[22m | Storing File: res://assets/models/old_b_integrated/old_b_integrated_Rough.png.import[39m[0m
+[  19% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/old_b_integrated_Rough_5.png-e553f1603ae4b0a7146ec5667f9a2240.ctex[39m[0m
+[  19% ] [90m[1msavepack[22m | Storing File: res://assets/models/old_b_integrated/old_b_integrated_Rough_5.png.import[39m[0m
+[  19% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/maritime-buoy.glb-5f5009b53185c5a578d65d77281c2b19.scn[39m[0m
+[  19% ] [90m[1msavepack[22m | Storing File: res://assets/models/props/maritime/maritime-buoy.glb.import[39m[0m
+[  19% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/colormap.png-3945d3c90d5739c1e414d13faceb6ff3.ctex[39m[0m
+[  19% ] [90m[1msavepack[22m | Storing File: res://assets/models/props/roadside/Textures/colormap.png.import[39m[0m
+[  20% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/construction-barrier.glb-8d20ea3ea353154510afd039ce9a5a77.scn[39m[0m
+[  20% ] [90m[1msavepack[22m | Storing File: res://assets/models/props/roadside/construction-barrier.glb.import[39m[0m
+[  20% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/construction-cone.glb-0427e9b1181868413f47b7e920c352cc.scn[39m[0m
+[  20% ] [90m[1msavepack[22m | Storing File: res://assets/models/props/roadside/construction-cone.glb.import[39m[0m
+[  20% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/construction-fence.glb-ff8306b1a65b9f1a689a48516fa4e354.scn[39m[0m
+[  20% ] [90m[1msavepack[22m | Storing File: res://assets/models/props/roadside/construction-fence.glb.import[39m[0m
+[  21% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/electricity-pole-single.glb-e953ec5a93ab592b693b6f58d2286266.scn[39m[0m
+[  21% ] [90m[1msavepack[22m | Storing File: res://assets/models/props/roadside/electricity-pole-single.glb.import[39m[0m
+[  21% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/light-curved.glb-8eefa6f6e5455bb0492f10cc06cc5c33.scn[39m[0m
+[  21% ] [90m[1msavepack[22m | Storing File: res://assets/models/props/roadside/light-curved.glb.import[39m[0m
+[  21% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/road-sign-empty.glb-4e025378c665d090871928fcfa1086a0.scn[39m[0m
+[  21% ] [90m[1msavepack[22m | Storing File: res://assets/models/props/roadside/road-sign-empty.glb.import[39m[0m
+[  22% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/road-sign-warning.glb-da29947da2275352a8225399e9b40633.scn[39m[0m
+[  22% ] [90m[1msavepack[22m | Storing File: res://assets/models/props/roadside/road-sign-warning.glb.import[39m[0m
+[  22% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/Car6.obj-65291336736164626da104fe3e38236b.mesh[39m[0m
+[  22% ] [90m[1msavepack[22m | Storing File: res://assets/models/vehicles/psx/burned/Car6.obj.import[39m[0m
+[  22% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/car6.png-446ed2c5031278f80c7ab1d690d50bf2.ctex[39m[0m
+[  22% ] [90m[1msavepack[22m | Storing File: res://assets/models/vehicles/psx/burned/car6.png.import[39m[0m
+[  23% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/Car2.obj-ccb1ec5db5caf4e2eac359f9e5db4824.mesh[39m[0m
+[  23% ] [90m[1msavepack[22m | Storing File: res://assets/models/vehicles/psx/sedan/Car2.obj.import[39m[0m
+[  23% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/car2.png-b80ea487f51cc268aea9094b439a572c.ctex[39m[0m
+[  23% ] [90m[1msavepack[22m | Storing File: res://assets/models/vehicles/psx/sedan/car2.png.import[39m[0m
+[  23% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/Car.obj-9ce83ed7f74b8132ac2aec204b6b18b0.mesh[39m[0m
+[  23% ] [90m[1msavepack[22m | Storing File: res://assets/models/vehicles/psx/wagon/Car.obj.import[39m[0m
+[  24% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/car.png-f1f1035ff83f9af7e9508ad38e09f8c8.ctex[39m[0m
+[  24% ] [90m[1msavepack[22m | Storing File: res://assets/models/vehicles/psx/wagon/car.png.import[39m[0m
+[  24% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/cannon_1k.hdr-6f1aedd9da32a40828afca77a9bd9485.ctex[39m[0m
+[  24% ] [90m[1msavepack[22m | Storing File: res://assets/sky/cannon_1k.hdr.import[39m[0m
+[  24% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/rock_face_03_nor_gl_1k.jpg-1086c64b9524f522d8c6cf1cac7dbf0e.ctex[39m[0m
+[  24% ] [90m[1msavepack[22m | Storing File: res://assets/textures/environment/chasm/rock_face_03_nor_gl_1k.jpg.import[39m[0m
+[  25% ] [90m[1msavepack[22m | Storing File: res://assets/textures/environment/chasm/source.json[39m[0m
+[  25% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/asphalt_02_diff_1k.jpg-502d89d60ac47ca69f8cc87e0e09019d.ctex[39m[0m
+[  25% ] [90m[1msavepack[22m | Storing File: res://assets/textures/environment/r4b/asphalt_02_diff_1k.jpg.import[39m[0m
+[  26% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/asphalt_02_nor_gl_1k.jpg-4fb3a26ff8c2da384f4bf43bff338c28.ctex[39m[0m
+[  26% ] [90m[1msavepack[22m | Storing File: res://assets/textures/environment/r4b/asphalt_02_nor_gl_1k.jpg.import[39m[0m
+[  26% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/asphalt_02_rough_1k.jpg-9e40c3f93a03b41b448e6afc55b33d04.ctex[39m[0m
+[  26% ] [90m[1msavepack[22m | Storing File: res://assets/textures/environment/r4b/asphalt_02_rough_1k.jpg.import[39m[0m
+[  26% ] [90m[1msavepack[22m | Storing File: res://assets/textures/environment/r4b/provenance.json[39m[0m
+[  27% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/wood_planks_grey_diff_1k.jpg-5330c42b82f440a17878aed570dda0a8.ctex[39m[0m
+[  27% ] [90m[1msavepack[22m | Storing File: res://assets/textures/environment/r4b/wood_planks_grey_diff_1k.jpg.import[39m[0m
+[  27% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/wood_planks_grey_nor_gl_1k.jpg-7a2b53df8ac5437f5b4b092979d2e873.ctex[39m[0m
+[  27% ] [90m[1msavepack[22m | Storing File: res://assets/textures/environment/r4b/wood_planks_grey_nor_gl_1k.jpg.import[39m[0m
+[  27% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/wood_planks_grey_rough_1k.jpg-32156fe3032b5811e40105d7dcb9ee89.ctex[39m[0m
+[  27% ] [90m[1msavepack[22m | Storing File: res://assets/textures/environment/r4b/wood_planks_grey_rough_1k.jpg.import[39m[0m
+[  28% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/damp_sand_diff_1k.jpg-5521af4bc02c192759c9fdc9d1e4d633.ctex[39m[0m
+[  28% ] [90m[1msavepack[22m | Storing File: res://assets/textures/environment/sediment/damp_sand_diff_1k.jpg.import[39m[0m
+[  28% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/damp_sand_nor_gl_1k.jpg-4c47ba180e1ccc033634d9660c5496ba.ctex[39m[0m
+[  28% ] [90m[1msavepack[22m | Storing File: res://assets/textures/environment/sediment/damp_sand_nor_gl_1k.jpg.import[39m[0m
+[  28% ] [90m[1msavepack[22m | Storing File: res://assets/textures/environment/sediment/files.json[39m[0m
+[  29% ] [90m[1msavepack[22m | Storing File: res://assets/textures/environment/sediment/source-info.json[39m[0m
+[  29% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/metal_grate_rusty_diff_1k.jpg-5d4ef25d33ab239f760816fd0579f32e.ctex[39m[0m
+[  29% ] [90m[1msavepack[22m | Storing File: res://assets/textures/environment/stairs/metal_grate_rusty_diff_1k.jpg.import[39m[0m
+[  29% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/metal_grate_rusty_nor_gl_1k.jpg-e3cca2cc0bb3de00a6cb342c3108a762.ctex[39m[0m
+[  29% ] [90m[1msavepack[22m | Storing File: res://assets/textures/environment/stairs/metal_grate_rusty_nor_gl_1k.jpg.import[39m[0m
+[  30% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/shore_foam.png-274618367becacba3fb896f013ec025f.ctex[39m[0m
+[  30% ] [90m[1msavepack[22m | Storing File: res://assets/textures/environment/water/shore_foam.png.import[39m[0m
+[  30% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/water_foam.png-d9d7671611d9ffd07e0613d69af9911a.ctex[39m[0m
+[  30% ] [90m[1msavepack[22m | Storing File: res://assets/textures/environment/water/water_foam.png.import[39m[0m
+[  30% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/boat_wear.png-84dd4cb74aab68a46ebc3666b270d824.ctex[39m[0m
+[  30% ] [90m[1msavepack[22m | Storing File: res://assets/textures/environment/boat_wear.png.import[39m[0m
+[  31% ] [90m[1msavepack[22m | Storing File: res://.godot/exported/133200997/export-c6eede153257dadc08e91c7835d7f94e-old_b_integrated.scn[39m[0m
+[  31% ] [90m[1msavepack[22m | Storing File: res://.godot/exported/133200997/export-3ad5c15c4f3250da0cc7c1af1770d85f-main.scn[39m[0m
+[  31% ] [90m[1msavepack[22m | Storing File: res://shaders/effects/air_fog.gdshaderinc[39m[0m
+[  32% ] [90m[1msavepack[22m | Storing File: res://shaders/effects/coastal_fog.gdshader[39m[0m
+[  32% ] [90m[1msavepack[22m | Storing File: res://shaders/effects/fog_card.gdshader[39m[0m
+[  32% ] [90m[1msavepack[22m | Storing File: res://shaders/effects/fracture_dust.gdshader[39m[0m
+[  33% ] [90m[1msavepack[22m | Storing File: res://shaders/effects/fracture_mist.gdshader[39m[0m
+[  33% ] [90m[1msavepack[22m | Storing File: res://shaders/effects/lighthouse_beam.gdshader[39m[0m
+[  33% ] [90m[1msavepack[22m | Storing File: res://shaders/effects/lighthouse_inner_light.gdshader[39m[0m
+[  33% ] [90m[1msavepack[22m | Storing File: res://shaders/effects/moon.gdshader[39m[0m
+[  33% ] [90m[1msavepack[22m | Storing File: res://shaders/effects/rain_drop.gdshader[39m[0m
+[  33% ] [90m[1msavepack[22m | Storing File: res://shaders/effects/rain_impact.gdshader[39m[0m
+[  34% ] [90m[1msavepack[22m | Storing File: res://shaders/effects/rain_overlay.gdshader[39m[0m
+[  34% ] [90m[1msavepack[22m | Storing File: res://shaders/effects/rain_puddle.gdshader[39m[0m
+[  34% ] [90m[1msavepack[22m | Storing File: res://shaders/effects/rain_strike.gdshader[39m[0m
+[  35% ] [90m[1msavepack[22m | Storing File: res://shaders/effects/signal_glow.gdshader[39m[0m
+[  35% ] [90m[1msavepack[22m | Storing File: res://shaders/environment/abyss_ground.gdshader[39m[0m
+[  35% ] [90m[1msavepack[22m | Storing File: res://shaders/environment/abyss_water.gdshader[39m[0m
+[  36% ] [90m[1msavepack[22m | Storing File: res://shaders/environment/authored_prop.gdshader[39m[0m
+[  36% ] [90m[1msavepack[22m | Storing File: res://shaders/environment/boat.gdshader[39m[0m
+[  36% ] [90m[1msavepack[22m | Storing File: res://shaders/environment/buoy.gdshader[39m[0m
+[  37% ] [90m[1msavepack[22m | Storing File: res://shaders/environment/chasm_water_boundary.gdshaderinc[39m[0m
+[  37% ] [90m[1msavepack[22m | Storing File: res://shaders/environment/coastal_surf.gdshaderinc[39m[0m
+[  38% ] [90m[1msavepack[22m | Storing File: res://shaders/environment/drowned_iron.gdshader[39m[0m
+[  38% ] [90m[1msavepack[22m | Storing File: res://shaders/environment/foliage.gdshader[39m[0m
+[  38% ] [90m[1msavepack[22m | Storing File: res://shaders/environment/horizon_lighthouse.gdshader[39m[0m
+[  39% ] [90m[1msavepack[22m | Storing File: res://shaders/environment/lighthouse_glass.gdshader[39m[0m
+[  39% ] [90m[1msavepack[22m | Storing File: res://shaders/environment/lighthouse_monolith.gdshader[39m[0m
+[  39% ] [90m[1msavepack[22m | Storing File: res://shaders/environment/ps1_surface.gdshader[39m[0m
+[  40% ] [90m[1msavepack[22m | Storing File: res://src/world/shore_world.gdc[39m[0m
+[  40% ] [90m[1msavepack[22m | Storing File: res://src/world/sea_state.gdc[39m[0m
+[  40% ] [90m[1msavepack[22m | Storing File: res://src/world/ritual_breakoff.gdc[39m[0m
+[  41% ] [90m[1msavepack[22m | Storing File: res://shaders/environment/red_tide.gdshader[39m[0m
+[  41% ] [90m[1msavepack[22m | Storing File: res://shaders/environment/relic_iron.gdshader[39m[0m
+[  41% ] [90m[1msavepack[22m | Storing File: res://shaders/environment/shore_foam.gdshader[39m[0m
+[  42% ] [90m[1msavepack[22m | Storing File: res://shaders/environment/shore_ground.gdshader[39m[0m
+[  42% ] [90m[1msavepack[22m | Storing File: res://shaders/environment/storm_sky.gdshader[39m[0m
+[  42% ] [90m[1msavepack[22m | Storing File: res://shaders/environment/water.gdshader[39m[0m
+[  43% ] [90m[1msavepack[22m | Storing File: res://src/world/world_geometry.gdc[39m[0m
+[  43% ] [90m[1msavepack[22m | Storing File: res://src/world/water_interface.gdc[39m[0m
+[  43% ] [90m[1msavepack[22m | Storing File: res://src/world/terrain_builder.gdc[39m[0m
+[  44% ] [90m[1msavepack[22m | Storing File: res://src/world/red_sea_state.gdc[39m[0m
+[  44% ] [90m[1msavepack[22m | Storing File: res://src/world/prop_field.gdc[39m[0m
+[  44% ] [90m[1msavepack[22m | Storing File: res://src/world/old_b_integrated_preview_install.gdc[39m[0m
+[  45% ] [90m[1msavepack[22m | Storing File: res://src/world/old_b_integrated.gdc[39m[0m
+[  45% ] [90m[1msavepack[22m | Storing File: res://src/world/ocean_system.gdc[39m[0m
+[  45% ] [90m[1msavepack[22m | Storing File: res://src/world/motor_launch.gdc[39m[0m
+[  46% ] [90m[1msavepack[22m | Storing File: res://src/world/maritime_relics.gdc[39m[0m
+[  46% ] [90m[1msavepack[22m | Storing File: res://src/world/lighthouse_system.gdc[39m[0m
+[  46% ] [90m[1msavepack[22m | Storing File: res://src/world/lighthouse_personas.gdc[39m[0m
+[  47% ] [90m[1msavepack[22m | Storing File: res://src/world/lighthouse_mind.gdc[39m[0m
+[  47% ] [90m[1msavepack[22m | Storing File: res://src/world/lighthouse_lantern.gdc[39m[0m
+[  47% ] [90m[1msavepack[22m | Storing File: res://src/world/lighthouse_hydra.gdc[39m[0m
+[  48% ] [90m[1msavepack[22m | Storing File: res://src/world/lighthouse_attention.gdc[39m[0m
+[  48% ] [90m[1msavepack[22m | Storing File: res://src/world/lighthouse_aftermath.gdc[39m[0m
+[  48% ] [90m[1msavepack[22m | Storing File: res://src/world/industrial_chasm.gdc[39m[0m
+[  49% ] [90m[1msavepack[22m | Storing File: res://src/world/hydra_performance.gdc[39m[0m
+[  49% ] [90m[1msavepack[22m | Storing File: res://src/world/horizon_lighthouses.gdc[39m[0m
+[  50% ] [90m[1msavepack[22m | Storing File: res://src/world/hill_route.gdc[39m[0m
+[  50% ] [90m[1msavepack[22m | Storing File: res://src/world/ground_surface.gdc[39m[0m
+[  50% ] [90m[1msavepack[22m | Storing File: res://src/world/forest_witness.gdc[39m[0m
+[  51% ] [90m[1msavepack[22m | Storing File: res://src/world/drowned_stairs.gdc[39m[0m
+[  51% ] [90m[1msavepack[22m | Storing File: res://src/world/descent_route.gdc[39m[0m
+[  51% ] [90m[1msavepack[22m | Storing File: res://src/world/collector_gallery.gdc[39m[0m
+[  52% ] [90m[1msavepack[22m | Storing File: res://src/world/coastal_drainage.gdc[39m[0m
+[  52% ] [90m[1msavepack[22m | Storing File: res://src/world/coastal_contacts.gdc[39m[0m
+[  52% ] [90m[1msavepack[22m | Storing File: res://src/world/chasm_water_boundary.gdc[39m[0m
+[  53% ] [90m[1msavepack[22m | Storing File: res://src/world/chasm_basin.gdc[39m[0m
+[  53% ] [90m[1msavepack[22m | Storing File: res://src/systems/shore_ritual.gdc[39m[0m
+[  53% ] [90m[1msavepack[22m | Storing File: res://src/systems/shore_exploration.gdc[39m[0m
+[  54% ] [90m[1msavepack[22m | Storing File: res://src/systems/rain_exposure.gdc[39m[0m
+[  54% ] [90m[1msavepack[22m | Storing File: res://src/systems/rain_accumulation.gdc[39m[0m
+[  54% ] [90m[1msavepack[22m | Storing File: res://src/systems/old_b_integrated_probe.gdc[39m[0m
+[  55% ] [90m[1msavepack[22m | Storing File: res://src/systems/lens_rain.gdc[39m[0m
+[  55% ] [90m[1msavepack[22m | Storing File: res://src/systems/industrial_toggle_probe.gdc[39m[0m
+[  55% ] [90m[1msavepack[22m | Storing File: res://src/systems/hydra_playtest.gdc[39m[0m
+[  56% ] [90m[1msavepack[22m | Storing File: res://src/systems/developer_state.gdc[39m[0m
+[  56% ] [90m[1msavepack[22m | Storing File: res://src/world/boat_passenger.gdc[39m[0m
+[  56% ] [90m[1msavepack[22m | Storing File: res://src/world/basin_floor.gdc[39m[0m
+[  57% ] [90m[1msavepack[22m | Storing File: res://src/world/abyss_system.gdc[39m[0m
+[  57% ] [90m[1msavepack[22m | Storing File: res://src/systems/weather_materials.gdc[39m[0m
+[  57% ] [90m[1msavepack[22m | Storing File: res://src/systems/weather_director.gdc[39m[0m
+[  58% ] [90m[1msavepack[22m | Storing File: res://src/systems/chasm_progression.gdc[39m[0m
+[  58% ] [90m[1msavepack[22m | Storing File: res://src/systems/atmosphere_warmup.gdc[39m[0m
+[  58% ] [90m[1msavepack[22m | Storing File: res://src/player/player_controller.gdc[39m[0m
+[  59% ] [90m[1msavepack[22m | Storing File: res://src/core/resource_catalog.gdc[39m[0m
+[  59% ] [90m[1msavepack[22m | Storing File: res://src/core/main.gdc[39m[0m
+[  59% ] [90m[1msavepack[22m | Storing File: res://src/core/experience.gdc[39m[0m
+[  60% ] [90m[1msavepack[22m | Storing File: res://src/audio/surface_footsteps.gdc[39m[0m
+[  60% ] [90m[1msavepack[22m | Storing File: res://src/audio/industrial_acoustics.gdc[39m[0m
+[  60% ] [90m[1msavepack[22m | Storing File: res://src/audio/hydra_vocals.gdc[39m[0m
+[  61% ] [90m[1msavepack[22m | Storing File: res://src/audio/hydra_interference.gdc[39m[0m
+[  61% ] [90m[1msavepack[22m | Storing File: res://src/audio/context_score.gdc[39m[0m
+[  61% ] [90m[1msavepack[22m | Storing File: res://src/audio/car_alarm.gdc[39m[0m
+[  62% ] [90m[1msavepack[22m | Storing File: res://src/audio/ambience_director.gdc[39m[0m
+[  62% ] [90m[1msavepack[22m | Storing File: res://shaders/post/postprocess.gdshader[39m[0m
+[  63% ] [90m[1msavepack[22m | Storing File: res://shaders/environment/wet_sky.gdshaderinc[39m[0m
+[  63% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/rock_face_03_diff_1k.jpg-2eb18ac3d23583fb93cc745ad2980c58.ctex[39m[0m
+[  63% ] [90m[1msavepack[22m | Storing File: res://assets/textures/environment/chasm/rock_face_03_diff_1k.jpg.import[39m[0m
+[  63% ] [90m[1msavepack[22m | Storing File: res://shaders/environment/weathered_material.gdshader[39m[0m
+[  64% ] [90m[1msavepack[22m | Storing File: res://shaders/environment/water_optics.gdshaderinc[39m[0m
+[  64% ] [90m[1msavepack[22m | Storing File: res://PROJECT_MAP.json[39m[0m
+[  64% ] [90m[1msavepack[22m | Storing File: res://build_identity.json[39m[0m
+[  65% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/civil_defense_siren.ogg-aa923ef5211b257ff744402ddd1237a3.oggvorbisstr[39m[0m
+[  65% ] [90m[1msavepack[22m | Storing File: res://assets/audio/maritime/civil_defense_siren.ogg.import[39m[0m
+[  65% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/foghorn_echo.wav-7b0b33e61ffcd6f538d6b26335412c3e.sample[39m[0m
+[  65% ] [90m[1msavepack[22m | Storing File: res://assets/audio/maritime/foghorn_echo.wav.import[39m[0m
+[  65% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/lens_pickup.wav-a0e6b0b92c049adc53328e75668a3513.sample[39m[0m
+[  65% ] [90m[1msavepack[22m | Storing File: res://assets/audio/maritime/lens_pickup.wav.import[39m[0m
+[  66% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/signal_pickup.wav-602a010365c88ffe454d4f171a3ebf96.sample[39m[0m
+[  66% ] [90m[1msavepack[22m | Storing File: res://assets/audio/maritime/signal_pickup.wav.import[39m[0m
+[  66% ] [90m[1msavepack[22m | Storing File: res://assets/audio/score/counterweight-sources.json[39m[0m
+[  66% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/counterweight-vault.wav-c5274f7a72e27cc94c2351a4d0162801.sample[39m[0m
+[  66% ] [90m[1msavepack[22m | Storing File: res://assets/audio/score/counterweight-vault.wav.import[39m[0m
+[  66% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/dead-letter-circuit.wav-0bbb518fc7ed52a2aaf85058de254650.sample[39m[0m
+[  66% ] [90m[1msavepack[22m | Storing File: res://assets/audio/score/dead-letter-circuit.wav.import[39m[0m
+[  66% ] [90m[1msavepack[22m | Storing File: res://assets/audio/score/dead-letter-source.json[39m[0m
+[  66% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/abyss_wind.wav-a8d658a43cac44550b6511a6fbe77d0a.sample[39m[0m
+[  66% ] [90m[1msavepack[22m | Storing File: res://assets/audio/abyss/abyss_wind.wav.import[39m[0m
+[  67% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/creepy_drone.wav-527f77ec987af3d800f7920450c13367.sample[39m[0m
+[  67% ] [90m[1msavepack[22m | Storing File: res://assets/audio/abyss/creepy_drone.wav.import[39m[0m
+[  67% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/earth_groan.wav-dbd7c2522abbb2f4955b1da973053aa9.sample[39m[0m
+[  67% ] [90m[1msavepack[22m | Storing File: res://assets/audio/abyss/earth_groan.wav.import[39m[0m
+[  67% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/geological_drone.wav-a8c9ee3094c6486c2883a83f25c64aaf.sample[39m[0m
+[  67% ] [90m[1msavepack[22m | Storing File: res://assets/audio/abyss/geological_drone.wav.import[39m[0m
+[  68% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/lighthouse_pressure.wav-cc78beaa635065ff9c493f87a5b5d5dc.sample[39m[0m
+[  68% ] [90m[1msavepack[22m | Storing File: res://assets/audio/abyss/lighthouse_pressure.wav.import[39m[0m
+[  68% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/metallic_chasm.wav-944d5bddf4dbfdaf58285b158db7b46f.sample[39m[0m
+[  68% ] [90m[1msavepack[22m | Storing File: res://assets/audio/abyss/metallic_chasm.wav.import[39m[0m
+[  68% ] [90m[1msavepack[22m | Storing File: res://assets/audio/abyss/relic_response.json[39m[0m
+[  69% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/relic_response.wav-3c42e5cff991ded7689d1987316156da.sample[39m[0m
+[  69% ] [90m[1msavepack[22m | Storing File: res://assets/audio/abyss/relic_response.wav.import[39m[0m
+[  69% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/water_belches.wav-98ec6ae41db7db690b9c783e72513f21.sample[39m[0m
+[  69% ] [90m[1msavepack[22m | Storing File: res://assets/audio/abyss/water_belches.wav.import[39m[0m
+[  69% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/water_howl.wav-51f939818ec90fce027599f2944b4d61.sample[39m[0m
+[  69% ] [90m[1msavepack[22m | Storing File: res://assets/audio/abyss/water_howl.wav.import[39m[0m
+[  70% ] [90m[1msavepack[22m | Storing File: res://assets/audio/aftermath/hydra_static.provenance.json[39m[0m
+[  70% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/hydra_static.wav-1531206bbc080b4f125b16ee06de6cae.sample[39m[0m
+[  70% ] [90m[1msavepack[22m | Storing File: res://assets/audio/aftermath/hydra_static.wav.import[39m[0m
+[  70% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/murmur_0.wav-30179eca57d9c5aa7b923ec62673c627.sample[39m[0m
+[  70% ] [90m[1msavepack[22m | Storing File: res://assets/audio/aftermath/murmur_0.wav.import[39m[0m
+[  71% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/murmur_1.wav-a9806664e8eacae5468b7f3a9698a450.sample[39m[0m
+[  71% ] [90m[1msavepack[22m | Storing File: res://assets/audio/aftermath/murmur_1.wav.import[39m[0m
+[  71% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/murmur_2.wav-e25fe923fe86731302357434dc418ae5.sample[39m[0m
+[  71% ] [90m[1msavepack[22m | Storing File: res://assets/audio/aftermath/murmur_2.wav.import[39m[0m
+[  71% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/murmur_3.wav-8a1f6fb61b307845e24d6e13068ff717.sample[39m[0m
+[  71% ] [90m[1msavepack[22m | Storing File: res://assets/audio/aftermath/murmur_3.wav.import[39m[0m
+[  72% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/murmur_4.wav-5669ceeda447eea50ce9ad01beada0b7.sample[39m[0m
+[  72% ] [90m[1msavepack[22m | Storing File: res://assets/audio/aftermath/murmur_4.wav.import[39m[0m
+[  72% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/murmur_5.wav-f54a93a0601fc7fed4beb9dcc894aca8.sample[39m[0m
+[  72% ] [90m[1msavepack[22m | Storing File: res://assets/audio/aftermath/murmur_5.wav.import[39m[0m
+[  72% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/murmur_6.wav-85ea465ea99cbdf866b10a4219f5957d.sample[39m[0m
+[  72% ] [90m[1msavepack[22m | Storing File: res://assets/audio/aftermath/murmur_6.wav.import[39m[0m
+[  73% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/murmur_7.wav-9f30200a250bb607244882918cec8c2e.sample[39m[0m
+[  73% ] [90m[1msavepack[22m | Storing File: res://assets/audio/aftermath/murmur_7.wav.import[39m[0m
+[  73% ] [90m[1msavepack[22m | Storing File: res://assets/audio/aftermath/performance-voices-provenance.json[39m[0m
+[  74% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/performance_voice_0.wav-135ae689f998aa2e784cfd213d7439b6.sample[39m[0m
+[  74% ] [90m[1msavepack[22m | Storing File: res://assets/audio/aftermath/performance_voice_0.wav.import[39m[0m
+[  74% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/performance_voice_1.wav-a9abc6baaf01e412cafa90745855f774.sample[39m[0m
+[  74% ] [90m[1msavepack[22m | Storing File: res://assets/audio/aftermath/performance_voice_1.wav.import[39m[0m
+[  74% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/performance_voice_2.wav-90436769bca8a8383e7c0d3f5f573adc.sample[39m[0m
+[  74% ] [90m[1msavepack[22m | Storing File: res://assets/audio/aftermath/performance_voice_2.wav.import[39m[0m
+[  75% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/performance_voice_3.wav-931629a4419e12835816f5332f253271.sample[39m[0m
+[  75% ] [90m[1msavepack[22m | Storing File: res://assets/audio/aftermath/performance_voice_3.wav.import[39m[0m
+[  75% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/performance_voice_4.wav-d1230b44066eddbc5069e86cfa2b1ba5.sample[39m[0m
+[  75% ] [90m[1msavepack[22m | Storing File: res://assets/audio/aftermath/performance_voice_4.wav.import[39m[0m
+[  75% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/performance_voice_5.wav-380b30f2d38254f14c31e9a4f8a50f25.sample[39m[0m
+[  75% ] [90m[1msavepack[22m | Storing File: res://assets/audio/aftermath/performance_voice_5.wav.import[39m[0m
+[  76% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/performance_voice_6.wav-987606fe1ac025ee5d4767c3330b0207.sample[39m[0m
+[  76% ] [90m[1msavepack[22m | Storing File: res://assets/audio/aftermath/performance_voice_6.wav.import[39m[0m
+[  76% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/performance_voice_7.wav-227a092f7da83164421ac6e926a0a892.sample[39m[0m
+[  76% ] [90m[1msavepack[22m | Storing File: res://assets/audio/aftermath/performance_voice_7.wav.import[39m[0m
+[  76% ] [90m[1msavepack[22m | Storing File: res://assets/audio/aftermath/provenance.json[39m[0m
+[  77% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/structural_hum.wav-5d583d0c2c07170bc79162610e491188.sample[39m[0m
+[  77% ] [90m[1msavepack[22m | Storing File: res://assets/audio/aftermath/structural_hum.wav.import[39m[0m
+[  77% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/structural_stress.wav-ac3ca6b9d00684a769dbc18d8a31ee4b.sample[39m[0m
+[  77% ] [90m[1msavepack[22m | Storing File: res://assets/audio/aftermath/structural_stress.wav.import[39m[0m
+[  77% ] [90m[1msavepack[22m | Storing File: res://assets/audio/aftermath/v5-voices-provenance.json[39m[0m
+[  78% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/v5_voice_0.wav-f712b1f61fffc809b31da5b441bd46c0.sample[39m[0m
+[  78% ] [90m[1msavepack[22m | Storing File: res://assets/audio/aftermath/v5_voice_0.wav.import[39m[0m
+[  78% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/v5_voice_1.wav-8a40eb0a27ce63d4e086e26eda53ea69.sample[39m[0m
+[  78% ] [90m[1msavepack[22m | Storing File: res://assets/audio/aftermath/v5_voice_1.wav.import[39m[0m
+[  78% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/v5_voice_2.wav-c7b51efad19a37179774a93b37b37fbb.sample[39m[0m
+[  78% ] [90m[1msavepack[22m | Storing File: res://assets/audio/aftermath/v5_voice_2.wav.import[39m[0m
+[  79% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/v5_voice_3.wav-8cb722aaf2995e473a401a599e08182d.sample[39m[0m
+[  79% ] [90m[1msavepack[22m | Storing File: res://assets/audio/aftermath/v5_voice_3.wav.import[39m[0m
+[  79% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/v5_voice_4.wav-f75f11b9698fc1c8bbdf1f7b9e4a4426.sample[39m[0m
+[  79% ] [90m[1msavepack[22m | Storing File: res://assets/audio/aftermath/v5_voice_4.wav.import[39m[0m
+[  79% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/v5_voice_5.wav-29a27859aa4a4465e87ac41289b1562b.sample[39m[0m
+[  79% ] [90m[1msavepack[22m | Storing File: res://assets/audio/aftermath/v5_voice_5.wav.import[39m[0m
+[  80% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/v5_voice_6.wav-51b6e50d16c3fef3f8d18f5fe902e792.sample[39m[0m
+[  80% ] [90m[1msavepack[22m | Storing File: res://assets/audio/aftermath/v5_voice_6.wav.import[39m[0m
+[  80% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/v5_voice_7.wav-2646c83a111da0210016df6988a8ee64.sample[39m[0m
+[  80% ] [90m[1msavepack[22m | Storing File: res://assets/audio/aftermath/v5_voice_7.wav.import[39m[0m
+[  80% ] [90m[1msavepack[22m | Storing File: res://assets/audio/aftermath/voices-provenance.json[39m[0m
+[  81% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/cliff_resonance.ogg-ba2913148e00c58fee1a470ce4330ed4.oggvorbisstr[39m[0m
+[  81% ] [90m[1msavepack[22m | Storing File: res://assets/audio/ambience/cliff_resonance.ogg.import[39m[0m
+[  81% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/shore.mp3-7e19bce93d3a14af31c6b0ff985fbe18.mp3str[39m[0m
+[  81% ] [90m[1msavepack[22m | Storing File: res://assets/audio/ambience/shore.mp3.import[39m[0m
+[  81% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/wind.ogg-6c61d984989f383188d6bbb0efe406c3.oggvorbisstr[39m[0m
+[  81% ] [90m[1msavepack[22m | Storing File: res://assets/audio/ambience/wind.ogg.import[39m[0m
+[  82% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/347149.mp3-a41afbff46e042f28f05f69cedda751c.mp3str[39m[0m
+[  82% ] [90m[1msavepack[22m | Storing File: res://assets/audio/destruction/sources/347149.mp3.import[39m[0m
+[  82% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/389303.mp3-b4c5cc232b6fea554dc8e348a77c9add.mp3str[39m[0m
+[  82% ] [90m[1msavepack[22m | Storing File: res://assets/audio/destruction/sources/389303.mp3.import[39m[0m
+[  82% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/565110.mp3-dba77852dda8989c5a6323dedc6f668c.mp3str[39m[0m
+[  82% ] [90m[1msavepack[22m | Storing File: res://assets/audio/destruction/sources/565110.mp3.import[39m[0m
+[  83% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/fracture.wav-9545f24968ea46d74d4775bfabe6ad4f.sample[39m[0m
+[  83% ] [90m[1msavepack[22m | Storing File: res://assets/audio/destruction/fracture.wav.import[39m[0m
+[  83% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/impact_a.wav-7f6166e9c9109a54992c2dcaf6bb7dc4.sample[39m[0m
+[  83% ] [90m[1msavepack[22m | Storing File: res://assets/audio/destruction/impact_a.wav.import[39m[0m
+[  83% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/impact_b.wav-abe32a51590a2cb71299a25a95a2aae1.sample[39m[0m
+[  83% ] [90m[1msavepack[22m | Storing File: res://assets/audio/destruction/impact_b.wav.import[39m[0m
+[  84% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/impact_c.wav-8c602b1f85b56a9d4cb758a3dc5da1aa.sample[39m[0m
+[  84% ] [90m[1msavepack[22m | Storing File: res://assets/audio/destruction/impact_c.wav.import[39m[0m
+[  84% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/mass.wav-b79a83880afa0b98ebe10f6bf4b6260a.sample[39m[0m
+[  84% ] [90m[1msavepack[22m | Storing File: res://assets/audio/destruction/mass.wav.import[39m[0m
+[  84% ] [90m[1msavepack[22m | Storing File: res://assets/audio/destruction/provenance.json[39m[0m
+[  85% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/secondary.wav-7a457b89b4b8b4f3cc14a801b4f11341.sample[39m[0m
+[  85% ] [90m[1msavepack[22m | Storing File: res://assets/audio/destruction/secondary.wav.import[39m[0m
+[  85% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/settle.wav-60b8c28681725cc341236f332b798cb8.sample[39m[0m
+[  85% ] [90m[1msavepack[22m | Storing File: res://assets/audio/destruction/settle.wav.import[39m[0m
+[  85% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/strain.wav-a7d1ff7d158608c9015758e468c2c281.sample[39m[0m
+[  85% ] [90m[1msavepack[22m | Storing File: res://assets/audio/destruction/strain.wav.import[39m[0m
+[  86% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/0.wav-bccf5193808bf7e026899842f11ce252.sample[39m[0m
+[  86% ] [90m[1msavepack[22m | Storing File: res://assets/audio/footsteps/asphalt/0.wav.import[39m[0m
+[  86% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/1.wav-11298d790109df883903934da3b24a26.sample[39m[0m
+[  86% ] [90m[1msavepack[22m | Storing File: res://assets/audio/footsteps/asphalt/1.wav.import[39m[0m
+[  87% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/2.wav-5eff7c61fc3f21963f8c53d80d8c28ff.sample[39m[0m
+[  87% ] [90m[1msavepack[22m | Storing File: res://assets/audio/footsteps/asphalt/2.wav.import[39m[0m
+[  87% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/3.wav-2290ad6a50c8e38a1ab1dcc2c2d3c167.sample[39m[0m
+[  87% ] [90m[1msavepack[22m | Storing File: res://assets/audio/footsteps/asphalt/3.wav.import[39m[0m
+[  87% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/0.wav-30712f699cc6fa4e74b58f9854fb5bc4.sample[39m[0m
+[  87% ] [90m[1msavepack[22m | Storing File: res://assets/audio/footsteps/grass/0.wav.import[39m[0m
+[  88% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/1.wav-843232949fc6f582cda537f1df0733cb.sample[39m[0m
+[  88% ] [90m[1msavepack[22m | Storing File: res://assets/audio/footsteps/grass/1.wav.import[39m[0m
+[  88% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/2.wav-3a6d5105cdc0411ee4daf4ddb6e298e4.sample[39m[0m
+[  88% ] [90m[1msavepack[22m | Storing File: res://assets/audio/footsteps/grass/2.wav.import[39m[0m
+[  88% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/3.wav-3e7af9620bf212bffa31e33d8a63d06a.sample[39m[0m
+[  88% ] [90m[1msavepack[22m | Storing File: res://assets/audio/footsteps/grass/3.wav.import[39m[0m
+[  89% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/0.wav-8efdc21667e7371986da0a723a7484e5.sample[39m[0m
+[  89% ] [90m[1msavepack[22m | Storing File: res://assets/audio/footsteps/gravel/0.wav.import[39m[0m
+[  89% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/1.wav-bb84f5c2ae09030870c00219c403ba9b.sample[39m[0m
+[  89% ] [90m[1msavepack[22m | Storing File: res://assets/audio/footsteps/gravel/1.wav.import[39m[0m
+[  89% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/2.wav-caca88ea113686615e56372b9f5a89c6.sample[39m[0m
+[  89% ] [90m[1msavepack[22m | Storing File: res://assets/audio/footsteps/gravel/2.wav.import[39m[0m
+[  90% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/3.wav-bbd4cfc4e887ffa7725100c3f64f0d24.sample[39m[0m
+[  90% ] [90m[1msavepack[22m | Storing File: res://assets/audio/footsteps/gravel/3.wav.import[39m[0m
+[  90% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/0.wav-83ac219c9f50e8a982473604252d53cb.sample[39m[0m
+[  90% ] [90m[1msavepack[22m | Storing File: res://assets/audio/footsteps/metal/0.wav.import[39m[0m
+[  90% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/1.wav-45270079a9a0479ac9b876790045bed3.sample[39m[0m
+[  90% ] [90m[1msavepack[22m | Storing File: res://assets/audio/footsteps/metal/1.wav.import[39m[0m
+[  91% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/2.wav-30a53bea95563d1f152bb8014f8f3887.sample[39m[0m
+[  91% ] [90m[1msavepack[22m | Storing File: res://assets/audio/footsteps/metal/2.wav.import[39m[0m
+[  91% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/3.wav-e9e6782cc69d15e14974d9667570f8ff.sample[39m[0m
+[  91% ] [90m[1msavepack[22m | Storing File: res://assets/audio/footsteps/metal/3.wav.import[39m[0m
+[  91% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/0.wav-654b177f0ea088dd5c2bf6753c512410.sample[39m[0m
+[  91% ] [90m[1msavepack[22m | Storing File: res://assets/audio/footsteps/water/0.wav.import[39m[0m
+[  92% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/1.wav-60b31e24e4b8b9983a608730444b2334.sample[39m[0m
+[  92% ] [90m[1msavepack[22m | Storing File: res://assets/audio/footsteps/water/1.wav.import[39m[0m
+[  92% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/2.wav-8ab4de535c296c98e00f242f18732be8.sample[39m[0m
+[  92% ] [90m[1msavepack[22m | Storing File: res://assets/audio/footsteps/water/2.wav.import[39m[0m
+[  92% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/3.wav-a3dd854d5f63faeb3604d765360bf0a4.sample[39m[0m
+[  92% ] [90m[1msavepack[22m | Storing File: res://assets/audio/footsteps/water/3.wav.import[39m[0m
+[  93% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/0.wav-fdda9fd02f882cfe3c9c3b1ac3c7a9bb.sample[39m[0m
+[  93% ] [90m[1msavepack[22m | Storing File: res://assets/audio/footsteps/wood/0.wav.import[39m[0m
+[  93% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/1.wav-6e550e4d52445a208980ccf93d8b38bf.sample[39m[0m
+[  93% ] [90m[1msavepack[22m | Storing File: res://assets/audio/footsteps/wood/1.wav.import[39m[0m
+[  93% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/2.wav-80c370d04ba52355d50b87789b000a3c.sample[39m[0m
+[  93% ] [90m[1msavepack[22m | Storing File: res://assets/audio/footsteps/wood/2.wav.import[39m[0m
+[  94% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/3.wav-371393d5cfe63d64262a233349c7c76d.sample[39m[0m
+[  94% ] [90m[1msavepack[22m | Storing File: res://assets/audio/footsteps/wood/3.wav.import[39m[0m
+[  94% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/drain.wav-355a5f3dffff5d69ca7e0cb73fd9509b.sample[39m[0m
+[  94% ] [90m[1msavepack[22m | Storing File: res://assets/audio/industrial/drain.wav.import[39m[0m
+[  94% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/pressure.wav-6f59537f6da8bf33b9d9115575a1bec6.sample[39m[0m
+[  94% ] [90m[1msavepack[22m | Storing File: res://assets/audio/industrial/pressure.wav.import[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/settle.wav-79c2124cbe93f22f3ef71021154207a2.sample[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://assets/audio/industrial/settle.wav.import[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/passenger.wav-7a0e8727ec0d8412f42bd09090610a74.sample[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://assets/audio/maritime/polish/passenger.wav.import[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://assets/audio/maritime/polish/provenance.json[39m[0m
+[  96% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/ritual_climax.wav-769d3727067ed6b3e3fa33e379cb8d1f.sample[39m[0m
+[  96% ] [90m[1msavepack[22m | Storing File: res://assets/audio/maritime/polish/ritual_climax.wav.import[39m[0m
+[  96% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/watch_horn.wav-d9cc992d2425c796543a7d025648b7c9.sample[39m[0m
+[  96% ] [90m[1msavepack[22m | Storing File: res://assets/audio/maritime/polish/watch_horn.wav.import[39m[0m
+[  96% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/witness.wav-86c7a28b3098f05e9279e3af63e08ae2.sample[39m[0m
+[  96% ] [90m[1msavepack[22m | Storing File: res://assets/audio/maritime/polish/witness.wav.import[39m[0m
+[  97% ] [90m[1msavepack[22m | Storing File: res://assets/audio/maritime/ritual/provenance.json[39m[0m
+[  97% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/ritual_climax.wav-a2ea61455f73195237339840c17126b7.sample[39m[0m
+[  97% ] [90m[1msavepack[22m | Storing File: res://assets/audio/maritime/ritual/ritual_climax.wav.import[39m[0m
+[  97% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/underwater.wav-932ed6f904985d28d863afd2ebd6c8ea.sample[39m[0m
+[  97% ] [90m[1msavepack[22m | Storing File: res://assets/audio/maritime/ritual/underwater.wav.import[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/watch_horn.wav-5c4f9e6b63f65b9af188f595f22456aa.sample[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://assets/audio/maritime/ritual/watch_horn.wav.import[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/anchor_pickup.wav-c9045e3ff9558b0376221dcc7e7a79b7.sample[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://assets/audio/maritime/anchor_pickup.wav.import[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://scenes/prototypes/old_b_integrated.tscn.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://scenes/main.tscn.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://src/world/shore_world.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://src/world/sea_state.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://src/world/ritual_breakoff.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://src/world/world_geometry.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://src/world/water_interface.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://src/world/terrain_builder.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://src/world/red_sea_state.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://src/world/prop_field.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://src/world/old_b_integrated_preview_install.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://src/world/old_b_integrated.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://src/world/ocean_system.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://src/world/motor_launch.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://src/world/maritime_relics.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://src/world/lighthouse_system.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://src/world/lighthouse_personas.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://src/world/lighthouse_mind.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://src/world/lighthouse_lantern.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://src/world/lighthouse_hydra.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://src/world/lighthouse_attention.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://src/world/lighthouse_aftermath.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://src/world/industrial_chasm.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://src/world/hydra_performance.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://src/world/horizon_lighthouses.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://src/world/hill_route.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://src/world/ground_surface.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://src/world/forest_witness.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://src/world/drowned_stairs.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://src/world/descent_route.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://src/world/collector_gallery.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://src/world/coastal_drainage.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://src/world/coastal_contacts.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://src/world/chasm_water_boundary.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://src/world/chasm_basin.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://src/systems/shore_ritual.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://src/systems/shore_exploration.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://src/systems/rain_exposure.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://src/systems/rain_accumulation.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://src/systems/old_b_integrated_probe.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://src/systems/lens_rain.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://src/systems/industrial_toggle_probe.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://src/systems/hydra_playtest.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://src/systems/developer_state.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://src/world/boat_passenger.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://src/world/basin_floor.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://src/world/abyss_system.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://src/systems/weather_materials.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://src/systems/weather_director.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://src/systems/chasm_progression.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://src/systems/atmosphere_warmup.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://src/player/player_controller.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://src/core/resource_catalog.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://src/core/main.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://src/core/experience.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://src/audio/surface_footsteps.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://src/audio/industrial_acoustics.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://src/audio/hydra_vocals.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://src/audio/hydra_interference.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://src/audio/context_score.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://src/audio/car_alarm.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://src/audio/ambience_director.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://.godot/global_script_class_cache.cfg[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://assets/icons/lighthouse.png[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://.godot/uid_cache.bin[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://project.binary[39m[0m
+[92m[ DONE ][39m [1msavepack[22m
+[0m
+RELEASE_BUILD_PASS path=C:\Users\hunkb\OneDrive\Documents\Embryo\Shore\artifacts\r4-b-grounded-weather-20261017\artifacts\releases\windows\MysteriumShore.exe size_mb=200.42

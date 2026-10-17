@@ -1,0 +1,487 @@
+EEEEEEEEEEEEEEEEEEEEEE.................................
+======================================================================
+ERROR: test_commented_wrong_section_and_duplicate_pins_fail (tools.qa.test_validate_project.FilesystemTests.test_commented_wrong_section_and_duplicate_pins_fail)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\hunkb\OneDrive\Documents\Embryo\Shore\artifacts\r4-b-grounded-weather-20261017\tools\qa\test_validate_project.py", line 344, in test_commented_wrong_section_and_duplicate_pins_fail
+    project = self._configuration()
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hunkb\OneDrive\Documents\Embryo\Shore\artifacts\r4-b-grounded-weather-20261017\tools\qa\test_validate_project.py", line 334, in _configuration
+    (self.root / "scenes").mkdir()
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1311, in mkdir
+    os.mkdir(self, mode)
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\hunkb\\AppData\\Local\\Packages\\sandbox.{339bbed0-671c-4534-9475-5a0a95c2f8dd}\\AC\\Temp\\tmp7b73iyr0\\scenes'
+
+======================================================================
+ERROR: test_commented_wrong_section_and_duplicate_pins_fail (tools.qa.test_validate_project.FilesystemTests.test_commented_wrong_section_and_duplicate_pins_fail)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 637, in _rmtree_unsafe
+    os.rmdir(path)
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\hunkb\\AppData\\Local\\Packages\\sandbox.{339bbed0-671c-4534-9475-5a0a95c2f8dd}\\AC\\Temp\\tmp7b73iyr0'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 639, in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 906, in onexc
+    _resetperms(path)
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 286, in _resetperms
+    _dont_follow_symlinks(_os.chmod, path, 0o700)
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 277, in _dont_follow_symlinks
+    func(path, *args)
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\hunkb\\AppData\\Local\\Packages\\sandbox.{339bbed0-671c-4534-9475-5a0a95c2f8dd}\\AC\\Temp\\tmp7b73iyr0'
+
+======================================================================
+ERROR: test_explicit_runtime_configuration (tools.qa.test_validate_project.FilesystemTests.test_explicit_runtime_configuration)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\hunkb\OneDrive\Documents\Embryo\Shore\artifacts\r4-b-grounded-weather-20261017\tools\qa\test_validate_project.py", line 340, in test_explicit_runtime_configuration
+    self._configuration()
+  File "C:\Users\hunkb\OneDrive\Documents\Embryo\Shore\artifacts\r4-b-grounded-weather-20261017\tools\qa\test_validate_project.py", line 334, in _configuration
+    (self.root / "scenes").mkdir()
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1311, in mkdir
+    os.mkdir(self, mode)
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\hunkb\\AppData\\Local\\Packages\\sandbox.{339bbed0-671c-4534-9475-5a0a95c2f8dd}\\AC\\Temp\\tmpaot887zc\\scenes'
+
+======================================================================
+ERROR: test_explicit_runtime_configuration (tools.qa.test_validate_project.FilesystemTests.test_explicit_runtime_configuration)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 637, in _rmtree_unsafe
+    os.rmdir(path)
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\hunkb\\AppData\\Local\\Packages\\sandbox.{339bbed0-671c-4534-9475-5a0a95c2f8dd}\\AC\\Temp\\tmpaot887zc'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 639, in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 906, in onexc
+    _resetperms(path)
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 286, in _resetperms
+    _dont_follow_symlinks(_os.chmod, path, 0o700)
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 277, in _dont_follow_symlinks
+    func(path, *args)
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\hunkb\\AppData\\Local\\Packages\\sandbox.{339bbed0-671c-4534-9475-5a0a95c2f8dd}\\AC\\Temp\\tmpaot887zc'
+
+======================================================================
+ERROR: test_external_override_is_not_silently_accepted (tools.qa.test_validate_project.FilesystemTests.test_external_override_is_not_silently_accepted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\hunkb\OneDrive\Documents\Embryo\Shore\artifacts\r4-b-grounded-weather-20261017\tools\qa\test_validate_project.py", line 365, in test_external_override_is_not_silently_accepted
+    self._configuration()
+  File "C:\Users\hunkb\OneDrive\Documents\Embryo\Shore\artifacts\r4-b-grounded-weather-20261017\tools\qa\test_validate_project.py", line 334, in _configuration
+    (self.root / "scenes").mkdir()
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1311, in mkdir
+    os.mkdir(self, mode)
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\hunkb\\AppData\\Local\\Packages\\sandbox.{339bbed0-671c-4534-9475-5a0a95c2f8dd}\\AC\\Temp\\tmpsc59ergp\\scenes'
+
+======================================================================
+ERROR: test_external_override_is_not_silently_accepted (tools.qa.test_validate_project.FilesystemTests.test_external_override_is_not_silently_accepted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 637, in _rmtree_unsafe
+    os.rmdir(path)
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\hunkb\\AppData\\Local\\Packages\\sandbox.{339bbed0-671c-4534-9475-5a0a95c2f8dd}\\AC\\Temp\\tmpsc59ergp'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 639, in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 906, in onexc
+    _resetperms(path)
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 286, in _resetperms
+    _dont_follow_symlinks(_os.chmod, path, 0o700)
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 277, in _dont_follow_symlinks
+    func(path, *args)
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\hunkb\\AppData\\Local\\Packages\\sandbox.{339bbed0-671c-4534-9475-5a0a95c2f8dd}\\AC\\Temp\\tmpsc59ergp'
+
+======================================================================
+ERROR: test_glb_validation_does_not_bulk_read_media (tools.qa.test_validate_project.FilesystemTests.test_glb_validation_does_not_bulk_read_media)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1311, in mkdir
+    os.mkdir(self, mode)
+FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\hunkb\\AppData\\Local\\Packages\\sandbox.{339bbed0-671c-4534-9475-5a0a95c2f8dd}\\AC\\Temp\\tmp44en2pz9\\assets\\models'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\hunkb\OneDrive\Documents\Embryo\Shore\artifacts\r4-b-grounded-weather-20261017\tools\qa\test_validate_project.py", line 418, in test_glb_validation_does_not_bulk_read_media
+    path.parent.mkdir(parents=True)
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1315, in mkdir
+    self.parent.mkdir(parents=True, exist_ok=True)
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1311, in mkdir
+    os.mkdir(self, mode)
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\hunkb\\AppData\\Local\\Packages\\sandbox.{339bbed0-671c-4534-9475-5a0a95c2f8dd}\\AC\\Temp\\tmp44en2pz9\\assets'
+
+======================================================================
+ERROR: test_glb_validation_does_not_bulk_read_media (tools.qa.test_validate_project.FilesystemTests.test_glb_validation_does_not_bulk_read_media)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 637, in _rmtree_unsafe
+    os.rmdir(path)
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\hunkb\\AppData\\Local\\Packages\\sandbox.{339bbed0-671c-4534-9475-5a0a95c2f8dd}\\AC\\Temp\\tmp44en2pz9'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 639, in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 906, in onexc
+    _resetperms(path)
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 286, in _resetperms
+    _dont_follow_symlinks(_os.chmod, path, 0o700)
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 277, in _dont_follow_symlinks
+    func(path, *args)
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\hunkb\\AppData\\Local\\Packages\\sandbox.{339bbed0-671c-4534-9475-5a0a95c2f8dd}\\AC\\Temp\\tmp44en2pz9'
+
+======================================================================
+ERROR: test_missing_and_invalid_utf8_json_fail_cleanly (tools.qa.test_validate_project.FilesystemTests.test_missing_and_invalid_utf8_json_fail_cleanly)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\hunkb\OneDrive\Documents\Embryo\Shore\artifacts\r4-b-grounded-weather-20261017\tools\qa\test_validate_project.py", line 379, in test_missing_and_invalid_utf8_json_fail_cleanly
+    (self.root / "bad.json").write_bytes(b"\xff")
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1036, in write_bytes
+    with self.open(mode='wb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: 'C:\\Users\\hunkb\\AppData\\Local\\Packages\\sandbox.{339bbed0-671c-4534-9475-5a0a95c2f8dd}\\AC\\Temp\\tmpgfnmbcsc\\bad.json'
+
+======================================================================
+ERROR: test_missing_and_invalid_utf8_json_fail_cleanly (tools.qa.test_validate_project.FilesystemTests.test_missing_and_invalid_utf8_json_fail_cleanly)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 637, in _rmtree_unsafe
+    os.rmdir(path)
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\hunkb\\AppData\\Local\\Packages\\sandbox.{339bbed0-671c-4534-9475-5a0a95c2f8dd}\\AC\\Temp\\tmpgfnmbcsc'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 639, in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 906, in onexc
+    _resetperms(path)
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 286, in _resetperms
+    _dont_follow_symlinks(_os.chmod, path, 0o700)
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 277, in _dont_follow_symlinks
+    func(path, *args)
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\hunkb\\AppData\\Local\\Packages\\sandbox.{339bbed0-671c-4534-9475-5a0a95c2f8dd}\\AC\\Temp\\tmpgfnmbcsc'
+
+======================================================================
+ERROR: test_only_test_artifacts_are_exempt_from_missing_resource_checks (tools.qa.test_validate_project.FilesystemTests.test_only_test_artifacts_are_exempt_from_missing_resource_checks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\hunkb\OneDrive\Documents\Embryo\Shore\artifacts\r4-b-grounded-weather-20261017\tools\qa\test_validate_project.py", line 428, in test_only_test_artifacts_are_exempt_from_missing_resource_checks
+    (self.root / folder).mkdir()
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1311, in mkdir
+    os.mkdir(self, mode)
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\hunkb\\AppData\\Local\\Packages\\sandbox.{339bbed0-671c-4534-9475-5a0a95c2f8dd}\\AC\\Temp\\tmpgufrhfao\\src'
+
+======================================================================
+ERROR: test_only_test_artifacts_are_exempt_from_missing_resource_checks (tools.qa.test_validate_project.FilesystemTests.test_only_test_artifacts_are_exempt_from_missing_resource_checks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 637, in _rmtree_unsafe
+    os.rmdir(path)
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\hunkb\\AppData\\Local\\Packages\\sandbox.{339bbed0-671c-4534-9475-5a0a95c2f8dd}\\AC\\Temp\\tmpgufrhfao'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 639, in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 906, in onexc
+    _resetperms(path)
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 286, in _resetperms
+    _dont_follow_symlinks(_os.chmod, path, 0o700)
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 277, in _dont_follow_symlinks
+    func(path, *args)
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\hunkb\\AppData\\Local\\Packages\\sandbox.{339bbed0-671c-4534-9475-5a0a95c2f8dd}\\AC\\Temp\\tmpgufrhfao'
+
+======================================================================
+ERROR: test_references_require_files_not_directories (tools.qa.test_validate_project.FilesystemTests.test_references_require_files_not_directories)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\hunkb\OneDrive\Documents\Embryo\Shore\artifacts\r4-b-grounded-weather-20261017\tools\qa\test_validate_project.py", line 384, in test_references_require_files_not_directories
+    (self.root / "directory").mkdir()
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1311, in mkdir
+    os.mkdir(self, mode)
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\hunkb\\AppData\\Local\\Packages\\sandbox.{339bbed0-671c-4534-9475-5a0a95c2f8dd}\\AC\\Temp\\tmp6n7jrin7\\directory'
+
+======================================================================
+ERROR: test_references_require_files_not_directories (tools.qa.test_validate_project.FilesystemTests.test_references_require_files_not_directories)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 637, in _rmtree_unsafe
+    os.rmdir(path)
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\hunkb\\AppData\\Local\\Packages\\sandbox.{339bbed0-671c-4534-9475-5a0a95c2f8dd}\\AC\\Temp\\tmp6n7jrin7'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 639, in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 906, in onexc
+    _resetperms(path)
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 286, in _resetperms
+    _dont_follow_symlinks(_os.chmod, path, 0o700)
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 277, in _dont_follow_symlinks
+    func(path, *args)
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\hunkb\\AppData\\Local\\Packages\\sandbox.{339bbed0-671c-4534-9475-5a0a95c2f8dd}\\AC\\Temp\\tmp6n7jrin7'
+
+======================================================================
+ERROR: test_runtime_feature_override_cannot_change_baseline (tools.qa.test_validate_project.FilesystemTests.test_runtime_feature_override_cannot_change_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\hunkb\OneDrive\Documents\Embryo\Shore\artifacts\r4-b-grounded-weather-20261017\tools\qa\test_validate_project.py", line 355, in test_runtime_feature_override_cannot_change_baseline
+    project = self._configuration()
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hunkb\OneDrive\Documents\Embryo\Shore\artifacts\r4-b-grounded-weather-20261017\tools\qa\test_validate_project.py", line 334, in _configuration
+    (self.root / "scenes").mkdir()
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1311, in mkdir
+    os.mkdir(self, mode)
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\hunkb\\AppData\\Local\\Packages\\sandbox.{339bbed0-671c-4534-9475-5a0a95c2f8dd}\\AC\\Temp\\tmpztwf3w8s\\scenes'
+
+======================================================================
+ERROR: test_runtime_feature_override_cannot_change_baseline (tools.qa.test_validate_project.FilesystemTests.test_runtime_feature_override_cannot_change_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 637, in _rmtree_unsafe
+    os.rmdir(path)
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\hunkb\\AppData\\Local\\Packages\\sandbox.{339bbed0-671c-4534-9475-5a0a95c2f8dd}\\AC\\Temp\\tmpztwf3w8s'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 639, in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 906, in onexc
+    _resetperms(path)
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 286, in _resetperms
+    _dont_follow_symlinks(_os.chmod, path, 0o700)
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 277, in _dont_follow_symlinks
+    func(path, *args)
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\hunkb\\AppData\\Local\\Packages\\sandbox.{339bbed0-671c-4534-9475-5a0a95c2f8dd}\\AC\\Temp\\tmpztwf3w8s'
+
+======================================================================
+ERROR: test_strict_json_rejects_duplicates_nonfinite_and_malformed (tools.qa.test_validate_project.FilesystemTests.test_strict_json_rejects_duplicates_nonfinite_and_malformed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\hunkb\OneDrive\Documents\Embryo\Shore\artifacts\r4-b-grounded-weather-20261017\tools\qa\test_validate_project.py", line 372, in test_strict_json_rejects_duplicates_nonfinite_and_malformed
+    (self.root / "input.json").write_text(text)
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1047, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: 'C:\\Users\\hunkb\\AppData\\Local\\Packages\\sandbox.{339bbed0-671c-4534-9475-5a0a95c2f8dd}\\AC\\Temp\\tmpup6o7sfw\\input.json'
+
+======================================================================
+ERROR: test_strict_json_rejects_duplicates_nonfinite_and_malformed (tools.qa.test_validate_project.FilesystemTests.test_strict_json_rejects_duplicates_nonfinite_and_malformed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 637, in _rmtree_unsafe
+    os.rmdir(path)
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\hunkb\\AppData\\Local\\Packages\\sandbox.{339bbed0-671c-4534-9475-5a0a95c2f8dd}\\AC\\Temp\\tmpup6o7sfw'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 639, in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 906, in onexc
+    _resetperms(path)
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 286, in _resetperms
+    _dont_follow_symlinks(_os.chmod, path, 0o700)
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 277, in _dont_follow_symlinks
+    func(path, *args)
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\hunkb\\AppData\\Local\\Packages\\sandbox.{339bbed0-671c-4534-9475-5a0a95c2f8dd}\\AC\\Temp\\tmpup6o7sfw'
+
+======================================================================
+ERROR: test_structure_accepts_worktree_metadata_file (tools.qa.test_validate_project.FilesystemTests.test_structure_accepts_worktree_metadata_file)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\hunkb\OneDrive\Documents\Embryo\Shore\artifacts\r4-b-grounded-weather-20261017\tools\qa\test_validate_project.py", line 407, in test_structure_accepts_worktree_metadata_file
+    path.touch()
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1303, in touch
+    fd = os.open(self, flags, mode)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: 'C:\\Users\\hunkb\\AppData\\Local\\Packages\\sandbox.{339bbed0-671c-4534-9475-5a0a95c2f8dd}\\AC\\Temp\\tmpkdh6ybta\\project.godot'
+
+======================================================================
+ERROR: test_structure_accepts_worktree_metadata_file (tools.qa.test_validate_project.FilesystemTests.test_structure_accepts_worktree_metadata_file)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 637, in _rmtree_unsafe
+    os.rmdir(path)
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\hunkb\\AppData\\Local\\Packages\\sandbox.{339bbed0-671c-4534-9475-5a0a95c2f8dd}\\AC\\Temp\\tmpkdh6ybta'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 639, in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 906, in onexc
+    _resetperms(path)
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 286, in _resetperms
+    _dont_follow_symlinks(_os.chmod, path, 0o700)
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 277, in _dont_follow_symlinks
+    func(path, *args)
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\hunkb\\AppData\\Local\\Packages\\sandbox.{339bbed0-671c-4534-9475-5a0a95c2f8dd}\\AC\\Temp\\tmpkdh6ybta'
+
+======================================================================
+ERROR: test_symlink_reference_cannot_escape_checkout (tools.qa.test_validate_project.FilesystemTests.test_symlink_reference_cannot_escape_checkout)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\hunkb\OneDrive\Documents\Embryo\Shore\artifacts\r4-b-grounded-weather-20261017\tools\qa\test_validate_project.py", line 394, in test_symlink_reference_cannot_escape_checkout
+    target.write_text("outside")
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1047, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: 'C:\\Users\\hunkb\\AppData\\Local\\Packages\\sandbox.{339bbed0-671c-4534-9475-5a0a95c2f8dd}\\AC\\Temp\\tmpc2ct4tvs\\outside'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 637, in _rmtree_unsafe
+    os.rmdir(path)
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\hunkb\\AppData\\Local\\Packages\\sandbox.{339bbed0-671c-4534-9475-5a0a95c2f8dd}\\AC\\Temp\\tmpc2ct4tvs'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\hunkb\OneDrive\Documents\Embryo\Shore\artifacts\r4-b-grounded-weather-20261017\tools\qa\test_validate_project.py", line 392, in test_symlink_reference_cannot_escape_checkout
+    with tempfile.TemporaryDirectory() as outside:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 950, in __exit__
+    self.cleanup()
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 639, in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 906, in onexc
+    _resetperms(path)
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 286, in _resetperms
+    _dont_follow_symlinks(_os.chmod, path, 0o700)
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 277, in _dont_follow_symlinks
+    func(path, *args)
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\hunkb\\AppData\\Local\\Packages\\sandbox.{339bbed0-671c-4534-9475-5a0a95c2f8dd}\\AC\\Temp\\tmpc2ct4tvs'
+
+======================================================================
+ERROR: test_symlink_reference_cannot_escape_checkout (tools.qa.test_validate_project.FilesystemTests.test_symlink_reference_cannot_escape_checkout)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 637, in _rmtree_unsafe
+    os.rmdir(path)
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\hunkb\\AppData\\Local\\Packages\\sandbox.{339bbed0-671c-4534-9475-5a0a95c2f8dd}\\AC\\Temp\\tmpikr3h2mj'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\shutil.py", line 639, in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 906, in onexc
+    _resetperms(path)
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 286, in _resetperms
+    _dont_follow_symlinks(_os.chmod, path, 0o700)
+  File "C:\Users\hunkb\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\tempfile.py", line 277, in _dont_follow_symlinks
+    func(path, *args)
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\hunkb\\AppData\\Local\\Packages\\sandbox.{339bbed0-671c-4534-9475-5a0a95c2f8dd}\\AC\\Temp\\tmpikr3h2mj'
+
+----------------------------------------------------------------------
+Ran 44 tests in 0.134s
+
+FAILED (errors=22)

@@ -1,0 +1,465 @@
+{
+  "baseline-cold": {
+    "frames": 7175,
+    "p50": 4.832,
+    "p95": 10.53,
+    "p99": 13.166,
+    "max": 18.234,
+    "over16_67": 4,
+    "over33_3": 0,
+    "draw_calls": {
+      "p50": 389.0,
+      "p95": 1110.0,
+      "p99": 1135.0,
+      "max": 1142.0
+    },
+    "render_cpu_ms": {
+      "p50": 1.25600004196167,
+      "p95": 2.25399994850159,
+      "p99": 2.93199992179871,
+      "max": 4.66099977493286
+    },
+    "render_gpu_ms": {
+      "p50": 4.67999982833862,
+      "p95": 10.1809997558594,
+      "p99": 12.8159999847412,
+      "max": 15.7740001678467
+    },
+    "physics_ms": {
+      "p50": 1.442,
+      "p95": 2.257,
+      "p99": 64.158,
+      "max": 64.158
+    },
+    "process_monitor_ms": {
+      "p50": 12.601,
+      "p95": 71.498,
+      "p99": 125.123,
+      "max": 125.123
+    },
+    "info": {
+      "cap": 0,
+      "engine": {
+        "build": "official",
+        "hash": "a13da4feb8d8aefc283c3763d33a2f170a18d541",
+        "hex": 263937,
+        "major": 4,
+        "minor": 7,
+        "patch": 1,
+        "status": "stable",
+        "string": "4.7.1-stable (official)",
+        "timestamp": 0
+      },
+      "executable": "C:/Users/hunkb/OneDrive/Documents/Embryo/Shore/.tools/godot/Godot_v4.7.1-stable_win64.exe",
+      "identity": "{\r\n  \"source_commit\": \"7623534f93810fa975e49fb3cb3a37b0652646d9\",\r\n  \"runtime_commit\": \"1212aad48cac11417dc82889bdd8d6df8e5f63bf\",\r\n  \"base_commit\": \"941703f7bee4075e1a87e4822162bc35ccc9bccb\",\r\n  \"runtime\": \"r4b-coastal-unified-playable\",\r\n  \"status\": \"PLAYABLE DEVELOPMENT CANDIDATE / ART UNACCEPTED / R4 OPEN\",\r\n  \"runtime_inventory_sha256\": \"a0000c06322ca64f763f9e2abdce744d15cd84ed43d0b8064cb6db44e109a42d\"\r\n}\r\n",
+      "method": "Input actions and mouse events; teleports only between sections; first/repeated traversals in same process; existing driver cache retained; no encode during performance run",
+      "raster": "(480, 270)",
+      "refresh": 60.0,
+      "vsync": 0,
+      "window_mode": 0
+    },
+    "sections": {
+      "boat": {
+        "p50": 1.931,
+        "p95": 2.927,
+        "p99": 3.379,
+        "max": 8.61
+      },
+      "forest": {
+        "p50": 10.1,
+        "p95": 12.108,
+        "p99": 15.233,
+        "max": 16.011
+      },
+      "gallery": {
+        "p50": 7.349,
+        "p95": 8.83,
+        "p99": 10.228,
+        "max": 13.464
+      },
+      "hill": {
+        "p50": 9.786,
+        "p95": 10.941,
+        "p99": 15.374,
+        "max": 16.326
+      },
+      "red-entry": {
+        "p50": 9.116,
+        "p95": 10.341,
+        "p99": 13.879,
+        "max": 17.094
+      },
+      "rim": {
+        "p50": 7.745,
+        "p95": 8.813,
+        "p99": 10.282,
+        "max": 13.817
+      },
+      "shore-swim": {
+        "p50": 3.952,
+        "p95": 5.356,
+        "p99": 9.041,
+        "max": 10.452
+      },
+      "walking": {
+        "p50": 8.585,
+        "p95": 13.166,
+        "p99": 15.319,
+        "max": 18.234
+      }
+    },
+    "severe_frames": []
+  },
+  "baseline-repeat": {
+    "frames": 7057,
+    "p50": 5.145,
+    "p95": 10.722,
+    "p99": 13.24,
+    "max": 17.024,
+    "over16_67": 2,
+    "over33_3": 0,
+    "draw_calls": {
+      "p50": 388.0,
+      "p95": 1110.0,
+      "p99": 1134.0,
+      "max": 1142.0
+    },
+    "render_cpu_ms": {
+      "p50": 1.30900001525879,
+      "p95": 2.44799995422363,
+      "p99": 3.11299991607666,
+      "max": 4.79400014877319
+    },
+    "render_gpu_ms": {
+      "p50": 4.86999988555908,
+      "p95": 10.3199996948242,
+      "p99": 13.0979995727539,
+      "max": 16.318000793457
+    },
+    "physics_ms": {
+      "p50": 1.501,
+      "p95": 2.402,
+      "p99": 63.919,
+      "max": 63.919
+    },
+    "process_monitor_ms": {
+      "p50": 12.012,
+      "p95": 70.98,
+      "p99": 123.087,
+      "max": 123.087
+    },
+    "info": {
+      "cap": 0,
+      "engine": {
+        "build": "official",
+        "hash": "a13da4feb8d8aefc283c3763d33a2f170a18d541",
+        "hex": 263937,
+        "major": 4,
+        "minor": 7,
+        "patch": 1,
+        "status": "stable",
+        "string": "4.7.1-stable (official)",
+        "timestamp": 0
+      },
+      "executable": "C:/Users/hunkb/OneDrive/Documents/Embryo/Shore/.tools/godot/Godot_v4.7.1-stable_win64.exe",
+      "identity": "{\r\n  \"source_commit\": \"7623534f93810fa975e49fb3cb3a37b0652646d9\",\r\n  \"runtime_commit\": \"1212aad48cac11417dc82889bdd8d6df8e5f63bf\",\r\n  \"base_commit\": \"941703f7bee4075e1a87e4822162bc35ccc9bccb\",\r\n  \"runtime\": \"r4b-coastal-unified-playable\",\r\n  \"status\": \"PLAYABLE DEVELOPMENT CANDIDATE / ART UNACCEPTED / R4 OPEN\",\r\n  \"runtime_inventory_sha256\": \"a0000c06322ca64f763f9e2abdce744d15cd84ed43d0b8064cb6db44e109a42d\"\r\n}\r\n",
+      "method": "Input actions and mouse events; teleports only between sections; first/repeated traversals in same process; existing driver cache retained; no encode during performance run",
+      "raster": "(480, 270)",
+      "refresh": 60.0,
+      "vsync": 0,
+      "window_mode": 0
+    },
+    "sections": {
+      "boat": {
+        "p50": 1.912,
+        "p95": 3.058,
+        "p99": 3.688,
+        "max": 8.99
+      },
+      "forest": {
+        "p50": 10.324,
+        "p95": 12.053,
+        "p99": 14.444,
+        "max": 16.767
+      },
+      "gallery": {
+        "p50": 7.532,
+        "p95": 9.574,
+        "p99": 13.216,
+        "max": 14.71
+      },
+      "hill": {
+        "p50": 9.908,
+        "p95": 11.157,
+        "p99": 15.042,
+        "max": 16.282
+      },
+      "red-entry": {
+        "p50": 9.107,
+        "p95": 10.369,
+        "p99": 14.961,
+        "max": 15.425
+      },
+      "rim": {
+        "p50": 7.818,
+        "p95": 8.818,
+        "p99": 9.745,
+        "max": 13.871
+      },
+      "shore-swim": {
+        "p50": 4.071,
+        "p95": 5.609,
+        "p99": 9.345,
+        "max": 11.522
+      },
+      "walking": {
+        "p50": 8.596,
+        "p95": 13.28,
+        "p99": 14.388,
+        "max": 17.024
+      }
+    },
+    "severe_frames": []
+  },
+  "candidate-cold": {
+    "frames": 6971,
+    "p50": 4.973,
+    "p95": 10.723,
+    "p99": 12.966,
+    "max": 306.3,
+    "over16_67": 5,
+    "over33_3": 1,
+    "draw_calls": {
+      "p50": 388.0,
+      "p95": 1111.0,
+      "p99": 1135.0,
+      "max": 1142.0
+    },
+    "render_cpu_ms": {
+      "p50": 1.28400003910065,
+      "p95": 2.30200004577637,
+      "p99": 3.13700008392334,
+      "max": 302.329010009766
+    },
+    "render_gpu_ms": {
+      "p50": 4.86800003051758,
+      "p95": 10.3950004577637,
+      "p99": 12.5670003890991,
+      "max": 16.7639999389648
+    },
+    "physics_ms": {
+      "p50": 1.458,
+      "p95": 3.045,
+      "p99": 64.377,
+      "max": 64.377
+    },
+    "process_monitor_ms": {
+      "p50": 12.831,
+      "p95": 75.351,
+      "p99": 304.395,
+      "max": 304.395
+    },
+    "info": {
+      "cap": 0,
+      "engine": {
+        "build": "official",
+        "hash": "a13da4feb8d8aefc283c3763d33a2f170a18d541",
+        "hex": 263937,
+        "major": 4,
+        "minor": 7,
+        "patch": 1,
+        "status": "stable",
+        "string": "4.7.1-stable (official)",
+        "timestamp": 0
+      },
+      "executable": "C:/Users/hunkb/OneDrive/Documents/Embryo/Shore/.tools/godot/Godot_v4.7.1-stable_win64.exe",
+      "identity": "source",
+      "method": "Input actions and mouse events; teleports only between sections; first/repeated traversals in same process; existing driver cache retained; no encode during performance run",
+      "raster": "(480, 270)",
+      "refresh": 60.0,
+      "vsync": 0,
+      "window_mode": 0
+    },
+    "sections": {
+      "boat": {
+        "p50": 1.945,
+        "p95": 3.089,
+        "p99": 3.523,
+        "max": 11.938
+      },
+      "forest": {
+        "p50": 10.354,
+        "p95": 12.262,
+        "p99": 15.922,
+        "max": 17.271
+      },
+      "gallery": {
+        "p50": 7.448,
+        "p95": 9.059,
+        "p99": 13.17,
+        "max": 13.629
+      },
+      "hill": {
+        "p50": 9.896,
+        "p95": 11.056,
+        "p99": 12.338,
+        "max": 15.612
+      },
+      "red-entry": {
+        "p50": 9.194,
+        "p95": 10.296,
+        "p99": 11.641,
+        "max": 15.842
+      },
+      "rim": {
+        "p50": 7.843,
+        "p95": 9.069,
+        "p99": 13.481,
+        "max": 13.878
+      },
+      "shore-swim": {
+        "p50": 4.036,
+        "p95": 5.254,
+        "p99": 9.382,
+        "max": 306.3
+      },
+      "walking": {
+        "p50": 8.784,
+        "p95": 12.972,
+        "p99": 14.65,
+        "max": 15.489
+      }
+    },
+    "severe_frames": [
+      {
+        "pass": 0,
+        "section": "shore-swim",
+        "time": 0.3063,
+        "wall_ms": 306.3,
+        "process_ms": 15.473,
+        "physics_ms": 1.552,
+        "render_cpu_ms": 2.56399989128113,
+        "render_gpu_ms": 8.21100044250488,
+        "draws": 664.0,
+        "x": -20.0044441223145,
+        "y": -2.0,
+        "z": 28.0,
+        "camera_depth": 0.0,
+        "pitch": -0.119999997317791,
+        "yaw": 1.57079637050629
+      }
+    ]
+  },
+  "candidate-repeat": {
+    "frames": 7066,
+    "p50": 5.082,
+    "p95": 10.59,
+    "p99": 12.962,
+    "max": 17.663,
+    "over16_67": 4,
+    "over33_3": 0,
+    "draw_calls": {
+      "p50": 389.0,
+      "p95": 1109.0,
+      "p99": 1134.0,
+      "max": 1142.0
+    },
+    "render_cpu_ms": {
+      "p50": 1.29900002479553,
+      "p95": 2.2960000038147,
+      "p99": 3.00200009346008,
+      "max": 4.72200012207031
+    },
+    "render_gpu_ms": {
+      "p50": 4.84499979019165,
+      "p95": 10.2889995574951,
+      "p99": 12.7150001525879,
+      "max": 17.8680000305176
+    },
+    "physics_ms": {
+      "p50": 1.5,
+      "p95": 2.507,
+      "p99": 64.379,
+      "max": 64.379
+    },
+    "process_monitor_ms": {
+      "p50": 12.932,
+      "p95": 64.379,
+      "p99": 129.298,
+      "max": 129.298
+    },
+    "info": {
+      "cap": 0,
+      "engine": {
+        "build": "official",
+        "hash": "a13da4feb8d8aefc283c3763d33a2f170a18d541",
+        "hex": 263937,
+        "major": 4,
+        "minor": 7,
+        "patch": 1,
+        "status": "stable",
+        "string": "4.7.1-stable (official)",
+        "timestamp": 0
+      },
+      "executable": "C:/Users/hunkb/OneDrive/Documents/Embryo/Shore/.tools/godot/Godot_v4.7.1-stable_win64.exe",
+      "identity": "source",
+      "method": "Input actions and mouse events; teleports only between sections; first/repeated traversals in same process; existing driver cache retained; no encode during performance run",
+      "raster": "(480, 270)",
+      "refresh": 60.0,
+      "vsync": 0,
+      "window_mode": 0
+    },
+    "sections": {
+      "boat": {
+        "p50": 1.933,
+        "p95": 3.156,
+        "p99": 3.801,
+        "max": 8.781
+      },
+      "forest": {
+        "p50": 10.194,
+        "p95": 12.096,
+        "p99": 14.804,
+        "max": 17.663
+      },
+      "gallery": {
+        "p50": 7.275,
+        "p95": 8.909,
+        "p99": 13.008,
+        "max": 13.934
+      },
+      "hill": {
+        "p50": 9.811,
+        "p95": 11.416,
+        "p99": 15.462,
+        "max": 16.748
+      },
+      "red-entry": {
+        "p50": 8.998,
+        "p95": 10.261,
+        "p99": 12.743,
+        "max": 15.437
+      },
+      "rim": {
+        "p50": 7.942,
+        "p95": 9.172,
+        "p99": 11.954,
+        "max": 14.947
+      },
+      "shore-swim": {
+        "p50": 4.043,
+        "p95": 5.554,
+        "p99": 9.886,
+        "max": 10.56
+      },
+      "walking": {
+        "p50": 8.797,
+        "p95": 12.229,
+        "p99": 14.734,
+        "max": 17.239
+      }
+    },
+    "severe_frames": []
+  },
+  "limits": "Serial normal-cache processes, no encoder. First/repeat process is not clean-driver-cache certification. Section starts relocate the player. Same 1280x720 window, 480x270 raster, uncapped/VSync off, Radeon 860M. Render CPU/GPU monitors and process monitor are not interchangeable with wall time. One 306.3 ms source-candidate shore-entry sample did not recur in the repeat process; its cause is unresolved. No assertion of clean-cache or 144 fps clearance."
+}

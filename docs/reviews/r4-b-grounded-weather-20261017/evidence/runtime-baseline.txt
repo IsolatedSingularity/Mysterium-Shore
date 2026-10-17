@@ -1,0 +1,3 @@
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+RUNTIME_BASELINE_PASS version=4.7.1-stable (official) hash=a13da4feb8d8aefc283c3763d33a2f170a18d541 configured=Jolt Physics effective=JoltPhysicsDirectSpaceState3D renderer=gl_compatibility ticks=60 interpolation=false separate_thread=false

@@ -1,0 +1,430 @@
+diff --git a/shaders/effects/air_fog.gdshaderinc b/shaders/effects/air_fog.gdshaderinc
+index cf05609..c320891 100644
+--- a/shaders/effects/air_fog.gdshaderinc
++++ b/shaders/effects/air_fog.gdshaderinc
+@@ -29,7 +29,7 @@ vec4 integrate_air_fog(vec3 camera_position,vec3 ray,float scene_distance) {
+ 		float detail=cloud((p+drift*0.35)*0.17);
+ 		float mass=smoothstep(0.32,0.76,bank*0.82+detail*0.18);
+ 		float coast=smoothstep(-18.0,-3.0,p.y)*exp(-max(p.y-8.0,0.0)*0.075);
+-		float hill=exp(-pow((p.y-34.0)/20.0,2.0))*smoothstep(8.0,38.0,p.x)*0.22;
++		float hill=exp(-pow((p.y-34.0)/20.0,2.0))*smoothstep(8.0,38.0,p.x)*0.26;
+ 		coast+=hill;
+ 		float shaft=(1.0-smoothstep(-30.0,-5.0,p.y))*0.035;
+ 		// Looking up through the excavation should reveal the approaching crown.
+diff --git a/shaders/effects/rain_impact.gdshader b/shaders/effects/rain_impact.gdshader
+index ac65950..c54c3ee 100644
+--- a/shaders/effects/rain_impact.gdshader
++++ b/shaders/effects/rain_impact.gdshader
+@@ -3,13 +3,41 @@ render_mode unshaded, cull_disabled, depth_draw_never;
+ uniform float impact_clock = 0.0;
+ varying float age;
+ varying vec2 response;
+-void vertex() { age=(impact_clock-INSTANCE_CUSTOM.r-INSTANCE_CUSTOM.g)/0.42; response=INSTANCE_CUSTOM.ba; }
++varying float upright;
++void vertex() {
++	age=impact_clock-INSTANCE_CUSTOM.r-INSTANCE_CUSTOM.g;
++	response=INSTANCE_CUSTOM.ba;
++	upright=UV2.x;
++	if(upright>0.5) {
++		vec3 normal=normalize(MODEL_NORMAL_MATRIX*vec3(0,1,0));
++		vec3 center=MODEL_MATRIX[3].xyz;
++		vec3 across=normalize(cross(normal,CAMERA_POSITION_WORLD-center));
++		float size=mix(0.38,1.0,clamp(response.x,0.0,1.0));
++		vec3 at=center+across*(UV.x-0.5)*0.30*size+normal*(1.0-UV.y)*0.20*size;
++		POSITION=PROJECTION_MATRIX*VIEW_MATRIX*vec4(at,1.0);
++	}
++}
+ void fragment() {
+-	if(age<0.0 || age>1.0) discard;
+-	float r=length(UV-vec2(0.5))*2.0;
+-	float ring=1.0-smoothstep(0.025,0.11,abs(r-age*0.85));
+-	float burst=(1.0-smoothstep(0.05,0.28,r))*(1.0-smoothstep(0.0,0.2,age));
+-	ALBEDO=vec3(0.48,0.60,0.66);
+-	// Water supports expanding rings; porous ground absorbs rather than bouncing identically.
+-	ALPHA=max(ring*response.y,burst*response.x+ring*response.x*0.22)*(1.0-age)*0.62;
++	if(age<0.0 || age>0.48) discard;
++	float t=age/0.48;
++	float opacity=0.0;
++	if(upright>0.5) {
++		// Short ballistic lobes: low porous splashes, higher hard-surface drops.
++		vec2 q=vec2(UV.x*2.0-1.0,1.0-UV.y);
++		float travel=t*1.8;
++		float height=max(0.0,2.5*t-4.8*t*t);
++		for(int i=-1;i<=1;i++) {
++			vec2 point=vec2(float(i)*travel*0.65,height*(i==0 ? 1.0 : 0.7));
++			float d=length((q-point)*vec2(1.0,1.3));
++			opacity=max(opacity,1.0-smoothstep(0.04,0.15,d));
++		}
++		opacity*=smoothstep(0.0,0.025,age)*(1.0-smoothstep(0.18,0.33,age))*response.x*0.72;
++	} else {
++		float r=length(UV-vec2(0.5))*2.0;
++		float ring=1.0-smoothstep(0.035,0.12,abs(r-t*0.95));
++		float burst=(1.0-smoothstep(0.04,0.30,r))*(1.0-smoothstep(0.0,0.12,age));
++		opacity=(ring*response.y*0.55+burst*response.x*0.35)*(1.0-t);
++	}
++	ALBEDO=vec3(0.42,0.51,0.55);
++	ALPHA=opacity;
+ }
+diff --git a/shaders/effects/rain_puddle.gdshader b/shaders/effects/rain_puddle.gdshader
+index d2b5972..80df21a 100644
+--- a/shaders/effects/rain_puddle.gdshader
++++ b/shaders/effects/rain_puddle.gdshader
+@@ -8,10 +8,13 @@ uniform vec2 pool_center;
+ uniform float rain_strength = 0.12;
+ uniform float outflow = 0.0;
+ uniform bool runoff = false;
++#include "res://shaders/environment/wet_sky.gdshaderinc"
+ varying vec3 world_position;
+ varying float bed_height;
++varying vec3 bed_normal;
+ void vertex() {
+ 	bed_height=UV2.x;
++	bed_normal=normalize(MODEL_NORMAL_MATRIX*NORMAL);
+ 	if (!runoff) VERTEX.y=water_level;
+ 	world_position=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz;
+ }
+@@ -27,12 +30,22 @@ void fragment() {
+ 		edge=1.0-smoothstep(0.035,0.13,abs(channel));
+ 		wet=p.x<0.0 ? outflow : rain_strength;
+ 	}
+-	float wave=sin(p.x*18.0+weather_clock*3.0)*sin(p.y*15.0-weather_clock*2.0);
+-	vec3 n=normalize(vec3(wave*0.025*rain_strength,1.0,cos(p.x*11.0+weather_clock*4.0)*0.022*rain_strength));
++	// Sparse expanding rain waves perturb reflection, rather than painting rings.
++	vec2 cell=floor(p*3.0);
++	vec2 local=fract(p*3.0)-0.5;
++	float phase=fract(sin(dot(cell,vec2(127.1,311.7)))*43758.5453);
++	float age=fract(weather_clock*1.4+phase);
++	float r=length(local);
++	float ripple=sin((r-age*0.75)*38.0)*exp(-abs(r-age*0.75)*12.0)*(1.0-age)*rain_strength;
++	vec2 slope=local/max(r,0.02)*ripple*0.055;
++	if(runoff) slope+=vec2(0.012*sin(p.x*24.0+weather_clock*6.0),0.008*cos(p.x*19.0+weather_clock*7.0))*wet;
++	vec3 n=normalize(bed_normal+vec3(slope.x,0,slope.y));
+ 	NORMAL=normalize(mat3(VIEW_MATRIX)*n);
+-	ALBEDO=vec3(0.085,0.105,0.11);
+-	ROUGHNESS=0.19;
++	ALBEDO=vec3(0.065,0.080,0.082);
++	ROUGHNESS=runoff ? 0.26 : 0.12;
+ 	SPECULAR=0.5;
+-	float fresnel=pow(1.0-clamp(dot(NORMAL,VIEW),0.0,1.0),5.0);
+-	ALPHA=edge*(0.23+0.60*fresnel)*(runoff ? wet : 1.0);
++	float fresnel=0.02+0.98*pow(1.0-clamp(dot(NORMAL,VIEW),0.0,1.0),5.0);
++	vec3 to_eye=normalize(CAMERA_POSITION_WORLD-world_position);
++	EMISSION=reflected_wet_sky(reflect(-to_eye,n),ROUGHNESS)*fresnel;
++	ALPHA=edge*(runoff ? wet*0.72 : 0.88);
+ }
+diff --git a/shaders/environment/ps1_surface.gdshader b/shaders/environment/ps1_surface.gdshader
+index ac21ae7..7e768d0 100644
+--- a/shaders/environment/ps1_surface.gdshader
++++ b/shaders/environment/ps1_surface.gdshader
+@@ -9,6 +9,8 @@ uniform float vertex_snap = 0.02;
+ uniform float wind_sway = 0.0;
+ uniform float rift_transition_strength = 0.0;
+ uniform bool weather_metal = false;
++uniform bool rain_gravel = false;
++#include "res://shaders/environment/wet_sky.gdshaderinc"
+ uniform float weather_film = 0.35;
+ uniform float weather_saturation = 0.65;
+ uniform float weather_clock = 0.0;
+@@ -46,14 +48,32 @@ void fragment() {
+ 	ALBEDO = color * (1.0 - damp * 0.17);
+ 	ROUGHNESS = mix(roughness_value, 0.48, damp);
+ 	SPECULAR = 0.16 + damp * 0.20;
++	if(rain_gravel) {
++		float film=weather_film*(1.0-smoothstep(0.30,0.64,mineral))*0.32;
++		ALBEDO*=1.0-weather_saturation*0.12;
++		ROUGHNESS=mix(0.91,0.40,film);
++		SPECULAR=0.5;
++	}
+ 	if (weather_metal) {
+ 		// Gravity-aligned thin film; oxidized patches stay rough and nonmetallic.
+ 		float oxide=smoothstep(0.60,0.82,mineral);
+ 		float streak=0.6+0.4*noise(vec2((p.x+p.z)*9.0,p.y*0.5));
+ 		float film=weather_film*streak*(1.0-oxide*0.75);
+ 		ALBEDO=mix(color,vec3(0.12,0.07,0.035),oxide*0.25);
+-		METALLIC=(1.0-oxide)*0.30;
+-		ROUGHNESS=mix(0.55,0.25,film);
++		// Retain the original weathered coating. Making its entire blue-grey
++		// face bare metal removes diffuse response and crushes it under storm light.
++		METALLIC=(1.0-oxide)*0.08;
++		ROUGHNESS=mix(0.51,0.20,film);
+ 		SPECULAR=0.5;
++		vec3 world_normal=normalize(mat3(INV_VIEW_MATRIX)*NORMAL);
++		// Existing flat strips cannot produce rolled edge highlights. Retain the
++		// mesh and use its narrow band coordinate for a restrained film normal.
++		float band=clamp(mod(p.y-0.65,0.28)/0.26,0.0,1.0);
++		float edge=smoothstep(0.72,1.0,band);
++		world_normal=normalize(world_normal+vec3(0.0,edge*0.65,0.0));
++		NORMAL=normalize(mat3(VIEW_MATRIX)*world_normal);
++		vec3 to_eye=normalize(CAMERA_POSITION_WORLD-p);
++		float fresnel=0.05+0.95*pow(1.0-max(dot(world_normal,to_eye),0.0),5.0);
++		EMISSION=reflected_wet_sky(reflect(-to_eye,world_normal),ROUGHNESS)*film*fresnel;
+ 	}
+ }
+diff --git a/shaders/environment/shore_ground.gdshader b/shaders/environment/shore_ground.gdshader
+index 29a3227..2f652ea 100644
+--- a/shaders/environment/shore_ground.gdshader
++++ b/shaders/environment/shore_ground.gdshader
+@@ -11,6 +11,7 @@ uniform sampler2D sand_albedo : source_color,filter_linear_mipmap,repeat_enable;
+ uniform float weather_saturation=0.65;
+ uniform float weather_film=0.35;
+ uniform float weather_clock=0.0;
++uniform vec2 drainage_center=vec2(-12.30245,122.0);
+ #include "res://shaders/environment/coastal_surf.gdshaderinc"
+ varying vec3 world_position;
+ float hash21(vec2 p) { return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
+@@ -67,4 +68,11 @@ void fragment() {
+ 	ROUGHNESS = mix(mix(0.96,0.60,damp),0.24,wet);
+ 	ROUGHNESS=mix(ROUGHNESS,max(0.82,ROUGHNESS),sand*(1.0-wet));
+ 	SPECULAR = mix(mix(0.10,0.26,damp),0.50,wet);
++	// Rain response is restricted above the existing tidal optical band.
++	float rain_zone=smoothstep(-2.0,-1.7,world_position.y);
++	float pocket=1.0-smoothstep(0.9,1.8,length((p-drainage_center)/vec2(1.0,1.35)));
++	ALBEDO*=1.0-pocket*weather_saturation*0.18;
++	float film=weather_film*(0.12+pocket*0.28)*(1.0-pebble*0.75)*rain_zone;
++	ROUGHNESS=mix(ROUGHNESS,0.28,film);
++	SPECULAR=mix(SPECULAR,0.50,clamp(weather_film*rain_zone,0.0,1.0));
+ }
+diff --git a/shaders/environment/weathered_material.gdshader b/shaders/environment/weathered_material.gdshader
+index d2059e1..45f0bce 100644
+--- a/shaders/environment/weathered_material.gdshader
++++ b/shaders/environment/weathered_material.gdshader
+@@ -13,6 +13,7 @@ uniform float weather_film = 0.35;
+ uniform float weather_clock = 0.0;
+ uniform float material_exposure = 1.0;
+ uniform bool timber = false;
++#include "res://shaders/environment/wet_sky.gdshaderinc"
+ varying vec3 world_position;
+ varying vec3 world_normal;
+ void vertex() {
+@@ -37,14 +38,21 @@ void fragment() {
+ 	vec3 nz=texture(normal_map,uz).rgb*2.0-1.0;
+ 	vec3 mapped=normalize(vec3(nx.z*sign(n.x),nx.y,nx.x)*weights.x+vec3(ny.x,ny.z*sign(n.y),ny.y)*weights.y+vec3(nz.x,nz.y,nz.z*sign(n.z))*weights.z);
+ 	float detail=1.0-smoothstep(5.0,25.0,distance(CAMERA_POSITION_WORLD,world_position));
+-	NORMAL=normalize(mat3(VIEW_MATRIX)*normalize(mix(n,mapped,detail*0.25)));
+ 	float upward=max(0.0,n.y);
+ 	float exposure=material_exposure*mix(0.22,1.0,upward);
+ 	float absorption=weather_saturation*porosity*exposure;
+ 	// Surface films drain off steep faces; rough pores remain matte when saturated.
+ 	float film=weather_film*film_capacity*exposure*mix(0.15,1.0,upward*upward);
+-	film*=smoothstep(0.32,0.8,1.0-rough)*0.65+0.15;
++	// Authored roughness identifies smoother pores first; it must not suppress
++	// nearly all rain film on a rough asphalt scan.
++	film*=mix(0.45,1.0,smoothstep(0.20,0.75,1.0-rough));
++	film=clamp(film*1.65,0.0,0.8);
++	vec3 wet_normal=normalize(mix(n,mapped,detail*mix(0.25,0.10,film)));
++	NORMAL=normalize(mat3(VIEW_MATRIX)*wet_normal);
+ 	ALBEDO=base*tint*(1.0-absorption*0.20);
+-	ROUGHNESS=clamp(mix(max(rough,0.52),0.22,film),0.22,0.98);
+-	SPECULAR=mix(0.18,0.5,film);
++	ROUGHNESS=clamp(mix(max(rough,0.52),0.20,film),0.20,0.98);
++	SPECULAR=0.5;
++	vec3 to_eye=normalize(CAMERA_POSITION_WORLD-world_position);
++	float fresnel=0.02+0.98*pow(1.0-max(dot(wet_normal,to_eye),0.0),5.0);
++	EMISSION=reflected_wet_sky(reflect(-to_eye,wet_normal),ROUGHNESS)*fresnel*film;
+ }
+diff --git a/shaders/environment/wet_sky.gdshaderinc b/shaders/environment/wet_sky.gdshaderinc
+new file mode 100644
+index 0000000..e8c435e
+--- /dev/null
++++ b/shaders/environment/wet_sky.gdshaderinc
+@@ -0,0 +1,8 @@
++// Existing CC0 incident panorama at production daylight energy.
++// Sky-only local reflection approximation, no extra scene capture or SSR.
++uniform sampler2D wet_sky : source_color, filter_linear_mipmap, repeat_enable;
++uniform float wet_sky_energy = 0.18;
++vec3 reflected_wet_sky(vec3 direction,float roughness) {
++	vec2 uv=vec2(atan(direction.x,direction.z)/TAU+0.5,acos(clamp(direction.y,-1.0,1.0))/PI);
++	return textureLod(wet_sky,uv,roughness*6.0).rgb*wet_sky_energy;
++}
+diff --git a/src/systems/rain_accumulation.gd b/src/systems/rain_accumulation.gd
+index dc42c74..65f1733 100644
+--- a/src/systems/rain_accumulation.gd
++++ b/src/systems/rain_accumulation.gd
+@@ -17,6 +17,7 @@ func build(world: Node3D) -> void:
+ 	_ground=terrain.ground
+ 	material=ShaderMaterial.new()
+ 	material.shader=load("res://shaders/effects/rain_puddle.gdshader")
++	material.set_shader_parameter("wet_sky",load("res://assets/sky/cannon_1k.hdr"))
+ 	material.set_shader_parameter("pool_center",Site.CENTER)
+ 	material.set_shader_parameter("water_level",level)
+ 	var surface:=SurfaceTool.new();surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+@@ -31,7 +32,9 @@ func build(world: Node3D) -> void:
+ 			if (a.y<Site.LEVEL+0.015)!=(b.y<Site.LEVEL+0.015):
+ 				clipped.append(a.lerp(b,(Site.LEVEL+0.015-a.y)/(b.y-a.y)))
+ 		for k in range(1,clipped.size()-1):
+-			for p in [clipped[0],clipped[k],clipped[k+1]]:
++			# Terrain is double-sided. Its inherited triangle order faces down in
++			# Godot's clockwise convention; the single-sided free surface must not.
++			for p in [clipped[0],clipped[k+1],clipped[k]]:
+ 				surface.set_normal(Vector3.UP)
+ 				surface.set_uv2(Vector2(p.y,0.0))
+ 				surface.add_vertex(Vector3(p.x,Site.LEVEL,p.z))
+@@ -53,6 +56,7 @@ func build(world: Node3D) -> void:
+ func _build_runoff() -> void:
+ 	runoff_material=ShaderMaterial.new()
+ 	runoff_material.shader=load("res://shaders/effects/rain_puddle.gdshader")
++	runoff_material.set_shader_parameter("wet_sky",load("res://assets/sky/cannon_1k.hdr"))
+ 	runoff_material.set_shader_parameter("runoff",true)
+ 	runoff_material.set_shader_parameter("pool_center",Site.CENTER)
+ 	var st:=SurfaceTool.new();st.begin(Mesh.PRIMITIVE_TRIANGLES)
+@@ -64,9 +68,11 @@ func _build_runoff() -> void:
+ 				var x:=Site.CENTER.x+dx
+ 				var z: float=Site.CENTER.y+0.10*sin(dx*1.8)+side.y*0.13
+ 				corners.append(Vector3(x,_ground.height(x,z)+0.006,z))
+-			for tri in [[0,2,1],[1,2,3]]:
++			for tri in [[0,1,2],[1,3,2]]:
+ 				for k in tri:
+-					st.set_normal(Vector3.UP);st.set_uv2(Vector2(corners[k].y-0.01,0.0))
++					var normal: Vector3=(corners[tri[1]]-corners[tri[0]]).cross(corners[tri[2]]-corners[tri[0]]).normalized()
++					if normal.y<0.0: normal=-normal
++					st.set_normal(normal);st.set_uv2(Vector2(corners[k].y-0.01,0.0))
+ 					st.add_vertex(corners[k])
+ 	var mesh:=MeshInstance3D.new();mesh.name="PocketInletAndDownhillOutlet"
+ 	mesh.mesh=st.commit();mesh.material_override=runoff_material
+@@ -89,3 +95,8 @@ func update_rain(delta: float,rain: float,clock: float) -> void:
+ 	runoff_material.set_shader_parameter("rain_strength",rain)
+ 	runoff_material.set_shader_parameter("outflow",smoothstep(0.0,0.008,level-spill))
+ 	runoff_material.set_shader_parameter("weather_clock",clock)
++	runoff_material.set_shader_parameter("wet_sky_energy",material.get_shader_parameter("wet_sky_energy"))
++
++func contains_surface(at: Vector3) -> bool:
++	var p:=Vector2(at.x,at.z)-Site.CENTER
++	return Vector2(p.x/1.1,p.y/1.5).length()<1.0 and at.y<level and _ground.height(at.x,at.z)<level
+diff --git a/src/systems/weather_director.gd b/src/systems/weather_director.gd
+index e400c15..da1ae86 100644
+--- a/src/systems/weather_director.gd
++++ b/src/systems/weather_director.gd
+@@ -149,11 +149,20 @@ func _build_surface_impacts() -> void:
+ 	var batch := MultiMesh.new()
+ 	batch.transform_format = MultiMesh.TRANSFORM_3D
+ 	batch.use_custom_data = true
+-	var mesh := PlaneMesh.new()
+-	mesh.size = Vector2(0.38, 0.38)
++	# A ground sheet plus a small upright splash share each pooled contact.
++	# Flat rings alone project to less than a pixel at an ordinary walking eye.
++	var surface := SurfaceTool.new()
++	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
++	for upright in 2:
++		for uv in [Vector2(0,0),Vector2(0,1),Vector2(1,0),Vector2(1,0),Vector2(0,1),Vector2(1,1)]:
++			surface.set_uv(uv)
++			surface.set_uv2(Vector2(float(upright),0))
++			surface.set_normal(Vector3.UP)
++			surface.add_vertex(Vector3((uv.x-0.5)*0.38,0,(uv.y-0.5)*0.38))
++	var mesh := surface.commit()
+ 	var material := ShaderMaterial.new()
+ 	material.shader = ShoreResourceCatalog.get_resource("res://shaders/effects/rain_impact.gdshader") as Shader
+-	mesh.material = material
++	mesh.surface_set_material(0,material)
+ 	batch.mesh = mesh
+ 	batch.instance_count = 96
+ 	batch.visible_instance_count = 96
+@@ -231,17 +240,23 @@ func _build_chasm_motes() -> void:
+ func _update_surface_impacts(delta: float) -> void:
+ 	_impact_clock += delta
+ 	_impact_spawn_clock += delta
+-	(_impacts.multimesh.mesh.material as ShaderMaterial).set_shader_parameter("impact_clock",_impact_clock)
++	(_impacts.multimesh.mesh.surface_get_material(0) as ShaderMaterial).set_shader_parameter("impact_clock",_impact_clock)
+ 	var drops := _strikes.multimesh.mesh.material as ShaderMaterial
+ 	drops.set_shader_parameter("impact_clock",_impact_clock)
+ 	drops.set_shader_parameter("fall_direction",_rain_process_material.direction)
+ 	if _impact_spawn_clock < 0.05: return
+ 	_impact_spawn_clock = 0.0
++	if _player.camera_water_depth>0.0: return
+ 	# One bounded query chooses BOTH the drop endpoint and the splash normal.
+ 	var space := get_world_3d().direct_space_state
+-	for _i in int(4.0+_current_rain*3.0):
+-		var p := _player.global_position + Vector3(_impact_rng.randf_range(-7,7),12,_impact_rng.randf_range(-7,7))
++	var eye: Camera3D=_player.get_node("FirstPersonCamera")
++	var forward := -eye.global_basis.z
++	forward.y=0.0;forward=forward.normalized()
++	var right := Vector3(-forward.z,0,forward.x)
++	for _i in int(2.0+_current_rain*5.0):
+ 		var fall: Vector3=_rain_process_material.direction
++		var target := _player.global_position+forward*_impact_rng.randf_range(1.0,8.5)+right*_impact_rng.randf_range(-4.5,4.5)
++		var p := target-fall*12.0
+ 		# Start above local cover. A second bounded upstream query rejects sheltered contacts.
+ 		var query := PhysicsRayQueryParameters3D.create(p,p+fall*40.0)
+ 		query.exclude = [_player.get_rid()]
+@@ -255,21 +270,25 @@ func _update_surface_impacts(delta: float) -> void:
+ 			normal = hit.normal
+ 			surface=String(hit.collider.get_meta("footstep_surface","rock"))
+ 		var ocean := _world.get_node("Ocean")
+-		if ocean.has_method("contains_water") and ocean.contains_water(p):
+-			var sea_y: float = ocean.surface_height(p)
++		var water_at := at if valid else target
++		if ocean.has_method("contains_water") and ocean.contains_water(water_at):
++			var sea_y: float = ocean.surface_height(water_at)
+ 			if (not valid or sea_y>at.y) and sea_y<p.y:
+-				at = Vector3(p.x,sea_y,p.z)
++				at = Vector3(water_at.x,sea_y,water_at.z)
+ 				normal = Vector3.UP
+ 				valid = true
+ 				surface="water"
+ 		if valid:
+ 			var cover_query := PhysicsRayQueryParameters3D.create(at+normal*0.06,at-fall*120.0)
+ 			cover_query.exclude=[_player.get_rid()]
+-			valid=space.intersect_ray(cover_query).is_empty()
++			valid=normal.y>0.45 and space.intersect_ray(cover_query).is_empty()
++			# The surveyed standing-water level has priority over its solid bed.
++			if valid and _pools.contains_surface(at):
++				at.y=_pools.level;normal=Vector3.UP;surface="water"
+ 		var transform := Transform3D(Basis.IDENTITY.scaled(Vector3.ZERO),Vector3.ZERO)
+ 		if valid: transform = Transform3D(Basis(Quaternion(Vector3.UP,normal)),at+normal*0.018)
+-		var response: float={"water":1.0,"metal":0.8,"wood":0.5,"rock":0.65,"gravel":0.22,"grass":0.12,"sand":0.08}.get(surface,0.22)
+-		var data := Color(_impact_clock,0.22 if valid else 0.0,response,1.0 if surface=="water" else 0.0)
++		var response: float={"water":1.0,"asphalt":0.82,"metal":0.92,"wood":0.48,"rock":0.64,"gravel":0.36,"grass":0.10,"sand":0.08}.get(surface,0.36)
++		var data := Color(_impact_clock,_impact_rng.randf_range(0.12,0.22) if valid else 0.0,response,1.0 if surface=="water" else 0.0)
+ 		_impacts.multimesh.set_instance_transform(_impact_cursor,transform)
+ 		_impacts.multimesh.set_instance_custom_data(_impact_cursor,data)
+ 		_strikes.multimesh.set_instance_transform(_impact_cursor,transform)
+@@ -391,8 +410,8 @@ func _apply_weather() -> void:
+ 		_fog_material.set_shader_parameter("fog_clock",_clock)
+ 		_fog_material.set_shader_parameter("fog_offset",_fog_offset)
+ 		_fog_material.set_shader_parameter("fog_shelter",1.0-_exposure)
+-		_fog_material.set_shader_parameter("bank_strength",_intensity*lerpf(0.36,1.0,smoothstep(0.12,0.84,_current_rain)))
+-		_fog_material.set_shader_parameter("density",lerpf(0.012,0.034,smoothstep(0.12,0.84,_current_rain)))
++		_fog_material.set_shader_parameter("bank_strength",_intensity*lerpf(0.45,1.0,smoothstep(0.12,0.84,_current_rain)))
++		_fog_material.set_shader_parameter("density",lerpf(0.0145,0.034,smoothstep(0.12,0.84,_current_rain)))
+ 		var color := Color("75868d").lerp(Color("b2bdba"),_daylight)
+ 		_fog_material.set_shader_parameter("fog_color",Vector3(color.r,color.g,color.b))
+ 	if _world != null and _world.has_method("update_weather"):
+@@ -406,6 +425,7 @@ func _apply_weather() -> void:
+ 		material.set_shader_parameter("weather_film",_film)
+ 		material.set_shader_parameter("weather_saturation",_wetness)
+ 		material.set_shader_parameter("weather_clock",_clock)
++		material.set_shader_parameter("wet_sky_energy",lerpf(0.075,0.65,_daylight))
+ 
+ func sync_camera_immersion() -> void:
+ 	if _fog_material==null: return
+diff --git a/src/systems/weather_materials.gd b/src/systems/weather_materials.gd
+index fa854c4..2b2a444 100644
+--- a/src/systems/weather_materials.gd
++++ b/src/systems/weather_materials.gd
+@@ -7,6 +7,7 @@ var materials: Array[ShaderMaterial] = []
+ func make_set(asset: String, metres: float, tint: Color, porosity: float, film: float, path_root: String=ROOT) -> ShaderMaterial:
+ 	var mat := ShaderMaterial.new()
+ 	mat.shader=load(SHADER)
++	mat.set_shader_parameter("wet_sky",load("res://assets/sky/cannon_1k.hdr"))
+ 	mat.set_shader_parameter("albedo_map",load(path_root+asset+"_diff_1k.jpg"))
+ 	mat.set_shader_parameter("normal_map",load(path_root+asset+"_nor_gl_1k.jpg"))
+ 	var rough := path_root+asset+"_rough_1k.jpg"
+@@ -35,12 +36,19 @@ func configure(world: Node3D) -> Array[ShaderMaterial]:
+ 	var shore: ShaderMaterial=world.get_node("Terrain/ShingleShore").material_override
+ 	shore.set_shader_parameter("sand_albedo",load("res://assets/textures/environment/sediment/damp_sand_diff_1k.jpg"))
+ 	materials.append(shore)
++	shore.set_shader_parameter("drainage_center",preload("res://src/world/coastal_drainage.gd").CENTER)
+ 	# Retain the existing rail's authored color/wear and geometry. Its zinc/steel
+ 	# surface sheds water without the porous asphalt darkening or tread texture.
+ 	for node in world.get_node("Terrain").get_children():
+ 		if node is MeshInstance3D and str(node.name).begins_with("WeatheredRail"):
+ 			var metal: ShaderMaterial=node.material_override.duplicate()
+ 			metal.set_shader_parameter("weather_metal",true)
++			metal.set_shader_parameter("wet_sky",load("res://assets/sky/cannon_1k.hdr"))
+ 			node.material_override=metal
+ 			materials.append(metal)
++	for node in world.get_node("Terrain").get_children():
++		if node is MeshInstance3D and str(node.name).begins_with("ShoulderGravel"):
++			var gravel: ShaderMaterial=node.material_override.duplicate()
++			gravel.set_shader_parameter("rain_gravel",true)
++			node.material_override=gravel;materials.append(gravel)
+ 	return materials

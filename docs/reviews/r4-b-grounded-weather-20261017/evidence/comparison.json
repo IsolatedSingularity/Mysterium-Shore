@@ -1,0 +1,49 @@
+{
+  "published_previous_comparison": [
+    {
+      "name": "opening",
+      "differences": {}
+    },
+    {
+      "name": "coast-lull",
+      "differences": {}
+    },
+    {
+      "name": "coast-squall",
+      "differences": {}
+    },
+    {
+      "name": "junction",
+      "differences": {}
+    },
+    {
+      "name": "drainage",
+      "differences": {}
+    },
+    {
+      "name": "metal",
+      "differences": {}
+    },
+    {
+      "name": "shelter-outside",
+      "differences": {}
+    },
+    {
+      "name": "shelter-inside",
+      "differences": {}
+    },
+    {
+      "name": "forest",
+      "differences": {}
+    },
+    {
+      "name": "hill",
+      "differences": {}
+    },
+    {
+      "name": "rim",
+      "differences": {}
+    }
+  ],
+  "limits": "GPU particles, shader TIME and unrelated clocks are not pixel deterministic. Fresh baseline/candidate matrices and staged fields also match exactly."
+}

@@ -16,6 +16,10 @@ def dump(p, data):
     p.write_text(json.dumps(data, indent=2) + '\n', encoding='utf-8')
 
 assert not (OUT/'preservation-before.json').exists(), 'Completed preservation is immutable.'
+# Godot scans generated directories despite Git ignores. Exclude copied import
+# metadata before editor/export scans can rewrite a rollback snapshot.
+ignore=TASK/'artifacts/.gdignore'
+if not ignore.exists(): ignore.write_text('# Generated evidence and immutable rollback snapshots.\n')
 protected = json.loads((ROOT/'artifacts/storage-cleanup-20261016/protected-before.json').read_text())
 previous = {p.replace('\\','/'):h for p,h in json.loads((ROOT/'artifacts/unified-playable-20261016/promotion.json').read_text())['updated'].items()}
 current = {p: sha(ROOT/p) for p in protected}
