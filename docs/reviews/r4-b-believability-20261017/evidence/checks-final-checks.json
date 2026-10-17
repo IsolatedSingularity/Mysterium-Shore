@@ -1,0 +1,20 @@
+{
+  "beach_samples": 943,
+  "failures": [
+    "shared beach render/ground/collision within 3 mm"
+  ],
+  "limits": "Engineering checks only; no visual or listening acceptance.",
+  "max_collision_error_m": 0.15697515912801,
+  "walk": [
+    {
+      "floor": true,
+      "position": "(-11.99997, -1.753836, 33.79937)",
+      "reached": true
+    },
+    {
+      "floor": true,
+      "position": "(-12.0041, -1.603174, 23.24572)",
+      "reached": true
+    }
+  ]
+}

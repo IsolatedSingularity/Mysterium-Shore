@@ -1,0 +1,11 @@
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+R4B_ACCUMULATION_SITES [(-12.30245, -1.08, 122.0)] spill=-1.06027409159237 triangles=301
+R3_OLD_B_INTEGRATED_REVIEW UNACCEPTED HOLD: maintenance access incomplete
+R4B_STARTUP {"duration_ms":0,"effects":[],"reason":"headless: no render warmup","success":true,"views":[]}
+ERROR: shared beach render/ground/collision within 3 mm
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/integration/r4b_believability_checks.gd:5)
+       [1] run (res://tests/integration/r4b_believability_checks.gd:28)
+BELIEVABILITY_CHECKS FAIL max_error=0.15697515912801

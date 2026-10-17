@@ -1,0 +1,37 @@
+[
+  {
+    "stem": "Master",
+    "pcm_sha256": "c9784c20c0072840e8e7641c7a1b2cfaaa9e77ebf72d4d936960b5cf5ae87850",
+    "lossless_verified": true
+  },
+  {
+    "stem": "Rain",
+    "pcm_sha256": "010ca067964cf0efebd48fc335747c370f10a8252ad4a8759111c13eab1e7129",
+    "lossless_verified": true
+  },
+  {
+    "stem": "Wind",
+    "pcm_sha256": "49a78a07a644ef28455be5d78c4b618058ada22fa5f105bd438af530089843dc",
+    "lossless_verified": true
+  },
+  {
+    "stem": "Shore",
+    "pcm_sha256": "411d269e41eed5f76197f5b6a024a3c31a732de314ece0c11418d70f16f0f801",
+    "lossless_verified": true
+  },
+  {
+    "stem": "RainContacts",
+    "pcm_sha256": "c0e071d433645e0ce4fe38380d7190c9aba895b2294fd0866923efe469d38aa3",
+    "lossless_verified": true
+  },
+  {
+    "stem": "Maritime",
+    "pcm_sha256": "8b4495fdd657df5908003da4699ed10fe6a50b6f1d74b40001533d1ff3a4dcda",
+    "lossless_verified": true
+  },
+  {
+    "stem": "game-mix-full",
+    "pcm_sha256": "65f971297581d86483d2428d267075a5ea3fe5deb79da1eae04cb937fba5d9e1",
+    "lossless_verified": true
+  }
+]

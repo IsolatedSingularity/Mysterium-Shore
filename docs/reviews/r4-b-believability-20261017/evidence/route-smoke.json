@@ -1,0 +1,89 @@
+{
+  "sections": {
+    "baseline-profile": [
+      {
+        "section": "shore-swim",
+        "frames": 2599,
+        "camera_depth_range": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "section": "boat",
+        "frames": 5405,
+        "camera_depth_range": [
+          0.0,
+          2.43169990715167
+        ]
+      },
+      {
+        "section": "red-entry",
+        "frames": 1152,
+        "camera_depth_range": [
+          0.0,
+          2.04452649541153
+        ]
+      },
+      {
+        "section": "rim",
+        "frames": 1375,
+        "camera_depth_range": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "section": "gallery",
+        "frames": 1464,
+        "camera_depth_range": [
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "final-profile": [
+      {
+        "section": "shore-swim",
+        "frames": 1890,
+        "camera_depth_range": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "section": "boat",
+        "frames": 5301,
+        "camera_depth_range": [
+          0.0,
+          2.43227221934016
+        ]
+      },
+      {
+        "section": "red-entry",
+        "frames": 1135,
+        "camera_depth_range": [
+          0.0,
+          2.04436112624731
+        ]
+      },
+      {
+        "section": "rim",
+        "frames": 1366,
+        "camera_depth_range": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "section": "gallery",
+        "frames": 1449,
+        "camera_depth_range": [
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  "limits": "Finite production-controller trajectories and camera wet/dry transitions. Does not certify boat hull visibility, seating, water optics or full R3 traversal."
+}

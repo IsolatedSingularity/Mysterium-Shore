@@ -1,0 +1,8 @@
+{
+  "failures": [],
+  "gust_velocity": "(-19.7, -27.0, 0.0)",
+  "limits": "Diagnostic fixed weather; production wave clock runs. Shader uniform/contact evidence is not artistic acceptance or ocean-mesh interpolation certification.",
+  "lull_velocity": "(-4.4, -27.0, 0.0)",
+  "max_frozen_contact_error_m": 1.03323337824075,
+  "ocean_contact_samples": 5185
+}

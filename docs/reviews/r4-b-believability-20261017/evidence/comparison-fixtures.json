@@ -1,0 +1,230 @@
+{
+  "views": [
+    {
+      "name": "opening",
+      "camera_equal": true,
+      "fov_equal": true,
+      "weather_differences": {
+        "rain_velocity": [
+          "(-4.328919, -27.0, 0.787695)",
+          "(-4.32874, -27.0, 0.788677)"
+        ],
+        "wind_direction": [
+          "(-0.983845, 0.179022)",
+          "(-0.983805, 0.179245)"
+        ]
+      }
+    },
+    {
+      "name": "road-squall",
+      "camera_equal": true,
+      "fov_equal": true,
+      "weather_differences": {
+        "rain_velocity": [
+          "(-14.43358, -27.0, 2.62635)",
+          "(-14.43298, -27.0, 2.629626)"
+        ],
+        "wind_direction": [
+          "(-0.983845, 0.179022)",
+          "(-0.983805, 0.179245)"
+        ]
+      }
+    },
+    {
+      "name": "coast-lull",
+      "camera_equal": true,
+      "fov_equal": true,
+      "weather_differences": {
+        "rain_velocity": [
+          "(-4.328919, -27.0, 0.787695)",
+          "(-4.32874, -27.0, 0.788677)"
+        ],
+        "wind_direction": [
+          "(-0.983845, 0.179022)",
+          "(-0.983805, 0.179245)"
+        ]
+      }
+    },
+    {
+      "name": "coast-squall",
+      "camera_equal": true,
+      "fov_equal": true,
+      "weather_differences": {
+        "rain_velocity": [
+          "(-14.43358, -27.0, 2.62635)",
+          "(-14.43298, -27.0, 2.629626)"
+        ],
+        "wind_direction": [
+          "(-0.983845, 0.179022)",
+          "(-0.983805, 0.179245)"
+        ]
+      }
+    },
+    {
+      "name": "junction",
+      "camera_equal": true,
+      "fov_equal": true,
+      "weather_differences": {
+        "rain_velocity": [
+          "(-14.43358, -27.0, 2.62635)",
+          "(-14.43298, -27.0, 2.629626)"
+        ],
+        "wind_direction": [
+          "(-0.983845, 0.179022)",
+          "(-0.983805, 0.179245)"
+        ]
+      }
+    },
+    {
+      "name": "beach",
+      "camera_equal": true,
+      "fov_equal": true,
+      "weather_differences": {
+        "rain_velocity": [
+          "(-14.43358, -27.0, 2.62635)",
+          "(-14.43298, -27.0, 2.629626)"
+        ],
+        "wind_direction": [
+          "(-0.983845, 0.179022)",
+          "(-0.983805, 0.179245)"
+        ]
+      }
+    },
+    {
+      "name": "beach-relief",
+      "camera_equal": true,
+      "fov_equal": true,
+      "weather_differences": {
+        "rain_velocity": [
+          "(-14.43358, -27.0, 2.62635)",
+          "(-14.43298, -27.0, 2.629626)"
+        ],
+        "wind_direction": [
+          "(-0.983845, 0.179022)",
+          "(-0.983805, 0.179245)"
+        ]
+      }
+    },
+    {
+      "name": "road-forest",
+      "camera_equal": true,
+      "fov_equal": true,
+      "weather_differences": {
+        "rain_velocity": [
+          "(-14.43358, -27.0, 2.62635)",
+          "(-14.43298, -27.0, 2.629626)"
+        ],
+        "wind_direction": [
+          "(-0.983845, 0.179022)",
+          "(-0.983805, 0.179245)"
+        ]
+      }
+    },
+    {
+      "name": "drainage",
+      "camera_equal": true,
+      "fov_equal": true,
+      "weather_differences": {
+        "rain_velocity": [
+          "(-14.43358, -27.0, 2.62635)",
+          "(-14.43298, -27.0, 2.629626)"
+        ],
+        "wind_direction": [
+          "(-0.983845, 0.179022)",
+          "(-0.983805, 0.179245)"
+        ]
+      }
+    },
+    {
+      "name": "metal",
+      "camera_equal": true,
+      "fov_equal": true,
+      "weather_differences": {
+        "rain_velocity": [
+          "(-14.43358, -27.0, 2.62635)",
+          "(-14.43298, -27.0, 2.629626)"
+        ],
+        "wind_direction": [
+          "(-0.983845, 0.179022)",
+          "(-0.983805, 0.179245)"
+        ]
+      }
+    },
+    {
+      "name": "shelter-outside",
+      "camera_equal": true,
+      "fov_equal": true,
+      "weather_differences": {
+        "rain_velocity": [
+          "(-14.43358, -27.0, 2.62635)",
+          "(-14.43298, -27.0, 2.629626)"
+        ],
+        "wind_direction": [
+          "(-0.983845, 0.179022)",
+          "(-0.983805, 0.179245)"
+        ]
+      }
+    },
+    {
+      "name": "shelter-inside",
+      "camera_equal": true,
+      "fov_equal": true,
+      "weather_differences": {
+        "rain_velocity": [
+          "(-14.43358, -27.0, 2.62635)",
+          "(-14.43298, -27.0, 2.629626)"
+        ],
+        "wind_direction": [
+          "(-0.983845, 0.179022)",
+          "(-0.983805, 0.179245)"
+        ]
+      }
+    },
+    {
+      "name": "forest",
+      "camera_equal": true,
+      "fov_equal": true,
+      "weather_differences": {
+        "rain_velocity": [
+          "(-14.43358, -27.0, 2.62635)",
+          "(-14.43298, -27.0, 2.629626)"
+        ],
+        "wind_direction": [
+          "(-0.983845, 0.179022)",
+          "(-0.983805, 0.179245)"
+        ]
+      }
+    },
+    {
+      "name": "hill",
+      "camera_equal": true,
+      "fov_equal": true,
+      "weather_differences": {
+        "rain_velocity": [
+          "(-14.43358, -27.0, 2.62635)",
+          "(-14.43298, -27.0, 2.629626)"
+        ],
+        "wind_direction": [
+          "(-0.983845, 0.179022)",
+          "(-0.983805, 0.179245)"
+        ]
+      }
+    },
+    {
+      "name": "rim",
+      "camera_equal": true,
+      "fov_equal": true,
+      "weather_differences": {
+        "rain_velocity": [
+          "(-14.43358, -27.0, 2.62635)",
+          "(-14.43298, -27.0, 2.629626)"
+        ],
+        "wind_direction": [
+          "(-0.983845, 0.179022)",
+          "(-0.983805, 0.179245)"
+        ]
+      }
+    }
+  ],
+  "limits": "Same cameras, FOV, daylight, clock, wind strength, rain, saturation and film. Startup-sampled wind direction differs by about 0.013 degrees. Shader TIME, particle and water phase are not pixel-locked. Historical four-way media are not matched fixtures."
+}

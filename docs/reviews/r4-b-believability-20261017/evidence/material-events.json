@@ -1,0 +1,2002 @@
+[
+  {
+    "bus": "RainContacts",
+    "clock": 0.233333333333333,
+    "count": 19,
+    "position": "(-6.5788, 0.025, -28.41326)",
+    "source": "res://assets/audio/weather/materials/asphalt.ogg",
+    "surface": "asphalt"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 1.3,
+    "count": 8,
+    "position": "(-4.591736, 0.025, -27.52733)",
+    "source": "res://assets/audio/weather/materials/asphalt.ogg",
+    "surface": "asphalt"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 2.36666666666667,
+    "count": 11,
+    "position": "(-5.165206, 0.025, -29.82942)",
+    "source": "res://assets/audio/weather/materials/asphalt.ogg",
+    "surface": "asphalt"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 3.43333333333333,
+    "count": 7,
+    "position": "(-2.351007, 0.025, -28.01835)",
+    "source": "res://assets/audio/weather/materials/asphalt.ogg",
+    "surface": "asphalt"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 4.49999999999999,
+    "count": 10,
+    "position": "(-5.580863, 0.025, -29.90528)",
+    "source": "res://assets/audio/weather/materials/asphalt.ogg",
+    "surface": "asphalt"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 5.56666666666666,
+    "count": 8,
+    "position": "(-5.245853, 0.025, -28.21645)",
+    "source": "res://assets/audio/weather/materials/asphalt.ogg",
+    "surface": "asphalt"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 6.63333333333332,
+    "count": 10,
+    "position": "(-5.969627, 0.025, -27.7783)",
+    "source": "res://assets/audio/weather/materials/asphalt.ogg",
+    "surface": "asphalt"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 7.69999999999998,
+    "count": 7,
+    "position": "(-4.948179, 0.025, -21.66422)",
+    "source": "res://assets/audio/weather/materials/asphalt.ogg",
+    "surface": "asphalt"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 8.76666666666665,
+    "count": 9,
+    "position": "(-5.136806, 0.025, -18.39218)",
+    "source": "res://assets/audio/weather/materials/asphalt.ogg",
+    "surface": "asphalt"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 9.03333333333331,
+    "count": 2,
+    "position": "(-23.74966, -3.392698, 27.13203)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 10.1,
+    "count": 7,
+    "position": "(-22.61507, -3.290996, 30.21231)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 11.1666666666666,
+    "count": 10,
+    "position": "(-21.51123, -3.967437, 28.70603)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 12.2333333333333,
+    "count": 7,
+    "position": "(-21.874, -4.077604, 31.90973)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 13.3,
+    "count": 9,
+    "position": "(-22.41763, -3.961263, 28.05141)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 14.3666666666666,
+    "count": 12,
+    "position": "(-22.44249, -3.560083, 27.47772)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 15.4333333333333,
+    "count": 9,
+    "position": "(-22.41127, -3.256222, 27.8629)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 16.5,
+    "count": 7,
+    "position": "(-25.27144, -3.64544, 25.48937)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 17.5666666666667,
+    "count": 8,
+    "position": "(-23.13423, -4.145638, 28.04671)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 18.6333333333334,
+    "count": 8,
+    "position": "(-23.33225, -4.197125, 30.29094)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 19.7000000000001,
+    "count": 7,
+    "position": "(-21.48465, -4.018522, 29.4788)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 20.7666666666669,
+    "count": 12,
+    "position": "(-24.41046, -3.16147, 29.13041)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 21.8333333333336,
+    "count": 9,
+    "position": "(-22.27956, -2.931333, 28.51268)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 22.9000000000003,
+    "count": 8,
+    "position": "(-22.9876, -3.935972, 31.03316)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 23.966666666667,
+    "count": 9,
+    "position": "(-23.89398, -4.233313, 28.10372)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 25.0333333333337,
+    "count": 9,
+    "position": "(-22.00085, -4.126323, 27.83179)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 26.1000000000005,
+    "count": 7,
+    "position": "(-23.75488, -3.434503, 28.67153)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 27.1666666666672,
+    "count": 12,
+    "position": "(-21.17113, -3.081439, 29.77733)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 28.2333333333339,
+    "count": 10,
+    "position": "(-22.68739, -3.426778, 30.69823)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 29.3000000000006,
+    "count": 9,
+    "position": "(-22.97679, -4.093706, 28.3106)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 30.3666666666673,
+    "count": 11,
+    "position": "(-22.63264, -3.934126, 28.0228)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 31.4333333333341,
+    "count": 10,
+    "position": "(-22.88281, -3.741705, 28.59638)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 32.5000000000007,
+    "count": 9,
+    "position": "(-20.55922, -3.778854, 30.35274)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 33.5666666666673,
+    "count": 12,
+    "position": "(-22.23466, -3.387716, 27.0708)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 34.6333333333339,
+    "count": 8,
+    "position": "(-22.54555, -3.219844, 28.02216)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 35.7000000000005,
+    "count": 9,
+    "position": "(-23.84171, -4.060288, 29.50871)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 36.7666666666671,
+    "count": 6,
+    "position": "(-24.83347, -4.341453, 29.19567)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 37.8333333333337,
+    "count": 10,
+    "position": "(-21.22474, -4.147757, 29.38499)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 38.9000000000004,
+    "count": 8,
+    "position": "(-22.4387, -3.433613, 29.28023)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 39.966666666667,
+    "count": 10,
+    "position": "(-23.67397, -2.805611, 25.97827)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 41.0333333333336,
+    "count": 9,
+    "position": "(-22.18586, -3.449417, 30.25014)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 42.1000000000002,
+    "count": 9,
+    "position": "(-24.38609, -4.519567, 31.50555)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 43.1666666666668,
+    "count": 15,
+    "position": "(-22.11899, -4.192727, 29.37621)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 44.2333333333334,
+    "count": 13,
+    "position": "(-22.01708, -3.429607, 29.57278)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 45.3,
+    "count": 12,
+    "position": "(-23.49965, -3.356955, 29.37451)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 46.3666666666666,
+    "count": 14,
+    "position": "(-22.80855, -3.527209, 26.68048)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 47.4333333333332,
+    "count": 12,
+    "position": "(-22.68579, -3.761264, 26.92937)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 48.4999999999998,
+    "count": 14,
+    "position": "(-21.60727, -4.120117, 30.21605)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 49.5666666666664,
+    "count": 17,
+    "position": "(-22.90958, -3.912542, 26.10541)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 50.633333333333,
+    "count": 13,
+    "position": "(-21.57951, -3.670125, 29.51271)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 51.6999999999996,
+    "count": 12,
+    "position": "(-23.00433, -3.328315, 26.2461)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 52.7666666666662,
+    "count": 18,
+    "position": "(-22.85482, -3.429214, 26.96243)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 53.8333333333328,
+    "count": 12,
+    "position": "(-23.18473, -3.730694, 27.96748)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 54.8999999999994,
+    "count": 12,
+    "position": "(-20.0762, -4.005286, 31.27152)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 55.9666666666661,
+    "count": 14,
+    "position": "(-22.57831, -4.121599, 28.79689)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 57.0333333333327,
+    "count": 12,
+    "position": "(-22.54015, -3.350157, 28.61573)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 58.0999999999993,
+    "count": 14,
+    "position": "(-22.83861, -3.099073, 28.76801)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 59.1666666666659,
+    "count": 15,
+    "position": "(-22.14296, -3.359267, 28.29282)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 60.2333333333325,
+    "count": 13,
+    "position": "(-22.7869, -4.292181, 27.39561)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 61.2999999999991,
+    "count": 17,
+    "position": "(-22.21623, -4.137425, 30.82137)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 62.3666666666657,
+    "count": 21,
+    "position": "(-21.71445, -4.010504, 28.64532)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 63.4333333333323,
+    "count": 17,
+    "position": "(-23.07836, -2.96002, 30.30296)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 64.4999999999989,
+    "count": 15,
+    "position": "(-23.92351, -3.724662, 27.27773)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 65.5666666666655,
+    "count": 20,
+    "position": "(-22.74659, -3.95585, 29.2803)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 66.6333333333321,
+    "count": 14,
+    "position": "(-22.57044, -4.322214, 31.10468)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 67.6999999999987,
+    "count": 17,
+    "position": "(-22.54005, -3.726439, 27.36747)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 68.7666666666653,
+    "count": 23,
+    "position": "(-21.04075, -3.311154, 30.61231)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 69.8333333333319,
+    "count": 19,
+    "position": "(-22.16092, -3.573273, 27.72388)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 70.8999999999985,
+    "count": 16,
+    "position": "(-22.07934, -3.577421, 29.74197)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 71.9666666666651,
+    "count": 18,
+    "position": "(-21.10668, -3.826504, 30.92242)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 73.0333333333318,
+    "count": 16,
+    "position": "(-21.87131, -3.665199, 28.54939)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 74.0999999999984,
+    "count": 22,
+    "position": "(-21.01423, -3.864532, 30.49891)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 75.166666666665,
+    "count": 30,
+    "position": "(-23.0623, -3.65364, 28.49951)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 76.2333333333316,
+    "count": 20,
+    "position": "(-22.2864, -3.360045, 27.57462)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 77.2999999999982,
+    "count": 18,
+    "position": "(-21.39253, -3.166051, 30.89899)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 78.3666666666648,
+    "count": 20,
+    "position": "(-23.60669, -4.176744, 29.93782)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 79.4333333333314,
+    "count": 15,
+    "position": "(-23.39309, -4.193231, 27.76313)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 80.499999999998,
+    "count": 22,
+    "position": "(-22.60569, -3.866383, 30.19146)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 81.5666666666646,
+    "count": 23,
+    "position": "(-21.93611, -3.130956, 29.40295)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 82.6333333333312,
+    "count": 23,
+    "position": "(-22.5132, -3.220944, 27.70409)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 83.6999999999978,
+    "count": 20,
+    "position": "(-23.04885, -4.150868, 27.88046)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 84.7666666666644,
+    "count": 23,
+    "position": "(-22.63319, -4.09468, 27.90795)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 85.833333333331,
+    "count": 22,
+    "position": "(-21.8141, -3.919195, 30.04055)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 86.8999999999976,
+    "count": 21,
+    "position": "(-23.57446, -3.357049, 30.17041)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 87.9666666666642,
+    "count": 30,
+    "position": "(-21.9007, -3.578502, 29.15855)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 89.0333333333308,
+    "count": 22,
+    "position": "(-22.36312, -3.757703, 29.6669)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 90.0999999999975,
+    "count": 24,
+    "position": "(-21.61605, -3.814939, 30.01447)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 91.1666666666641,
+    "count": 26,
+    "position": "(-22.06117, -3.46601, 29.69235)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 92.2333333333307,
+    "count": 17,
+    "position": "(-23.58722, -4.386722, 28.29338)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 93.2999999999973,
+    "count": 22,
+    "position": "(-22.25279, -3.946954, 29.00338)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 94.3666666666639,
+    "count": 27,
+    "position": "(-21.6186, -3.272798, 30.03588)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 95.1666666666638,
+    "count": 22,
+    "position": "(-6.496529, 0.025, -29.66338)",
+    "source": "res://assets/audio/weather/materials/asphalt.ogg",
+    "surface": "asphalt"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 96.2333333333304,
+    "count": 27,
+    "position": "(-5.806284, 0.025, -29.64353)",
+    "source": "res://assets/audio/weather/materials/asphalt.ogg",
+    "surface": "asphalt"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 97.299999999997,
+    "count": 28,
+    "position": "(-6.33714, 0.025, -29.67558)",
+    "source": "res://assets/audio/weather/materials/asphalt.ogg",
+    "surface": "asphalt"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 98.3666666666636,
+    "count": 34,
+    "position": "(-3.665654, 0.025, -30.21084)",
+    "source": "res://assets/audio/weather/materials/asphalt.ogg",
+    "surface": "asphalt"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 99.4333333333303,
+    "count": 23,
+    "position": "(-5.611117, 0.025, -30.12524)",
+    "source": "res://assets/audio/weather/materials/asphalt.ogg",
+    "surface": "asphalt"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 100.499999999997,
+    "count": 27,
+    "position": "(-4.196169, 0.025, -28.3185)",
+    "source": "res://assets/audio/weather/materials/asphalt.ogg",
+    "surface": "asphalt"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 101.566666666663,
+    "count": 31,
+    "position": "(-4.031946, 0.025, -24.09707)",
+    "source": "res://assets/audio/weather/materials/asphalt.ogg",
+    "surface": "asphalt"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 102.099999999997,
+    "count": 2,
+    "position": "(-5.566935, 1.320001, -15.97847)",
+    "source": "res://assets/audio/weather/materials/metal.ogg",
+    "surface": "metal"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 102.63333333333,
+    "count": 21,
+    "position": "(-2.890529, 0.025, -19.20285)",
+    "source": "res://assets/audio/weather/materials/asphalt.ogg",
+    "surface": "asphalt"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 103.166666666663,
+    "count": 2,
+    "position": "(-5.861679, 1.32, -14.53867)",
+    "source": "res://assets/audio/weather/materials/metal.ogg",
+    "surface": "metal"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 103.43333333333,
+    "count": 1,
+    "position": "(-12.11379, -1.07359, 121.5206)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 103.699999999997,
+    "count": 12,
+    "position": "(-5.03992, 0.025, 118.7812)",
+    "source": "res://assets/audio/weather/materials/asphalt.ogg",
+    "surface": "asphalt"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 104.499999999997,
+    "count": 2,
+    "position": "(-11.95497, -1.073439, 121.8255)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 104.766666666663,
+    "count": 16,
+    "position": "(-4.868607, 0.025, 121.2744)",
+    "source": "res://assets/audio/weather/materials/asphalt.ogg",
+    "surface": "asphalt"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 105.566666666663,
+    "count": 5,
+    "position": "(-18.05383, -3.658511, 26.98251)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 106.63333333333,
+    "count": 12,
+    "position": "(-16.52118, -3.373958, 28.53172)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 107.699999999996,
+    "count": 12,
+    "position": "(-16.67035, -3.349212, 27.99361)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 109.03333333333,
+    "count": 2,
+    "position": "(-20.77373, -4.080295, 29.4868)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 110.099999999996,
+    "count": 10,
+    "position": "(-18.25719, -3.708561, 28.23406)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 111.166666666663,
+    "count": 16,
+    "position": "(-17.3224, -3.448448, 27.06646)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 112.23333333333,
+    "count": 15,
+    "position": "(-16.51214, -3.429044, 30.15014)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 113.299999999996,
+    "count": 2,
+    "position": "(-20.245, -3.926565, 27.54796)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 114.366666666663,
+    "count": 9,
+    "position": "(-20.95989, -4.072023, 27.0942)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 115.433333333329,
+    "count": 28,
+    "position": "(-20.25422, -3.504434, 23.6747)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 116.233333333329,
+    "count": 7,
+    "position": "(-3.639743, 0.025, -13.21363)",
+    "source": "res://assets/audio/weather/materials/asphalt.ogg",
+    "surface": "asphalt"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 116.233333333329,
+    "count": 1,
+    "position": "(-5.394648, 1.32, -12.40173)",
+    "source": "res://assets/audio/weather/materials/metal.ogg",
+    "surface": "metal"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 117.299999999996,
+    "count": 9,
+    "position": "(-3.9015, 0.025, -12.66463)",
+    "source": "res://assets/audio/weather/materials/asphalt.ogg",
+    "surface": "asphalt"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 117.299999999996,
+    "count": 2,
+    "position": "(-5.380733, 1.319999, -14.23608)",
+    "source": "res://assets/audio/weather/materials/metal.ogg",
+    "surface": "metal"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 118.366666666663,
+    "count": 12,
+    "position": "(-3.901207, 0.025, -16.19023)",
+    "source": "res://assets/audio/weather/materials/asphalt.ogg",
+    "surface": "asphalt"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 118.366666666663,
+    "count": 5,
+    "position": "(-4.464832, 1.319999, -14.77551)",
+    "source": "res://assets/audio/weather/materials/metal.ogg",
+    "surface": "metal"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 119.433333333329,
+    "count": 2,
+    "position": "(-3.99088, 1.32, -15.36868)",
+    "source": "res://assets/audio/weather/materials/metal.ogg",
+    "surface": "metal"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 119.433333333329,
+    "count": 7,
+    "position": "(-4.092236, 0.025, -14.2866)",
+    "source": "res://assets/audio/weather/materials/asphalt.ogg",
+    "surface": "asphalt"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 120.499999999996,
+    "count": 8,
+    "position": "(-5.094162, 0.025, -16.17953)",
+    "source": "res://assets/audio/weather/materials/asphalt.ogg",
+    "surface": "asphalt"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 120.499999999996,
+    "count": 1,
+    "position": "(-6.005232, 1.319999, -12.72958)",
+    "source": "res://assets/audio/weather/materials/metal.ogg",
+    "surface": "metal"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 121.566666666662,
+    "count": 10,
+    "position": "(-3.917943, 0.025, -14.71459)",
+    "source": "res://assets/audio/weather/materials/asphalt.ogg",
+    "surface": "asphalt"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 121.566666666662,
+    "count": 3,
+    "position": "(-4.855442, 1.32, -14.40884)",
+    "source": "res://assets/audio/weather/materials/metal.ogg",
+    "surface": "metal"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 122.633333333329,
+    "count": 7,
+    "position": "(-4.925287, 1.32, -13.82312)",
+    "source": "res://assets/audio/weather/materials/metal.ogg",
+    "surface": "metal"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 122.633333333329,
+    "count": 8,
+    "position": "(-3.925536, 0.025, -14.23291)",
+    "source": "res://assets/audio/weather/materials/asphalt.ogg",
+    "surface": "asphalt"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 123.699999999996,
+    "count": 13,
+    "position": "(-4.393738, 0.025, -11.69771)",
+    "source": "res://assets/audio/weather/materials/asphalt.ogg",
+    "surface": "asphalt"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 123.699999999996,
+    "count": 1,
+    "position": "(-5.718148, 1.319999, -15.26076)",
+    "source": "res://assets/audio/weather/materials/metal.ogg",
+    "surface": "metal"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 124.233333333329,
+    "count": 15,
+    "position": "(30.49536, 28.25684, 69.18774)",
+    "source": "res://assets/audio/weather/materials/wood.ogg",
+    "surface": "wood"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 125.299999999995,
+    "count": 18,
+    "position": "(32.28807, 28.25684, 69.04794)",
+    "source": "res://assets/audio/weather/materials/wood.ogg",
+    "surface": "wood"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 126.366666666662,
+    "count": 19,
+    "position": "(31.40319, 28.25684, 69.2518)",
+    "source": "res://assets/audio/weather/materials/wood.ogg",
+    "surface": "wood"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 127.433333333329,
+    "count": 18,
+    "position": "(32.33602, 28.25684, 69.04167)",
+    "source": "res://assets/audio/weather/materials/wood.ogg",
+    "surface": "wood"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 128.499999999995,
+    "count": 14,
+    "position": "(31.68096, 28.25684, 69.41775)",
+    "source": "res://assets/audio/weather/materials/wood.ogg",
+    "surface": "wood"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 129.566666666662,
+    "count": 14,
+    "position": "(32.12056, 28.25684, 69.23507)",
+    "source": "res://assets/audio/weather/materials/wood.ogg",
+    "surface": "wood"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 130.633333333328,
+    "count": 14,
+    "position": "(30.75096, 28.25684, 69.05867)",
+    "source": "res://assets/audio/weather/materials/wood.ogg",
+    "surface": "wood"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 131.699999999995,
+    "count": 17,
+    "position": "(30.61499, 28.2568, 69.71463)",
+    "source": "res://assets/audio/weather/materials/wood.ogg",
+    "surface": "wood"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 132.233333333328,
+    "count": 22,
+    "position": "(-23.6648, -4.010748, 27.65783)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 133.299999999995,
+    "count": 23,
+    "position": "(-22.98586, -3.278124, 28.3142)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 134.366666666662,
+    "count": 25,
+    "position": "(-23.36473, -3.981553, 28.16181)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 135.433333333328,
+    "count": 22,
+    "position": "(-22.96061, -3.525196, 28.6609)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 136.499999999995,
+    "count": 23,
+    "position": "(-22.98487, -3.357306, 28.58217)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 137.566666666661,
+    "count": 24,
+    "position": "(-23.71149, -3.652706, 28.5377)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 138.633333333328,
+    "count": 12,
+    "position": "(-25.91162, -4.676569, 26.13335)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 139.699999999995,
+    "count": 18,
+    "position": "(-23.89934, -3.896816, 27.18202)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 140.233333333328,
+    "count": 28,
+    "position": "(-3.67574, 0.025, 109.2165)",
+    "source": "res://assets/audio/weather/materials/asphalt.ogg",
+    "surface": "asphalt"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 141.299999999995,
+    "count": 30,
+    "position": "(-2.125619, 0.025, 109.9324)",
+    "source": "res://assets/audio/weather/materials/asphalt.ogg",
+    "surface": "asphalt"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 142.366666666661,
+    "count": 31,
+    "position": "(-3.506691, 0.025, 110.5502)",
+    "source": "res://assets/audio/weather/materials/asphalt.ogg",
+    "surface": "asphalt"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 143.433333333328,
+    "count": 29,
+    "position": "(-3.48236, 0.025, 109.6085)",
+    "source": "res://assets/audio/weather/materials/asphalt.ogg",
+    "surface": "asphalt"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 144.499999999994,
+    "count": 28,
+    "position": "(-3.583949, 0.025, 108.8178)",
+    "source": "res://assets/audio/weather/materials/asphalt.ogg",
+    "surface": "asphalt"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 145.566666666661,
+    "count": 34,
+    "position": "(-3.206002, 0.025, 110.0975)",
+    "source": "res://assets/audio/weather/materials/asphalt.ogg",
+    "surface": "asphalt"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 146.633333333328,
+    "count": 27,
+    "position": "(-2.883312, 0.025, 109.3274)",
+    "source": "res://assets/audio/weather/materials/asphalt.ogg",
+    "surface": "asphalt"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 147.699999999994,
+    "count": 24,
+    "position": "(-2.925967, 0.025, 108.9347)",
+    "source": "res://assets/audio/weather/materials/asphalt.ogg",
+    "surface": "asphalt"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 148.233333333327,
+    "count": 1,
+    "position": "(-11.99121, -1.066495, 121.4585)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 149.299999999994,
+    "count": 2,
+    "position": "(-13.4114, -1.066342, 122.8293)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 150.366666666661,
+    "count": 5,
+    "position": "(-12.75558, -1.066191, 122.5864)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 151.433333333327,
+    "count": 1,
+    "position": "(-12.93294, -1.066052, 122.6722)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 152.499999999994,
+    "count": 1,
+    "position": "(-13.12476, -1.065894, 122.7276)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 153.566666666661,
+    "count": 3,
+    "position": "(-12.62701, -1.065752, 122.7484)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 160.233333333327,
+    "count": 1,
+    "position": "(-5.959611, 0.025, 120.1821)",
+    "source": "res://assets/audio/weather/materials/asphalt.ogg",
+    "surface": "asphalt"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 160.233333333327,
+    "count": 1,
+    "position": "(-12.83104, -1.064936, 122.3312)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 161.299999999993,
+    "count": 3,
+    "position": "(-6.959702, 0.025, 119.598)",
+    "source": "res://assets/audio/weather/materials/asphalt.ogg",
+    "surface": "asphalt"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 162.633333333327,
+    "count": 1,
+    "position": "(-6.449766, 0.025, 117.6682)",
+    "source": "res://assets/audio/weather/materials/asphalt.ogg",
+    "surface": "asphalt"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 163.433333333327,
+    "count": 2,
+    "position": "(-12.07411, -1.06462, 122.3924)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 163.699999999993,
+    "count": 1,
+    "position": "(-5.681248, 0.025, 120.4594)",
+    "source": "res://assets/audio/weather/materials/asphalt.ogg",
+    "surface": "asphalt"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 164.76666666666,
+    "count": 3,
+    "position": "(-6.129603, 0.025, 118.2481)",
+    "source": "res://assets/audio/weather/materials/asphalt.ogg",
+    "surface": "asphalt"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 165.833333333326,
+    "count": 3,
+    "position": "(-6.717291, 0.025, 119.4357)",
+    "source": "res://assets/audio/weather/materials/asphalt.ogg",
+    "surface": "asphalt"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 166.099999999993,
+    "count": 2,
+    "position": "(-12.26933, -1.064366, 122.2201)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 166.899999999993,
+    "count": 2,
+    "position": "(-6.70834, 0.025, 118.1215)",
+    "source": "res://assets/audio/weather/materials/asphalt.ogg",
+    "surface": "asphalt"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 167.433333333326,
+    "count": 1,
+    "position": "(-12.25279, -1.064245, 121.4904)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 167.96666666666,
+    "count": 3,
+    "position": "(-6.389884, 0.025, 120.1014)",
+    "source": "res://assets/audio/weather/materials/asphalt.ogg",
+    "surface": "asphalt"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 168.499999999993,
+    "count": 7,
+    "position": "(-25.98658, -4.260187, 29.93672)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 169.56666666666,
+    "count": 22,
+    "position": "(-22.11961, -3.854184, 28.68901)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 170.633333333326,
+    "count": 17,
+    "position": "(-24.32112, -3.443302, 28.47812)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 171.699999999993,
+    "count": 13,
+    "position": "(-22.89537, -3.24738, 26.37778)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 172.766666666659,
+    "count": 15,
+    "position": "(-21.07071, -3.747508, 31.34459)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 173.833333333326,
+    "count": 13,
+    "position": "(-21.71541, -4.09978, 28.43379)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 174.899999999993,
+    "count": 11,
+    "position": "(-23.70244, -3.994991, 25.56005)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 175.966666666659,
+    "count": 17,
+    "position": "(-20.83095, -3.690012, 29.85864)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 177.033333333326,
+    "count": 14,
+    "position": "(-21.16765, -3.732499, 29.55292)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 178.099999999992,
+    "count": 14,
+    "position": "(-21.83779, -3.200258, 28.4574)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 179.166666666659,
+    "count": 15,
+    "position": "(-21.54415, -3.39951, 30.23697)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 180.233333333326,
+    "count": 9,
+    "position": "(-22.12994, -4.026514, 31.58041)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 181.299999999992,
+    "count": 10,
+    "position": "(-24.43639, -4.385008, 28.97138)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 182.366666666659,
+    "count": 16,
+    "position": "(-22.24079, -3.72498, 30.33482)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 183.433333333325,
+    "count": 11,
+    "position": "(-23.34914, -3.042385, 27.13121)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 184.499999999992,
+    "count": 10,
+    "position": "(-22.39087, -3.080033, 31.29887)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 185.566666666659,
+    "count": 12,
+    "position": "(-21.55609, -3.719061, 29.50021)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 186.633333333325,
+    "count": 4,
+    "position": "(-23.38783, -4.331983, 31.5343)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 187.699999999992,
+    "count": 9,
+    "position": "(-22.2617, -3.997166, 29.57076)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 188.766666666659,
+    "count": 11,
+    "position": "(-22.37106, -3.402305, 32.07361)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 189.833333333325,
+    "count": 9,
+    "position": "(-20.47354, -3.120405, 32.39843)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 190.899999999992,
+    "count": 9,
+    "position": "(-22.18028, -3.668268, 28.35384)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 191.966666666658,
+    "count": 12,
+    "position": "(-22.67326, -3.983125, 28.39478)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 193.033333333325,
+    "count": 8,
+    "position": "(-22.2057, -4.144862, 27.41959)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 194.099999999992,
+    "count": 10,
+    "position": "(-21.27022, -3.73311, 29.48919)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 195.166666666658,
+    "count": 11,
+    "position": "(-22.09256, -3.761331, 30.10099)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 196.233333333325,
+    "count": 9,
+    "position": "(-22.10926, -3.288749, 28.33834)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 197.299999999991,
+    "count": 7,
+    "position": "(-22.45308, -3.539938, 27.02277)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 198.366666666658,
+    "count": 11,
+    "position": "(-22.54543, -3.89409, 27.31817)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 199.433333333325,
+    "count": 5,
+    "position": "(-23.43348, -4.29259, 24.74879)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 200.499999999991,
+    "count": 9,
+    "position": "(-23.37103, -3.898799, 26.37668)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 201.566666666658,
+    "count": 12,
+    "position": "(-21.88307, -3.532692, 28.71028)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 202.633333333324,
+    "count": 9,
+    "position": "(-20.88301, -3.209572, 30.25827)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 203.699999999991,
+    "count": 9,
+    "position": "(-23.25064, -3.758844, 24.9341)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 204.766666666658,
+    "count": 10,
+    "position": "(-23.45445, -4.325632, 26.05426)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 205.833333333324,
+    "count": 9,
+    "position": "(-21.61171, -4.203808, 28.63542)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 206.899999999991,
+    "count": 10,
+    "position": "(-22.38665, -3.585166, 30.33916)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 207.966666666657,
+    "count": 12,
+    "position": "(-21.25415, -3.068176, 28.819)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 209.033333333324,
+    "count": 10,
+    "position": "(-21.2743, -3.244133, 32.18273)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 210.099999999991,
+    "count": 9,
+    "position": "(-21.80503, -4.071661, 28.12228)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 211.166666666657,
+    "count": 8,
+    "position": "(-22.53254, -4.263109, 27.19818)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 212.233333333324,
+    "count": 8,
+    "position": "(-21.70135, -3.771842, 29.95894)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 213.29999999999,
+    "count": 8,
+    "position": "(-21.63685, -3.387282, 29.26847)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 214.366666666657,
+    "count": 10,
+    "position": "(-20.65687, -3.543896, 30.55785)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 215.433333333324,
+    "count": 10,
+    "position": "(-20.49475, -3.457778, 31.51776)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 216.49999999999,
+    "count": 8,
+    "position": "(-21.29169, -3.947352, 30.14892)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 217.566666666657,
+    "count": 11,
+    "position": "(-22.24661, -3.979589, 28.25377)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 218.633333333323,
+    "count": 10,
+    "position": "(-22.59415, -3.983091, 29.75588)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 219.69999999999,
+    "count": 7,
+    "position": "(-22.3285, -3.592683, 27.86191)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 220.766666666657,
+    "count": 11,
+    "position": "(-19.97849, -3.292228, 31.01001)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 221.833333333323,
+    "count": 6,
+    "position": "(-21.91974, -3.330417, 28.71132)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 222.89999999999,
+    "count": 7,
+    "position": "(-25.51874, -4.320507, 29.1988)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 223.966666666657,
+    "count": 8,
+    "position": "(-23.76417, -4.235552, 29.77214)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 225.033333333323,
+    "count": 9,
+    "position": "(-22.18787, -3.614223, 31.23205)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 226.09999999999,
+    "count": 10,
+    "position": "(-20.00435, -3.308218, 31.38522)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 227.166666666656,
+    "count": 11,
+    "position": "(-21.17232, -3.135196, 31.37166)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 228.233333333323,
+    "count": 7,
+    "position": "(-22.17041, -4.203612, 28.07984)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 229.29999999999,
+    "count": 10,
+    "position": "(-22.26697, -4.110151, 30.04366)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 230.366666666656,
+    "count": 7,
+    "position": "(-21.3659, -3.935245, 29.517)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 231.433333333323,
+    "count": 10,
+    "position": "(-23.32125, -3.56612, 28.6755)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 232.499999999989,
+    "count": 10,
+    "position": "(-21.56575, -3.463736, 28.81318)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 233.299999999989,
+    "count": 2,
+    "position": "(42.65228, -13.82504, 167.8105)",
+    "source": "res://assets/audio/weather/materials/metal.ogg",
+    "surface": "metal"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 234.633333333323,
+    "count": 1,
+    "position": "(46.54884, -14.83085, 173.6751)",
+    "source": "res://assets/audio/weather/materials/metal.ogg",
+    "surface": "metal"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 245.833333333322,
+    "count": 8,
+    "position": "(32.72183, 28.25684, 68.70889)",
+    "source": "res://assets/audio/weather/materials/wood.ogg",
+    "surface": "wood"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 246.899999999989,
+    "count": 5,
+    "position": "(32.57914, 28.25105, 69.97015)",
+    "source": "res://assets/audio/weather/materials/wood.ogg",
+    "surface": "wood"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 247.966666666655,
+    "count": 6,
+    "position": "(30.28931, 27.72437, 70.51905)",
+    "source": "res://assets/audio/weather/materials/wood.ogg",
+    "surface": "wood"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 249.033333333322,
+    "count": 6,
+    "position": "(32.29531, 28.2568, 69.62114)",
+    "source": "res://assets/audio/weather/materials/wood.ogg",
+    "surface": "wood"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 250.099999999988,
+    "count": 7,
+    "position": "(31.13887, 28.2568, 69.90447)",
+    "source": "res://assets/audio/weather/materials/wood.ogg",
+    "surface": "wood"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 251.166666666655,
+    "count": 11,
+    "position": "(29.9256, 27.44522, 70.76606)",
+    "source": "res://assets/audio/weather/materials/wood.ogg",
+    "surface": "wood"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 252.233333333322,
+    "count": 9,
+    "position": "(32.30608, 28.25684, 69.01354)",
+    "source": "res://assets/audio/weather/materials/wood.ogg",
+    "surface": "wood"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 253.299999999988,
+    "count": 7,
+    "position": "(31.90206, 28.25684, 69.18599)",
+    "source": "res://assets/audio/weather/materials/wood.ogg",
+    "surface": "wood"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 254.366666666655,
+    "count": 8,
+    "position": "(31.74666, 28.25684, 68.94164)",
+    "source": "res://assets/audio/weather/materials/wood.ogg",
+    "surface": "wood"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 255.433333333321,
+    "count": 6,
+    "position": "(30.26483, 28.25684, 69.45349)",
+    "source": "res://assets/audio/weather/materials/wood.ogg",
+    "surface": "wood"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 256.499999999988,
+    "count": 8,
+    "position": "(31.19803, 28.25684, 68.90963)",
+    "source": "res://assets/audio/weather/materials/wood.ogg",
+    "surface": "wood"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 257.566666666656,
+    "count": 11,
+    "position": "(29.52485, 28.25433, 69.44323)",
+    "source": "res://assets/audio/weather/materials/wood.ogg",
+    "surface": "wood"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 258.633333333323,
+    "count": 9,
+    "position": "(31.86769, 28.25684, 68.58207)",
+    "source": "res://assets/audio/weather/materials/wood.ogg",
+    "surface": "wood"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 259.699999999991,
+    "count": 8,
+    "position": "(31.42023, 28.25684, 69.26968)",
+    "source": "res://assets/audio/weather/materials/wood.ogg",
+    "surface": "wood"
+  },
+  {
+    "bus": "RainContacts",
+    "clock": 259.699999999991,
+    "count": 4,
+    "position": "(-33.39514, -3.673141, 30.46902)",
+    "source": "res://assets/audio/weather/materials/water.ogg",
+    "surface": "water"
+  }
+]
