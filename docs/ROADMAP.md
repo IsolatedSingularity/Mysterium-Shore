@@ -2,7 +2,7 @@
 
 This roadmap keeps Mysterium Shore small enough to finish and deep enough to reward repeated exploration. It is a sequencing contract, not a feature wishlist. `roadmap_status.json` records the active phase and is the machine-readable gate between chats.
 
-Current installation authority, 2026-10-17: local `main` integrates the grounded-weather candidate and the rain-response continuation, producing runtime `7038f240b2276bb8623611228fb7170efd586430`. The existing root BAT launches its verified exported executable. See `UNIFIED_PLAYABLE_BUILD_2026_10_17.md` for identity, focused checks and independent rollback. This is a playable REVIEW installation, not artistic acceptance or R4 closure.
+Current installation authority, 2026-10-17: local `main` integrates the latest environmental-believability review, producing runtime `cae41933b42b4fd07699f33a40b7ad4ad07c72f0`. The existing root BAT launches its verified exported executable. See `UNIFIED_PLAYABLE_BUILD_2026_10_17.md` for identity, focused checks and independent rollback. This is a playable REVIEW installation, not artistic acceptance or R4 closure.
 
 R4-B remains an unaccepted development candidate. Normal-cache focused checks passed; historical first-use/cache-disabled stalls, pool/drainage and wet-metal readability, R4-A optics, boat visibility and stair/wall flicker remain disclosed debt. Hydra is FOUNDATION FROZEN, with the eight distant towers preserved. Nihei architecture remains rejected. Architecture/elevator work waits until AFTER R6 and a new design review; preserve playable stairs and dependencies.
 

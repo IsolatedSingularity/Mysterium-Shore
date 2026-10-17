@@ -1,3 +1,20 @@
+# Latest root-launch review installation, 17 October 2026
+
+Jeff explicitly requested that the normal root launch always expose the latest completed playable update. This standing preference is recorded in AGENTS.md. The existing `Launch_Mysterium_Shore.bat` now launches the environmental-believability candidate; no artifacts-folder navigation is required.
+
+- Producing runtime: `cae41933b42b4fd07699f33a40b7ad4ad07c72f0`.
+- Integrated review/evidence tip: `ca68cb4fb705af65d73b3762ce15fe2504cef220`.
+- Installed EXE SHA256: `0a7a86215453abf0a08a863be71776f4fe71347ecd7247e9957ff0bc24123e42`.
+- Root source, all 337 runtime files, receipt and nomination are verified by the unchanged `tools/Verify-InstalledBuild.ps1`.
+- Prior BAT, EXE, receipt, nomination, runtime inventory and installation instructions are backed up under `artifacts/root-believability-install-20261017/rollback/`; `before.json` binds their hashes and 58 owner files. The previous producing runtime was `7038f240b2276bb8623611228fb7170efd586430` and its source remains in Git at `940e745df781c57dcda8ae7674837a230cf96981`.
+- Installation verification and actual root-BAT smoke evidence: `artifacts/root-believability-install-20261017/`.
+
+Status: **PLAYABLE REVIEW / ART UNACCEPTED / R4 OPEN**. This local installation supersedes the previous packet's historical "root unchanged" disposition. It does not accept visuals/audio or close R4. Dark metal/car surfaces, weak drainage readability, restrained beach relief, absent dedicated sand/gravel rain, listening uncertainty and disclosed startup/transition stalls remain. See the [candidate report](reviews/r4-b-believability-20261017/REPORT.md) and [media](reviews/r4-b-believability-20261017/MEDIA.md).
+
+Local main advances to the review source plus installation metadata only. Remote main and other owner worktrees remain untouched; no executable upload. All previous historical rollback packets remain preserved. Future authorized playable updates should update this same root entry point after verification, retaining rollback and explicitly reporting any installation blocker.
+
+## Previous installation record (historical)
+
 # Verified playable review installation, 17 October 2026
 
 The ordinary root `Launch_Mysterium_Shore.bat` now launches the rain-response continuation, including the earlier grounded-weather changes. Local main was fast-forwarded without changing remote main. This supersedes the October 16 installed identity only; all earlier evidence and rollback remain retained.

@@ -1,7 +1,7 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-rem R4-B rain-response REVIEW / UNACCEPTED. Exact EXE and source are checked below.
+rem R4-B environmental-believability REVIEW / UNACCEPTED. Exact EXE and source are checked below.
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0tools\Verify-InstalledBuild.ps1"
 if errorlevel 1 (
   echo HOLD: installed preview, nomination, or nominated source failed verification.
