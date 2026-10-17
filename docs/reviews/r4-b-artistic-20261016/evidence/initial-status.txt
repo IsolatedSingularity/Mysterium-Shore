@@ -1,0 +1,214 @@
+ M assets/audio/abyss/abyss_wind.wav.import
+ M assets/audio/abyss/creepy_drone.wav.import
+ M assets/audio/abyss/earth_groan.wav.import
+ M assets/audio/abyss/geological_drone.wav.import
+ M assets/audio/abyss/lighthouse_pressure.wav.import
+ M assets/audio/abyss/metallic_chasm.wav.import
+ M assets/audio/abyss/relic_response.wav.import
+ M assets/audio/abyss/water_belches.wav.import
+ M assets/audio/abyss/water_howl.wav.import
+ M assets/audio/aftermath/hydra_static.wav.import
+ M assets/audio/aftermath/murmur_0.wav.import
+ M assets/audio/aftermath/murmur_1.wav.import
+ M assets/audio/aftermath/murmur_2.wav.import
+ M assets/audio/aftermath/murmur_3.wav.import
+ M assets/audio/aftermath/murmur_4.wav.import
+ M assets/audio/aftermath/murmur_5.wav.import
+ M assets/audio/aftermath/murmur_6.wav.import
+ M assets/audio/aftermath/murmur_7.wav.import
+ M assets/audio/aftermath/performance_voice_0.wav.import
+ M assets/audio/aftermath/performance_voice_1.wav.import
+ M assets/audio/aftermath/performance_voice_2.wav.import
+ M assets/audio/aftermath/performance_voice_3.wav.import
+ M assets/audio/aftermath/performance_voice_4.wav.import
+ M assets/audio/aftermath/performance_voice_5.wav.import
+ M assets/audio/aftermath/performance_voice_6.wav.import
+ M assets/audio/aftermath/performance_voice_7.wav.import
+ M assets/audio/aftermath/structural_hum.wav.import
+ M assets/audio/aftermath/structural_stress.wav.import
+ M assets/audio/aftermath/v5_voice_0.wav.import
+ M assets/audio/aftermath/v5_voice_1.wav.import
+ M assets/audio/aftermath/v5_voice_2.wav.import
+ M assets/audio/aftermath/v5_voice_3.wav.import
+ M assets/audio/aftermath/v5_voice_4.wav.import
+ M assets/audio/aftermath/v5_voice_5.wav.import
+ M assets/audio/aftermath/v5_voice_6.wav.import
+ M assets/audio/aftermath/v5_voice_7.wav.import
+ M assets/audio/ambience/cliff_resonance.ogg.import
+ M assets/audio/ambience/shore.mp3.import
+ M assets/audio/ambience/wind.ogg.import
+ M assets/audio/destruction/fracture.wav.import
+ M assets/audio/destruction/impact_a.wav.import
+ M assets/audio/destruction/impact_b.wav.import
+ M assets/audio/destruction/impact_c.wav.import
+ M assets/audio/destruction/mass.wav.import
+ M assets/audio/destruction/secondary.wav.import
+ M assets/audio/destruction/settle.wav.import
+ M assets/audio/destruction/sources/347149.mp3.import
+ M assets/audio/destruction/sources/389303.mp3.import
+ M assets/audio/destruction/sources/565110.mp3.import
+ M assets/audio/destruction/strain.wav.import
+ M assets/audio/footsteps/asphalt/0.wav.import
+ M assets/audio/footsteps/asphalt/1.wav.import
+ M assets/audio/footsteps/asphalt/2.wav.import
+ M assets/audio/footsteps/asphalt/3.wav.import
+ M assets/audio/footsteps/grass/0.wav.import
+ M assets/audio/footsteps/grass/1.wav.import
+ M assets/audio/footsteps/grass/2.wav.import
+ M assets/audio/footsteps/grass/3.wav.import
+ M assets/audio/footsteps/gravel/0.wav.import
+ M assets/audio/footsteps/gravel/1.wav.import
+ M assets/audio/footsteps/gravel/2.wav.import
+ M assets/audio/footsteps/gravel/3.wav.import
+ M assets/audio/footsteps/metal/0.wav.import
+ M assets/audio/footsteps/metal/1.wav.import
+ M assets/audio/footsteps/metal/2.wav.import
+ M assets/audio/footsteps/metal/3.wav.import
+ M assets/audio/footsteps/water/0.wav.import
+ M assets/audio/footsteps/water/1.wav.import
+ M assets/audio/footsteps/water/2.wav.import
+ M assets/audio/footsteps/water/3.wav.import
+ M assets/audio/footsteps/wood/0.wav.import
+ M assets/audio/footsteps/wood/1.wav.import
+ M assets/audio/footsteps/wood/2.wav.import
+ M assets/audio/footsteps/wood/3.wav.import
+ M assets/audio/industrial/drain.wav.import
+ M assets/audio/industrial/pressure.wav.import
+ M assets/audio/industrial/settle.wav.import
+ M assets/audio/maritime/anchor_pickup.wav.import
+ M assets/audio/maritime/civil_defense_siren.ogg.import
+ M assets/audio/maritime/foghorn_echo.wav.import
+ M assets/audio/maritime/lens_pickup.wav.import
+ M assets/audio/maritime/polish/passenger.wav.import
+ M assets/audio/maritime/polish/ritual_climax.wav.import
+ M assets/audio/maritime/polish/watch_horn.wav.import
+ M assets/audio/maritime/polish/witness.wav.import
+ M assets/audio/maritime/ritual/ritual_climax.wav.import
+ M assets/audio/maritime/ritual/underwater.wav.import
+ M assets/audio/maritime/ritual/watch_horn.wav.import
+ M assets/audio/maritime/signal_pickup.wav.import
+ M assets/audio/score/counterweight-vault.wav.import
+ M assets/audio/score/dead-letter-circuit.wav.import
+ M assets/audio/score/lacuna-relay.wav.import
+ M assets/audio/score/listening-membrane.wav.import
+ M assets/audio/vehicles/engine_tick.wav.import
+ M assets/audio/vehicles/hazard_relay.wav.import
+ M assets/audio/vehicles/recorded_car_alarm.wav.import
+ M assets/audio/weather/rain_field.ogg.import
+ M assets/audio/weather/wire_wind.wav.import
+ M assets/fonts/SpaceGrotesk.ttf.import
+ M assets/icons/lighthouse.png.import
+ M assets/models/collector_gallery/collector_gallery.glb.import
+ M assets/models/collector_gallery/collector_gallery_Diffuse.jpg.import
+ M assets/models/collector_gallery/collector_gallery_Diffuse_4.jpg.import
+ M assets/models/collector_gallery/collector_gallery_Rough.png.import
+ M assets/models/collector_gallery/collector_gallery_Rough_5.png.import
+ M assets/models/collector_gallery/collector_gallery_nor_gl.jpg.import
+ M assets/models/collector_gallery/collector_gallery_nor_gl_3.jpg.import
+ M assets/models/collector_gallery/collector_gallery_overhead_crane_arm_1k.jpg.import
+ M assets/models/collector_gallery/collector_gallery_overhead_crane_diff_1k.jpg.import
+ M assets/models/collector_gallery/collector_gallery_overhead_crane_nor_gl_1k.jpg.import
+ M assets/models/collector_gallery/collector_gallery_overhead_crane_trim_arm_1k.jpg.import
+ M assets/models/collector_gallery/collector_gallery_overhead_crane_trim_diff_1k.jpg.import
+ M assets/models/collector_gallery/collector_gallery_overhead_crane_trim_nor_gl_1k.jpg.import
+ M assets/models/drowned_relic/drowned_relic.glb.import
+ M assets/models/environment/nature/Bark_DeadTree.png.import
+ M assets/models/environment/nature/Bark_DeadTree_Normal.png.import
+ M assets/models/environment/nature/Bark_NormalTree.png.import
+ M assets/models/environment/nature/Bark_NormalTree_Normal.png.import
+ M assets/models/environment/nature/DeadTree_2.gltf.import
+ M assets/models/environment/nature/DeadTree_4.gltf.import
+ M assets/models/environment/nature/Grass.png.import
+ M assets/models/environment/nature/Grass_Wispy_Tall.gltf.import
+ M assets/models/environment/nature/Leaf_Pine_C.png.import
+ M assets/models/environment/nature/Pine_2.gltf.import
+ M assets/models/environment/nature/Pine_4.gltf.import
+ M assets/models/environment/nature/Rock_Medium_1.gltf.import
+ M assets/models/environment/nature/Rock_Medium_2.gltf.import
+ M assets/models/environment/nature/Rock_Medium_3.gltf.import
+ M assets/models/environment/nature/Rocks_Diffuse.png.import
+ M assets/models/old_b_integrated/old_b_integrated.glb.import
+ M assets/models/old_b_integrated/old_b_integrated_Diffuse.jpg.import
+ M assets/models/old_b_integrated/old_b_integrated_Diffuse_4.jpg.import
+ M assets/models/old_b_integrated/old_b_integrated_Rough.png.import
+ M assets/models/old_b_integrated/old_b_integrated_Rough_5.png.import
+ M assets/models/old_b_integrated/old_b_integrated_modular_industrial_pipes_01_group02_arm_1k.jpg.import
+ M assets/models/old_b_integrated/old_b_integrated_modular_industrial_pipes_01_group02_diff_1k.jpg.import
+ M assets/models/old_b_integrated/old_b_integrated_modular_industrial_pipes_01_group02_nor_gl_1k.jpg.import
+ M assets/models/old_b_integrated/old_b_integrated_nor_gl.jpg.import
+ M assets/models/old_b_integrated/old_b_integrated_nor_gl_3.jpg.import
+ M assets/models/props/maritime/maritime-buoy.glb.import
+ M assets/models/props/roadside/Textures/colormap.png.import
+ M assets/models/props/roadside/construction-barrier.glb.import
+ M assets/models/props/roadside/construction-cone.glb.import
+ M assets/models/props/roadside/construction-fence.glb.import
+ M assets/models/props/roadside/electricity-pole-single.glb.import
+ M assets/models/props/roadside/light-curved.glb.import
+ M assets/models/props/roadside/road-sign-empty.glb.import
+ M assets/models/props/roadside/road-sign-warning.glb.import
+ M assets/models/vehicles/psx/burned/Car6.obj.import
+ M assets/models/vehicles/psx/burned/car6.png.import
+ M assets/models/vehicles/psx/sedan/Car2.obj.import
+ M assets/models/vehicles/psx/sedan/car2.png.import
+ M assets/models/vehicles/psx/wagon/Car.obj.import
+ M assets/models/vehicles/psx/wagon/car.png.import
+ M assets/sky/cannon_1k.hdr.import
+ M assets/textures/environment/boat_wear.png.import
+ M assets/textures/environment/chasm/rock_face_03_diff_1k.jpg.import
+ M assets/textures/environment/chasm/rock_face_03_nor_gl_1k.jpg.import
+ M assets/textures/environment/sediment/damp_sand_diff_1k.jpg.import
+ M assets/textures/environment/sediment/damp_sand_nor_gl_1k.jpg.import
+ M assets/textures/environment/stairs/metal_grate_rusty_diff_1k.jpg.import
+ M assets/textures/environment/stairs/metal_grate_rusty_nor_gl_1k.jpg.import
+ M assets/textures/environment/water/shore_foam.png.import
+ M assets/textures/environment/water/water_foam.png.import
+?? shaders/effects/air_fog.gdshaderinc.uid
+?? shaders/environment/coastal_surf.gdshaderinc.uid
+?? shaders/environment/water_optics.gdshaderinc.uid
+?? src/world/coastal_contacts.gd.uid
+?? src/world/old_b_integrated_preview_install.gd.uid
+?? src/world/water_interface.gd.uid
+?? tests/integration/chasm_water_boundary_test.gd.uid
+?? tests/integration/chasm_water_gpu_test.gd.uid
+?? tests/integration/chasm_water_preview.gd.uid
+?? tests/integration/chasm_water_startup_test.gd.uid
+?? tests/integration/drowned_chamber_preview.gd.uid
+?? tests/integration/drowned_chamber_test.gd.uid
+?? tests/integration/drowned_relic_diagnostics.gd.uid
+?? tests/integration/flood_runtime_identity.gd.uid
+?? tests/integration/hydra_audio_balance.gd.uid
+?? tests/integration/hydra_duet_test.gd.uid
+?? tests/integration/hydra_motion.gd.uid
+?? tests/integration/hydra_safety.gd.uid
+?? tests/integration/hydra_views.gd.uid
+?? tests/integration/lighthouse_beam_test.gd.uid
+?? tests/integration/lighthouse_joint_probe.gd.uid
+?? tests/integration/lighthouse_motion_test.gd.uid
+?? tests/integration/lighthouse_presentation_test.gd.uid
+?? tests/integration/lighthouse_r1_render_test.gd.uid
+?? tests/integration/lighthouse_recovery_test.gd.uid
+?? tests/integration/lighthouse_rest_evidence.gd.uid
+?? tests/integration/lighthouse_scale_comparison.gd.uid
+?? tests/integration/lighthouse_taper_evidence.gd.uid
+?? tests/integration/lighthouse_temporal_test.gd.uid
+?? tests/integration/lighthouse_visual_loop.gd.uid
+?? tests/integration/mouse_focus_test.gd.uid
+?? tests/integration/nihei_composition_study.gd.uid
+?? tests/integration/old_b_integrated_detail.gd.uid
+?? tests/integration/old_b_integrated_fixture.gd.uid
+?? tests/integration/old_b_integrated_safety.gd.uid
+?? tests/integration/old_b_integrated_walk.gd.uid
+?? tests/integration/old_b_integrated_water.gd.uid
+?? tests/integration/r2_closure_performance.gd.uid
+?? tests/integration/r2_free_look_test.gd.uid
+?? tests/integration/r4_ocean_gpu_test.gd.uid
+?? tests/integration/r4_water_preview.gd.uid
+?? tests/integration/r4_water_runtime.gd.uid
+?? tests/integration/road_profile.gd.uid
+?? tests/integration/water_motion_contact_probe.gd.uid
+?? tests/integration/water_motion_revision_preview.gd.uid
+?? tests/integration/water_response_preview.gd.uid
+?? tests/integration/water_response_test.gd.uid
+?? tests/unit/test_lighthouse_precision.gd.uid
+?? tests/unit/test_lighthouse_rest_awareness.gd.uid
+?? tests/unit/test_lighthouse_taper.gd.uid
