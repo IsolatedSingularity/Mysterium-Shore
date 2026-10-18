@@ -1,0 +1,57 @@
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+OpenGL API 3.3.0 Core Profile Context 25.20.32.03.251128 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon(TM) 860M Graphics
+
+R5A_PLAYABLE_SWITCHBACK route=[(3.175692, 0.03, 62.0), (7.975692, 0.662135, 62.0), (8.822755, 0.9141, 73.0), (8.579998, 1.353634, 84.0), (13.58, 2.603634, 84.0), (17.41672, 4.481457, 92.0), (17.41672, 4.481457, 94.0), (20.81672, 4.481457, 94.0), (20.81672, 4.481457, 92.0), (23.58, 12.01282, 84.0), (23.58, 12.01282, 82.5), (23.81659, 18.92625, 73.5), (23.81659, 18.92625, 72.0), (25.31659, 18.92625, 72.0), (25.31659, 18.92625, 72.0), (29.11672, 19.73795, 92.0), (29.11672, 19.73795, 94.0), (29.11672, 19.73795, 94.0), (29.11672, 19.73795, 96.0), (29.86739, 28.46609, 106.0), (29.86739, 28.46609, 108.0), (33.26739, 28.46609, 108.0), (33.26739, 28.46609, 106.0), (37.80829, 26.63455, 100.0), (37.80829, 26.63455, 98.0), (41.20829, 26.63455, 98.0), (41.20829, 26.63455, 100.0), (43.28893, 29.84332, 104.0), (43.28893, 29.84332, 106.0), (46.68893, 29.84332, 106.0), (46.68893, 29.84332, 104.0), (50.63821, 33.50284, 101.0), (50.63821, 33.50284, 99.0), (54.03821, 33.50284, 99.0), (54.03821, 33.50284, 101.0), (57.56739, 36.31413, 106.0), (57.56739, 36.31413, 108.0)] shelf=(19.11672, 4.481457, 94.0) bearings=308
+R4B_ACCUMULATION_SITES [(-12.30245, -1.08, 122.0)] spill=-1.06027409159237 triangles=301
+R3_OLD_B_INTEGRATED_REVIEW UNACCEPTED HOLD: maintenance access incomplete
+R4B_STARTUP {"cover_size":"(480.0, 270.0)","duration_ms":919,"effects":[{"amount":1400,"kind":"particles","name":"GustDrivenRain","reused":true},{"amount":72,"kind":"particles","name":"ChasmMineralDust","reused":true},{"kind":"multimesh","name":"RainSurfaceImpacts","visible_instances":2},{"kind":"multimesh","name":"NearRainStrikes","visible_instances":2}],"reason":"rendered real scene and effect instances","success":true,"views":[{"draw_calls":281.0,"ms":26.515,"position":"(-5.440029, 1.72, -31.0)","yaw":0.0},{"draw_calls":398.0,"ms":18.102,"position":"(-5.440029, 1.72, -31.0)","yaw":1.5707963267949},{"draw_calls":961.0,"ms":14.097,"position":"(-5.440029, 1.72, -31.0)","yaw":3.14159265358979},{"draw_calls":252.0,"ms":17.983,"position":"(-5.440029, 1.72, -31.0)","yaw":4.71238898038469},{"draw_calls":313.0,"ms":11.584,"position":"(-2.351412, 2.3, -14.0)","yaw":0.0},{"draw_calls":421.0,"ms":10.347,"position":"(-2.351412, 2.3, -14.0)","yaw":1.5707963267949},{"draw_calls":929.0,"ms":5.696,"position":"(-2.351412, 2.3, -14.0)","yaw":3.14159265358979},{"draw_calls":255.0,"ms":17.046,"position":"(-2.351412, 2.3, -14.0)","yaw":4.71238898038469},{"draw_calls":346.0,"ms":13.391,"position":"(-20.0, -0.5, 28.0)","yaw":0.0},{"draw_calls":451.0,"ms":12.314,"position":"(-20.0, -0.5, 28.0)","yaw":1.5707963267949},{"draw_calls":482.0,"ms":11.501,"position":"(-20.0, -0.5, 28.0)","yaw":3.14159265358979},{"draw_calls":345.0,"ms":14.608,"position":"(-20.0, -0.5, 28.0)","yaw":4.71238898038469},{"draw_calls":334.0,"ms":18.933,"position":"(-30.0, -4.5, 28.0)","yaw":0.0},{"draw_calls":379.0,"ms":8.095,"position":"(-30.0, -4.5, 28.0)","yaw":1.5707963267949},{"draw_calls":586.0,"ms":9.066,"position":"(-30.0, -4.5, 28.0)","yaw":3.14159265358979},{"draw_calls":482.0,"ms":12.715,"position":"(-30.0, -4.5, 28.0)","yaw":4.71238898038469},{"draw_calls":471.0,"ms":17.989,"position":"(-74.0, -1.5, 54.0)","yaw":0.0},{"draw_calls":160.0,"ms":7.339,"position":"(-74.0, -1.5, 54.0)","yaw":1.5707963267949},{"draw_calls":492.0,"ms":3.475,"position":"(-74.0, -1.5, 54.0)","yaw":3.14159265358979},{"draw_calls":600.0,"ms":14.121,"position":"(-74.0, -1.5, 54.0)","yaw":4.71238898038469},{"draw_calls":486.0,"ms":19.452,"position":"(60.0, -112.2, 245.0)","yaw":0.0},{"draw_calls":295.0,"ms":12.243,"position":"(60.0, -112.2, 245.0)","yaw":1.5707963267949},{"draw_calls":113.0,"ms":9.93,"position":"(60.0, -112.2, 245.0)","yaw":3.14159265358979},{"draw_calls":132.0,"ms":6.937,"position":"(60.0, -112.2, 245.0)","yaw":4.71238898038469},{"draw_calls":441.0,"ms":6.75,"position":"(51.0, -116.0, 241.0)","yaw":0.0},{"draw_calls":194.0,"ms":11.221,"position":"(51.0, -116.0, 241.0)","yaw":1.5707963267949},{"draw_calls":147.0,"ms":9.99,"position":"(51.0, -116.0, 241.0)","yaw":3.14159265358979},{"draw_calls":240.0,"ms":6.274,"position":"(51.0, -116.0, 241.0)","yaw":4.71238898038469},{"draw_calls":465.0,"ms":6.373,"position":"(8.822755, 2.9141, 73.0)","yaw":0.0},{"draw_calls":470.0,"ms":10.22,"position":"(8.822755, 2.9141, 73.0)","yaw":1.5707963267949},{"draw_calls":445.0,"ms":9.948,"position":"(8.822755, 2.9141, 73.0)","yaw":3.14159265358979},{"draw_calls":181.0,"ms":12.104,"position":"(8.822755, 2.9141, 73.0)","yaw":4.71238898038469},{"draw_calls":460.0,"ms":13.256,"position":"(57.56739, 38.31413, 106.0)","yaw":0.0},{"draw_calls":586.0,"ms":13.574,"position":"(57.56739, 38.31413, 106.0)","yaw":1.5707963267949},{"draw_calls":202.0,"ms":12.789,"position":"(57.56739, 38.31413, 106.0)","yaw":3.14159265358979},{"draw_calls":109.0,"ms":11.746,"position":"(57.56739, 38.31413, 106.0)","yaw":4.71238898038469},{"draw_calls":774.0,"ms":9.895,"position":"(-4.99216, 2.3, 139.0)","yaw":0.0},{"draw_calls":347.0,"ms":13.082,"position":"(-4.99216, 2.3, 139.0)","yaw":1.5707963267949},{"draw_calls":171.0,"ms":8.443,"position":"(-4.99216, 2.3, 139.0)","yaw":3.14159265358979},{"draw_calls":216.0,"ms":10.854,"position":"(-4.99216, 2.3, 139.0)","yaw":4.71238898038469},{"draw_calls":770.0,"ms":13.088,"position":"(-69.53944, -53.975, 231.4321)","yaw":0.0},{"draw_calls":47.0,"ms":14.177,"position":"(-69.53944, -53.975, 231.4321)","yaw":1.5707963267949},{"draw_calls":63.0,"ms":11.068,"position":"(-69.53944, -53.975, 231.4321)","yaw":3.14159265358979},{"draw_calls":312.0,"ms":4.732,"position":"(-69.53944, -53.975, 231.4321)","yaw":4.71238898038469},{"draw_calls":608.0,"kind":"acquired_beacon","ms":13.148,"position":"(79.0692, -107.485, 226.0553)","yaw":2.696},{"draw_calls":563.0,"kind":"acquired_beacon","ms":12.209,"position":"(74.8513, -109.178, 234.1934)","yaw":2.643},{"draw_calls":1105.0,"kind":"acquired_beacon","ms":12.515,"position":"(66.9174, -110.56, 249.1199)","yaw":1.092},{"draw_calls":587.0,"kind":"acquired_beacon","ms":18.741,"position":"(57.6359, -23.37, 212.2069)","yaw":-0.25},{"draw_calls":820.0,"kind":"acquired_beacon","ms":16.2,"position":"(56.6357, -17.971, 187.4464)","yaw":0.36}]}
+R5A_PLAYABLE_SWITCHBACK route=[(3.175692, 0.03, 62.0), (7.975692, 0.662135, 62.0), (8.822755, 0.9141, 73.0), (8.579998, 1.353634, 84.0), (13.58, 2.603634, 84.0), (17.41672, 4.481457, 92.0), (17.41672, 4.481457, 94.0), (20.81672, 4.481457, 94.0), (20.81672, 4.481457, 92.0), (23.58, 12.01282, 84.0), (23.58, 12.01282, 82.5), (23.81659, 18.92625, 73.5), (23.81659, 18.92625, 72.0), (25.31659, 18.92625, 72.0), (25.31659, 18.92625, 72.0), (29.11672, 19.73795, 92.0), (29.11672, 19.73795, 94.0), (29.11672, 19.73795, 94.0), (29.11672, 19.73795, 96.0), (29.86739, 28.46609, 106.0), (29.86739, 28.46609, 108.0), (33.26739, 28.46609, 108.0), (33.26739, 28.46609, 106.0), (37.80829, 26.63455, 100.0), (37.80829, 26.63455, 98.0), (41.20829, 26.63455, 98.0), (41.20829, 26.63455, 100.0), (43.28893, 29.84332, 104.0), (43.28893, 29.84332, 106.0), (46.68893, 29.84332, 106.0), (46.68893, 29.84332, 104.0), (50.63821, 33.50284, 101.0), (50.63821, 33.50284, 99.0), (54.03821, 33.50284, 99.0), (54.03821, 33.50284, 101.0), (57.56739, 36.31413, 106.0), (57.56739, 36.31413, 108.0)] shelf=(19.11672, 4.481457, 94.0) bearings=308
+FOLIAGE_BATCH NatureBatch_Pine_2 count= 22
+FOLIAGE_BATCH NatureBatch_Pine_3 count= 42
+FOLIAGE_BATCH NatureBatch_Pine_4 count= 53
+FOLIAGE_BATCH NatureBatch_Pine_5 count= 43
+FOLIAGE_BATCH NatureBatch_Pine_6 count= 55
+FOLIAGE_BATCH NatureBatch_Pine_7 count= 63
+FOLIAGE_BATCH NatureBatch_Pine_8 count= 38
+FOLIAGE_BATCH NatureBatch_Pine_9 count= 48
+FOLIAGE_BATCH NatureBatch_Pine_10 count= 9
+FOLIAGE_BATCH NatureBatch_Pine_11 count= 50
+FOLIAGE_BATCH NatureBatch_Pine_12 count= 21
+FOLIAGE_BATCH NatureBatch_Pine_13 count= 10
+FOLIAGE_BATCH NatureBatch_Pine_14 count= 20
+FOLIAGE_BATCH NatureBatch_Pine_15 count= 47
+FOLIAGE_BATCH NatureBatch_Pine_16 count= 15
+FOLIAGE_BATCH NatureBatch_Pine_17 count= 30
+FOLIAGE_BATCH NatureBatch_Pine_18 count= 9
+FOLIAGE_BATCH NatureBatch_Pine_19 count= 3
+FOLIAGE_BATCH NatureBatch_Pine_20 count= 20
+FOLIAGE_BATCH NatureBatch_Pine_21 count= 40
+FOLIAGE_BATCH NatureBatch_Pine_22 count= 27
+FOLIAGE_BATCH NatureBatch_Pine_23 count= 32
+FOLIAGE_BATCH NatureBatch_Pine_24 count= 40
+FOLIAGE_BATCH NatureBatch_Pine_25 count= 33
+FOLIAGE_BATCH NatureBatch_Pine_26 count= 12
+FOLIAGE_BATCH NatureBatch_Pine_27 count= 5
+FOLIAGE_BATCH NatureBatch_Pine_28 count= 20
+FOLIAGE_BATCH NatureBatch_Pine_29 count= 4
+FOLIAGE_BATCH NatureBatch_Pine_30 count= 2
+FOLIAGE_BATCH NatureBatch_Pine_31 count= 4
+FOLIAGE_BATCH NatureBatch_Pine_32 count= 6
+FOLIAGE_BATCH NatureBatch_Pine_33 count= 3
+FOLIAGE_BATCH NatureBatch_Grass_Wispy_Tall count= 12
+FOLIAGE_BATCH NatureBatch_Grass_Wispy_Tall2 count= 27
+FOLIAGE_BATCH NatureBatch_Grass_Wispy_Tall3 count= 30
+FOLIAGE_BATCH NatureBatch_Grass_Wispy_Tall4 count= 21
+FOLIAGE_BATCH NatureBatch_Grass_Wispy_Tall5 count= 26
+FOLIAGE_BATCH NatureBatch_Grass_Wispy_Tall6 count= 5
+FOLIAGE_BATCH NatureBatch_Grass_Wispy_Tall7 count= 5
+FOLIAGE_BATCH NatureBatch_Grass_Wispy_Tall8 count= 25
+FOLIAGE_BATCH NatureBatch_Grass_Wispy_Tall9 count= 21
+FOLIAGE_BATCH NatureBatch_Grass_Wispy_Tall10 count= 6
+FOLIAGE_BATCH NatureBatch_Grass_Wispy_Tall11 count= 6
+FOLIAGE_BATCH NatureBatch_Grass_Wispy_Tall12 count= 11
+FOLIAGE_BATCH NatureBatch_Grass_Wispy_Tall13 count= 15
+FOLIAGE_BATCH NatureBatch_Grass_Wispy_Tall14 count= 5
+FOLIAGE_BATCH NatureBatch_Grass_Wispy_Tall15 count= 8
+FOLIAGE_BATCH NatureBatch_Grass_Wispy_Tall16 count= 1
+SURVEY_PASS flights=12 bearings=308 sightlines=204
