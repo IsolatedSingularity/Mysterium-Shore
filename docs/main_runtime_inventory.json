@@ -1,14 +1,14 @@
 {
-  "runtime_source": "854223d959c826f4731a9a991581a23b2ebe8bc8",
+  "runtime_source": "0ebd67e4636a9acef2ba0f7bde1b76a4b4bcdca5",
   "original_producing_identity": {
-    "source_commit": "854223d959c826f4731a9a991581a23b2ebe8bc8",
-    "runtime_commit": "854223d959c826f4731a9a991581a23b2ebe8bc8",
-    "base_commit": "d69c1a99c7023845453b54925f647da10067b7f9",
-    "runtime": "r5a-playable-timber-fog-fov-20261017",
+    "source_commit": "0ebd67e4636a9acef2ba0f7bde1b76a4b4bcdca5",
+    "runtime_commit": "0ebd67e4636a9acef2ba0f7bde1b76a4b4bcdca5",
+    "base_commit": "c0a3615498de6865df4a17668c8f220c779f2a06",
+    "runtime": "r5a-connected-switchbacks-coastal-correction-20261017",
     "status": "REVIEW / ART UNACCEPTED / R5 INCOMPLETE",
-    "runtime_inventory_sha256": "01726b96945b759c9d048e59f0b5bf4bcfc5ddf653eccc290eb187777751a28a"
+    "runtime_inventory_sha256": "1381ea03b142ad83175b2c9605b1be606d4fc5df3824a850f97121dc154d6b26"
   },
-  "exe_sha256": "f2c663088727ce69229d1a2b350e1bb099de2fa355a83afc8f1f543dd776749c",
+  "exe_sha256": "747d315272d7d75715bf24bdcf08dba610527a24e983c33bb65363a8f30fa8ce",
   "runtime_count": 340,
   "files": {
     "src/audio/ambience_director.gd": {
@@ -45,11 +45,11 @@
     },
     "src/core/experience.gd": {
       "mode": "bytes",
-      "sha256": "0f1ef0a049773542b47bbd6105c3374b938e1f25f3418775b73db6e226139853"
+      "sha256": "8f7d6ebdb4221d5e700b205e2d4bbe64d3219335abeb72f6e17767fe15629e1c"
     },
     "src/core/main.gd": {
       "mode": "bytes",
-      "sha256": "a176269b59d0e1cb52218f6d38b5c4fbf6c470b77aeb2c94a1d2c03087b74675"
+      "sha256": "9c179e0ff4d0692aef7472e842f244846fbdce95f09edda67bcfc64cc4bac1fb"
     },
     "src/core/resource_catalog.gd": {
       "mode": "bytes",
@@ -109,7 +109,7 @@
     },
     "src/systems/weather_director.gd": {
       "mode": "bytes",
-      "sha256": "d3075b0c6413fa940e2ad4b382a831413ad35be2207a40dd1d95c18a15eab263"
+      "sha256": "48abf5334dec444ec238f2153c6daaac776e8448e02a6f3ebde63f8322e40df7"
     },
     "src/systems/weather_materials.gd": {
       "mode": "bytes",
@@ -169,7 +169,7 @@
     },
     "src/world/hill_route.gd": {
       "mode": "bytes",
-      "sha256": "ed50d0b4f44cd609e134919267c88d950707c41706cf51957dcae82406ccc495"
+      "sha256": "f6f8ca23dc2ac0eb36add4952d4c3bebb715631f75b9d8e46840c2071900cec6"
     },
     "src/world/horizon_lighthouses.gd": {
       "mode": "bytes",
@@ -233,7 +233,7 @@
     },
     "src/world/prop_field.gd": {
       "mode": "bytes",
-      "sha256": "3dc0b8175e741c335e5d1774bdca4500abaf14937e6b9fe565fdcc980e2a33d8"
+      "sha256": "570061fdeb6f0959d812990b9def3c98a931512d78bd566d42f5f0ba7b9e455f"
     },
     "src/world/red_sea_state.gd": {
       "mode": "bytes",
@@ -321,7 +321,7 @@
     },
     "shaders/effects/signal_glow.gdshader": {
       "mode": "bytes",
-      "sha256": "fcdaca8f741ce71cfd5bac1bc8a217acec995ce33c60df6c277e308d8c3befc2"
+      "sha256": "baa2c4088a24717c4915babd1c2c503dbe4f00484959b8ef7420448c7c529147"
     },
     "shaders/environment/abyss_ground.gdshader": {
       "mode": "bytes",
@@ -1381,7 +1381,7 @@
     },
     "build_identity.json": {
       "mode": "bytes",
-      "sha256": "1c189aae5a98724bf641c6fbcd9ec6bae42623e9b53d7751604652185624a811"
+      "sha256": "169d427654833226c5837958a13f8ca5b6ce7f918d18bd7813d66fd46e492298"
     }
   }
 }

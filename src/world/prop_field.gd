@@ -73,7 +73,7 @@ func _process(delta: float) -> void:
 		_buoy.rotation.z = sin(_buoy_timer * 0.85) * 0.08
 		_buoy.rotation.x = cos(_buoy_timer * 0.72) * 0.06
 	if _buoy_light != null and is_instance_valid(_buoy_light):
-		_buoy_light.light_energy = 2.5 if fmod(_buoy_timer, 2.5) < 0.6 else 0.1
+		_buoy_light.light_energy = 0.55 + 0.08*sin(_buoy_timer*0.7)
 
 
 func update_weather(wind_strength: float, wind_direction: Vector2) -> void:
@@ -410,7 +410,7 @@ func _add_primitive(node_name: String, mesh: PrimitiveMesh, position: Vector3, m
 
 
 func _place_maritime_buoy() -> void:
-	_buoy = _place_model("res://assets/models/props/maritime/maritime-buoy.glb", Vector3(-62.0, -3.4, -20.0), Vector3.ONE * 1.3, 0.0, null)
+	_buoy = _place_model("res://assets/models/props/maritime/maritime-buoy.glb", Vector3(-78.0, -3.4, -60.0), Vector3.ONE * 3.0, 0.0, null)
 	if _buoy != null:
 		_buoy.name = "MaritimeBuoy"
 		var finish := ShaderMaterial.new()
@@ -425,15 +425,17 @@ func _place_maritime_buoy() -> void:
 		var beacon := ShoreGeometry.add_static_mesh(_buoy,"BeaconLens",lens,emissive,false)
 		beacon.position=Vector3(0,3.2,0)
 		var halo := QuadMesh.new()
-		halo.size=Vector2(1.3,1.3)
+		halo.size=Vector2(4.5,4.5)
 		var glow := ShaderMaterial.new()
 		glow.shader=load("res://shaders/effects/signal_glow.gdshader")
 		glow.set_shader_parameter("glow_color",Vector3(1.0,0.5,0.1))
+		glow.set_shader_parameter("distance_extinction",0.018)
+		glow.set_shader_parameter("strength",0.22)
 		ShoreGeometry.add_static_mesh(beacon,"BeaconHalo",halo,glow,false)
 		_buoy_light = OmniLight3D.new()
 		_buoy_light.name = "BuoyBeaconLight"
 		_buoy_light.light_color = Color("ffaa33")
-		_buoy_light.light_energy = 2.4
+		_buoy_light.light_energy = 0.55
 		_buoy_light.omni_range = 14.0
 		_buoy_light.position = Vector3(0.0, 3.2, 0.0)
 		_buoy.add_child(_buoy_light)

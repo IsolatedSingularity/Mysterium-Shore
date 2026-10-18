@@ -460,7 +460,7 @@ func _apply_weather() -> void:
 		_fog_material.set_shader_parameter("fog_offset",_fog_offset)
 		_fog_material.set_shader_parameter("fog_shelter",1.0-_exposure)
 		_fog_material.set_shader_parameter("bank_strength",_intensity*lerpf(0.45,1.0,smoothstep(0.12,0.84,_current_rain)))
-		_fog_material.set_shader_parameter("density",lerpf(0.01537,0.03604,smoothstep(0.12,0.84,_current_rain)))
+		_fog_material.set_shader_parameter("density",lerpf(0.0192125,0.04505,smoothstep(0.12,0.84,_current_rain)))
 		var color := Color("75868d").lerp(Color("b2bdba"),_daylight)
 		_fog_material.set_shader_parameter("fog_color",Vector3(color.r,color.g,color.b))
 	if _world != null and _world.has_method("update_weather"):

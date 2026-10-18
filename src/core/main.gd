@@ -388,6 +388,14 @@ func _configure_qa_modes() -> void:
 		_frame_target(Vector3(_world.road_center(-10.0) - 1.2, 1.08, -10.0), _world.get_lighthouse_target())
 	elif "--capture-beach" in _arguments:
 		_frame_target(Vector3(_world.road_center(18.0) - 0.8, 2.7, 18.0), Vector3(_world.road_center(28.0) - 25.0, -3.2, 28.0))
+	elif "--capture-switchback" in _arguments:
+		_frame_target(Vector3(13.58,3.453634,84),Vector3(19.11672,5.181457,94))
+	elif "--capture-switchback-turn" in _arguments:
+		_frame_target(Vector3(17.41672,5.331457,94),Vector3(23.58,13.01282,84))
+	elif "--capture-buoy" in _arguments:
+		_frame_target(Vector3(-25,-0.6,-48),Vector3(-78,3,-60))
+	elif "--capture-coast-buoy" in _arguments:
+		_frame_target(Vector3(_world.road_center(-28),0.85,-28),Vector3(-78,4,-60))
 	elif "--capture-boat" in _arguments:
 		_frame_target(Vector3(-69,-2.7,48),Vector3(-74,-2.6,54))
 	elif "--capture-red-sea" in _arguments:
