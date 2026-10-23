@@ -1,17 +1,17 @@
 # Working in Mysterium Shore
 
-**Future roadmap amendment, 2026-10-23 (PLANNING ONLY):** after R7 Compatibility/Forward+ experimental decision, R8 is a dedicated noncreative engineering upkeep / architecture / QA consolidation phase. Former R8 creature foundation plus former R9 chase are now one R9 creature milestone, internally R9-A (design/asset/rig/planted motion) and R9-B (optional chase only after user acceptance). R10-R12 remain unchanged. Read `docs/ROADMAP_AMENDMENT_2026_10_23.md` and `docs/research/R8_ENGINEERING_UPKEEP_2026_10_23.md` before future upkeep dispatch. R5-A continues independently; R5-B and R6 precede the requested hiatus. No R8 implementation, file deletion, Git cleanup or installed build modification is authorized here. Exact local ownership/dirty state and approval of destructive work remain Codex/user gates; older future phase numbering below is superseded only where not explicitly corrected.
+**Corrected future roadmap, 2026-10-23 (PLANNING ONLY):** after the R6 reviewed checkpoint (and possible hiatus), R7 is the major noncreative engineering/QA/architecture/repository upkeep phase, **including actual safe retirement of abandoned local worktrees/branches and disk bloat**. R8 is the later Compatibility/Forward+ experiment. Former R8 witness design/rig/animation and former R9 chase remain one R9 creature milestone (R9-A foundation, R9-B optional pursuit only after approval). R10–R12 are unchanged. Read `docs/ROADMAP_AMENDMENT_2026_10_23.md` and `docs/research/R7_ENGINEERING_UPKEEP_2026_10_23.md` before future R7 dispatch. R5-A continues independently. This publication authorizes neither worktree/branch/file deletion nor installed build changes now; later destructive cleanup needs an exact inspected manifest, preserved unique commits/untracked files, and explicit approval.
 
 Current authority, 2026-10-16: `main` is the sole integration authority for the latest viable playable development version. Integration is not artistic acceptance or phase closure. The installed-equivalent A/Hydra runtime is `62b8e08a73742c7e4c6c0ff1046d95c30bea3875`; preserve its ocean/red water, lighthouse/Hydra, score, ritual/flood/reset and stairs/rails/collision. See `docs/MAIN_CONSOLIDATION_2026_10_16.md` for provenance and verification.
 
 R4-B `4b18999843cf1aef0eba1be479415f960f42e14f` remains excluded on TECHNICAL HOLD: repeatable first-use stalls up to 608 ms and a startup overlay error; puddles, drainage and wet-metal art remain incomplete. R4-A optical debt, reported boat visibility and stair/wall flicker remain unresolved. Nihei architecture is rejected. Architecture retry and elevator design wait until AFTER R6 and a new design review; only then may an elevator replace playable stairs. Preserve stairs and dependencies in Git and rollback evidence. Hydra is FOUNDATION FROZEN with refinement deferred. No R4-B repair or R5 implementation is authorized by this consolidation.
 
-Sequence: R4 atmosphere; R5 ascent/organs/UI; R6 targeted audio; R7 renderer experiment. Historical acceptance records retain their original scope. Older canonical/browser/task branches and dated instructions below are historical or candidate evidence, not competing integration authorities.
+Sequence (2026-10-23 future): R4 atmosphere; R5 ascent/organs/UI; R6 targeted audio; R7 upkeep; R8 renderer experiment; R9 creature. Historical acceptance records retain their original scope. Older canonical/browser/task branches and dated instructions below are historical or candidate evidence, not competing integration authorities.
 
-**Future numbering (2026-10-23):** R4 whole-island atmospheric visuals; R5 mountain stairs,
-censored living brain/eye/heart discoveries and minimal contextual UI/title;
-R6 targeted premium horror audio; R7 Compatibility/Forward+ experiment;
-R8 engineering upkeep, code/QA/asset and repository cleanup;
+**Future numbering (2026-10-23 corrected):** R4 whole-island atmosphere; R5
+ascent/brain/eye/heart and minimal UI/title; R6 targeted horror sound;
+R7 engineering/QA/refactoring **plus safe worktree/branch/local-disk cleanup**;
+R8 Compatibility/Forward+ renderer experiment;
 R9 creature design, asset admission, rigging, constrained procedural animation
 and optional selected-route chase (internal R9-A/B user gates);
 R10 headphone/HRTF spatial audio; R11 expansion; R12 release.
