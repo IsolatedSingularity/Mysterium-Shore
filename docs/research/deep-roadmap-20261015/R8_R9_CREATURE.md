@@ -1,12 +1,12 @@
-# R8/R9: an authored creature with constraints, not animated tubes
+# R9 creature: an authored figure with constraints, not animated tubes
 
-2026-10-15. R8 encounter motion and R9 locomotion are separate gated phases. No asset admission, new enemy, chase, navigation bake or gameplay change is authorized by this dossier. Preserve C7 and the witness's unsettling identity; do not replace it with a generic humanoid enemy system.
+**2026-10-23 renumbering only:** This existing 2026-10-15 research now serves the single large R9 creature milestone. Historical R8 foundation is **R9-A** (distinctive asset/design/rig and purposeful planted motion). Historical R9 chase is **R9-B** (optional selected-route locomotion only after user acceptance of A). Historical filename retained so prior links and evidence stay valid; R8 now means separate engineering upkeep, with its own dossier. No asset admission, new enemy, chase, navigation bake or gameplay change is authorized by this document. Preserve C7 and the witness's unsettling identity; do not replace it with a generic humanoid enemy system.
 
 ## Source-grounded baseline
 
 At `c7f6fc3f481818babdfdf9180b826ec005dd9e0e`, `src/world/forest_witness.gd` constructs tapered procedural limbs and a separate elongated sphere head. It has no skeleton or locomotion/navigation actor. Its figure is vertically scaled; the head correction is `sin(clock * 0.39) * 0.08`, despite a comment suggesting delayed correction. The encounter accumulates gaze time under distance/facing/line-of-sight conditions, then hides after the player looks away; a sound source is subsequently placed behind the listener and faded. Those are actual behaviors, not a physical delayed-look model or an occlusion-complete invisibility proof.
 
-The initial R8 change should retain encounter ownership, triggering/completion/reset semantics, scene placement and recognizable long-limbed silhouette unless explicitly reopened. Improve its admitted body/rig and causal motion. Do not accidentally convert disappearance into repeated spawn cycles or drive the source from an independent random timer. Read the actual successor branch before implementation; this is a pinned source observation.
+The initial R9-A change should retain encounter ownership, triggering/completion/reset semantics, scene placement and recognizable long-limbed silhouette unless explicitly reopened. Improve its admitted body/rig and causal motion. Do not accidentally convert disappearance into repeated spawn cycles or drive the source from an independent random timer. Read the actual successor branch before implementation; this is a pinned source observation.
 
 ## Asset and motion approach comparison
 
@@ -22,7 +22,7 @@ The initial R8 change should retain encounter ownership, triggering/completion/r
 
 Preserve long proportions by intentional anatomy and rig adjustment, not by applying a global Y scale to a stock person and accepting collapsed shoulders/knees. Inspect bind pose, bone axes, scale application, joint deformation, face/eye treatment, material maps and silhouette from the actual witness camera. Simple collision proxies should remain separate from detailed skinned geometry.
 
-## R8: causal intention, pose and contact
+## R9-A: causal intention, pose and contact
 
 Separate encounter state, movement intention and pose execution. A minimal authored sequence can be: planted stillness; delayed recognition; one restrained correction; held strain; release or unseen withdrawal. The meaningful variables are target, delay, angular limits, effort and interruption, not a noise amplitude on every joint. Correlate body compensation with the correction: a head turn may load the neck/shoulder and shift weight, rather than rotate a sphere independently. Retain long still intervals.
 
@@ -38,7 +38,7 @@ Unseen repositioning requires more than a facing dot or a visibility-notifier ev
 
 **R8 first proof:** one admitted body/rig, one planted recognition/correction/hold sequence at existing placement. Neutral-lit asset/deformation views plus actual distant, near, side and return cameras; a short clip showing stillness, reaction and interruption. Minimum checks: import, limits/finite transforms, no gross self-intersection, stance drift, unchanged encounter completion and reset. One bounded correction, then Jeff judges the motion. No chase or whole-island navigation in this pass.
 
-## R9: solve selected routes, not arbitrary terrain
+## R9-B: solve selected routes, not arbitrary terrain
 
 Open only after R8 artistic acceptance and separate authorization. Begin with one deliberately triggered, short, authored route containing a straight segment, a turn and one real height transition. Specify allowed corridors, turn/reach envelope, maximum traversable changes, stopping behavior and a safe exit/reset. A route graph or corridor path may be sufficient; a global navmesh is not automatically the simpler choice.
 
