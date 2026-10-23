@@ -278,7 +278,7 @@
     "Far lighthouse representations do not add per-tower physics or shadow lights.",
     "Rendering and recorded audio are separate acceptance layers from headless checks.",
     "Historical 2026-10-15: R3 Nihei architectural ARTISTIC HOLD, later scoped nonblocking deferral for isolated R4-R6 sampling; earlier R8/R9 creature numbering is superseded by 2026-10-23 future decision.",
-    "2026-10-23 FUTURE ONLY: R8 engineering/QA/repository upkeep after R7 renderer experiment; former R8/R9 creature rig/animation/chase unified as R9-A/B; R10-R12 unchanged. R5-A active; no future phase opening or deletion.",
+    "2026-10-23 FUTURE ONLY CORRECTION: R7 engineering/QA/repository cleanup (including approved stale local worktree/branch retirement and real disk bloat reduction) precedes R8 Compatibility/Forward+ renderer experiment; former R8/R9 creature rig/animation/chase unified as R9-A/B; R10-R12 unchanged. R5-A active; no future phase opening or deletion.",
     "Implied machine-flesh-lighthouse horror, exact license-verified asset-first techniques, real in-game artistic/audio review and a hiatus resumption packet; deep roadmap research R4-R12 is available, while implementation remains individually gated."
   ],
   "roadmap": "docs/ROADMAP.md",
