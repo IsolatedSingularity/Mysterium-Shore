@@ -25,3 +25,5 @@ launcher replacement, main merge or EXE upload was performed.
 Prior raw capture/diagnostic files and the unused Blender backups/intermediate GLBs
 are preserved locally. Only final native/supplementary PNGs, compact120fps MP4s,
 lossless game mixes, selected test logs and measurement records are published here.
+
+Published JSON/plain-text evidence uses stable LF line endings; numerical content is unchanged. Original raw logs remain local, and the importer log is additionally archived losslessly as `evidence/import-final.txt.gz`. PNG/video/audio bytes are not normalized.
