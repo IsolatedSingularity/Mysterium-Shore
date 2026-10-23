@@ -25,8 +25,8 @@
     "C9: road 144 fps stretch debt explicitly nonblocking under 2026-10-11 focused-repair authorization. Normal repeat p95 7.15 ms; diagnostic matrix 7.51/9.18/11.48 ms. All meet 60 fps minimum; no shipping setting changes or claimed performance fix.",
     "Beam appearance and bespoke lighthouse sound explicitly deferred until after R2; current motion provisionally accepted and unchanged. Attachment/aim correctness remains a technical contract. HRTF/spatial localization remains R10.",
     "R2 wall containment and accepted water presentation are closed; retained GPU and optics evidence has exact producing-source correspondence.",
-    "R3/R7 renderer experiment: retain smooth gallery collision until measured and distinguish 60-fps minimum from 144-fps target. Compatibility depth reconstruction is now exercised by the R2 underwater candidate; broader renderer experiments remain separate.",
-    "R8 upkeep remains future-only and separately gated; R9 creature asset/rig/animation/chase and R10 spatial-audio listening acceptance remain future gates; no new assets, rig or DSP backend admitted.",
+    "R3/R8 renderer experiment: retain smooth gallery collision until measured and distinguish 60-fps minimum from 144-fps target. Compatibility depth reconstruction is now exercised by the R2 underwater candidate; broader renderer experiments remain separate.",
+    "R7 upkeep remains future-only and separately gated; R8 renderer experiment, R9 creature asset/rig/animation/chase and R10 spatial-audio listening acceptance remain future gates; no new assets, rig or DSP backend admitted.",
     "Historical generators/shaders and uncertain source media are retained. Re-audit export attribution/contents before distribution; the legacy grafting entry point is now fail-closed.",
     "Before R11 expansion, review the current z-based approach signal plus local shaft-depth boost; it is not general distance-to-chasm progression.",
     "User direction 2026-10-12: transfer remaining gallery/structural/architectural coherence of supports, landings, rails and cables into R3 stair architecture/traversal. Not an R2 artistic blocker.",
@@ -74,7 +74,7 @@
   "implementation_commit": "42448ac45066102a74a7404ac5f83d49f8520a5c",
   "roadmap_revision": {
     "decision_date": "2026-10-23",
-    "authority": "User-confirmed future sequence: R7 renderer decision -> R8 upkeep -> unified R9 creature; R10-R12 unchanged. R5-A continues; hiatus may follow R6. No automatic future implementation or artistic PASS.",
+    "authority": "User-corrected future sequence: R7 engineering/repository upkeep (including safe local worktree/branch cleanup) -> R8 renderer decision -> unified R9 creature; R10-R12 unchanged. R5-A continues; hiatus may follow R6. No automatic future implementation, deletion or artistic PASS.",
     "decision_record": "docs/ROADMAP_AMENDMENT_2026_10_23.md",
     "previous_decision_record": "docs/ROADMAP_DECISION_2026_10_15.md",
     "future_only": true,
@@ -93,8 +93,8 @@
       "R4": "Whole-island atmosphere, water, rain, fog, weather and materials",
       "R5": "Forest ascent, uncanny brain/eye/heart collectibles and minimalist interface",
       "R6": "Targeted horror sound design",
-      "R7": "Compatibility versus Forward+ A/B rendering experiment",
-      "R8": "Engineering upkeep, QA consolidation, source architecture and safe repository cleanup",
+      "R7": "Engineering upkeep, QA/architecture consolidation and safe local branch/worktree/disk cleanup",
+      "R8": "Compatibility versus Forward+ A/B rendering experiment",
       "R9": "Combined creature design, asset admission, rig, constrained animation and selected-route chase",
       "R10": "Advanced headphone/spatial-audio hero-source integration",
       "R11": "Dense island and mine/tunnel expansion",
@@ -134,7 +134,7 @@
       "docs/research/deep-roadmap-20261015/FOREST_COAST_SITE.md",
       "docs/research/deep-roadmap-20261015/R3_R11_ARCHITECTURE_MAP.md",
       "docs/research/deep-roadmap-20261015/R7_RENDERING_PHYSICS.md",
-      "docs/research/R8_ENGINEERING_UPKEEP_2026_10_23.md",
+      "docs/research/R7_ENGINEERING_UPKEEP_2026_10_23.md",
       "docs/research/deep-roadmap-20261015/R8_R9_CREATURE.md",
       "docs/research/deep-roadmap-20261015/R10_SPATIAL_AUDIO.md",
       "docs/research/deep-roadmap-20261015/R12_RELEASE.md",
@@ -157,9 +157,12 @@
         "R6-A: lighthouse/structural hero audio plus footsteps",
         "R6-B: environmental/chasm/whisper/organ audio, including bounded Godot room/portal-path acoustics + focused ray checks; future task after consultation."
       ],
+      "R7": [
+        "R7-A: read-only owner/worktree/branch/ref/source/installed-build, QA, license and physical disk inventory; identify unique commits, backup and actual retirement candidates; PLANNED ONLY",
+        "R7-B: behavior-preserving architecture/QA cleanup plus real safe retirement of approved obsolete local branches, worktrees and redundant disk contents; no forced deletions or unapproved remote ref operations; PLANNED ONLY"
+      ],
       "R8": [
-        "R8-A: read-only owner/worktree/source/installed-build, QA, license and file-footprint inventory; rank evidence-backed reduction targets; PLANNED ONLY",
-        "R8-B: narrow behavior-preserving QA consolidation, architecture cleanup and evidence-reviewed storage reduction; destructive actions require separate approval; PLANNED ONLY"
+        "R8: compare the same installed candidate under Compatibility and Forward+ with native-resolution/cold-warm performance and visual evidence; migration is separately gated; PLANNED ONLY"
       ],
       "R9": [
         "R9-A: admitted distinctive witness design/rig and intentional planted procedural motion; user visual gate; PLANNED ONLY",
