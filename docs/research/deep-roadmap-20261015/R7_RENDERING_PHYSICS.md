@@ -1,6 +1,6 @@
-# R7 rendering experiment and cross-phase physics boundaries
+# R8 rendering experiment and cross-phase physics boundaries (historical R7 filename)
 
-2026-10-15. Research only. R7 is an A/B after accepted R4-R6, not an engine upgrade or authorized migration. R1-R3 retain their scoped approvals; R4 optical work is separately gated. Inspected project contracts identify Godot 4.7.1, Compatibility and built-in Jolt, with a 60 Hz physics baseline. Verify the actual executable/settings before any future experiment; a documentation version is not a runtime measurement.
+2026-10-15 research, renumbered 2026-10-23. **The filename is historical; this renderer A/B is now R8, following R7 engineering upkeep.** R8 remains an experiment after the R4-R6 review checkpoint, not an engine upgrade or authorized migration. R1-R3 retain their scoped approvals; R4 optical work is separately gated. Inspected project contracts identify Godot 4.7.1, Compatibility and built-in Jolt, with a 60 Hz physics baseline. Verify the actual executable/settings before any future experiment; a documentation version is not a runtime measurement.
 
 ## Why a renderer switch may help, and why it may not
 
@@ -44,6 +44,6 @@ For bounded motion smoothing, prefer an established time-step-aware model. Danie
 
 Measure repeated, warmed captures on the same target machine with matching workload, separating startup shader/import stalls from sustained frame times. Keep raw frame-time samples and per-view p50/p95/p99, GPU/CPU indicators where available, draws, primitives and memory. Record sampling duration and quantile method. Alternate arms where practical so a background load or thermal change does not always disadvantage one renderer. These are experiment recommendations, not a new benchmark implementation mandate.
 
-C9's 60-fps minimum is approximately 16.67 ms per frame; the 144-fps stretch is approximately 6.94 ms. A `PERF_PASS` at the former does not satisfy the latter. R7 promotion retains the roadmap's reviewed visual benefit and 144-fps compatibility requirement unless Jeff expressly revises it. A source-diff/compile PASS, lower draw count or average FPS cannot substitute for this evidence.
+C9's 60-fps minimum is approximately 16.67 ms per frame; the 144-fps stretch is approximately 6.94 ms. A `PERF_PASS` at the former does not satisfy the latter. R8 promotion retains the roadmap's reviewed visual benefit and 144-fps compatibility requirement unless Jeff expressly revises it. A source-diff/compile PASS, lower draw count or average FPS cannot substitute for this evidence.
 
 **Future first proof:** source-equivalent A/B plus one fog or reflection feature in the named cameras. PRESERVE all accepted art/state/physics; MODIFY only experiment-scoped renderer configuration and necessary equivalent shader adapters; FORBID deployment, canonical renderer change, broad GI/physics upgrades or aesthetic compensation. Stop on an unresolved depth/compositing regression before a large benchmark. After one bounded correction, recommend KEEP COMPATIBILITY, REVISE EXPERIMENT or PROPOSE FORWARD+ PROMOTION with the actual evidence. Do not force migration to justify the research.
