@@ -1,6 +1,6 @@
 extends Node3D
 ## Source-local visual phases. Ocean alone owns pickup, reach and persistence.
-## R6 may subscribe to phase_event; no audio is produced here.
+## The provisional source-local voice subscribes; R6 owns final artistic mixing.
 signal phase_event(phase: StringName, region: int, strength: float)
 var kind: String
 var materials: Array[ShaderMaterial] = []
@@ -23,6 +23,7 @@ var pressure_region := 0
 var pressure_strength := 0.0
 var released := false
 var deformers: Array[MeshInstance3D] = []
+var voice: Node3D
 
 func build(id: String, asset_override: String = "") -> void:
 	kind = id
@@ -42,7 +43,6 @@ func build(id: String, asset_override: String = "") -> void:
 			var mat := ShaderMaterial.new()
 			mat.shader = preload("res://shaders/environment/living_organ.gdshader")
 			mat.set_shader_parameter("tissue", tissue)
-			mat.set_shader_parameter("treatment", 2 if id == "amber" else 1)
 			if tissue == 0:
 				mat.set_shader_parameter("anatomy", preload("res://assets/models/organs/eye-albedo.png"))
 				globe = node
@@ -51,20 +51,18 @@ func build(id: String, asset_override: String = "") -> void:
 		node.extra_cull_margin = 0.45 if "Optic" in node.name else 0.06
 	if id == "amber":
 		rotation_degrees.y = 42.0
+	else:
+		rotation_degrees=Vector3(-12,0,-24)
+	voice=preload("res://src/audio/organ_voice.gd").new()
+	add_child(voice);voice.configure(self,id)
 
-func _physics_process(delta: float) -> void:
+func _process(delta: float) -> void:
 	if not alive: return
 	age += delta
 	_update_pressure(delta)
 	for mat in materials: mat.set_shader_parameter("organ_clock", age)
 	if kind == "green":
-		if is_nan(grounded_y):
-			var terrain := get_parent().get_parent().get_parent().get_node("Terrain") as ShoreTerrain
-			var low := 0.0
-			for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
-				low = minf(low, mesh.get_aabb().position.y)
-			grounded_y = terrain.ground.height(global_position.x, global_position.z) - low - 0.07
-		global_position.y = grounded_y
+		grounded_y=global_position.y
 		return
 	if not is_instance_valid(globe): return
 	if elapsed < travel:
@@ -89,7 +87,7 @@ func _physics_process(delta: float) -> void:
 			var amplitude := rad_to_deg(from_rotation.angle_to(to_rotation))
 			travel = clampf(0.030 + amplitude * 0.0015, 0.035, 0.105)
 			elapsed = 0.0
-			hold = rng.randf_range(0.25, 0.85)
+			hold = rng.randf_range(0.42, 1.25)
 			if aborted: hold = rng.randf_range(0.09, 0.19)
 			elif rng.randf() < 0.22: hold = rng.randf_range(1.3, 2.7)
 			phase_event.emit(&"gaze_onset", -1, amplitude / 55.0)
@@ -118,13 +116,14 @@ func _update_pressure(delta: float) -> void:
 			mesh.set_blend_shape_value(i, envelope * pressure_strength if i == pressure_region else 0.0)
 	if t >= 1.0:
 		pressure_elapsed = -1.0
-		pressure_wait = rng.randf_range(0.45, 2.1)
+		pressure_wait = rng.randf_range(1.1, 4.2) if kind == "green" else rng.randf_range(1.4, 3.8)
 
 func notify_pickup() -> void:
 	if not alive: return
 	phase_event.emit(&"pickup", -1, 1.0)
 	alive = false
 	phase_event.emit(&"cessation", -1, 0.0)
+	set_process(false)
 	set_physics_process(false)
 
 func set_censored(enabled: bool) -> void:

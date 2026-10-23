@@ -1,3 +1,31 @@
+# Final user-directed R5-A revision, 23 October 2026, ART UNACCEPTED
+
+This section supersedes the current-export claims in the historical record below.
+Eye and brain rights and original source identities remain unchanged. The NIH
+version-2 page was rechecked and still explicitly states Female v1.3 CC BY 4.0.
+
+New editable derivatives: `art_source/r5a-final/eye.blend` and `brain.blend`.
+Reproducer: `tools/r5a_final_anatomy.py`, existing Blender 4.5.14. Original Blender
+files and the exact NIH workflow GLB remain untouched under `art_source/r5a-correction`.
+
+Eye modifications: shorten the elongated posterior without changing the iris UVs,
+author restrained posterior asymmetry and branching vascular vertex data, replace
+the red appendage with a pale tapered fibrous dural sheath and local tension shape.
+Brain modifications: collapse only connected tiny defective mesh regions (maximum
+repair radius recorded in `geometry-report.json`), remove isolated wire edges,
+recalculate cavity data, introduce unequal regional settling and three localized
+pressure/twitch shapes. Sulcal topology outside those small defects is retained.
+Both exports have stable rest coordinates in UV2/COLOR.b for object-local material
+corruption that follows morph deformation. No third-party texture was added.
+
+Independent Blender and exported GLB audits report zero boundary/nonmanifold edges
+and zero degenerate exported triangles. Normals and attributes are finite. This
+is a topology result, not anatomical accuracy or artistic acceptance. The source's
+mirrored atlas structures remain disclosed; authored asymmetry is modest.
+Runtime hashes: `hashes.json`. Exact audit and contact data live in the final review.
+
+---
+
 # R5-A anatomical foundations, 23 October 2026
 
 ## User-directed correction at baseline 50fc0e8d

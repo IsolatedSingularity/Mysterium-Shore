@@ -29,7 +29,7 @@ func build(road_curve: Callable) -> void:
 	_boat = preload("res://src/world/motor_launch.gd").new()
 	add_child(_boat)
 	_boat.build(self)
-	_build_signal("amber", "Fresnel lens fragment", _boat, Vector3(0.68,0.63,-0.7), Color("ffb44f"))
+	_build_signal("amber", "Eye", _boat, Vector3(0.0,0.866,-1.25), Color("ffb44f"))
 	# Foam is evaluated on the swell surface, so it cannot float above the water.
 
 
@@ -102,7 +102,9 @@ func _build_lure() -> void:
 	add_child(cage)
 	cage.visible=false # The shore discovery now owns its anatomical silhouette.
 
-	_build_signal("green", "Corroded anchor", self, Vector3(-26,-3.40,28), Color("54f4ac"))
+	# Authored contact, fitted offline to actual shore triangles and all morph extrema.
+	# See r5a-final review brain-contact-fit.json; no per-frame terrain/mesh scan.
+	_build_signal("green", "Brain", self, Vector3(-11,-1.126814915,28), Color("54f4ac"))
 
 
 func _physics_process(delta: float) -> void:
@@ -113,11 +115,6 @@ func _physics_process(delta: float) -> void:
 	if _water_material != null:
 		_water_material.set_shader_parameter("sea_clock",_clock)
 		preload("res://src/world/water_interface.gd").sync(_water_material,["sea_clock","wind_strength","wind_direction","storm_factor","lure_active"])
-	if signals.has("green") and not signals.green.collected:
-		var signal_node := signals.green.node as Node3D
-		signal_node.position.y=surface_height(signal_node.position)+0.18
-		var cage := get_node("DrownedSignal") as Node3D
-		cage.position.y=signal_node.position.y-0.12
 
 
 func surface_height(at: Vector3) -> float:

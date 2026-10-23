@@ -174,3 +174,19 @@ Runtime files: assets/audio/weather/materials/. Human headphone audition pending
 - Historical comparison brain: Drummyfish, Brain and Skull (2026), CC0,
   https://opengameart.org/content/brain-and-skull . Kept as a test fixture and
   original editable source. No source texture dependency.
+
+## R5-A final user-directed derivatives and provisional sound, 23 October 2026
+
+MakeHuman eye (CC0) and Browne/Schlehlein Female Brain v1.3 (CC BY 4.0) now have
+additional bounded anatomy/topology, rest-coordinate and localized motion edits.
+Original authors, links and licenses above remain applicable; no endorsement.
+Current modification record: assets/models/organs/PROVENANCE.md.
+
+Recorded organ-foley sources: rubberduck, 25 CC0 mud sfx,
+https://opengameart.org/content/25-cc0-mud-sfx ; Independent.nu (submitted by
+qubodup), 8 wet squish, slurp impacts,
+https://opengameart.org/content/8-wet-squish-slurp-impacts . Both CC0-1.0,
+https://creativecommons.org/publicdomain/zero/1.0/ . Rate changes, filtering,
+mono downmix, envelopes and gain edits. Source bytes, rights evidence and exact
+processing: assets/audio/organs/PROVENANCE.md and processing.json. PROVISIONAL,
+not final R6 artistic audio.

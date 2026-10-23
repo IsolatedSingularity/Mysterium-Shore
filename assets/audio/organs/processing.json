@@ -1,0 +1,112 @@
+[
+  {
+    "stem": "assets/audio/organs/eye-search-1.wav",
+    "source": "art_source/r5a-final/audio/mud/mud_06.ogg",
+    "source_sha256": "7a8177f81e591512c603835d8d55fd0d01a390a0a7c322a1fcbef99a523653b6",
+    "sha256": "c09815bb915c12df7414441f77169052a8e316dea61b8d7690c32ec5a1d6afae",
+    "ffmpeg_filters": "aresample=44100,asetrate=44100.0,aresample=44100,highpass=f=170,lowpass=f=5300,afade=t=in:d=0.018,volume=-8dB,apad=pad_dur=0.04",
+    "duration": 0.32378684807256236,
+    "peak_dbfs": -4.604155450686058,
+    "rms_dbfs": -28.90006543664677,
+    "dc": 1.2609686318194551e-06
+  },
+  {
+    "stem": "assets/audio/organs/eye-search-2.wav",
+    "source": "art_source/r5a-final/audio/mud/mud_09.ogg",
+    "source_sha256": "d1732c93502028c20c69e8c9bdc74b15a357c09bdeb6e1d3e00d15a43d68086e",
+    "sha256": "05aeddc67d8ce5bb4698eed3a2daf7db4f4e039a98664d2bbc717bfdf6d76a27",
+    "ffmpeg_filters": "aresample=44100,asetrate=38808.0,aresample=44100,highpass=f=210,lowpass=f=4800,afade=t=in:d=0.025,volume=-9dB,apad=pad_dur=0.04",
+    "duration": 0.5929478458049887,
+    "peak_dbfs": -10.670815297378514,
+    "rms_dbfs": -30.463530347139034,
+    "dc": 5.018378750143409e-08
+  },
+  {
+    "stem": "assets/audio/organs/eye-search-3.wav",
+    "source": "art_source/r5a-final/audio/mud/mud_13.ogg",
+    "source_sha256": "87722a4c5453b39a85730a489f20fb8361259c09737e5e9ae4fa618caeeb34d3",
+    "sha256": "786ff46e3cac4d7c9bd1cfedd1f6da6f01d0b04161c182bf3358ec4a921f5c6c",
+    "ffmpeg_filters": "aresample=44100,asetrate=47628.0,aresample=44100,highpass=f=180,lowpass=f=5600,afade=t=in:d=0.02,volume=-8dB,apad=pad_dur=0.04",
+    "duration": 0.3744671201814059,
+    "peak_dbfs": -5.844273237134407,
+    "rms_dbfs": -24.792920255846397,
+    "dc": 5.543946613479472e-08
+  },
+  {
+    "stem": "assets/audio/organs/eye-tension.wav",
+    "source": "art_source/r5a-final/audio/impsplat/impactsplat03.mp3.flac",
+    "source_sha256": "036e610ddbf8767232b3bf084e134dd2d162d913fd3d0880305acbfd9df2ba8e",
+    "sha256": "4adb9c3d1675c88cdbf5eb9a1a3d722498fead3da7c267b53e269c95f1c72861",
+    "ffmpeg_filters": "aresample=44100,asetrate=36162.0,aresample=44100,highpass=f=140,lowpass=f=3900,afade=t=in:d=0.09,volume=-10dB,apad=pad_dur=0.04",
+    "duration": 1.22,
+    "peak_dbfs": -8.195389440278182,
+    "rms_dbfs": -28.242953839132404,
+    "dc": 3.857096971302182e-08
+  },
+  {
+    "stem": "assets/audio/organs/eye-pickup.wav",
+    "source": "art_source/r5a-final/audio/impsplat/impactsplat06.mp3.flac",
+    "source_sha256": "7f335807c36ebc2f7c048168a27d51e6f58c222b7d95e91b7916b7f7dbb40bc0",
+    "sha256": "1e2deb0a5e5aca4e2dc21755509c698d542c6889ac361cd821b22ad689b578f8",
+    "ffmpeg_filters": "aresample=44100,asetrate=37926.0,aresample=44100,highpass=f=100,lowpass=f=6200,afade=t=in:d=0.025,volume=-3dB,apad=pad_dur=0.04",
+    "duration": 1.2562585034013605,
+    "peak_dbfs": -4.904741601269506,
+    "rms_dbfs": -22.447014169801815,
+    "dc": -1.6993687571636794e-06
+  },
+  {
+    "stem": "assets/audio/organs/brain-pressure-1.wav",
+    "source": "art_source/r5a-final/audio/mud/mud_18.ogg",
+    "source_sha256": "01d06dc9f189f03a32c9b27b47368cee2cff94da13c7ccdde4e5128ac7efc1ea",
+    "sha256": "7c8e886e6b9860e27c559ac0cc8e1ab7b5fafb714b5513b9d1cfdd30160c6bf0",
+    "ffmpeg_filters": "aresample=44100,asetrate=25578.0,aresample=44100,highpass=f=65,lowpass=f=2800,afade=t=in:d=0.08,volume=-6dB,apad=pad_dur=0.04",
+    "duration": 1.0558049886621315,
+    "peak_dbfs": -3.227214256149413,
+    "rms_dbfs": -21.475290510711492,
+    "dc": 4.063679568200855e-08
+  },
+  {
+    "stem": "assets/audio/organs/brain-pressure-2.wav",
+    "source": "art_source/r5a-final/audio/mud/mud_21.ogg",
+    "source_sha256": "4f9600e21d2855b4599bf6456edbd46b9143f857663ac68d4a310e17a28a55f1",
+    "sha256": "1ee07779b91d2451eed8cb6bd7a17ef6105b085eefd8355b1ae43cd4144c7539",
+    "ffmpeg_filters": "aresample=44100,asetrate=28665.0,aresample=44100,highpass=f=70,lowpass=f=3100,afade=t=in:d=0.09,volume=-6dB,apad=pad_dur=0.04",
+    "duration": 0.7237641723356009,
+    "peak_dbfs": -16.289735136003372,
+    "rms_dbfs": -39.50895582257549,
+    "dc": -6.329543429647848e-07
+  },
+  {
+    "stem": "assets/audio/organs/brain-pressure-3.wav",
+    "source": "art_source/r5a-final/audio/mud/mud_24.ogg",
+    "source_sha256": "aeceafe23a80015d59ed807273ece0a441160a036c65765165d91e7c1c48fcae",
+    "sha256": "0ed801898c432d591c7ff31cc6fb44ad4b4f3ffd81f7c3128f9ec44f6e62ef11",
+    "ffmpeg_filters": "aresample=44100,asetrate=26460.0,aresample=44100,highpass=f=60,lowpass=f=2500,afade=t=in:d=0.07,volume=-6dB,apad=pad_dur=0.04",
+    "duration": 0.35006802721088437,
+    "peak_dbfs": -15.803837371995137,
+    "rms_dbfs": -32.483125143687936,
+    "dc": 7.314097620319989e-07
+  },
+  {
+    "stem": "assets/audio/organs/brain-release.wav",
+    "source": "art_source/r5a-final/audio/impsplat/impactsplat02.mp3.flac",
+    "source_sha256": "164aea403082be4179208644dcd2f77d115c26f4e666c5911ba1e6fd89b0c925",
+    "sha256": "791a9abe6ea2179ec8f24450334e11f8ecc287942abfb1a485d6662cad14bc8e",
+    "ffmpeg_filters": "aresample=44100,asetrate=27342.0,aresample=44100,highpass=f=75,lowpass=f=2700,afade=t=in:d=0.12,volume=-9dB,apad=pad_dur=0.04",
+    "duration": 1.9377097505668934,
+    "peak_dbfs": -7.974851871332581,
+    "rms_dbfs": -26.93372852674932,
+    "dc": -5.821170976296912e-08
+  },
+  {
+    "stem": "assets/audio/organs/brain-pickup.wav",
+    "source": "art_source/r5a-final/audio/impsplat/impactsplat08.mp3.flac",
+    "source_sha256": "08620cd7dbeaa27cff28a5295846ee9079be7ec6c83725a4af568b9dcc0d045d",
+    "sha256": "da41319f886924090f4e072b332609c612c3ef905a9fde6096ffe82e70a8fad0",
+    "ffmpeg_filters": "aresample=44100,asetrate=25578.0,aresample=44100,highpass=f=65,lowpass=f=4300,afade=t=in:d=0.04,volume=-2dB,apad=pad_dur=0.04",
+    "duration": 1.1678231292517007,
+    "peak_dbfs": -0.00026507636037961915,
+    "rms_dbfs": -22.24153890039425,
+    "dc": -2.1984080861293954e-07
+  }
+]
