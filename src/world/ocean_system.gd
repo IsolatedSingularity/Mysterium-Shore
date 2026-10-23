@@ -100,6 +100,7 @@ func _build_lure() -> void:
 	cage.rotation_degrees = Vector3(62,12,18)
 	cage.material_override = ShoreGeometry.make_ps1_material(Color("18332f"),Color("091e1c"),1.0,0.0,0.65)
 	add_child(cage)
+	cage.visible=false # The shore discovery now owns its anatomical silhouette.
 
 	_build_signal("green", "Corroded anchor", self, Vector3(-26,-3.40,28), Color("54f4ac"))
 
@@ -138,12 +139,16 @@ func _build_signal(id: String,label: String,parent: Node3D,at: Vector3,color: Co
 	var glow := ShaderMaterial.new()
 	glow.shader=ShoreResourceCatalog.get_resource("res://shaders/effects/signal_glow.gdshader") as Shader
 	glow.set_shader_parameter("glow_color",Vector3(color.r,color.g,color.b))
-	ShoreGeometry.add_static_mesh(item,"SignalHalo",halo,glow,false)
+	var halo_mesh:=ShoreGeometry.add_static_mesh(item,"SignalHalo",halo,glow,false)
+	halo_mesh.visible=id=="red"
 	var light := OmniLight3D.new()
 	light.light_color=color
 	light.light_energy=2.2
 	light.omni_range=2.8
 	light.position.y=0.22
+	if id in ["green","amber"]:
+		light.light_color=Color("cab6ac")
+		light.light_energy=0.35
 	item.add_child(light)
 	signals[id]={"node":item,"label":label,"collected":false,"color":color}
 

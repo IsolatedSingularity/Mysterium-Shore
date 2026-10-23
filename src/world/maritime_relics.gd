@@ -1,6 +1,11 @@
 extends RefCounted
 
 static func build(item: Node3D,id: String) -> void:
+	if id in ["green","amber"]:
+		var organ:=preload("res://src/world/living_organ.gd").new()
+		item.add_child(organ)
+		organ.build(id)
+		return
 	var iron := ShaderMaterial.new()
 	iron.shader=load("res://shaders/environment/relic_iron.gdshader")
 	if id=="red":

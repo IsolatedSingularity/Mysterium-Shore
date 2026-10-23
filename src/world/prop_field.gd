@@ -136,6 +136,15 @@ func _append_transform(groups: Dictionary, path: String, position: Vector3, scal
 		groups[path] = []
 	var transforms: Array = groups[path]
 	if "nature/" in path and ShoreExperience.on_hill_path(position.x-_road_center(position.z),position.z): return
+	# Local maintenance clearance around the relocated R5-A turnaround. Keep the
+	# deterministic forest outside this small corridor unchanged, including RNG.
+	if "Pine" in path and position.z>83 and position.z<104:
+		var p:=Vector2(position.x,position.z)
+		var a:=Vector2(_road_center(84)+10.5,84)
+		var turn:=Vector2(_road_center(94)+17.0,98)
+		var c:=Vector2(_road_center(84)+20.5,84)
+		var clearance:=2.7+scale_value.x*1.5
+		if p.distance_to(Geometry2D.get_closest_point_to_segment(p,a,turn-Vector2(1.7,0)))<clearance or p.distance_to(Geometry2D.get_closest_point_to_segment(p,turn+Vector2(1.7,0),c))<clearance:return
 	transforms.append(Transform3D(Basis(Vector3.UP, yaw).scaled(scale_value), position))
 	groups[path] = transforms
 

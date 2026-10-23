@@ -9,6 +9,10 @@ var _rail:=SurfaceTool.new()
 var _footing:=SurfaceTool.new()
 var shelf: Vector3
 var _serial:=0
+var _section_refinement:=false
+var _deck_connections: Array=[]
+var _landing_records: Array=[]
+var _guard_records: Array=[]
 
 func build(terrain: ShoreTerrain, road: Callable) -> void:
 	name="HillMaintenanceSteps"
@@ -16,7 +20,7 @@ func build(terrain: ShoreTerrain, road: Callable) -> void:
 	_wood.begin(Mesh.PRIMITIVE_TRIANGLES)
 	_rail.begin(Mesh.PRIMITIVE_TRIANGLES)
 	_footing.begin(Mesh.PRIMITIVE_TRIANGLES)
-	shelf=Vector3(float(road.call(94.0))+17.0,0,94)
+	shelf=Vector3(float(road.call(94.0))+17.0,0,98)
 	# A real two-lane reversal needs more than the old 3 m square landing.
 	# Keep 2.7 m flights; this 6.8 x 4 m local terrace provides the turning room.
 	shelf.y=_pad_height(shelf,Vector2(6.8,4.0))+0.35
@@ -27,11 +31,14 @@ func build(terrain: ShoreTerrain, road: Callable) -> void:
 	var incoming:=shelf+Vector3(-1.7,0,-2.0)
 	var outgoing:=shelf+Vector3(1.7,0,-2.0)
 	route=PackedVector3Array([a,incoming,shelf+Vector3(-1.7,0,0),shelf+Vector3(1.7,0,0),outgoing,c])
+	_section_refinement=true
 	_flight(a,incoming,1.55,0.0)
 	_flight(outgoing,c,0.0,2.2)
-	_landing(shelf,Vector2(6.8,4.0),true)
+	_landing(shelf,Vector2(6.8,4.0),false)
 	_landing(a,Vector2(3,3),false)
-	# Keep the exact previewed platform and its two flights, then connect both ends.
+	# The representative construction was rendered and walked before extending
+	# its framing to the connected ascent. Endpoints and fitted heights stay fixed.
+	# Preserve the platform footprint and two-flight direction, then connect both ends.
 	var approach: PackedVector3Array=[]
 	for v in [Vector2(4.8,62),Vector2(5.5,73),Vector2(5.5,84)]:
 		var point:=Vector3(float(road.call(v.y))+v.x,0,v.y)
@@ -60,8 +67,9 @@ func build(terrain: ShoreTerrain, road: Callable) -> void:
 	_guard(sw,nw);_guard(nw,ne);_guard(ne,se)
 	_guard(sw,sw+Vector3(0.35,0,0));_guard(se-Vector3(0.35,0,0),se)
 	_guard(shelf+Vector3(-0.35,0,-2),shelf+Vector3(0.35,0,-2))
-	# A drain slot between the uphill crib and deck carries water to the open east end.
-	# It is a physical gap in the decking, no animated water/terrain rewrite.
+	_complete_flat_guards()
+	_complete_landing_guards()
+	# Open board joints remain; site drainage detailing is still artistic debt.
 	var iron:=StandardMaterial3D.new();iron.albedo_color=Color("32332d");iron.roughness=0.8
 	var material:=ShaderMaterial.new();material.shader=load("res://shaders/environment/trail_timber.gdshader")
 	material.set_shader_parameter("timber",load("res://assets/textures/environment/r4b/wood_planks_grey_diff_1k.jpg"))
@@ -89,6 +97,10 @@ func _flight(a: Vector3,b: Vector3,start_flat: float,end_flat: float) -> void:
 	if start_flat>0.01:_deck_span(a,start,side)
 	if end_flat>0.01:_deck_span(finish,b,side)
 	length=Vector2(finish.x-start.x,finish.z-start.z).length()
+	if absf(b.y-a.y)/maxf(length,0.01)<0.12:
+		# Gentle grades are continuous boardwalks, not centimetre-high fake stairs.
+		_deck_span(start,finish,side)
+		return
 	var steps:=maxi(ceili(length/0.38),ceili(absf(b.y-a.y)/0.19))
 	var yaw:=atan2(direction.x,direction.z)
 	for i in steps:
@@ -100,6 +112,7 @@ func _flight(a: Vector3,b: Vector3,start_flat: float,end_flat: float) -> void:
 	_deck_span(start,finish,side,false)
 
 func _deck_span(a: Vector3,b: Vector3,side: Vector3,flat: bool=true) -> void:
+	_deck_connections.append({"a":a,"b":b,"side":side,"flat":flat})
 	ShoreGeometry.add_triangle(_footing,a-side*1.35,a+side*1.35,b-side*1.35)
 	ShoreGeometry.add_triangle(_footing,a+side*1.35,b+side*1.35,b-side*1.35)
 	if flat:
@@ -114,13 +127,22 @@ func _deck_span(a: Vector3,b: Vector3,side: Vector3,flat: bool=true) -> void:
 		for k in count+1:
 			var at:=start.lerp(finish,k/float(count))
 			_bearing(at)
+			if _section_refinement and k<count:
+				_braced_bay(at,start.lerp(finish,(k+1.0)/count))
+	if _section_refinement:
+		var count:=maxi(1,ceili(a.distance_to(b)/2.0))
+		for k in count+1:
+			var at:=a.lerp(b,k/float(count))
+			_member(at-side*1.42-Vector3.UP*0.35,at+side*1.42-Vector3.UP*0.35,0.24,0.28)
+			_braced_bay(at-side*1.24,at+side*1.24)
 
 func _landing(at: Vector3,size: Vector2,terrace: bool) -> void:
+	_landing_records.append({"at":at,"size":size})
 	var board_count:=ceili(size.y/0.24)
 	for i in board_count:
 		var z:=at.z-size.y/2+(i+0.5)*size.y/board_count
 		# Two replaceable boards across the large shelf, with a supported central splice.
-		var pieces:=2 if terrace else 1
+		var pieces:=2 if size.x>4.0 else 1
 		for j in pieces:
 			var center:=Vector3(at.x-size.x/2+(j+0.5)*size.x/pieces,at.y-0.1,z)
 			_box(Vector3(size.x/pieces-0.012,0.20,size.y/board_count-0.012),Transform3D(Basis.IDENTITY,center),0,0.72)
@@ -133,6 +155,13 @@ func _landing(at: Vector3,size: Vector2,terrace: bool) -> void:
 	for x in [-size.x*0.43,0.0,size.x*0.43]:
 		_member(at+Vector3(x,-0.32,-size.y/2),at+Vector3(x,-0.32,size.y/2),0.2,0.3)
 		for z in [-size.y*0.43,size.y*0.43]: _bearing(at+Vector3(x,0,z))
+	if _section_refinement:
+		for z in [-size.y*0.43,size.y*0.43]:
+			_member(at+Vector3(-size.x/2,-0.53,z),at+Vector3(size.x/2,-0.53,z),0.26,0.30)
+			for x in [-size.x*0.43,0.0]:
+				_braced_bay(at+Vector3(x,0,z),at+Vector3(x+size.x*0.43,0,z))
+		for x in [-size.x*0.43,size.x*0.43]:
+			_braced_bay(at+Vector3(x,0,-size.y*0.43),at+Vector3(x,0,size.y*0.43))
 	if terrace:
 		var fill:=SurfaceTool.new();fill.begin(Mesh.PRIMITIVE_TRIANGLES)
 		var corners=[Vector3(-size.x/2+0.14,0,-size.y/2+0.14),Vector3(size.x/2-0.14,0,-size.y/2+0.14),Vector3(size.x/2-0.14,0,size.y/2-0.14),Vector3(-size.x/2+0.14,0,size.y/2-0.14)]
@@ -154,16 +183,37 @@ func _landing(at: Vector3,size: Vector2,terrace: bool) -> void:
 
 func _bearing(at: Vector3) -> void:
 	var ground:=_ground.height(at.x,at.z)
-	var low:=Vector3(at.x,ground-0.30,at.z)
 	var top:=at-Vector3.UP*0.12
-	_member(low,top,0.19,0.19)
-	bearings.append({"x":at.x,"z":at.z,"ground":ground,"bottom":low.y,"top":top.y})
+	var section:=0.30 if _section_refinement and top.y-ground>2.5 else 0.19
+	var foundation:=ground
+	for dx in [-section*0.5,section*0.5]:
+		for dz in [-section*0.5,section*0.5]:foundation=minf(foundation,_ground.height(at.x+dx,at.z+dz))
+	var low:=Vector3(at.x,foundation-0.30,at.z)
+	_member(low,top,section,section)
+	bearings.append({"x":at.x,"z":at.z,"ground":ground,"bottom":low.y,"top":top.y,"section":section})
 	# Small stone bearing pad is half buried, tied to the actual sampled ground.
 	var stone:=BoxMesh.new();stone.size=Vector3(0.48,0.30,0.48)
 	_rail.append_from(stone,0,Transform3D(Basis.IDENTITY,Vector3(at.x,ground-0.05,at.z)))
 
+func _braced_bay(a: Vector3,b: Vector3) -> void:
+	# Alternating braces connect load-bearing posts in longitudinal and transverse
+	# planes. Divide tall bents into short braced panels, not isolated pencil posts.
+	var bottom:=maxf(_ground.height(a.x,a.z),_ground.height(b.x,b.z))+0.25
+	var top:=minf(a.y,b.y)-0.55
+	if top-bottom<0.65:return
+	var panels:=maxi(1,ceili((top-bottom)/2.0))
+	for i in panels:
+		var low:=lerpf(bottom,top,i/float(panels))
+		var high:=lerpf(bottom,top,(i+1.0)/panels)
+		# Alternate diagonals across short panels; the transverse bents provide
+		# the second braced plane without an opaque lattice of overlapping Xs.
+		if i%2==0:_member(Vector3(a.x,low,a.z),Vector3(b.x,high,b.z),0.13,0.18)
+		else:_member(Vector3(b.x,low,b.z),Vector3(a.x,high,a.z),0.13,0.18)
+		_member(Vector3(a.x,low,a.z),Vector3(b.x,low,b.z),0.16,0.20)
+
 func _guard(a: Vector3,b: Vector3) -> void:
 	if a.distance_to(b)<0.05:return
+	_guard_records.append({"a":a,"b":b})
 	for h in [0.48,1.04]: _member(a+Vector3.UP*h,b+Vector3.UP*h,0.11,0.13)
 	var count:=maxi(1,ceili(a.distance_to(b)/1.8))
 	for k in count+1:
@@ -176,6 +226,49 @@ func _guard(a: Vector3,b: Vector3) -> void:
 	var body:=StaticBody3D.new();body.name="Guard"
 	body.transform=Transform3D(Basis.looking_at((b-a).normalized()),(a+b)/2+Vector3.UP*0.55)
 	body.add_child(collider);add_child(body)
+
+func _complete_flat_guards() -> void:
+	for span in _deck_connections:
+		if not span.flat:continue
+		# The road-mouth connector starts inside the carriageway. Side rails
+		# here would cut across the normal road approach before the trail begins.
+		if span.a.is_equal_approx(route[0]):continue
+		for sign_side in [-1.0,1.0]:
+			var a: Vector3=span.a+span.side*1.24*sign_side
+			var b: Vector3=span.b+span.side*1.24*sign_side
+			var count:=maxi(1,ceili(a.distance_to(b)/0.08));var begin:=-1
+			for k in count+1:
+				var needs:=k<count;var p:=a.lerp(b,(k+0.5)/count)
+				for landing in _landing_records:
+					var d: Vector3=p-landing.at
+					if absf(d.y)<0.3 and absf(d.x)<landing.size.x*0.5+0.1 and absf(d.z)<landing.size.y*0.5+0.1:needs=false;break
+				if needs and begin<0:begin=k
+				if not needs and begin>=0:
+					_guard(a.lerp(b,begin/float(count)),a.lerp(b,k/float(count)));begin=-1
+
+func _complete_landing_guards() -> void:
+	# Clip perimeter protection around actual walkway portals, including flat
+	# connectors. Existing guards remain authoritative. No walking portal closes.
+	for landing in _landing_records:
+		var at: Vector3=landing.at;var half: Vector2=landing.size*0.5
+		var corners: Array[Vector3]=[at+Vector3(-half.x,0,-half.y),at+Vector3(half.x,0,-half.y),at+Vector3(half.x,0,half.y),at+Vector3(-half.x,0,half.y)]
+		for edge in 4:
+			var a:=corners[edge];var b:=corners[(edge+1)%4]
+			var count:=ceili(a.distance_to(b)/0.08)
+			var begin:=-1
+			for k in count+1:
+				var needs:=k<count
+				var p:=a.lerp(b,(k+0.5)/count)
+				if needs:
+					for span in _deck_connections:
+						var closest:=Geometry3D.get_closest_point_to_segment(p,span.a,span.b)
+						if absf(closest.y-p.y)<0.25 and Vector2(closest.x-p.x,closest.z-p.z).length()<1.42:needs=false;break
+					for guard in _guard_records:
+						if Geometry3D.get_closest_point_to_segment(p,guard.a,guard.b).distance_to(p)<0.25:needs=false;break
+				if needs and begin<0:begin=k
+				if not needs and begin>=0:
+					_guard(a.lerp(b,begin/float(count)),a.lerp(b,k/float(count)))
+					begin=-1
 
 func _member(a: Vector3,b: Vector3,width: float,depth: float) -> void:
 	if a.distance_to(b)<0.005:return
