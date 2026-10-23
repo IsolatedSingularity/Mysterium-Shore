@@ -1,5 +1,7 @@
 # Mysterium Shore Roadmap
 
+**Future-phase amendment (2026-10-23):** [dated user decision](ROADMAP_AMENDMENT_2026_10_23.md) inserts **R8 engineering upkeep** after the R7 Forward+/Compatibility experiment and consolidates former R8 creature rig plus former R9 chase into one **R9 creature** milestone (R9-A foundation, R9-B optional pursuit). R10–R12 are unchanged. R5-A continues separately; none of the future phases is opened and the user-directed hiatus after R6 remains. [Research and safe cleanup boundaries](research/R8_ENGINEERING_UPKEEP_2026_10_23.md). This future renumbering supersedes dated 15 October phase-number labels, not accepted art or local installed-build authority.
+
 This roadmap keeps Mysterium Shore small enough to finish and deep enough to reward repeated exploration. It is a sequencing contract, not a feature wishlist. `roadmap_status.json` records the active phase and is the machine-readable gate between chats.
 
 Current authority, 2026-10-16: `main` is the sole integration authority for the latest viable playable development version. Integration is not artistic acceptance or phase closure. The installed-equivalent A/Hydra runtime is `62b8e08a73742c7e4c6c0ff1046d95c30bea3875`; preserve its ocean/red water, lighthouse/Hydra, score, ritual/flood/reset and stairs/rails/collision. See `MAIN_CONSOLIDATION_2026_10_16.md` for provenance and verification.
@@ -446,39 +448,43 @@ Investigate only features that matter here, especially volumetric FogVolume and 
 
 **Sequencing:** R7 research is now available; experiment execution and production migration remain separately gated after R4–R6. Compare against R4's accepted Compatibility presentation, not an earlier/unfinished atmosphere candidate. Record promotion or rejection without forcing a renderer switch.
 
-## R8 — Encounter asset admission and creature rig, phase 1
+## R8 — Engineering upkeep, repository architecture and QA consolidation
 
-**Primary objective:** establish a reusable encounter/character path, then improve the forest witness without turning it into a full enemy.
+**Primary objective:** remove accumulated operational scaffolding, redundant tests, obsolete outputs and demonstrable architectural complexity while leaving **the same accepted playable Mysterium Shore** intact. This is one coherent, substantial *maintenance phase*, not a new creative pass or a blanket reduction in code/test counts.
 
-**Suggested effort:** Astra High for the first rig/behavior design; Medium after the architecture is proven.
+**Sequence:** after the R7 renderer A/B decision and before the newly consolidated R9 creature work. Jeff may pause the project after R6 and resume R7/R8 later. This phase is **PLANNED ONLY**, with no cleanup, file removal, deployment or architectural change authorized by the 23 October roadmap amendment.
 
-**Required research:** [creature admission and constrained motion](research/deep-roadmap-20261015/R8_R9_CREATURE.md). The pinned witness source has tapered procedural limbs, no skeleton and a sinusoidal head correction, not a physical delayed response. Compare a legal anatomical/rig foundation with bounded custom proportion/material work; stock stylized art is not automatically suitable. Separate intention, pose and world-space contacts. Verify current SkeletonModifier/LookAt/TwoBoneIK ordering, limits and influence behavior. First prove one planted recognition/correction/hold sequence with neutral-lit deformation and real forest motion views. No chase, full active ragdoll or per-bone random flailing.
+**Suggested effort:** Astra Medium for inventory, test consolidation, manifest/architecture cleanup and verification; High only for a demonstrated difficult high-risk runtime ownership/refactoring problem. No new framework for its own sake.
 
-Rules:
-- For ordinary recognizable assets such as humanoids, chairs, crates or mine props, search approved CC0/compatible sources before constructing crude primitives.
-- Record source/license/provenance before runtime admission.
-- Custom shaders/material treatment may unify an admitted asset with Mysterium's visual language.
-- Bespoke impossible architecture and alien forms can remain procedural.
+**Required research and exact boundaries:** [R8 evidence-backed engineering upkeep dossier](research/R8_ENGINEERING_UPKEEP_2026_10_23.md), plus [R12 packaging and evidence](research/deep-roadmap-20261015/R12_RELEASE.md), [actual project architecture](ARCHITECTURE.md), [player contracts](CONTRACTS.md) and [project owner/test map](../PROJECT_MAP.json). Research draws on current Godot 4.7 scene/project organization/export guidance, incremental behavior-preserving refactoring, test pyramid/hourglass practices and official Git worktree/pruning safety. Codex must re-inventory **its own latest local and installed state**, which Browser cannot inspect. These proposals do not establish file redundancy, freshness or local deletion rights.
 
-Witness phase 1:
-- Build/admit a simple skeleton suitable for constrained procedural motion.
-- Use Godot IK/skeleton modifiers where appropriate rather than hard-coded animation clips for every pose.
-- First behavior is subtle: delayed head/limb correction, contortion, weight shift and unseen repositioning.
-- It remains primarily an encounter, not a chasing NPC.
+**R8-A: inventory and a justified reduction plan.** In one focused, initially read-only pass, recover the actual selected baseline (remote branch, dirty/untracked work, active worktrees, stashes, local-only commits, source/build identity, original root BAT/EXE and rollback). Categorize filesystem and Git-object size, source/assets, optional cache, QA generators, accepted visual/audio packets, old failure evidence, export contents, media rights and local user-owned material. Produce a compact owner/test dependency map and ranked refactor/removal candidates with exact paths, bytes, hashes, source dependencies, rebuildability, preservation risk and realistic benefit. Mark `UNKNOWN` instead of inventing unused files. Avoid generating another sprawling audit ecosystem.
 
-**Exit gate:** motion is unsettling, bounded, physically legible and does not look like random bone noise.
+**R8-B: bounded, measured consolidation.** Act only on demonstrated high-payoff targets approved from A. Relevant hypotheses include the orchestration/QA burden in `src/core/main.gd`, obsolete/failing static assumptions such as the fixed 520-line threshold, superseded capture harnesses and redundant scene sweeps, duplicated local review copies, resource-import/export/path confusion and cold startup/warmed performance regressions. Preserve `shore_world.gd` and existing legitimate system ownership; use small reversible extractions/branch-by-abstraction where appropriate, with deterministic comparison against the pinned producing build. Do not replace working caching, audio bussing, water ownership or shader systems on speculation.
 
-## R9 — Creature locomotion/chase, phase 2
+**QA economy:** retain fast parser/schema/owner-focused coverage for source edits, relevant in-game controller/visual/audio checks for perceptual changes, and a limited full journey/release suite after acceptance. For every test retired, identify its existing contract, the replacement or proof it was duplicative, time saved, last producing source and explicit regression risk. Repair tests encoding *rejected* art rather than preserving that rejected look. Never delete the sole water-seal, ritual/reset, traversability, pickup, input/focus, Hydra/lighthouse, source identity or real-export guard because it is expensive. Keep immutable approved references and negative evidence without routinely rerunning all old campaigns.
 
-**Primary objective:** only after R8 is accepted, allow the creature to locomote through selected island spaces after a deliberate trigger such as contact/close encounter.
+**Assets, history and destructive changes:** a cache or redundant generated preview is not equivalent to accepted media, provenance, local-only commits or a recovery archive. Preserve original Horror-Audio data, source recordings, licensed assets, user files, active worktrees and build backups. Verify usage including dynamically constructed resource paths and license dependencies before removing any tracked media. Do not rewrite Git history, remove another worker's state, change renderer/physics, force-push, run aggressive prune, or delete contested files. Any consequential cleanup class requires a named dry-run manifest and **separate explicit approval**; this phase designation itself is not permission.
 
-**Suggested effort:** Astra High.
+**Acceptance:** before/after owner/QA map, exact files/hashes and rollback; measured reduction in actual duplication/cost or clearer bounded ownership; matching runtime source and user-visible behavior; real 480x270 cameras and motion/audio evidence wherever the touched subsystem could affect art; relevant parser/import, playback, cancellation/reset, ocean/red flood, movement, sound routing and performance gates; cold/warm frame pacing where affected; and a fresh verified original root BAT/EXE install when explicitly authorized. Favor one convincing architectural improvement over a mass rewrite. Stop on any preserved-art mismatch or unresolved owner conflict. A green test count is not artistic approval.
 
-**Required research:** [R9 route/gait design](research/deep-roadmap-20261015/R8_R9_CREATURE.md). Begin with one authored corridor, turn and height transition. Keep collision/root motion, navigation, committed swing targets, world-locked stance contacts and pose solving separate. Navigation avoidance is not physical reachability; visible foot support may differ from the player's smooth stair ramp. Define bounded stopping, obstruction, interruption and recovery policies. Preserve one-time encounter semantics and the R8 planted rollback. No generic combat/death/save system or whole-island locomotion solver in the first sample.
+**Exit gate:** Codex demonstrates materially lower maintenance burden with no lost accepted art, audio, history or functionality, and user signs off on affected perceptual behavior. Document deliberately deferred items; pass only after evidence, not after deleting a certain number of files.
 
-Use procedural foot targets/joint constraints and navigation appropriate to the authored spaces. Do not build a generic combat AI. The chase should preserve horror pacing and never require procedural legs to solve arbitrary terrain they were not designed for.
+## R9 — Creature design, rigging, constrained animation and selected-route chase
 
-**Exit gate:** selected route chase is stable and frightening in playtest; no obvious foot skating, impossible self-collisions or navigation thrash.
+**Renumbering, 23 October 2026:** former R8 (asset admission and restrained witness rig) and former R9 (locomotion/chase) are consolidated into ONE large creature milestone, **R9**, with two internal stages. Keep the full creature design, rig, physically intelligible animation and possibility of chase; do not compress their artistry into one unreviewed autonomous implementation. The earlier dossier filename remains unchanged for stable links and its sections are now interpreted as R9-A/R9-B: [creature research and constraints](research/deep-roadmap-20261015/R8_R9_CREATURE.md).
+
+**Primary objective:** advance the existing unsettling forest witness from purposeful stillness to a coherent anatomical character, then, **only after scoped user approval of that foundation**, prove optional pursuit in selected authored spaces without turning Mysterium into generic combat horror.
+
+**Suggested effort:** Astra High for art direction, anatomical asset selection, rig, behavioral animation and locomotion; Medium for isolated import/contract corrections.
+
+**R9-A: asset admission and restrained creature motion.** Search actual free/no-signup compatible anatomical/rigged foundations, inspect their files/rights, skinning, bind pose, UV, materials and actual Godot appearance before admission. Keep the figure's distinctive long-limbed proportions and forest encounter rules. Separate intention, pose and world-ground contact. Prefer a small authored pose vocabulary combined with meaningful constrained procedural correction, delayed head/limb recognition, weight shifting, stillness and unseen repositioning. Verify Godot SkeletonModifier, LookAt/TwoBoneIK ordering and real joint limits against the installed runtime. Avoid generic stock humanoids, stretched primitive tubes, independent random bone noise, full active ragdoll or premature AI. First prove a believable planted recognition/correction/hold cycle at ordinary viewing distance, neutral-lit and in the real forest with short motion. Stop for Jeff's visual judgment.
+
+**R9-B: optional selected-route locomotion/chase, gated by R9-A approval.** Choose one actual corridor/turn/vertical transition and one explicit trigger. Keep root/collision ownership, navigation route, committed swing-foot targets, planted stance contacts and pose correction separate. On player/player-facing stairs, inspect visible treads rather than assuming a smooth hidden collision ramp is an acceptable foot surface. Define bounded stopping, turns, obstruction and recovery; no foot skating, impossible limb stretching, rail-climbing or navigation thrash. Test only authored reachable routes; do not build a global terrain solver, combat/death/save mechanics or a many-NPC AI framework. A terrifying one-scene encounter outranks a broadly functional but unconvincing chase.
+
+**Preserve:** original witness timing/trigger, island layout, audio/lighthouse/creature coherence, accepted surrounding lighting, R5 trail and R8-reduced runtime contracts. Neither R9-A technical tests nor R9-B locomotion checks certify uncanniness. Show actual captured camera-relative movement and player input, then stop for explicit artistic approval. If the rig foundation fails, HOLD R9-B rather than manufacturing a cheap chase.
+
+**Exit gate:** a credible distinctive figure with convincing bounded body language and, if individually authorized and approved, stable frightening pursuit over the selected route. Preserve per-stage rollback and report explicitly if chase is deferred.
 
 ## R10 — Spatial audio hero-source integration
 
