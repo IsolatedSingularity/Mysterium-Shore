@@ -16,7 +16,7 @@ Browser inspected remote `main@941703f7bee4075e1a87e4822162bc35ccc9bccb` on 23 O
 - `export_presets.cfg` presently exports resources, includes `build_identity.json` and an old-B fixture JSON, and excludes tests/docs/tools/artifacts. Inspect dynamic resource consumers and exact export inventories before modifying those filters.
 - Dated R4/R5 reports document severe startup/cache-disabled stalls, fragile launcher/EXE identity, inconsistent script-size checks, retained art debt, and historical local recovery bundles. These are candidate inspection targets, **not fresh reproduction**.
 
-[Source map](../../PROJECT_MAP.json) · [Runtime architecture](../ARCHITECTURE.md) · [Contracts](../CONTRACTS.md) · [R5-A installed audit](../reviews/r5a-installed-reconciliation-20261017/README.md) · [R4-B review](../reviews/r4-b-rain-response-20261017/REPORT.md) · [R12 release research](deep-roadmap-20261015/R12_RELEASE.md).
+[Source map](../../PROJECT_MAP.json) · [Runtime architecture](../ARCHITECTURE.md) · [Contracts](../CONTRACTS.md) · [R5-A installed audit](https://github.com/IsolatedSingularity/Mysterium-Shore/blob/dccfbda0ace0202c4fa62d1af63eeb31cd7f7aca/docs/reviews/r5a-installed-reconciliation-20261017/README.md) · [R4-B review](https://github.com/IsolatedSingularity/Mysterium-Shore/blob/940e745df781c57dcda8ae7674837a230cf96981/docs/reviews/r4-b-rain-response-20261017/REPORT.md) · [R12 release research](deep-roadmap-20261015/R12_RELEASE.md).
 
 ## 2. Why a bulk rewrite or test purge would fail
 
