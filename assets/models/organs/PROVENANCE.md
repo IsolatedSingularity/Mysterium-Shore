@@ -1,5 +1,51 @@
 # R5-A anatomical foundations, 23 October 2026
 
+## User-directed correction at baseline 50fc0e8d
+
+The historical record below describes the rejected candidate. The new eye retains
+the same CC0 MakeHuman front/UV texture, extends its actual boundary into a closed
+posterior sclera, adds a modest opaque corneal contour and a capped optic remnant.
+Both eye meshes have zero boundary/nonmanifold edges in the Blender source audit.
+Editable derivative: `art_source/r5a-correction/eye.blend`; reproducible authoring:
+`tools/r5a_correct_anatomy.py`. No third-party eye texture was added.
+
+The current brain is a derivative of **Kristen Browne and Heidi Schlehlein,
+3D Reference Organ for Brain, Female v1.3 (2023)**,
+https://doi.org/10.48539/HBM425.NDKM.969 . NIH entry **3DPX-020959, version 2**,
+https://3d.nih.gov/entries/3DPX-020959?version=2 , explicitly records the v1.3
+license update to **CC BY 4.0**, https://creativecommons.org/licenses/by/4.0/ .
+Retrieved 2026-10-23. This is distinct from the rejected male-v1.2 record below.
+
+Exact downloaded NIH output: `3d-vh-f-allen-brain-nih3d.glb`, file 2107706,
+submission 43469, run `659ad201-7b28-4897-b07d-dc67e31fe3e7`.
+https://3d.nih.gov/api/submissions/43469/runs/659ad201-7b28-4897-b07d-dc67e31fe3e7/output-files/2107706
+SHA256 `2c1156671e2762e4c23c7049dcbed32596c390a0f18234cd474b0fc088b66074`.
+The retained file named `nih-3DPX-020959-v2-original.glb` is this unmodified
+downloaded **NIH workflow output**, not the original HRA authoring file.
+It contains 283 mesh nodes, one embedded binary buffer, no images or external
+buffers. There is no texture-license dependency. Full downloaded entry metadata
+and CC BY legal text are retained beside it. No license is embedded in the GLB;
+the exact entry supplies the license and creator attribution.
+
+Changes: unify segmented structures into a game exterior at 8 mm voxel spacing
+for the 2.10 m oversized discovery; decimate, recalculate normals, bake geometric
+cavity into vertex colour, author three bounded pressure/twitch blend shapes,
+apply original object-local damp tissue shading and corruption. Minor topology
+repair remains incomplete: final audit reports 22 boundary and 31 nonmanifold
+edges in Blender; the exported position-welded audit reports 22 boundary and 24
+nonmanifold edges. Neither representation passes. No claim of watertightness or
+medical accuracy. The source atlas mirrors
+structures; natural specimen asymmetry is not established. No endorsement implied.
+The former CC0 brain and its editable source remain in history, original
+`art_source/r5a-anatomy`, and the exact baseline test fixture for comparisons.
+
+New preparer: `tools/r5a_correct_anatomy.py`, then
+`tools/r5a_finalize_brain.py`; Blender 4.5.14. No new dependency installed.
+`hashes.json` describes the current runtime exports. This candidate remains
+ART UNACCEPTED; licensing eligibility is separate from its incomplete mesh gate.
+
+## Historical rejected candidate
+
 Review candidate only. Neither photoreal quality nor artistic acceptance is claimed.
 Runtime GLBs are reproducible with Blender 4.5.14 and
 `tools/r5a_prepare_anatomy.py`; selected editable sources are in

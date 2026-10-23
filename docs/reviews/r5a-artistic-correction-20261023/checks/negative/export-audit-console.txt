@@ -1,0 +1,8 @@
+Failed to find real location of C:\Users\hunkb\AppData\Local\Programs\Python\Python313\python.exe
+Traceback (most recent call last):
+  File "C:\Users\hunkb\OneDrive\Documents\Embryo\Shore\artifacts\r5a-artistic-correction-20261023\tools\r5a_audit_exports.py", line 33, in <module>
+    deltas=accessor(target['POSITION'])
+  File "C:\Users\hunkb\OneDrive\Documents\Embryo\Shore\artifacts\r5a-artistic-correction-20261023\tools\r5a_audit_exports.py", line 10, in accessor
+    a=g['accessors'][index];v=g['bufferViews'][a['bufferView']]
+                                               ~^^^^^^^^^^^^^^
+KeyError: 'bufferView'

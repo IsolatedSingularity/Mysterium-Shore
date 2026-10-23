@@ -121,16 +121,16 @@ func _deck_span(a: Vector3,b: Vector3,side: Vector3,flat: bool=true) -> void:
 			_box(Vector3(2.7,0.16,a.distance_to(b)/count-0.01),Transform3D(Basis.looking_at((b-a).normalized()),a.lerp(b,(i+0.5)/count)-Vector3.UP*0.08),0,0.72)
 	for sign_side in [-1.0,1.0]:
 		var start: Vector3=a+side*1.24*sign_side;var finish: Vector3=b+side*1.24*sign_side
-		_member(start-Vector3.UP*0.27,finish-Vector3.UP*0.27,0.18,0.34)
+		_member(start-Vector3.UP*0.31,finish-Vector3.UP*0.31,0.22,0.46)
 		if not flat:_guard(start,finish)
-		var count:=maxi(1,ceili(a.distance_to(b)/2.0))
+		var count:=maxi(1,ceili(a.distance_to(b)/3.2))
 		for k in count+1:
 			var at:=start.lerp(finish,k/float(count))
 			_bearing(at)
-			if _section_refinement and k<count:
+			if _section_refinement and k<count and k%2==0:
 				_braced_bay(at,start.lerp(finish,(k+1.0)/count))
 	if _section_refinement:
-		var count:=maxi(1,ceili(a.distance_to(b)/2.0))
+		var count:=maxi(1,ceili(a.distance_to(b)/3.2))
 		for k in count+1:
 			var at:=a.lerp(b,k/float(count))
 			_member(at-side*1.42-Vector3.UP*0.35,at+side*1.42-Vector3.UP*0.35,0.24,0.28)
@@ -181,35 +181,46 @@ func _landing(at: Vector3,size: Vector2,terrace: bool) -> void:
 		var soil:=ShoreGeometry.make_ps1_material(Color("454237"),Color("282e26"),0.7,0,0.4)
 		ShoreGeometry.add_static_mesh(self,"CompactedShelfFill",fill.commit(),soil,true)
 
+func _support_foot(at: Vector3) -> Vector3:
+	var foot:=Vector3(at.x,_ground.height(at.x,at.z),at.z)
+	if at.y-foot.y<3.0:return foot
+	# Surveyed steep uphill ground can carry short raking bents. Keep deck,
+	# landings, terrain and every walking/guard collision exactly unchanged.
+	var slope:=Vector3(_ground.height(at.x+.5,at.z)-_ground.height(at.x-.5,at.z),0,_ground.height(at.x,at.z+.5)-_ground.height(at.x,at.z-.5))
+	if slope.length()<.3:return foot
+	var uphill:=slope.normalized()
+	for k in range(1,10):
+		var p:=at+uphill*(k*.5)
+		p.y=_ground.height(p.x,p.z)
+		if p.y>at.y-1.1:break
+		if p.y>foot.y:foot=p
+		if at.y-foot.y<2.1:break
+	return foot
+
 func _bearing(at: Vector3) -> void:
-	var ground:=_ground.height(at.x,at.z)
+	var foot:=_support_foot(at)
+	var ground:=foot.y
 	var top:=at-Vector3.UP*0.12
 	var section:=0.30 if _section_refinement and top.y-ground>2.5 else 0.19
 	var foundation:=ground
 	for dx in [-section*0.5,section*0.5]:
-		for dz in [-section*0.5,section*0.5]:foundation=minf(foundation,_ground.height(at.x+dx,at.z+dz))
-	var low:=Vector3(at.x,foundation-0.30,at.z)
+		for dz in [-section*0.5,section*0.5]:foundation=minf(foundation,_ground.height(foot.x+dx,foot.z+dz))
+	var low:=Vector3(foot.x,foundation-0.35,foot.z)
 	_member(low,top,section,section)
-	bearings.append({"x":at.x,"z":at.z,"ground":ground,"bottom":low.y,"top":top.y,"section":section})
+	bearings.append({"x":foot.x,"z":foot.z,"top_x":at.x,"top_z":at.z,"ground":ground,"bottom":low.y,"top":top.y,"section":section})
 	# Small stone bearing pad is half buried, tied to the actual sampled ground.
 	var stone:=BoxMesh.new();stone.size=Vector3(0.48,0.30,0.48)
-	_rail.append_from(stone,0,Transform3D(Basis.IDENTITY,Vector3(at.x,ground-0.05,at.z)))
+	_rail.append_from(stone,0,Transform3D(Basis.IDENTITY,Vector3(foot.x,foundation-0.05,foot.z)))
 
 func _braced_bay(a: Vector3,b: Vector3) -> void:
-	# Alternating braces connect load-bearing posts in longitudinal and transverse
-	# planes. Divide tall bents into short braced panels, not isolated pencil posts.
-	var bottom:=maxf(_ground.height(a.x,a.z),_ground.height(b.x,b.z))+0.25
-	var top:=minf(a.y,b.y)-0.55
-	if top-bottom<0.65:return
-	var panels:=maxi(1,ceili((top-bottom)/2.0))
-	for i in panels:
-		var low:=lerpf(bottom,top,i/float(panels))
-		var high:=lerpf(bottom,top,(i+1.0)/panels)
-		# Alternate diagonals across short panels; the transverse bents provide
-		# the second braced plane without an opaque lattice of overlapping Xs.
-		if i%2==0:_member(Vector3(a.x,low,a.z),Vector3(b.x,high,b.z),0.13,0.18)
-		else:_member(Vector3(b.x,low,b.z),Vector3(a.x,high,a.z),0.13,0.18)
-		_member(Vector3(a.x,low,a.z),Vector3(b.x,low,b.z),0.16,0.20)
+	# Short knee braces connect the actual inclined bent to its beam. No
+	# repeated storey-high lattice. The raking leg transfers load into uphill soil.
+	var foot:=_support_foot(a)
+	var top:=a-Vector3.UP*.40
+	if top.y-foot.y<.8:return
+	var knee:=top.lerp(foot,minf(.55,1.25/top.distance_to(foot)))
+	var beam:=a.lerp(b,minf(.55,1.4/maxf(a.distance_to(b),.01)))-Vector3.UP*.40
+	_member(knee,beam,.16,.20)
 
 func _guard(a: Vector3,b: Vector3) -> void:
 	if a.distance_to(b)<0.05:return

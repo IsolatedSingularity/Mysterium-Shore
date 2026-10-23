@@ -1,0 +1,1062 @@
+[
+  {
+    "path": "src/audio/ambience_director.gd.uid",
+    "uid": "uid://dpkvxjhkeexnq"
+  },
+  {
+    "path": "src/audio/car_alarm.gd.uid",
+    "uid": "uid://ugi8uqj6cbvb"
+  },
+  {
+    "path": "src/audio/context_score.gd.uid",
+    "uid": "uid://dxli6udgtnnw2"
+  },
+  {
+    "path": "src/audio/hydra_interference.gd.uid",
+    "uid": "uid://b6rvyt60s61g0"
+  },
+  {
+    "path": "src/audio/hydra_vocals.gd.uid",
+    "uid": "uid://dxigbyrpn0ype"
+  },
+  {
+    "path": "src/audio/industrial_acoustics.gd.uid",
+    "uid": "uid://c3wffhqt2jhiu"
+  },
+  {
+    "path": "src/audio/surface_footsteps.gd.uid",
+    "uid": "uid://gbg0v2211pip"
+  },
+  {
+    "path": "src/audio/weather_contacts.gd.uid",
+    "uid": "uid://dv5u4sho31hyb"
+  },
+  {
+    "path": "src/core/experience.gd.uid",
+    "uid": "uid://bnv3f61qs6slr"
+  },
+  {
+    "path": "src/core/main.gd.uid",
+    "uid": "uid://b3817moicbnlx"
+  },
+  {
+    "path": "src/core/resource_catalog.gd.uid",
+    "uid": "uid://ddhj7db38ffel"
+  },
+  {
+    "path": "src/player/player_controller.gd.uid",
+    "uid": "uid://cq1bkt81x8h7k"
+  },
+  {
+    "path": "src/systems/atmosphere_warmup.gd.uid",
+    "uid": "uid://xr6yl11fbyqf"
+  },
+  {
+    "path": "src/systems/chasm_progression.gd.uid",
+    "uid": "uid://bah18xte4uocn"
+  },
+  {
+    "path": "src/systems/developer_state.gd.uid",
+    "uid": "uid://sy1c82essepq"
+  },
+  {
+    "path": "src/systems/hydra_playtest.gd.uid",
+    "uid": "uid://c0gsxj5w8k7f1"
+  },
+  {
+    "path": "src/systems/industrial_toggle_probe.gd.uid",
+    "uid": "uid://dv7vlq52hiy6c"
+  },
+  {
+    "path": "src/systems/lens_rain.gd.uid",
+    "uid": "uid://b5o5k7t6wvqrv"
+  },
+  {
+    "path": "src/systems/old_b_integrated_probe.gd.uid",
+    "uid": "uid://ddj3jqronik7q"
+  },
+  {
+    "path": "src/systems/rain_accumulation.gd.uid",
+    "uid": "uid://b3ie8a6rgdmnr"
+  },
+  {
+    "path": "src/systems/rain_exposure.gd.uid",
+    "uid": "uid://bry8yuv8lmk30"
+  },
+  {
+    "path": "src/systems/shore_exploration.gd.uid",
+    "uid": "uid://ce2u6us47nj8n"
+  },
+  {
+    "path": "src/systems/shore_ritual.gd.uid",
+    "uid": "uid://dw4g4gurrwroc"
+  },
+  {
+    "path": "src/systems/weather_director.gd.uid",
+    "uid": "uid://11d1i5hba3bh"
+  },
+  {
+    "path": "src/systems/weather_materials.gd.uid",
+    "uid": "uid://ysc5el38n4vj"
+  },
+  {
+    "path": "src/world/abyss_system.gd.uid",
+    "uid": "uid://5h0woi5678l6"
+  },
+  {
+    "path": "src/world/basin_floor.gd.uid",
+    "uid": "uid://c2jaculrgofhl"
+  },
+  {
+    "path": "src/world/beach_relief.gd.uid",
+    "uid": "uid://b7y172gp0t56l"
+  },
+  {
+    "path": "src/world/boat_passenger.gd.uid",
+    "uid": "uid://5fv6u04etn6x"
+  },
+  {
+    "path": "src/world/chasm_basin.gd.uid",
+    "uid": "uid://omfarmh0kfcq"
+  },
+  {
+    "path": "src/world/chasm_water_boundary.gd.uid",
+    "uid": "uid://dhkl1vabjkw33"
+  },
+  {
+    "path": "src/world/coastal_contacts.gd.uid",
+    "uid": "uid://40nyqu64pcot"
+  },
+  {
+    "path": "src/world/coastal_drainage.gd.uid",
+    "uid": "uid://dob35n4rr465c"
+  },
+  {
+    "path": "src/world/collector_gallery.gd.uid",
+    "uid": "uid://elev10xot6cg"
+  },
+  {
+    "path": "src/world/descent_route.gd.uid",
+    "uid": "uid://cp3b7r5iplrok"
+  },
+  {
+    "path": "src/world/drowned_stairs.gd.uid",
+    "uid": "uid://b7q5abirrqm6n"
+  },
+  {
+    "path": "src/world/forest_witness.gd.uid",
+    "uid": "uid://c11i6j6n8fb1w"
+  },
+  {
+    "path": "src/world/ground_surface.gd.uid",
+    "uid": "uid://onqw2qt7vj72"
+  },
+  {
+    "path": "src/world/hill_route.gd.uid",
+    "uid": "uid://dbhogom3pgkoc"
+  },
+  {
+    "path": "src/world/horizon_lighthouses.gd.uid",
+    "uid": "uid://cov2ylow664fp"
+  },
+  {
+    "path": "src/world/hydra_performance.gd.uid",
+    "uid": "uid://dp83mtfmfh4jt"
+  },
+  {
+    "path": "src/world/industrial_chasm.gd.uid",
+    "uid": "uid://c4kebkrfpehwp"
+  },
+  {
+    "path": "src/world/lighthouse_aftermath.gd.uid",
+    "uid": "uid://dn43q2c7wkyyd"
+  },
+  {
+    "path": "src/world/lighthouse_attention.gd.uid",
+    "uid": "uid://byp3p7cwy0giv"
+  },
+  {
+    "path": "src/world/lighthouse_hydra.gd.uid",
+    "uid": "uid://cl6iahi32md6k"
+  },
+  {
+    "path": "src/world/lighthouse_lantern.gd.uid",
+    "uid": "uid://duxc15wcknasc"
+  },
+  {
+    "path": "src/world/lighthouse_mind.gd.uid",
+    "uid": "uid://bmhseny6uoafg"
+  },
+  {
+    "path": "src/world/lighthouse_personas.gd.uid",
+    "uid": "uid://qcwxsb7frar"
+  },
+  {
+    "path": "src/world/lighthouse_system.gd.uid",
+    "uid": "uid://dvwifhv06124c"
+  },
+  {
+    "path": "src/world/living_organ.gd.uid",
+    "uid": "uid://cnnhhfldgtj12"
+  },
+  {
+    "path": "src/world/maritime_relics.gd.uid",
+    "uid": "uid://1jlyqqobg7y4"
+  },
+  {
+    "path": "src/world/motor_launch.gd.uid",
+    "uid": "uid://bdf8iynv7fdhw"
+  },
+  {
+    "path": "src/world/ocean_system.gd.uid",
+    "uid": "uid://c8n61ltl4nlsi"
+  },
+  {
+    "path": "src/world/old_b_integrated.gd.uid",
+    "uid": "uid://b6c5yckoo0hb"
+  },
+  {
+    "path": "src/world/old_b_integrated_preview_install.gd.uid",
+    "uid": "uid://b1da7j1qmhnlh"
+  },
+  {
+    "path": "src/world/prop_field.gd.uid",
+    "uid": "uid://puf4y51wekbc"
+  },
+  {
+    "path": "src/world/red_sea_state.gd.uid",
+    "uid": "uid://d4hppoxn5dqiv"
+  },
+  {
+    "path": "src/world/ritual_breakoff.gd.uid",
+    "uid": "uid://cm0oevirpb3bn"
+  },
+  {
+    "path": "src/world/sea_state.gd.uid",
+    "uid": "uid://xfjwhppxqiu"
+  },
+  {
+    "path": "src/world/shore_world.gd.uid",
+    "uid": "uid://b3sa65wfilu1f"
+  },
+  {
+    "path": "src/world/terrain_builder.gd.uid",
+    "uid": "uid://diknh0bw147mr"
+  },
+  {
+    "path": "src/world/water_interface.gd.uid",
+    "uid": "uid://coms3p15vckpe"
+  },
+  {
+    "path": "src/world/world_geometry.gd.uid",
+    "uid": "uid://bmowwg3pg6prd"
+  },
+  {
+    "path": "shaders/effects/air_fog.gdshaderinc.uid",
+    "uid": "uid://fkjulc5lx85f"
+  },
+  {
+    "path": "shaders/effects/coastal_fog.gdshader.uid",
+    "uid": "uid://cm8bb25rgfm7n"
+  },
+  {
+    "path": "shaders/effects/fog_card.gdshader.uid",
+    "uid": "uid://ikrkylthgpy0"
+  },
+  {
+    "path": "shaders/effects/fracture_dust.gdshader.uid",
+    "uid": "uid://b8m4hpm6ddnlu"
+  },
+  {
+    "path": "shaders/effects/fracture_mist.gdshader.uid",
+    "uid": "uid://dsiohq1yxs1jg"
+  },
+  {
+    "path": "shaders/effects/lighthouse_beam.gdshader.uid",
+    "uid": "uid://xnga4oel2c8o"
+  },
+  {
+    "path": "shaders/effects/lighthouse_inner_light.gdshader.uid",
+    "uid": "uid://c753x7qexlrae"
+  },
+  {
+    "path": "shaders/effects/moon.gdshader.uid",
+    "uid": "uid://8t54hbpumjdc"
+  },
+  {
+    "path": "shaders/effects/rain_drop.gdshader.uid",
+    "uid": "uid://ddyt30yny5kgu"
+  },
+  {
+    "path": "shaders/effects/rain_impact.gdshader.uid",
+    "uid": "uid://b3otpy68d1v58"
+  },
+  {
+    "path": "shaders/effects/rain_overlay.gdshader.uid",
+    "uid": "uid://uailu71qwvjk"
+  },
+  {
+    "path": "shaders/effects/rain_puddle.gdshader.uid",
+    "uid": "uid://befvx4xu40ho0"
+  },
+  {
+    "path": "shaders/effects/rain_strike.gdshader.uid",
+    "uid": "uid://dn23c64ogd1la"
+  },
+  {
+    "path": "shaders/effects/rain_water.gdshaderinc.uid",
+    "uid": "uid://ckuf4ch53sv6q"
+  },
+  {
+    "path": "shaders/effects/signal_glow.gdshader.uid",
+    "uid": "uid://b6f1nhghdwkyn"
+  },
+  {
+    "path": "shaders/environment/abyss_ground.gdshader.uid",
+    "uid": "uid://4r51g8tbp1qa"
+  },
+  {
+    "path": "shaders/environment/abyss_water.gdshader.uid",
+    "uid": "uid://b2md1i8fkgt6u"
+  },
+  {
+    "path": "shaders/environment/authored_prop.gdshader.uid",
+    "uid": "uid://y4yml14j18lg"
+  },
+  {
+    "path": "shaders/environment/boat.gdshader.uid",
+    "uid": "uid://clsnppih8vc6s"
+  },
+  {
+    "path": "shaders/environment/buoy.gdshader.uid",
+    "uid": "uid://cbuvamy30k5kt"
+  },
+  {
+    "path": "shaders/environment/chasm_water_boundary.gdshaderinc.uid",
+    "uid": "uid://b6xh74r8ayapj"
+  },
+  {
+    "path": "shaders/environment/coastal_surf.gdshaderinc.uid",
+    "uid": "uid://7u1mug5kxhap"
+  },
+  {
+    "path": "shaders/environment/drowned_iron.gdshader.uid",
+    "uid": "uid://cvehmkj77dfo4"
+  },
+  {
+    "path": "shaders/environment/foliage.gdshader.uid",
+    "uid": "uid://dl1ny7hlt1hmy"
+  },
+  {
+    "path": "shaders/environment/horizon_lighthouse.gdshader.uid",
+    "uid": "uid://be6vwfwa1oeqe"
+  },
+  {
+    "path": "shaders/environment/lighthouse_glass.gdshader.uid",
+    "uid": "uid://6h0eaq53ta5j"
+  },
+  {
+    "path": "shaders/environment/lighthouse_monolith.gdshader.uid",
+    "uid": "uid://db1js78b6vera"
+  },
+  {
+    "path": "shaders/environment/living_organ.gdshader.uid",
+    "uid": "uid://cerbk06efv188"
+  },
+  {
+    "path": "shaders/environment/ps1_surface.gdshader.uid",
+    "uid": "uid://dpyj6h2tmx3no"
+  },
+  {
+    "path": "shaders/environment/red_tide.gdshader.uid",
+    "uid": "uid://lhe1cq5c8i0g"
+  },
+  {
+    "path": "shaders/environment/relic_iron.gdshader.uid",
+    "uid": "uid://bv1t78vrxgcic"
+  },
+  {
+    "path": "shaders/environment/shore_foam.gdshader.uid",
+    "uid": "uid://gwa5kl5warro"
+  },
+  {
+    "path": "shaders/environment/shore_ground.gdshader.uid",
+    "uid": "uid://cbs7fesuy1kyk"
+  },
+  {
+    "path": "shaders/environment/storm_sky.gdshader.uid",
+    "uid": "uid://d1byx42oy0mtb"
+  },
+  {
+    "path": "shaders/environment/trail_timber.gdshader.uid",
+    "uid": "uid://b18qv16a1taol"
+  },
+  {
+    "path": "shaders/environment/water.gdshader.uid",
+    "uid": "uid://c6isippa8wei8"
+  },
+  {
+    "path": "shaders/environment/water_optics.gdshaderinc.uid",
+    "uid": "uid://dieyefpd5pf0q"
+  },
+  {
+    "path": "shaders/environment/weathered_material.gdshader.uid",
+    "uid": "uid://v0vu18kj7cq5"
+  },
+  {
+    "path": "shaders/environment/wet_sky.gdshaderinc.uid",
+    "uid": "uid://c0w4wr71k180q"
+  },
+  {
+    "path": "shaders/post/postprocess.gdshader.uid",
+    "uid": "uid://n1dfcbvp8v6d"
+  },
+  {
+    "path": "scenes/prototypes/r5a_switchback.gd.uid",
+    "uid": "uid://csilixovjef2j"
+  },
+  {
+    "path": "scenes/prototypes/r5a_timber.gdshader.uid",
+    "uid": "uid://bjjcdtp5kue4n"
+  },
+  {
+    "path": "tests/fixtures/r5a_rejected_hill.gd.uid",
+    "uid": "uid://sc0k6tldxbqu"
+  },
+  {
+    "path": "tests/fixtures/r5a_rejected_organ.gdshader.uid",
+    "uid": "uid://bpimax88eahbf"
+  },
+  {
+    "path": "tests/integration/aftermath_composition_pan.gd.uid",
+    "uid": "uid://ckjdkgc1gu4n8"
+  },
+  {
+    "path": "tests/integration/aftermath_composition_views.gd.uid",
+    "uid": "uid://b33tka1his1xj"
+  },
+  {
+    "path": "tests/integration/aftermath_lighthouse_motion.gd.uid",
+    "uid": "uid://sw33pbvutcu"
+  },
+  {
+    "path": "tests/integration/aftermath_lighthouse_test.gd.uid",
+    "uid": "uid://d0kow141q35pm"
+  },
+  {
+    "path": "tests/integration/aftermath_lighthouse_views.gd.uid",
+    "uid": "uid://bdeqne1ea84h6"
+  },
+  {
+    "path": "tests/integration/atmosphere_acceptance.gd.uid",
+    "uid": "uid://cqi050tjrmdtn"
+  },
+  {
+    "path": "tests/integration/attention_tracking_test.gd.uid",
+    "uid": "uid://db0soy8scpb50"
+  },
+  {
+    "path": "tests/integration/audio_mix_test.gd.uid",
+    "uid": "uid://bxjt7bxq6a4ii"
+  },
+  {
+    "path": "tests/integration/chasm_water_boundary_test.gd.uid",
+    "uid": "uid://xuaih32x2j7k"
+  },
+  {
+    "path": "tests/integration/chasm_water_gpu_test.gd.uid",
+    "uid": "uid://cna775ljwulbb"
+  },
+  {
+    "path": "tests/integration/chasm_water_preview.gd.uid",
+    "uid": "uid://cw77xu6q7abm8"
+  },
+  {
+    "path": "tests/integration/chasm_water_startup_test.gd.uid",
+    "uid": "uid://okvjmhgdjr7l"
+  },
+  {
+    "path": "tests/integration/climax_preview.gd.uid",
+    "uid": "uid://dek7b8ul7kf6n"
+  },
+  {
+    "path": "tests/integration/coastal_walk_test.gd.uid",
+    "uid": "uid://ci71f7latuyi2"
+  },
+  {
+    "path": "tests/integration/collector_gallery_preview.gd.uid",
+    "uid": "uid://bkmo7xknfwwu2"
+  },
+  {
+    "path": "tests/integration/collector_gallery_protection.gd.uid",
+    "uid": "uid://d1q2xtl08ls4h"
+  },
+  {
+    "path": "tests/integration/collector_gallery_reveal_walk.gd.uid",
+    "uid": "uid://dsmml5xk8brgm"
+  },
+  {
+    "path": "tests/integration/collector_gallery_section.gd.uid",
+    "uid": "uid://cwion4imqcega"
+  },
+  {
+    "path": "tests/integration/collector_gallery_sightlines.gd.uid",
+    "uid": "uid://bkx5040is7rh0"
+  },
+  {
+    "path": "tests/integration/collector_gallery_siting.gd.uid",
+    "uid": "uid://slmt71mdg3gt"
+  },
+  {
+    "path": "tests/integration/collector_gallery_siting_oriented.gd.uid",
+    "uid": "uid://buvspr2xbn8bf"
+  },
+  {
+    "path": "tests/integration/collector_gallery_siting_walk.gd.uid",
+    "uid": "uid://btqic8fvje6li"
+  },
+  {
+    "path": "tests/integration/collision_sequence_test.gd.uid",
+    "uid": "uid://p4mq7nunt3pr"
+  },
+  {
+    "path": "tests/integration/descent_walk_test.gd.uid",
+    "uid": "uid://1tgycuxs0c8a"
+  },
+  {
+    "path": "tests/integration/destruction_aftermath_views.gd.uid",
+    "uid": "uid://buroe5s5yye6l"
+  },
+  {
+    "path": "tests/integration/destruction_pan.gd.uid",
+    "uid": "uid://4ak0a11uuyhw"
+  },
+  {
+    "path": "tests/integration/destruction_preview.gd.uid",
+    "uid": "uid://ct6n2k8ishvjq"
+  },
+  {
+    "path": "tests/integration/dither_preview.gd.uid",
+    "uid": "uid://c3ebgnghps56e"
+  },
+  {
+    "path": "tests/integration/dive_relic_test.gd.uid",
+    "uid": "uid://c3ieu0upreem2"
+  },
+  {
+    "path": "tests/integration/drowned_chamber_preview.gd.uid",
+    "uid": "uid://d2fhk3g4otxeh"
+  },
+  {
+    "path": "tests/integration/drowned_chamber_test.gd.uid",
+    "uid": "uid://bq7monv8eaxv0"
+  },
+  {
+    "path": "tests/integration/drowned_relic_diagnostics.gd.uid",
+    "uid": "uid://5k6pbgldvof6"
+  },
+  {
+    "path": "tests/integration/flood_intensity_preview.gd.uid",
+    "uid": "uid://bhkmn75fel8ne"
+  },
+  {
+    "path": "tests/integration/flood_runtime_identity.gd.uid",
+    "uid": "uid://povtpw4s34tl"
+  },
+  {
+    "path": "tests/integration/forest_witness_test.gd.uid",
+    "uid": "uid://bkxeyldrwkw70"
+  },
+  {
+    "path": "tests/integration/fullscreen_launch_test.gd.uid",
+    "uid": "uid://b61ouav3wkhu6"
+  },
+  {
+    "path": "tests/integration/hill_route_test.gd.uid",
+    "uid": "uid://bkxeyxg11awsp"
+  },
+  {
+    "path": "tests/integration/horror_audio_test.gd.uid",
+    "uid": "uid://cv0psxgf3fmml"
+  },
+  {
+    "path": "tests/integration/horror_visual_test.gd.uid",
+    "uid": "uid://xyy3ll272ujr"
+  },
+  {
+    "path": "tests/integration/hydra_agency_test.gd.uid",
+    "uid": "uid://dptybr46l5wh6"
+  },
+  {
+    "path": "tests/integration/hydra_audio_balance.gd.uid",
+    "uid": "uid://da1lwmygnmhfc"
+  },
+  {
+    "path": "tests/integration/hydra_duet_test.gd.uid",
+    "uid": "uid://wfboeln4v6yt"
+  },
+  {
+    "path": "tests/integration/hydra_motion.gd.uid",
+    "uid": "uid://bqk8b3et2cq3r"
+  },
+  {
+    "path": "tests/integration/hydra_persona_motion.gd.uid",
+    "uid": "uid://ctfu3yi783olx"
+  },
+  {
+    "path": "tests/integration/hydra_persona_safety.gd.uid",
+    "uid": "uid://fwj3tftrq5gy"
+  },
+  {
+    "path": "tests/integration/hydra_persona_views.gd.uid",
+    "uid": "uid://c6m61s4dawijr"
+  },
+  {
+    "path": "tests/integration/hydra_safety.gd.uid",
+    "uid": "uid://b0vl748epcgjc"
+  },
+  {
+    "path": "tests/integration/hydra_views.gd.uid",
+    "uid": "uid://c7oowobgymhb8"
+  },
+  {
+    "path": "tests/integration/industrial_clearance.gd.uid",
+    "uid": "uid://cf3jefpng6q45"
+  },
+  {
+    "path": "tests/integration/industrial_motion.gd.uid",
+    "uid": "uid://0ahfofcyko3"
+  },
+  {
+    "path": "tests/integration/lighthouse_beam_test.gd.uid",
+    "uid": "uid://c11ge66etdvfb"
+  },
+  {
+    "path": "tests/integration/lighthouse_joint_probe.gd.uid",
+    "uid": "uid://mk4d0eay3gf5"
+  },
+  {
+    "path": "tests/integration/lighthouse_motion_test.gd.uid",
+    "uid": "uid://bfd0a2cvc43u1"
+  },
+  {
+    "path": "tests/integration/lighthouse_presentation_test.gd.uid",
+    "uid": "uid://8yib8my2shl7"
+  },
+  {
+    "path": "tests/integration/lighthouse_r1_render_test.gd.uid",
+    "uid": "uid://dykcdvx5cxng1"
+  },
+  {
+    "path": "tests/integration/lighthouse_recovery_test.gd.uid",
+    "uid": "uid://bs8ux4ke4n83m"
+  },
+  {
+    "path": "tests/integration/lighthouse_rest_evidence.gd.uid",
+    "uid": "uid://btc6vmdmgjwnv"
+  },
+  {
+    "path": "tests/integration/lighthouse_scale_comparison.gd.uid",
+    "uid": "uid://bih1fqep8wt6a"
+  },
+  {
+    "path": "tests/integration/lighthouse_taper_evidence.gd.uid",
+    "uid": "uid://bhkmyf6kde1br"
+  },
+  {
+    "path": "tests/integration/lighthouse_temporal_test.gd.uid",
+    "uid": "uid://da4fqs1pgbelb"
+  },
+  {
+    "path": "tests/integration/lighthouse_visual_loop.gd.uid",
+    "uid": "uid://dlfnynm3k8sbr"
+  },
+  {
+    "path": "tests/integration/motion_capture_test.gd.uid",
+    "uid": "uid://b7ru1o8ym6ary"
+  },
+  {
+    "path": "tests/integration/mouse_focus_test.gd.uid",
+    "uid": "uid://dtjok764byuln"
+  },
+  {
+    "path": "tests/integration/nihei_composition_study.gd.uid",
+    "uid": "uid://pps8cqxx7obn"
+  },
+  {
+    "path": "tests/integration/old_b_integrated_checks.gd.uid",
+    "uid": "uid://xm4w0ak26ltl"
+  },
+  {
+    "path": "tests/integration/old_b_integrated_detail.gd.uid",
+    "uid": "uid://obqnftk0dnyt"
+  },
+  {
+    "path": "tests/integration/old_b_integrated_fixture.gd.uid",
+    "uid": "uid://bgtklihyc7xpx"
+  },
+  {
+    "path": "tests/integration/old_b_integrated_preview.gd.uid",
+    "uid": "uid://cm0tqgbiqakvt"
+  },
+  {
+    "path": "tests/integration/old_b_integrated_safety.gd.uid",
+    "uid": "uid://bdsxvcsogvlma"
+  },
+  {
+    "path": "tests/integration/old_b_integrated_walk.gd.uid",
+    "uid": "uid://cy3iotjdhmmt8"
+  },
+  {
+    "path": "tests/integration/old_b_integrated_water.gd.uid",
+    "uid": "uid://dcies2dc3x06t"
+  },
+  {
+    "path": "tests/integration/polish_audio_test.gd.uid",
+    "uid": "uid://bu8f1buq11v7i"
+  },
+  {
+    "path": "tests/integration/polish_contracts_test.gd.uid",
+    "uid": "uid://btwbqa0swvbqs"
+  },
+  {
+    "path": "tests/integration/polish_sequence_test.gd.uid",
+    "uid": "uid://ce3tek3t41uh3"
+  },
+  {
+    "path": "tests/integration/polish_visual_test.gd.uid",
+    "uid": "uid://dkmdljbxty56b"
+  },
+  {
+    "path": "tests/integration/r2_closure_performance.gd.uid",
+    "uid": "uid://bpfelgs5bfarj"
+  },
+  {
+    "path": "tests/integration/r2_free_look_test.gd.uid",
+    "uid": "uid://c6jurhhevjdeq"
+  },
+  {
+    "path": "tests/integration/r3_closure_gallery.gd.uid",
+    "uid": "uid://dqs0xfa48f367"
+  },
+  {
+    "path": "tests/integration/r3_closure_route.gd.uid",
+    "uid": "uid://da63wf4rg6gpo"
+  },
+  {
+    "path": "tests/integration/r3_gallery_preview.gd.uid",
+    "uid": "uid://d7vk04puxpgr"
+  },
+  {
+    "path": "tests/integration/r3_gallery_safety.gd.uid",
+    "uid": "uid://blft44l0hssv7"
+  },
+  {
+    "path": "tests/integration/r3_seam_capsule.gd.uid",
+    "uid": "uid://v1pr8uiqlcmo"
+  },
+  {
+    "path": "tests/integration/r3_seam_preview.gd.uid",
+    "uid": "uid://dpcgt6xk84n2g"
+  },
+  {
+    "path": "tests/integration/r3_seam_probe.gd.uid",
+    "uid": "uid://eu340c8r6ofq"
+  },
+  {
+    "path": "tests/integration/r3_seam_support.gd.uid",
+    "uid": "uid://6dg7sdal28gq"
+  },
+  {
+    "path": "tests/integration/r3_shortcut_test.gd.uid",
+    "uid": "uid://d2chxux4nej5e"
+  },
+  {
+    "path": "tests/integration/r4b_audio_audit.gd.uid",
+    "uid": "uid://c8fy5k8asb4rq"
+  },
+  {
+    "path": "tests/integration/r4b_believability_checks.gd.uid",
+    "uid": "uid://oabc6he2gn34"
+  },
+  {
+    "path": "tests/integration/r4b_believability_motion.gd.uid",
+    "uid": "uid://bsw60qi3lqt7j"
+  },
+  {
+    "path": "tests/integration/r4b_believability_preview.gd.uid",
+    "uid": "uid://bho4ostewabnv"
+  },
+  {
+    "path": "tests/integration/r4b_boundary_diagnostic.gd.uid",
+    "uid": "uid://uxy6w8idavov"
+  },
+  {
+    "path": "tests/integration/r4b_coastal_checks.gd.uid",
+    "uid": "uid://ca475xy8g7vyn"
+  },
+  {
+    "path": "tests/integration/r4b_coastal_motion.gd.uid",
+    "uid": "uid://delty43pdiqxo"
+  },
+  {
+    "path": "tests/integration/r4b_coastal_preview.gd.uid",
+    "uid": "uid://cs77m1qne02fk"
+  },
+  {
+    "path": "tests/integration/r4b_coastal_survey.gd.uid",
+    "uid": "uid://3qlqtwvfy23b"
+  },
+  {
+    "path": "tests/integration/r4b_continuous_route.gd.uid",
+    "uid": "uid://c8ersw4vunmho"
+  },
+  {
+    "path": "tests/integration/r4b_grounded_contacts.gd.uid",
+    "uid": "uid://b8ffbs5ij8xee"
+  },
+  {
+    "path": "tests/integration/r4b_grounded_motion.gd.uid",
+    "uid": "uid://b8r8pj7ifcp6u"
+  },
+  {
+    "path": "tests/integration/r4b_grounded_preview.gd.uid",
+    "uid": "uid://d04gievygpjo7"
+  },
+  {
+    "path": "tests/integration/r4b_input_profile.gd.uid",
+    "uid": "uid://bicpeahp1t5ug"
+  },
+  {
+    "path": "tests/integration/r4b_package_inventory.gd.uid",
+    "uid": "uid://bwgqvtucv8xas"
+  },
+  {
+    "path": "tests/integration/r4b_preview.gd.uid",
+    "uid": "uid://5kqd05rffxo3"
+  },
+  {
+    "path": "tests/integration/r4b_rain_motion.gd.uid",
+    "uid": "uid://ps0pvwscu2jl"
+  },
+  {
+    "path": "tests/integration/r4b_rain_response.gd.uid",
+    "uid": "uid://djmlds2a28ojl"
+  },
+  {
+    "path": "tests/integration/r4b_review_motion.gd.uid",
+    "uid": "uid://jcxyaweqxsci"
+  },
+  {
+    "path": "tests/integration/r4b_safety.gd.uid",
+    "uid": "uid://bj78cq3j63x3e"
+  },
+  {
+    "path": "tests/integration/r4b_startup_observer.gd.uid",
+    "uid": "uid://ck7a4q55ytbl0"
+  },
+  {
+    "path": "tests/integration/r4b_startup_state.gd.uid",
+    "uid": "uid://bv13ucfmf0i03"
+  },
+  {
+    "path": "tests/integration/r4b_targeted_route.gd.uid",
+    "uid": "uid://vkwocuoh3dc0"
+  },
+  {
+    "path": "tests/integration/r4b_wet_diagnostic.gd.uid",
+    "uid": "uid://d10v1bny5hlsi"
+  },
+  {
+    "path": "tests/integration/r4_ocean_gpu_test.gd.uid",
+    "uid": "uid://cwwguy7p220ia"
+  },
+  {
+    "path": "tests/integration/r4_water_preview.gd.uid",
+    "uid": "uid://bvvsehuvnuh6b"
+  },
+  {
+    "path": "tests/integration/r4_water_runtime.gd.uid",
+    "uid": "uid://dmy4tsfpygtaj"
+  },
+  {
+    "path": "tests/integration/r5a_ascent_motion.gd.uid",
+    "uid": "uid://b8o2jwohwe27d"
+  },
+  {
+    "path": "tests/integration/r5a_candidate_route.gd.uid",
+    "uid": "uid://d1ddqly3a8rq5"
+  },
+  {
+    "path": "tests/integration/r5a_candidate_survey.gd.uid",
+    "uid": "uid://bycntjlr4ggsg"
+  },
+  {
+    "path": "tests/integration/r5a_candidate_views.gd.uid",
+    "uid": "uid://b556tmxtfme80"
+  },
+  {
+    "path": "tests/integration/r5a_construction_survey.gd.uid",
+    "uid": "uid://c87uy08byp3kj"
+  },
+  {
+    "path": "tests/integration/r5a_correction_motion.gd.uid",
+    "uid": "uid://bxbr245yx2dyn"
+  },
+  {
+    "path": "tests/integration/r5a_correction_neutral.gd.uid",
+    "uid": "uid://dw0xf3a0ftgax"
+  },
+  {
+    "path": "tests/integration/r5a_correction_performance.gd.uid",
+    "uid": "uid://cof14vt3d7r38"
+  },
+  {
+    "path": "tests/integration/r5a_correction_stairs.gd.uid",
+    "uid": "uid://ctbw5grc0ls1f"
+  },
+  {
+    "path": "tests/integration/r5a_correction_views.gd.uid",
+    "uid": "uid://b6e4evlif8hjx"
+  },
+  {
+    "path": "tests/integration/r5a_correction_walk.gd.uid",
+    "uid": "uid://r4igaxbj360t"
+  },
+  {
+    "path": "tests/integration/r5a_installed_route.gd.uid",
+    "uid": "uid://cjoq8wu8rbhyk"
+  },
+  {
+    "path": "tests/integration/r5a_neutral_anatomy.gd.uid",
+    "uid": "uid://kaqrw3vew3wv"
+  },
+  {
+    "path": "tests/integration/r5a_organ_evidence.gd.uid",
+    "uid": "uid://dlydbk1rsqo71"
+  },
+  {
+    "path": "tests/integration/r5a_organ_neutral_final.gd.uid",
+    "uid": "uid://dhmtdiqjdhsts"
+  },
+  {
+    "path": "tests/integration/r5a_pickup_reset.gd.uid",
+    "uid": "uid://cm25uhtiyl7ns"
+  },
+  {
+    "path": "tests/integration/r5a_production_views.gd.uid",
+    "uid": "uid://rlsocjyvs4c2"
+  },
+  {
+    "path": "tests/integration/r5a_site_section.gd.uid",
+    "uid": "uid://do522vjncgx3a"
+  },
+  {
+    "path": "tests/integration/r5a_support_survey.gd.uid",
+    "uid": "uid://dpdos3fgcuhp7"
+  },
+  {
+    "path": "tests/integration/red_sea_test.gd.uid",
+    "uid": "uid://dwntxmh13m6dl"
+  },
+  {
+    "path": "tests/integration/refinement_geometry_test.gd.uid",
+    "uid": "uid://dvrwi4rexm8rf"
+  },
+  {
+    "path": "tests/integration/refinement_visual_test.gd.uid",
+    "uid": "uid://dwmwv4o2am2sh"
+  },
+  {
+    "path": "tests/integration/ritual_journey_test.gd.uid",
+    "uid": "uid://bgr82jx4xhsji"
+  },
+  {
+    "path": "tests/integration/road_profile.gd.uid",
+    "uid": "uid://gv8hkotuu61r"
+  },
+  {
+    "path": "tests/integration/scene_coherence_test.gd.uid",
+    "uid": "uid://b8eaxci3esgsj"
+  },
+  {
+    "path": "tests/integration/score_transitions_test.gd.uid",
+    "uid": "uid://isl7s8xwsntu"
+  },
+  {
+    "path": "tests/integration/second_visual_test.gd.uid",
+    "uid": "uid://byc2dpdqdja2t"
+  },
+  {
+    "path": "tests/integration/smoke_test.gd.uid",
+    "uid": "uid://buuyfnrl4bvuk"
+  },
+  {
+    "path": "tests/integration/swim_exploration_test.gd.uid",
+    "uid": "uid://bikqyebn2see7"
+  },
+  {
+    "path": "tests/integration/time_sequence_test.gd.uid",
+    "uid": "uid://blh878bt0rtw0"
+  },
+  {
+    "path": "tests/integration/underwater_control_comparison.gd.uid",
+    "uid": "uid://calotr0sr6vkj"
+  },
+  {
+    "path": "tests/integration/underwater_immersion_preview.gd.uid",
+    "uid": "uid://4qgm4dn76564"
+  },
+  {
+    "path": "tests/integration/water_motion_contact_probe.gd.uid",
+    "uid": "uid://dpggfc3ggn860"
+  },
+  {
+    "path": "tests/integration/water_motion_revision_preview.gd.uid",
+    "uid": "uid://ddqsf21010xmc"
+  },
+  {
+    "path": "tests/integration/water_response_preview.gd.uid",
+    "uid": "uid://cfcqfvbjjtgt5"
+  },
+  {
+    "path": "tests/integration/water_response_test.gd.uid",
+    "uid": "uid://xq1ogx11ohqn"
+  },
+  {
+    "path": "tests/unit/test_atmosphere.gd.uid",
+    "uid": "uid://socjgfgctd1c"
+  },
+  {
+    "path": "tests/unit/test_horror_direction.gd.uid",
+    "uid": "uid://ud8r8xs3bx6y"
+  },
+  {
+    "path": "tests/unit/test_lighthouse_heavy_taper.gd.uid",
+    "uid": "uid://byn6au64hvgo1"
+  },
+  {
+    "path": "tests/unit/test_lighthouse_precision.gd.uid",
+    "uid": "uid://wr61opl1s8re"
+  },
+  {
+    "path": "tests/unit/test_lighthouse_rest_awareness.gd.uid",
+    "uid": "uid://dc2oqhen8e8fy"
+  },
+  {
+    "path": "tests/unit/test_lighthouse_taper.gd.uid",
+    "uid": "uid://he227e14wxkb"
+  },
+  {
+    "path": "tests/unit/test_progression.gd.uid",
+    "uid": "uid://d0y46n1ee27qr"
+  },
+  {
+    "path": "tests/unit/test_resource_catalog.gd.uid",
+    "uid": "uid://c2pxe5nkef8qw"
+  },
+  {
+    "path": "tests/unit/test_runtime_baseline.gd.uid",
+    "uid": "uid://d0kcn3bmvfkbh"
+  }
+]

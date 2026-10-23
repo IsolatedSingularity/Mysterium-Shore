@@ -1,22 +1,22 @@
 [
   {
     "path": "brain.glb",
-    "bytes": 2479344,
-    "sha256": "7262E5ED33EBBA384D631A9028D7E94BB9E418B7F2397FB4F5AA8ACDF5E173D4"
+    "bytes": 11202052,
+    "sha256": "a8ca44168a26134192dbdbc5beeb410abe3108505a3510699fa6bf9cdd93d3c3"
   },
   {
-    "path": "eye_brown_eye.png",
-    "bytes": 610817,
-    "sha256": "4659691C7295AD6206C78B003E5FD0E5F91DCD53032FA914A229BB48CABE424B"
+    "path": "eye.glb",
+    "bytes": 972992,
+    "sha256": "05eae7451438f8631bd453df5f382a47841ccb52423ddea43ffaae4d5c3ee427"
   },
   {
     "path": "eye-albedo.png",
     "bytes": 610817,
-    "sha256": "4659691C7295AD6206C78B003E5FD0E5F91DCD53032FA914A229BB48CABE424B"
+    "sha256": "4659691c7295ad6206c78b003e5fd0e5f91dcd53032fa914a229bb48cabe424b"
   },
   {
-    "path": "eye.glb",
-    "bytes": 833040,
-    "sha256": "CBDE0C8B5F8DAC6730009B68FF20DB945F97EC3A80D1CAA3435D37DD789DA768"
+    "path": "eye_brown_eye.png",
+    "bytes": 610817,
+    "sha256": "4659691c7295ad6206c78b003e5fd0e5f91dcd53032fa914a229bb48cabe424b"
   }
 ]

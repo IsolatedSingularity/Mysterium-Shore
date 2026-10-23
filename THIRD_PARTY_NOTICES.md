@@ -157,3 +157,20 @@ recording WAVs. Changes: excerpt, mono downmix, 70 Hz high-pass/12 kHz low-pass,
 0.5 s boundary crossfade, measured gain conditioning and Ogg Vorbis encoding.
 Exact processing and hashes: tools/qa/r4b_believability_assets.py and provenance.json.
 Runtime files: assets/audio/weather/materials/. Human headphone audition pending.
+
+## R5-A anatomical correction, 23 October 2026, ART UNACCEPTED
+
+- Eye: MakeHuman high-poly system eye and brown eye map, Data Collection AB,
+  Joel Palmius and Jonas Hauquier; CC0. Original source and license remain in
+  art_source/r5a-anatomy/makehuman. Changes: closed posterior, corneal contour,
+  capped optic remnant, local shading and bounded gaze/tension.
+- Brain: Kristen Browne and Heidi Schlehlein. 2023. 3D Reference Organ for
+  Brain, Female v1.3. https://doi.org/10.48539/HBM425.NDKM.969 .
+  NIH 3DPX-020959 version 2: https://3d.nih.gov/entries/3DPX-020959?version=2 .
+  CC BY 4.0: https://creativecommons.org/licenses/by/4.0/ . Retrieved 2026-10-23.
+  Modified exterior, scale, topology, vertex material and regional blend shapes.
+  No endorsement implied. Exact bytes, license evidence and incomplete topology
+  gate are recorded in assets/models/organs/PROVENANCE.md.
+- Historical comparison brain: Drummyfish, Brain and Skull (2026), CC0,
+  https://opengameart.org/content/brain-and-skull . Kept as a test fixture and
+  original editable source. No source texture dependency.

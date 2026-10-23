@@ -18,7 +18,7 @@ func check(condition: bool,message: String) -> void:
 		push_error("SWIM_FAIL "+message)
 
 func _run() -> void:
-	game=(load("res://scenes/main.tscn") as PackedScene).instantiate()
+	game=(load(ProjectSettings.get_setting("application/run/main_scene")) as PackedScene).instantiate()
 	root.add_child(game)
 	game._qa_daylight=0.12
 	player=game.get_node("Player")
@@ -70,8 +70,12 @@ func _run() -> void:
 	player.position=Vector3(0,-80,196)
 	for i in 3: await physics_frame
 	check(not player.is_in_water,"chasm incorrectly treated as ocean")
+	await after_swim_checks()
 	print("SWIM_%s swim_frames=%d camera_gap=%.2f..%.2f signals=%d exit=dry"%["FAIL" if failed else "PASS",swim_frames,min_camera_water_gap,max_camera_water_gap,exploration._collected.size()])
 	await game._quit_cleanly(2 if failed else 0)
+
+func after_swim_checks() -> void:
+	pass
 
 func walk_to(target: Vector2) -> void:
 	if failed: return

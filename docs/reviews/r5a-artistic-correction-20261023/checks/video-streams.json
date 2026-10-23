@@ -1,0 +1,47 @@
+{
+  "amber": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 480,
+        "height": 270,
+        "nb_frames": "121"
+      }
+    ],
+    "format": {
+      "duration": "8.040000"
+    }
+  },
+  "green": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 480,
+        "height": 270,
+        "nb_frames": "140"
+      }
+    ],
+    "format": {
+      "duration": "8.040000"
+    }
+  },
+  "walk": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 480,
+        "height": 270,
+        "nb_frames": "856"
+      }
+    ],
+    "format": {
+      "duration": "96.960000"
+    }
+  }
+}

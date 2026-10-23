@@ -1,9 +1,11 @@
 shader_type spatial;
-render_mode diffuse_burley, specular_schlick_ggx;
+render_mode diffuse_burley, specular_schlick_ggx, cull_back, depth_draw_opaque;
 uniform sampler2D anatomy : source_color, filter_linear_mipmap;
-uniform int tissue = 0; // 0 eye, 1 brain, 2 optic attachment
+uniform int tissue = 0; // eye front, cortex, nerve, posterior sclera
 uniform float organ_clock = 0.0;
 uniform bool censored = true;
+uniform int treatment = 1; // 2 is the sparse-quantization review control.
+uniform mat3 gaze_basis = mat3(1.0);
 varying vec3 rest_at;
 float hash3(vec3 p) {return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453);}
 float noise3(vec3 p) {
@@ -12,36 +14,56 @@ float noise3(vec3 p) {
 }
 void vertex() {
  rest_at=VERTEX;
- // Separate local tissue regions contract with different timing. No global scale.
- if(tissue==1) {
-  float region=smoothstep(-.25,.25,rest_at.x);
-  float beat=mix(pow(max(0.0,sin(organ_clock*1.73+rest_at.z*.7)),6.0),pow(max(0.0,sin(organ_clock*1.41+1.9+rest_at.y*.8)),8.0),region);
-  VERTEX+=NORMAL*beat*.018*smoothstep(-1.2,-.3,rest_at.y);
- } else if(tissue==2) {
-  VERTEX.x+=.007*sin(organ_clock*2.1+rest_at.y*8.0)*(1.0-smoothstep(-.8,-.4,rest_at.z));
+ if(tissue==2) {
+  float insertion=smoothstep(-1.02,-.72,VERTEX.z)*smoothstep(-.48,-.14,VERTEX.y);
+  VERTEX=mix(VERTEX,gaze_basis*VERTEX,insertion);
+  NORMAL=normalize(mix(NORMAL,gaze_basis*NORMAL,insertion));
  }
 }
 void fragment() {
+ float broad=noise3(rest_at*5.0);
+ float fine=noise3(rest_at*34.0);
+ float iris=0.0;
  vec3 base;
- if(tissue==0) base=texture(anatomy,UV).rgb;
- else {
-  float stain=noise3(rest_at*4.5);
-  base=mix(vec3(.28,.12,.115),vec3(.58,.36,.31),smoothstep(.2,.8,stain));
-  if(tissue==2) base*=vec3(.65,.44,.41);
+ float rough;
+ if(tissue==0) {
+  base=texture(anatomy,UV).rgb;
+  base=mix(vec3(.83,.79,.69),base,smoothstep(-.38,-.12,rest_at.z));
+  iris=(1.0-smoothstep(.235,.30,length(rest_at.xy)))*step(.12,rest_at.z);
+  rough=mix(.34,.19,iris);
+ } else if(tissue==3) {
+  base=mix(vec3(.83,.79,.69),mix(vec3(.71,.62,.55),vec3(.84,.78,.68),broad),smoothstep(.38,.82,-rest_at.z));
+  float insertion=exp(-dot(rest_at.xy-vec2(.035,-.04),rest_at.xy-vec2(.035,-.04))*38.0);
+  base=mix(base,vec3(.50,.25,.21),insertion*.48*smoothstep(.55,.82,-rest_at.z));
+  rough=.40+fine*.12;
+ } else if(tissue==2) {
+  base=mix(vec3(.26,.095,.075),vec3(.53,.31,.23),broad);
+  rough=.38+fine*.14;
+ } else {
+  float cavity=clamp(COLOR.r,0.0,1.0);
+  base=mix(vec3(.25,.105,.105),vec3(.55,.37,.31),smoothstep(.2,.74,broad));
+  base*=mix(.65,1.08,smoothstep(.22,.72,cavity));
+  rough=mix(.28,.57,smoothstep(.22,.75,broad))+.06*(fine-.5);
  }
  float mask=0.0;
  if(censored) {
-  // Coarse object-space cells retain their identity as the globe rotates or
-  // tissue deforms. Slow patch boundaries avoid frame-random flashing.
-  vec3 cell=floor(rest_at*18.0);
-  float patch=noise3(rest_at*3.4+vec3(organ_clock*.075,0,-organ_clock*.055));
-  float threshold=.66+.12*sin(organ_clock*.63+hash3(floor(cell/4.0))*6.28);
-  mask=smoothstep(threshold-.09,threshold+.09,patch*.58+hash3(cell)*.42);
-  mask=1.0-mask;
-  vec3 quantized=floor(base*5.0)/5.0;
-  base=mix(base,quantized*.10+vec3(.007,.006,.008),mask*.92);
+  vec3 cell=floor(rest_at*(tissue==1?23.0:29.0));
+  float regional=noise3(rest_at*7.0+vec3(.035*organ_clock,0,0));
+  float pulse=.5+.5*sin(organ_clock*.65+hash3(floor(cell/5.0))*6.283);
+  float allowed=1.0-iris;
+  if(tissue==1) allowed*=.65;
+  if(treatment==1) {
+   // Congested tissue patches, never a black cover.
+   mask=smoothstep(.57,.73,regional+.055*pulse)*allowed;
+   vec3 congested=mix(vec3(.26,.105,.12),vec3(.40,.27,.22),broad);
+   base=mix(base,congested,mask*.72);
+  } else {
+   mask=step(.76,hash3(cell))*smoothstep(.44,.66,regional)*allowed;
+   vec3 quantized=floor(base*7.0+.5)/7.0;
+   base=mix(base,quantized*vec3(.68,.79,.72),mask*.85);
+  }
  }
  ALBEDO=base;
- ROUGHNESS=mix(tissue==0?.22:.39,.78,mask);
- SPECULAR=mix(.62,.15,mask);
+ ROUGHNESS=clamp(rough+mask*.08,.15,.72);
+ SPECULAR=tissue==0?mix(.38,.60,iris):.40;
 }

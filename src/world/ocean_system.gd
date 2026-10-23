@@ -163,7 +163,11 @@ func collect_signal(id: String) -> bool:
 		var motion := item.create_tween()
 		motion.tween_property(item,"rotation:z",-0.12,2.5).set_trans(Tween.TRANS_SINE)
 		motion.parallel().tween_property(item,"position:y",item.position.y+2.0,3.0)
-	else: (signals[id].node as Node3D).visible=false
+	else:
+		var item := signals[id].node as Node3D
+		var organ := item.get_node_or_null("LivingEye" if id=="amber" else "LivingBrain")
+		if organ != null: organ.notify_pickup()
+		item.visible=false
 	if id=="green": get_node("DrownedSignal").visible=false
 	if id=="green": _water_material.set_shader_parameter("lure_active",0.0)
 	return true
