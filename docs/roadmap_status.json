@@ -73,9 +73,11 @@
   "architecture_commit": "357aec307ab7e47ad59b12f5f34d9a3abc7f5773",
   "implementation_commit": "42448ac45066102a74a7404ac5f83d49f8520a5c",
   "roadmap_revision": {
-    "decision_date": "2026-10-15",
-    "authority": "User-confirmed R4 -> former R6 -> former R7 -> former R5 resequence; follow with renumbered creature/audio/expansion/release phases",
-    "decision_record": "docs/ROADMAP_DECISION_2026_10_15.md",
+    "decision_date": "2026-10-23",
+    "authority": "User-confirmed future sequence: R7 renderer decision -> R8 upkeep -> unified R9 creature; R10-R12 unchanged. R5-A continues; hiatus may follow R6. No automatic future implementation or artistic PASS.",
+    "decision_record": "docs/ROADMAP_AMENDMENT_2026_10_23.md",
+    "previous_decision_record": "docs/ROADMAP_DECISION_2026_10_15.md",
+    "future_only": true,
     "phase_order": [
       "R4",
       "R5",
@@ -92,8 +94,8 @@
       "R5": "Forest ascent, uncanny brain/eye/heart collectibles and minimalist interface",
       "R6": "Targeted horror sound design",
       "R7": "Compatibility versus Forward+ A/B rendering experiment",
-      "R8": "Encounter asset admission and creature rig",
-      "R9": "Creature locomotion and chase",
+      "R8": "Engineering upkeep, QA consolidation, source architecture and safe repository cleanup",
+      "R9": "Combined creature design, asset admission, rig, constrained animation and selected-route chase",
       "R10": "Advanced headphone/spatial-audio hero-source integration",
       "R11": "Dense island and mine/tunnel expansion",
       "R12": "Release hardening"
@@ -132,6 +134,7 @@
       "docs/research/deep-roadmap-20261015/FOREST_COAST_SITE.md",
       "docs/research/deep-roadmap-20261015/R3_R11_ARCHITECTURE_MAP.md",
       "docs/research/deep-roadmap-20261015/R7_RENDERING_PHYSICS.md",
+      "docs/research/R8_ENGINEERING_UPKEEP_2026_10_23.md",
       "docs/research/deep-roadmap-20261015/R8_R9_CREATURE.md",
       "docs/research/deep-roadmap-20261015/R10_SPATIAL_AUDIO.md",
       "docs/research/deep-roadmap-20261015/R12_RELEASE.md",
@@ -153,6 +156,14 @@
       "R6": [
         "R6-A: lighthouse/structural hero audio plus footsteps",
         "R6-B: environmental/chasm/whisper/organ audio, including bounded Godot room/portal-path acoustics + focused ray checks; future task after consultation."
+      ],
+      "R8": [
+        "R8-A: read-only owner/worktree/source/installed-build, QA, license and file-footprint inventory; rank evidence-backed reduction targets; PLANNED ONLY",
+        "R8-B: narrow behavior-preserving QA consolidation, architecture cleanup and evidence-reviewed storage reduction; destructive actions require separate approval; PLANNED ONLY"
+      ],
+      "R9": [
+        "R9-A: admitted distinctive witness design/rig and intentional planted procedural motion; user visual gate; PLANNED ONLY",
+        "R9-B: optional selected-route locomotion/chase after explicit R9-A acceptance; PLANNED ONLY"
       ],
       "historical_microtask_names": "Research-only component checks, not separately dispatched implementation phases"
     }
