@@ -106,7 +106,9 @@ manifests accompany boards. No game pixels retouched.
 [Eye](evidence/amber.mp4) and [brain](evidence/green.mp4): 8.04-second silent renderer
 clips. [Continuous ascent/return](evidence/walk.mp4): 96.96 seconds. Timestamped VFR
 preserves wall time; readback limits organ sampling to roughly 15-17 fps, so clips
-cannot resolve every 35-105 ms saccade. Capture timing is not performance.
+cannot resolve every 35-105 ms saccade. Camera motion also partially crops the
+organs in these clips; they do not establish full anatomical motion quality.
+Capture timing is not performance. Fixed full-organ stills remain the anatomy proof.
 
 `phase_event(phase: StringName, region: int, strength: float)` emits
 `gaze_onset/gaze_stop`, `tension/release`, `pressure_onset/pressure_release`,
