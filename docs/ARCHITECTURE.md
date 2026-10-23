@@ -43,7 +43,7 @@ down/up traversal and guard safety rather than replace this arrangement by defau
 
 `chasm_progression.gd` distributes a smoothed z-based approach signal, supplemented
 by a local shaft-depth boost. It is not a general Euclidean distance query or a
-puzzle-progression system. Keep that distinction explicit before R9 expansion.
+puzzle-progression system. Keep that distinction explicit before R11 expansion (current future numbering).
 
 The forest keeps its deterministic placement sequence. Only trees in the authored
 trail corridor and witness clearing are omitted; omitted entries still consume
