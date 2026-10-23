@@ -237,19 +237,6 @@ func _setup_control_hints() -> void:
 	var layer := CanvasLayer.new()
 	layer.name = "HUDLayer"
 	layer.layer = 21
-	var label := Label.new()
-	label.name = "ControlHint"
-	label.text = "WASD move  SHIFT run  SPACE jump/swim  E use  F8 detail  R reset"
-	var font := ShoreResourceCatalog.get_resource("res://assets/fonts/SpaceGrotesk.ttf") as Font
-	if font != null:
-		label.add_theme_font_override("font", font)
-	label.add_theme_font_size_override("font_size", 10)
-	label.add_theme_color_override("font_color", Color(0.68, 0.77, 0.82, 0.62))
-	label.add_theme_color_override("font_shadow_color", Color(0.01, 0.02, 0.03, 0.75))
-	label.add_theme_constant_override("shadow_offset_x", 1)
-	label.add_theme_constant_override("shadow_offset_y", 1)
-	label.position = Vector2(24.0, get_viewport().get_visible_rect().size.y - 30.0)
-	layer.add_child(label)
 	_fade_rect = ColorRect.new()
 	_fade_rect.name = "RespawnFade"
 	_fade_rect.color = Color(0, 0, 0, 0)
@@ -257,12 +244,7 @@ func _setup_control_hints() -> void:
 	_fade_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	layer.add_child(_fade_rect)
 	add_child(layer)
-	var tween := create_tween()
-	tween.tween_interval(5.0)
-	tween.tween_property(label, "modulate:a", 0.0, 3.0)
-	tween.finished.connect(func():
-		if is_instance_valid(label): label.queue_free()
-	)
+
 
 func _on_abyss_fall(body: Node3D) -> void:
 	if body != _player or _is_respawning:

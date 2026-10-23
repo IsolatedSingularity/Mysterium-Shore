@@ -213,8 +213,6 @@ func _place_roadside_objects() -> void:
 	_build_road_omen(31.0, 3.4, true)
 	# Keep the route visually open. The former full-width gate frames (and their
 	# colliders) were the “road blocker” that made the street feel impassable.
-	_build_road_spike(65.0, -1.5, "RoadSpikeA")
-	_build_road_spike(67.0, 1.4, "RoadSpikeB")
 	var streetlights := [[-14.0, 0.82, Color("d5a36f")], [43.0, 0.68, Color("8ca7b2")], [94.0, 0.56, Color("829ca8")], [128.0, 0.38, Color("617984")]]
 	for spec in streetlights:
 		var z: float = spec[0]
