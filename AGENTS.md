@@ -92,6 +92,29 @@ uses `docs/ASSET_STRATEGY.md`. Baseline records live under `docs/visual_baseline
   disposition: **PASS to next phase**, **REVISE current phase**, or explicit
   **DEFER nonblocking issue**.
 
+## Storage bookkeeping
+
+- Disposable QA has a **5 GiB aggregate budget per project**, not per folder,
+  branch or pass. Count QA worktrees, evidence directories, test/build copies,
+  verification extractions and QA caches, including those outside the repository.
+  Retain current acceptance evidence and one useful rollback, not every
+  intermediate copy. Unique source assets, owner changes, saves/settings and
+  scientific results/provenance are not disposable QA. Existing preservation
+  and approval gates still apply; this budget does not authorize deletion.
+- Do not back up backups. Reset/recovery exports must explicitly select
+  irreplaceable files, including required ignored inputs, rather than everything
+  Git ignores. Exclude regenerable caches/builds, redundant QA and previous
+  backup archives. Obtain approval of exact cleanup targets first and assign
+  one cleanup owner to shared locations. After approved deletion, keep a small
+  receipt of paths, why removal was safe and measured space recovered, not
+  another archive of the discarded material.
+- Before and after each substantial pass, record aggregate project-owned QA
+  storage, affected-drive free space and their deltas in the existing task
+  receipt. Declare one scratch root and account for any exceptions. Obtain
+  approval before exceeding 5 GiB or making large downloads/exports elsewhere.
+  If already over budget, do not add bulk artifacts until cleanup or a scoped
+  exception is approved. Reuse existing bookkeeping, not a new reporting system.
+
 ## Bounded visual work
 
 - Declare deterministic, perceptual or hybrid work. Use BASELINE / PRESERVE /
