@@ -24,6 +24,29 @@ Offline authoring uses SuperCollider 3.14.1 under `.tools/audio/supercollider/Su
 
 Sources and licensing are in `THIRD_PARTY_NOTICES.md`. Run `tests/integration/audio_mix_test.gd` to record all four full pieces as isolated Score output and the actual post-limiter output as `artifacts/qa/coastal-mix.wav`. Sample-peak measurement verifies clipping and silence; headphone listening remains the subjective acceptance check.
 
+## R6-A outdoor review candidate
+
+`weather/outdoor/` adds three PCM loops derived from Joseph Sardin's CC0
+publisher-original concrete, puddle and tall-grass recordings. Originals and
+rights remain in `art_source/r6a-outdoor-audio/`; the reproducible edit recipe is
+`tools/qa/r6a_audio_sources.py`. WAV import compression is disabled. Concrete is
+a hard-road/stone proxy; puddle detail is a near-water proxy. Dedicated damp-sand
+rain and premium exterior-panel/timber recordings remain gaps.
+
+`outdoor_rain_patches.gd` replaces camera-selected material loops with at most
+12 collider-anchored sources, independent source exposure, smooth retirement and
+at most four rays per discovery tick. `foliage_wind.gd` locates at most four wind
+voices on existing grass/pine instances, with one directional-cover ray per tick.
+Both consume the existing weather authority and Environment bus arbitration.
+There is no new weather clock, propagation engine, HRTF, reverb or master processing.
+Existing occasional structural ticks now originate from actual nearby rails.
+
+The initial roadside comparison was preferred, with concerns about watery texture
+and unchanged shallow/generic footsteps. One correction reduced hard-road detail.
+Final roadside, shore/boat/forest, weather-transition videos, lossless bus captures,
+source audits and limitations are in `docs/reviews/r6a-outdoor-audio/REVIEW.md`.
+Status is AWAITING OWNER AUDIO REVIEW; neither R4/R5 nor R6 is accepted by this sample.
+
 ## Current ritual remaster
 
 `maritime/ritual/` contains original offline SuperCollider performances: a

@@ -22,6 +22,7 @@ var _coast_enclosure := 0.0
 var _siren_filter: AudioEffectLowPassFilter
 var _siren_room: AudioEffectReverb
 var _metal: AudioStreamPlayer3D
+var _rail_sites: Array[Vector3]=[]
 var _clock := 0.0
 var _next_siren := 7.0
 var _siren_age := -1.0
@@ -54,7 +55,7 @@ var _flood_flow: AudioStreamPlayer
 var _weather_state: Dictionary = {}
 var _wind_filter: AudioEffectLowPassFilter
 var _rain_filter: AudioEffectLowPassFilter
-var _forest_wind: AudioStreamPlayer
+var _foliage_wind := preload("res://src/audio/foliage_wind.gd").new()
 var _weather_contacts := preload("res://src/audio/weather_contacts.gd").new()
 
 func _ready() -> void:
@@ -84,7 +85,7 @@ func _ready() -> void:
 		if voice%4>=2: source.stream.loop_mode=AudioStreamWAV.LOOP_DISABLED
 		_hydra_voices.append(source)
 	_weather_contacts.build(self)
-	_forest_wind=_global("ForestWind","res://assets/audio/weather/materials/forest.ogg",-80.0,"Wind")
+	_foliage_wind.build(self)
 	_rain = _global("ForegroundRain", RAIN_PATH, -10.0, "Rain")
 	_underwater = _global("SubmergedBubbles","res://assets/audio/maritime/ritual/underwater.wav",-70.0,"WaterBody")
 	_flood_flow = _global("FloodPressure","res://assets/audio/abyss/water_belches.wav",-80.0,"WaterBody")
@@ -102,6 +103,9 @@ func _ready() -> void:
 		_surf_voices.append(voice)
 	_siren = _spatial("DistantCivilDefence", SIREN_PATH, Vector3(-250,40,650), -60.0, 600.0, "Maritime", false)
 	_metal = _spatial("LooseGuardrail", "res://assets/audio/vehicles/engine_tick.wav", Vector3(-6,1,28), -26.0, 24.0, "Hollow", false)
+	for rail in get_parent().get_node("ShoreWorld/Terrain").get_children():
+		if rail is MeshInstance3D and str(rail.name).begins_with("WeatheredRail"):
+			_rail_sites.append(rail.to_global(rail.get_aabb().get_center()))
 	_score = preload("res://src/audio/context_score.gd").new()
 	add_child(_score)
 	_score.configure(get_parent().get_node("Player"),self)
@@ -150,7 +154,15 @@ func _process(delta: float) -> void:
 			_siren.stop()
 			_siren_age = -1.0
 	if _clock >= _next_metal:
-		_metal.play()
+		var listener := get_parent().get_node("Player") as Node3D
+		var nearest := 20.0
+		var anchor := _metal.global_position
+		for site in _rail_sites:
+			var distance := site.distance_to(listener.global_position)
+			if distance<nearest: nearest=distance;anchor=site
+		if nearest<20.0 and not _metal.playing and float(_weather_state.get("wind_strength",0.0))>0.5:
+			_metal.global_position=anchor
+			_metal.play()
 		_next_metal = _clock + 13.0 + sin(_clock) * 4.0
 	# Fixed shoreline sources swell with the shared physical wave state.
 	var player := get_parent().get_node_or_null("Player") as Node3D
@@ -162,7 +174,6 @@ func _process(delta: float) -> void:
 		# attached to the listener. Ritual articulation retains its existing bearing.
 		_siren.global_position=player.global_position+bearing*260.0 if _ritual_age>=0 else Vector3(-580,45,400)
 
-		_metal.position.z = minf(player.position.z + 6.0, 137.0)
 		var alarm_distance := player.position.distance_to(_alarm.position)
 		if alarm_distance < 8.0 and _alarm_armed and _ritual_age<0.0 and _clock>=_warning_until:
 			_alarm.play()
@@ -202,6 +213,12 @@ func _process(delta: float) -> void:
 		_water_filter.cutoff_hz=lerpf(14000.0,1800.0 if _ritual_age>=0.0 else 850.0,smoothstep(0.0,1.2,player.underwater_depth))
 		_mix_weather(delta)
 
+func _physics_process(delta: float) -> void:
+	var player := get_parent().get_node_or_null("Player") as Node3D
+	if player!=null:
+		_weather_contacts.physics_update(delta,_weather_state,player)
+		_foliage_wind.physics_update(delta,_weather_state,player)
+
 func observe_rain_contacts(contacts: Dictionary,clock: float) -> void:
 	_weather_contacts.observe(contacts,clock)
 
@@ -220,8 +237,7 @@ func _mix_weather(delta: float) -> void:
 	var response := 1.0-exp(-delta*4.0)
 	_rain.volume_db=lerpf(_rain.volume_db,rain_db,response)
 	_wind.volume_db=lerpf(_wind.volume_db,wind_db-canopy*5.0,response)
-	var forest_target: float=-80.0 if canopy<0.5 else lerpf(-29.0,-9.0,wind)-shelter*15.0-_score.presence*2.0
-	_forest_wind.volume_db=lerpf(_forest_wind.volume_db,forest_target,response)
+	_foliage_wind.update(delta,_weather_state,get_parent().get_node("Player"),_score.presence)
 	_weather_contacts.update(delta,_weather_state,get_parent().get_node("Player"),_score.presence)
 	_wind_filter.cutoff_hz=lerpf(_wind_filter.cutoff_hz,lerpf(9000.0,1600.0,shelter)*lerpf(1.0,0.60,canopy),response)
 	_rain_filter.cutoff_hz=lerpf(_rain_filter.cutoff_hz,lerpf(12000.0,2100.0,shelter),response)

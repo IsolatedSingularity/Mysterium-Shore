@@ -2,6 +2,38 @@
 
 Third-party assets use the licenses recorded below. The surface footsteps include CC-BY 3.0 recordings; retain their attribution when distributing the game.
 
+## R6-A outdoor audio sample (2026-10-25, unaccepted)
+
+- **Rain on concrete, sound 1289**, Joseph Sardin / BigSoundBank:
+  https://bigsoundbank.com/rain-on-concrete-s1289.html . CC0-1.0;
+  https://bigsoundbank.com/licenses.html . Publisher-original mono 48 kHz,
+  24-bit PCM/BWF retained in `art_source/r6a-outdoor-audio/1289-original.wav`.
+  Exact download URL, hash, source metadata and license are in adjacent
+  `provenance.json`. `assets/audio/weather/outdoor/road-detail.wav` uses source
+  seconds 48-80, resampled to mono 44.1 kHz/16-bit PCM with a 0.4 s loop overlap.
+  No EQ, compression, pitch shift or normalization. Concrete is a declared hard
+  road proxy; this is not sand or exterior car Foley. Earlier near-full-scale
+  source events are documented in the review. No subjective acceptance claimed.
+- **Rain on puddle, sound 1290**, Joseph Sardin / BigSoundBank:
+  https://bigsoundbank.com/rain-on-puddle-s1290.html . CC0-1.0.
+  Publisher-original mono 48 kHz/24-bit PCM/BWF: `1290-original.wav` in the
+  same source directory. Seconds 48-64 become `water-detail.wav`, a 15.6-second
+  mono 44.1 kHz/16-bit loop with a 0.4-second overlap. Puddle detail is a declared
+  near-water proxy, not a replacement ocean-wave recording.
+- **Wind in tall grass, sound 0908**, Joseph Sardin / BigSoundBank:
+  https://bigsoundbank.com/wind-in-tall-grass-s0908.html . CC0-1.0.
+  Publisher-original stereo 48 kHz/16-bit PCM/BWF: `0908-original.wav`.
+  Seconds 8-46 become `grass-wind.wav`, downmixed to mono for positioned native
+  playback, resampled to 44.1 kHz/16-bit, with a 0.4-second overlap (37.6 s).
+  Both additions use unity offline gain, no EQ, compression or pitch change.
+  Exact source bytes, hashes and processing are in `provenance.json`,
+  `tools/qa/r6a_audio_sources.py` and the review's `source-audit.json`.
+- Existing roof-metal MP3-derived recording is retained provisionally. Its prior
+  credit and source bytes remain unchanged. No 99Sounds library, interior-car,
+  wheelbarrow or mast recording is admitted by this sample. Existing timber and
+  forest recordings also remain provisional MP3-derived sources. Final owner
+  listening is pending; the initial roadside comparison was preferred with reservations.
+
 ## Models
 
 - **Ultimate Stylized Nature Pack** by Quaternius: https://quaternius.com/packs/ultimatestylizednature.html (CC0).

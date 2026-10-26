@@ -1,0 +1,477 @@
+{
+  "takes": {
+    "final-roadside-sync": {
+      "buses": {
+        "Master": {
+          "signal": {
+            "path": "artifacts/r6a-outdoor-audio/final-roadside-sync/Master.wav",
+            "sha256": "0f8686c9e828cc44aced1d1d919e92ba11a3b56ffbd82e5c6c1a48a5d2c31ba0",
+            "codec": "pcm_s16le",
+            "sample_rate": 48000,
+            "channels": 2,
+            "duration": 32.0,
+            "sample_peak_dbfs": -19.202272139289022,
+            "rms_dbfs": -42.266839082204186,
+            "dc": [
+              -8.220130257541314e-05,
+              -9.687483543530107e-05
+            ],
+            "mono_rms_dbfs": -42.51471696828759,
+            "stereo_correlation": 0.8901774881071237
+          },
+          "loudness": {
+            "input_i": "-39.23",
+            "input_tp": "-18.85",
+            "input_lra": "4.20",
+            "input_thresh": "-49.23"
+          }
+        },
+        "RainContacts": {
+          "signal": {
+            "path": "artifacts/r6a-outdoor-audio/final-roadside-sync/RainContacts.wav",
+            "sha256": "bbf15ba3a9de0b6e047c10649505790ca5b5a2955840af67cc1e202c0d5dd66e",
+            "codec": "pcm_s16le",
+            "sample_rate": 48000,
+            "channels": 2,
+            "duration": 32.074666666666666,
+            "sample_peak_dbfs": -14.113765397051859,
+            "rms_dbfs": -47.494428630081515,
+            "dc": [
+              -2.3755831080052303e-06,
+              -2.4785383629932767e-06
+            ],
+            "mono_rms_dbfs": -47.56158146701911,
+            "stereo_correlation": 0.9702987705286875
+          },
+          "loudness": {
+            "input_i": "-43.32",
+            "input_tp": "-14.11",
+            "input_lra": "6.80",
+            "input_thresh": "-53.57"
+          }
+        },
+        "Rain": {
+          "signal": {
+            "path": "artifacts/r6a-outdoor-audio/final-roadside-sync/Rain.wav",
+            "sha256": "46acb055ca4de7ae904d7132152750aef8e6f7ad0429360af704f0c09bfe9dac",
+            "codec": "pcm_s16le",
+            "sample_rate": 48000,
+            "channels": 2,
+            "duration": 32.138666666666666,
+            "sample_peak_dbfs": -26.82780254469385,
+            "rms_dbfs": -42.44324405373134,
+            "dc": [
+              -3.159801781293936e-05,
+              -3.159801781293936e-05
+            ],
+            "mono_rms_dbfs": -42.44324405373134,
+            "stereo_correlation": 1.0
+          },
+          "loudness": {
+            "input_i": "-38.86",
+            "input_tp": "-26.81",
+            "input_lra": "6.00",
+            "input_thresh": "-48.86"
+          }
+        },
+        "Wind": {
+          "signal": {
+            "path": "artifacts/r6a-outdoor-audio/final-roadside-sync/Wind.wav",
+            "sha256": "ec358d1b87c8a6e28f0c27a253942f369e7aa9085099750b53ec637b1fdd86e4",
+            "codec": "pcm_s16le",
+            "sample_rate": 48000,
+            "channels": 2,
+            "duration": 32.224,
+            "sample_peak_dbfs": -31.156852957992452,
+            "rms_dbfs": -46.80244626719434,
+            "dc": [
+              2.950242503629852e-07,
+              -4.346423793322174e-06
+            ],
+            "mono_rms_dbfs": -47.62226361650991,
+            "stereo_correlation": 0.659051778268862
+          },
+          "loudness": {
+            "input_i": "-44.41",
+            "input_tp": "-31.16",
+            "input_lra": "4.50",
+            "input_thresh": "-54.41"
+          }
+        }
+      },
+      "driver": "WASAPI",
+      "mix_rate": 48000.0,
+      "fov": 71.0,
+      "viewport": "(480, 270)",
+      "startup_ms": 10351,
+      "capture_frame_p50_p95_p99_max_ms": [
+        16.752,
+        89.34,
+        96.01683999999989,
+        416.901
+      ],
+      "first_video_capture_seconds": 0.025744,
+      "yaw_patch_max_displacement_m": 0.0,
+      "yaw_patches_observed": 5,
+      "max_active_patches": 5,
+      "max_queries_per_tick": 3,
+      "patch_update_usec_p50_p95_max": [
+        96.0,
+        350.0,
+        3591.0
+      ],
+      "materials_observed": [
+        "asphalt",
+        "metal"
+      ],
+      "max_foliage_voices": 4
+    },
+    "weather": {
+      "buses": {
+        "Master": {
+          "signal": {
+            "path": "artifacts/r6a-outdoor-audio/weather/Master.wav",
+            "sha256": "a0e2888c223042d523721de3c33c73f8a4a212c5dc0337f7b5ba602d25ed72f0",
+            "codec": "pcm_s16le",
+            "sample_rate": 48000,
+            "channels": 2,
+            "duration": 32.010666666666665,
+            "sample_peak_dbfs": -18.84924453523026,
+            "rms_dbfs": -44.273620991664274,
+            "dc": [
+              -6.258396024350077e-05,
+              -7.957946945680305e-05
+            ],
+            "mono_rms_dbfs": -44.57580467111025,
+            "stereo_correlation": 0.8695180821184609
+          },
+          "loudness": {
+            "input_i": "-40.89",
+            "input_tp": "-18.69",
+            "input_lra": "8.60",
+            "input_thresh": "-50.89"
+          }
+        },
+        "RainContacts": {
+          "signal": {
+            "path": "artifacts/r6a-outdoor-audio/weather/RainContacts.wav",
+            "sha256": "e929ec3e2211bd2431bc5fd624e43ca798eab34b887e619593d3fc82f0e6547f",
+            "codec": "pcm_s16le",
+            "sample_rate": 48000,
+            "channels": 2,
+            "duration": 32.096,
+            "sample_peak_dbfs": -14.22621005248735,
+            "rms_dbfs": -53.32634061195222,
+            "dc": [
+              -3.5160599054506747e-07,
+              -3.400971024802857e-07
+            ],
+            "mono_rms_dbfs": -53.48604116527952,
+            "stereo_correlation": 0.9377661031866709
+          },
+          "loudness": {
+            "input_i": "-45.62",
+            "input_tp": "-14.23",
+            "input_lra": "17.50",
+            "input_thresh": "-56.93"
+          }
+        },
+        "Rain": {
+          "signal": {
+            "path": "artifacts/r6a-outdoor-audio/weather/Rain.wav",
+            "sha256": "beb479f9864961b3cbe962259512393bef061acf857d5e58a8f840d212f402c6",
+            "codec": "pcm_s16le",
+            "sample_rate": 48000,
+            "channels": 2,
+            "duration": 32.17066666666667,
+            "sample_peak_dbfs": -27.111641757343023,
+            "rms_dbfs": -44.31372755542685,
+            "dc": [
+              -2.2189271476236172e-05,
+              -2.2189271476236172e-05
+            ],
+            "mono_rms_dbfs": -44.31372755542685,
+            "stereo_correlation": 1.0
+          },
+          "loudness": {
+            "input_i": "-39.57",
+            "input_tp": "-27.09",
+            "input_lra": "14.30",
+            "input_thresh": "-50.48"
+          }
+        },
+        "Wind": {
+          "signal": {
+            "path": "artifacts/r6a-outdoor-audio/weather/Wind.wav",
+            "sha256": "e4ea98ef47d96eb2e32133e5c4629f6cd2e6f1facc01dea0bbfd238281dc686c",
+            "codec": "pcm_s16le",
+            "sample_rate": 48000,
+            "channels": 2,
+            "duration": 32.23466666666667,
+            "sample_peak_dbfs": -29.293672474533512,
+            "rms_dbfs": -48.52620440888113,
+            "dc": [
+              -9.329842782790365e-07,
+              -4.631411229638616e-06
+            ],
+            "mono_rms_dbfs": -49.32448026886068,
+            "stereo_correlation": 0.6670452037600537
+          },
+          "loudness": {
+            "input_i": "-45.74",
+            "input_tp": "-29.29",
+            "input_lra": "10.30",
+            "input_thresh": "-55.74"
+          }
+        }
+      },
+      "driver": "WASAPI",
+      "mix_rate": 48000.0,
+      "fov": 71.0,
+      "viewport": "(480, 270)",
+      "startup_ms": 10425,
+      "capture_frame_p50_p95_p99_max_ms": [
+        64.083,
+        93.8902,
+        99.60419999999996,
+        422.942
+      ],
+      "first_video_capture_seconds": 0.022231,
+      "yaw_patch_max_displacement_m": 0.0,
+      "yaw_patches_observed": 4,
+      "max_active_patches": 4,
+      "max_queries_per_tick": 3,
+      "patch_update_usec_p50_p95_max": [
+        96.0,
+        378.9,
+        2798.0
+      ],
+      "materials_observed": [
+        "asphalt"
+      ],
+      "max_foliage_voices": 4
+    },
+    "forest-edge": {
+      "buses": {
+        "Master": {
+          "signal": {
+            "path": "artifacts/r6a-outdoor-audio/forest-edge/Master.wav",
+            "sha256": "54b4a858653732be5cf4e28f4207cece6dfb626904384cba10deaa75f20bbbe2",
+            "codec": "pcm_s16le",
+            "sample_rate": 48000,
+            "channels": 2,
+            "duration": 32.0,
+            "sample_peak_dbfs": -18.92152050689344,
+            "rms_dbfs": -42.598172505995855,
+            "dc": [
+              -8.012107718968764e-05,
+              -8.234383858507499e-05
+            ],
+            "mono_rms_dbfs": -42.87634149911269,
+            "stereo_correlation": 0.8768172530275767
+          },
+          "loudness": {
+            "input_i": "-39.62",
+            "input_tp": "-18.91",
+            "input_lra": "3.00",
+            "input_thresh": "-49.62"
+          }
+        },
+        "RainContacts": {
+          "signal": {
+            "path": "artifacts/r6a-outdoor-audio/forest-edge/RainContacts.wav",
+            "sha256": "925b9cd1facc1fd26d17d779746f99521d8d6b2fb1f8e48b37a441f7abec4626",
+            "codec": "pcm_s16le",
+            "sample_rate": 48000,
+            "channels": 2,
+            "duration": 32.074666666666666,
+            "sample_peak_dbfs": -15.127734935984613,
+            "rms_dbfs": -54.97688941760246,
+            "dc": [
+              -2.2700112367601832e-07,
+              -1.9379933746677125e-07
+            ],
+            "mono_rms_dbfs": -55.18522059704557,
+            "stereo_correlation": 0.9068030120482571
+          },
+          "loudness": {
+            "input_i": "-46.63",
+            "input_tp": "-15.07",
+            "input_lra": "14.70",
+            "input_thresh": "-58.47"
+          }
+        },
+        "Rain": {
+          "signal": {
+            "path": "artifacts/r6a-outdoor-audio/forest-edge/Rain.wav",
+            "sha256": "edb4542fb6c7d6497df2d8deebdae22966b580694dc27edab0ec795e5c2d64ff",
+            "codec": "pcm_s16le",
+            "sample_rate": 48000,
+            "channels": 2,
+            "duration": 32.14933333333333,
+            "sample_peak_dbfs": -26.798762431925404,
+            "rms_dbfs": -42.44053198319026,
+            "dc": [
+              -3.148476025671698e-05,
+              -3.148476025671698e-05
+            ],
+            "mono_rms_dbfs": -42.44053198319026,
+            "stereo_correlation": 1.0
+          },
+          "loudness": {
+            "input_i": "-38.86",
+            "input_tp": "-26.78",
+            "input_lra": "5.90",
+            "input_thresh": "-48.86"
+          }
+        },
+        "Wind": {
+          "signal": {
+            "path": "artifacts/r6a-outdoor-audio/forest-edge/Wind.wav",
+            "sha256": "06d6aa18dcc03d663ae851f8b963b8c273ec17d67c7ddf28bcaae3fdd42f4821",
+            "codec": "pcm_s16le",
+            "sample_rate": 48000,
+            "channels": 2,
+            "duration": 32.202666666666666,
+            "sample_peak_dbfs": -30.361271011248093,
+            "rms_dbfs": -46.17511830750214,
+            "dc": [
+              -7.481162811018294e-06,
+              -1.1265159628237598e-05
+            ],
+            "mono_rms_dbfs": -46.89658443722537,
+            "stereo_correlation": 0.695061680994945
+          },
+          "loudness": {
+            "input_i": "-43.51",
+            "input_tp": "-30.36",
+            "input_lra": "4.20",
+            "input_thresh": "-53.51"
+          }
+        }
+      },
+      "driver": "WASAPI",
+      "mix_rate": 48000.0,
+      "fov": 71.0,
+      "viewport": "(480, 270)",
+      "startup_ms": 10396,
+      "capture_frame_p50_p95_p99_max_ms": [
+        62.417500000000004,
+        92.28065,
+        105.11572000000001,
+        369.24
+      ],
+      "first_video_capture_seconds": 0.021092,
+      "yaw_patch_max_displacement_m": 0.0,
+      "yaw_patches_observed": 4,
+      "max_active_patches": 4,
+      "max_queries_per_tick": 3,
+      "patch_update_usec_p50_p95_max": [
+        115.0,
+        403.6999999999997,
+        3342.0
+      ],
+      "materials_observed": [
+        "asphalt"
+      ],
+      "max_foliage_voices": 4
+    }
+  },
+  "limits": [
+    "No agent headphone audition. Owner preferred initial comparison with reservations; final review pending.",
+    "AudioEffectRecord is post-effects but pre-bus-fader; Master fader is 0 dB.",
+    "RainContacts, Rain and Wind are diagnostic pre-Environment stems.",
+    "Video uses frame timestamp durations; first readback is held until next capture.",
+    "MP4 audio is AAC preview; MKV and FLAC retain lossless post-master PCM.",
+    "PNG readback affects frame time; these are capture costs, not gameplay benchmarks.",
+    "Native panning is not HRTF; output latency is not audio-thread CPU time."
+  ],
+  "comparison": {
+    "window_seconds": [
+      4,
+      20
+    ],
+    "target_lufs": -39.08,
+    "takes": {
+      "final-roadside-sync": {
+        "input_i": "-39.08",
+        "input_tp": "-21.49",
+        "input_lra": "1.80",
+        "input_thresh": "-49.08",
+        "applied_static_gain_db": 0.0,
+        "result": {
+          "input_i": "-39.08",
+          "input_tp": "-21.49",
+          "input_lra": "1.80",
+          "input_thresh": "-49.08"
+        }
+      },
+      "baseline": {
+        "input_i": "-34.52",
+        "input_tp": "-20.27",
+        "input_lra": "4.90",
+        "input_thresh": "-44.52",
+        "applied_static_gain_db": -4.559999999999995,
+        "result": {
+          "input_i": "-39.09",
+          "input_tp": "-24.83",
+          "input_lra": "4.90",
+          "input_thresh": "-49.09"
+        }
+      }
+    },
+    "limits": "Integrated loudness matched by attenuation only; perception remains a listening judgment."
+  },
+  "files": {
+    "baseline-final-matched.wav": "4570c4fa20451982843de84c396cd2e6ffe6694bd2bc0a146c2344144dda869f",
+    "baseline-lossless-audio.mkv": "27c4347507bdfb20e13fadf7b9f4f491f2e599c18bc5ae3ef12c23ef233bfcb0",
+    "baseline-Master.flac": "06d30123bef6c5a507d0a864b1a1cfd7f27421cdc7c8ca020e71c97163a58091",
+    "baseline-matched-v2.wav": "ffdb167d58d7bf4a8fef06d9b4229c287fd22f010e852ff81b3c91a5a744dace",
+    "baseline-matched.wav": "c121f76e8b73de971f903468be5d131473a47b88d6e5ee80f2f988f9a606bb44",
+    "baseline-Rain.flac": "5e308b0f2ed6f620b6a98b37453f8b2c42f2afec0a3ab541fe3e3d50f66c6a23",
+    "baseline-RainContacts.flac": "08d614bdf4f28f5104c0436b40929f0abc58d6377511dc2c54c543d59e7201b0",
+    "baseline-sync-matched.wav": "82048ceb6263db0837c68072446e319aa7bab1eb85ffa3a5a83ecf61a5bcbac0",
+    "baseline-Wind.flac": "8bf661715e695a6397d6435c7298588c66aabf08061a8e48253f26c21228410a",
+    "baseline.mp4": "b3cac423b152a6230eb2ffbd12213fadc003e4ec68df88135ed63d6404bf40d6",
+    "candidate-lossless-audio.mkv": "40cbfff5fca8342ad5329a949f0d3e55d731093932f57235663e5190e7fa5dda",
+    "candidate-Master.flac": "c4e56893fb76904ee0f1203c64ea7aa385f8ff90b1c7349fb3ae469682e464bc",
+    "candidate-matched-v2.wav": "7c48b8ac64a816580b232a9f0a6fbc1b1a4934c81f0ffdc125c3b8770da37411",
+    "candidate-matched.wav": "7c48b8ac64a816580b232a9f0a6fbc1b1a4934c81f0ffdc125c3b8770da37411",
+    "candidate-Rain.flac": "e2281962064dfea983292f4a958213cba91853bfa33f8df9606a1f4c69171a42",
+    "candidate-RainContacts.flac": "89b6f39fdfc0a3443f5df28d417c67fe9eff6f02d4325bff334b4a0802a9e962",
+    "candidate-Wind.flac": "efcc285e8b249d5c10dfb4b298f684d2ad32b4ea23dd6aa5a0d30d0d2895fbba",
+    "candidate.mp4": "abd192a4dbb71846c616e315560eac733f083953de16ed4f44fbe9fc1578abef",
+    "expanded-lossless-audio.mkv": "8c2240962b243337d775a8a8e4fbe56091010181e5af9fe6acc52f3c95b774a0",
+    "expanded-Master.flac": "595a38a3bb1901d259368c3108e506a3a3df2f7e462d0e064ec05a001a24c9dd",
+    "expanded-Rain.flac": "2158d709d7fd144d64002cb863d03244813c9a251163f144e1c94045cc816f7e",
+    "expanded-RainContacts.flac": "6cbeebe004f4db953f40bc3b4202c67672748fc49294e0052408029bf234a973",
+    "expanded-Wind.flac": "cb220ea314eaa93d879ebe1d1409c653f50973067c4aa47b0f6cd918777e0619",
+    "expanded.mp4": "85392c1c19c828cefce89fcc8e2c8cdbb2ca05a5550cb4321ed9747ff0dd6f79",
+    "final-roadside-final-matched.wav": "bcf40c0bccdec3701c681ea9bc3b3afd6dd51707c3339d3b7c4eda98ae90f964",
+    "final-roadside-lossless-audio.mkv": "943b2c805985651bd145f40add3715f675bc48eabbd1f6aa831a05463774dd5c",
+    "final-roadside-Master.flac": "d67a9c8b6b5401858365d56e464e77a7b53d8f8eb665cc46ef8f16ceae24c41c",
+    "final-roadside-Rain.flac": "25ac8ff70034bc216718fcaba4928d7b52ff18175115a357249f988e0cb58572",
+    "final-roadside-RainContacts.flac": "18e17bc5c4c0d90dc22da2e0f5e5e87a18cc84022908df54be9e7b443b3b58d4",
+    "final-roadside-sync-lossless-audio.mkv": "f1115b3617b7d12feac1e181147b05a5d06da4cf8ddf0d2c7a80618a67787380",
+    "final-roadside-sync-Master.flac": "ea801f58bcd8354a251a5c7d16287326f5d63e573b89ea6ca0d7c5246b0d3cf6",
+    "final-roadside-sync-Rain.flac": "b9ce9eed3425a1dd6ac53de7c9f67e7fbe4badb762d0d13005c38b141db5bd7e",
+    "final-roadside-sync-RainContacts.flac": "195b4190bad09e37179de96219d7c111703f813839d7b9f88bf261d2c8631b43",
+    "final-roadside-sync-sync-matched.wav": "bb41e5848edb89f439722d98e7daaa064e573dd931ac95933d0a79f1f1f75bfa",
+    "final-roadside-sync-Wind.flac": "aa4e1329860e760c52b926f416ac12b32bca66e450c6fd8ee8e05b1cb4bfb539",
+    "final-roadside-sync.mp4": "139e5db53c59ea5c4d12608b8ac8f55d2a50f42007217b994da2d14e87770946",
+    "final-roadside-Wind.flac": "19729e0f0da5407805f879a01e1803b750df85c80b9fb9b19201681a2ac19de5",
+    "final-roadside.mp4": "972ec20c689e9634a7c99cd3b4de1128d5c8cbc5c1d0f7132c3217f159366049",
+    "forest-edge-lossless-audio.mkv": "bb7125a8fcb80ab66bef6a47eb6ae21004e299e3172c31e4d8716ffac5ba07c4",
+    "forest-edge-Master.flac": "18dcd409b1f294c1328c3c63ace87eefd0df26352857a332e54fa89359c3d8bc",
+    "forest-edge-Rain.flac": "8e7e17f9317c5b14f723ec89cb5a8f2b6b170c3a396ae33c4584babf18aad92f",
+    "forest-edge-RainContacts.flac": "81f60b572973375a45335fd38e42390f1e080be52311f64b698b9f8f46288d1a",
+    "forest-edge-Wind.flac": "4bafc8741540a19364052104345d977491fee86a4d6b1590f5cab0bd8846d86f",
+    "forest-edge.mp4": "87de1ab0ed6a5588d9771d0a9c9191a6137c8ba52c21dfe0b304bfa03c6d6836",
+    "weather-lossless-audio.mkv": "b8257dffe742c039d1d9074c10334e374a5b242abd2acf548be08ca9b8383c4f",
+    "weather-Master.flac": "9c166431a36e67f98203e9e0775a5f0780068c8a993e6ce47dffafc41568db77",
+    "weather-Rain.flac": "5930fca8cd1412c19668bab0903632e4fcd5ef3dac706b3571c3bfebe8141dfd",
+    "weather-RainContacts.flac": "f83f3ae13a7398a6194c500090eecffa08e1918212c5712b5c99218d7770b5b2",
+    "weather-Wind.flac": "1e36944dde0b574e0842e96506c573e44c1e6a858b275feb5cc58f143dda6021",
+    "weather.mp4": "ba5351cb62ffd3f054541a2edf3a2f8caa5b6c896470306b6dd3d461c14bb97a"
+  }
+}

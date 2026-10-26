@@ -1,0 +1,267 @@
+{
+  "limits": "Normal 480x270 Compatibility renderer, uncapped; no screenshots, recording, encoding or other task CPU work during windows. First/warm walking after startup; not cache-disabled GPU cold start. Patch times are main-thread scheduling, not audio CPU.",
+  "walking-first": {
+    "foliage": {
+      "cap": 4,
+      "max_queries": 1,
+      "queries_last_tick": 0,
+      "voices": [
+        {
+          "exposure": 0.3,
+          "gain": 0.0248730410081188,
+          "key": "/root/MysteriumShore/ShoreWorld/Props/NatureBatch_Grass_Wispy_Tall12:0",
+          "kind": "grass",
+          "position": "(-11.79932, -0.112229, -32.92585)"
+        },
+        {
+          "exposure": 0.3,
+          "gain": 0.0248730402946984,
+          "key": "/root/MysteriumShore/ShoreWorld/Props/NatureBatch_Grass_Wispy_Tall8:6",
+          "kind": "grass",
+          "position": "(1.799699, 0.793258, -30.90217)"
+        },
+        {
+          "exposure": 0.3,
+          "gain": 0.0222207209119059,
+          "key": "/root/MysteriumShore/ShoreWorld/Props/NatureBatch_Pine_10:10",
+          "kind": "pine",
+          "position": "(3.389798, 5.950093, -34.50794)"
+        },
+        {
+          "exposure": 0.3,
+          "gain": 0.0222207193367535,
+          "key": "/root/MysteriumShore/ShoreWorld/Props/NatureBatch_Pine_8:37",
+          "kind": "pine",
+          "position": "(5.624615, 4.167511, -27.16792)"
+        }
+      ]
+    },
+    "frames": 497,
+    "max_ms": 19.453,
+    "p95_ms": 10.342,
+    "p99_ms": 11.837,
+    "patch_update_p95_usec": 574.0,
+    "patches": {
+      "active": 5,
+      "cap": 12,
+      "max_queries": 3,
+      "patches": [
+        {
+          "exposed": true,
+          "gain": 0.0224349439075289,
+          "key": "cell:-2:-11",
+          "position": [
+            -4.5,
+            0.0499996170401573,
+            -31.5
+          ],
+          "retiring": true,
+          "surface": "asphalt"
+        },
+        {
+          "exposed": true,
+          "gain": 0.0204116661847832,
+          "key": "cell:-3:-11",
+          "position": [
+            -7.5,
+            0.0499996170401573,
+            -31.5
+          ],
+          "retiring": true,
+          "surface": "asphalt"
+        },
+        {
+          "exposed": true,
+          "gain": 0.0737229227627879,
+          "key": "cell:-2:-10",
+          "position": [
+            -4.5,
+            0.0499996170401573,
+            -28.5
+          ],
+          "retiring": false,
+          "surface": "asphalt"
+        },
+        {
+          "exposed": true,
+          "gain": 0.0737229223510775,
+          "key": "cell:-3:-10",
+          "position": [
+            -7.5,
+            0.0499996170401573,
+            -28.5
+          ],
+          "retiring": false,
+          "surface": "asphalt"
+        },
+        {
+          "exposed": true,
+          "gain": 0.041423484804357,
+          "key": "body:147404623014",
+          "position": [
+            -5.10141229629517,
+            1.3450003862381,
+            -14.0
+          ],
+          "retiring": false,
+          "surface": "metal"
+        }
+      ],
+      "physics_usec": 428,
+      "queries_last_tick": 0,
+      "queries_total": 113
+    },
+    "rain": -13.1844177246094,
+    "weather": {
+      "chasm_influence": 0.0,
+      "clock": 6.50653166666674,
+      "cover_queries": 0,
+      "daylight": 0.333363212823906,
+      "film": 0.269845934219962,
+      "gust": 0.0,
+      "intensity": 1.0,
+      "rain_exposure": 1.0,
+      "rain_intensity": 0.120398504809887,
+      "rain_velocity": "(-4.195996, -27.0, -1.371156)",
+      "region": "coast",
+      "saturation": 0.632206286795276,
+      "weather_state": "LULL",
+      "wind_direction": "(-0.950536, -0.310614)",
+      "wind_exposure": 1.0,
+      "wind_strength": 0.201195495697444
+    },
+    "wind": -24.7501468658447
+  },
+  "walking-warm": {
+    "foliage": {
+      "cap": 4,
+      "max_queries": 1,
+      "queries_last_tick": 0,
+      "voices": [
+        {
+          "exposure": 0.3,
+          "gain": 0.0254776801808263,
+          "key": "/root/MysteriumShore/ShoreWorld/Props/NatureBatch_Grass_Wispy_Tall12:0",
+          "kind": "grass",
+          "position": "(-11.79932, -0.112229, -32.92585)"
+        },
+        {
+          "exposure": 0.3,
+          "gain": 0.0254776801808239,
+          "key": "/root/MysteriumShore/ShoreWorld/Props/NatureBatch_Grass_Wispy_Tall8:6",
+          "kind": "grass",
+          "position": "(1.799699, 0.793258, -30.90217)"
+        },
+        {
+          "exposure": 0.3,
+          "gain": 0.0226032161296339,
+          "key": "/root/MysteriumShore/ShoreWorld/Props/NatureBatch_Pine_10:10",
+          "kind": "pine",
+          "position": "(3.389798, 5.950093, -34.50794)"
+        },
+        {
+          "exposure": 0.3,
+          "gain": 0.0226032161296287,
+          "key": "/root/MysteriumShore/ShoreWorld/Props/NatureBatch_Pine_8:37",
+          "kind": "pine",
+          "position": "(5.624615, 4.167511, -27.16792)"
+        }
+      ]
+    },
+    "frames": 497,
+    "max_ms": 12.558,
+    "p95_ms": 10.674,
+    "p99_ms": 11.463,
+    "patch_update_p95_usec": 1398.0,
+    "patches": {
+      "active": 5,
+      "cap": 12,
+      "max_queries": 3,
+      "patches": [
+        {
+          "exposed": true,
+          "gain": 0.075179596707328,
+          "key": "cell:-2:-7",
+          "position": [
+            -4.5,
+            0.0499996170401573,
+            -19.5
+          ],
+          "retiring": false,
+          "surface": "asphalt"
+        },
+        {
+          "exposed": true,
+          "gain": 0.0422474614224409,
+          "key": "body:147404623014",
+          "position": [
+            -5.10141229629517,
+            1.3450003862381,
+            -14.0
+          ],
+          "retiring": false,
+          "surface": "metal"
+        },
+        {
+          "exposed": true,
+          "gain": 0.0752104437856216,
+          "key": "cell:-2:-10",
+          "position": [
+            -4.5,
+            0.0499996170401573,
+            -28.5
+          ],
+          "retiring": false,
+          "surface": "asphalt"
+        },
+        {
+          "exposed": true,
+          "gain": 0.075210443785621,
+          "key": "cell:-3:-10",
+          "position": [
+            -7.5,
+            0.0499996170401573,
+            -28.5
+          ],
+          "retiring": false,
+          "surface": "asphalt"
+        },
+        {
+          "exposed": true,
+          "gain": 0.0751048268338912,
+          "key": "cell:-3:-7",
+          "position": [
+            -7.5,
+            0.0499996170401573,
+            -19.5
+          ],
+          "retiring": false,
+          "surface": "asphalt"
+        }
+      ],
+      "physics_usec": 142,
+      "queries_last_tick": 2,
+      "queries_total": 188
+    },
+    "rain": -13.1046829223633,
+    "weather": {
+      "chasm_influence": 0.0,
+      "clock": 11.0150033333334,
+      "cover_queries": 0,
+      "daylight": 0.100000002514079,
+      "film": 0.223780285246685,
+      "gust": 0.00791175846075672,
+      "intensity": 1.0,
+      "rain_exposure": 1.0,
+      "rain_intensity": 0.122423928136911,
+      "rain_velocity": "(-4.266038, -27.0, -1.560938)",
+      "region": "coast",
+      "saturation": 0.619765644919468,
+      "weather_state": "LULL",
+      "wind_direction": "(-0.939109, -0.343619)",
+      "wind_exposure": 1.0,
+      "wind_strength": 0.20727178441067
+    },
+    "wind": -24.6014232635498
+  }
+}
