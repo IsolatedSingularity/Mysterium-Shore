@@ -95,6 +95,58 @@ uses `docs/ASSET_STRATEGY.md`. Baseline records live under `docs/visual_baseline
   disposition: **PASS to next phase**, **REVISE current phase**, or explicit
   **DEFER nonblocking issue**.
 
+## Storage bookkeeping
+
+- Disposable QA has a **5 GiB aggregate budget per project**, not per folder,
+  branch or pass. Count QA worktrees, evidence directories, test/build copies,
+  verification extractions and QA caches, including those outside the repository.
+  Retain current acceptance evidence and one useful rollback, not every
+  intermediate copy. Unique source assets, owner changes, saves/settings and
+  scientific results/provenance are not disposable QA. Existing preservation
+  and approval gates still apply; this budget does not authorize deletion.
+- Do not back up backups. Reset/recovery exports must explicitly select
+  irreplaceable files, including required ignored inputs, rather than everything
+  Git ignores. Exclude regenerable caches/builds, redundant QA and previous
+  backup archives. Obtain approval of exact cleanup targets first and assign
+  one cleanup owner to shared locations. After approved deletion, keep a small
+  receipt of paths, why removal was safe and measured space recovered, not
+  another archive of the discarded material.
+- Before and after each substantial pass, record aggregate project-owned QA
+  storage, affected-drive free space and their deltas in the existing task
+  receipt. Declare one scratch root and account for any exceptions. Obtain
+  approval before exceeding 5 GiB or making large downloads/exports elsewhere.
+  If already over budget, do not add bulk artifacts until cleanup or a scoped
+  exception is approved. Reuse existing bookkeeping, not a new reporting system.
+
+## Repository hygiene
+
+- Local publication check (agent responsibility): the tracked
+  `.githooks/pre-push` is inactive until installed. In each
+  checkout, inspect `core.hooksPath` and `.git/hooks/pre-push` first. If neither
+  is in use, enable with `git config --local core.hooksPath .githooks`.
+  Preserve existing hooks and integrate safely rather than overriding them;
+  report conflicts for review. Verify activation and the owner's Git identity
+  before publishing, including after recloning. Web/API writes bypass local
+  hooks and require equivalent publication checks.
+
+- Use task-based names for branches, worktree directories, commits and release
+  artifacts, never tool- or model-branded names. Public commits, documentation
+  and releases must have no generated-by credits, automated co-author trailers
+  or unnecessary tool signatures. Publish through the owner's configured Git
+  identity and verify author and committer; preserve accurate provenance and
+  historical references.
+- Reuse the main checkout and current development branch. Create an auxiliary
+  worktree only when isolation is needed; normally keep **at most two active
+  auxiliary worktrees per project**. More requires owner approval. At each
+  accepted checkpoint inspect active/stale worktrees and branches; propose
+  pruning only after checking dirty or ignored owner files, unique commits,
+  dependencies and rollback needs. No unattended destructive cleanup.
+- At handoff review tracked, untracked and ignored scratch files, obsolete
+  scripts, logs, duplicate reports and builds. Keep what has a current
+  consumer or preservation value; consolidate routine notes into existing
+  documentation. Propose exact deletion targets for approval, record completed
+  cleanup briefly, and avoid building new maintenance infrastructure.
+
 ## Bounded visual work
 
 - Declare deterministic, perceptual or hybrid work. Use BASELINE / PRESERVE /
