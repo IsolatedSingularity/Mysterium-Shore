@@ -1,0 +1,914 @@
+[
+  {
+    "id": "modular_electric_cables",
+    "page": "https://polyhaven.com/a/modular_electric_cables",
+    "author": {
+      "Kuutti Siitonen": "All"
+    },
+    "license": "CC0-1.0",
+    "license_url": "https://polyhaven.com/license",
+    "publication_utc": "2025-06-18T00:00:00+00:00",
+    "files_hash": "824f792bf907b567d72a52da324c7a79e67b40cd",
+    "triangles_provider": 42078,
+    "available_gltf": {
+      "1k": {
+        "gltf": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/modular_electric_cables/modular_electric_cables_1k.gltf",
+          "md5": "452d8189381a17d02467785ec1691f2b",
+          "size": 82607,
+          "include": {
+            "textures/modular_electric_cables_nor_gl_1k.jpg": {
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_electric_cables/modular_electric_cables_nor_gl_1k.jpg",
+              "md5": "089c0dda6a7b06fc587eb23a9367fda2",
+              "size": 848440
+            },
+            "textures/modular_electric_cables_diff_1k.jpg": {
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_electric_cables/modular_electric_cables_diff_1k.jpg",
+              "md5": "bf807ef977dc49143dd8ed97c0ffec3c",
+              "size": 474284
+            },
+            "textures/modular_electric_cables_arm_1k.jpg": {
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_electric_cables/modular_electric_cables_arm_1k.jpg",
+              "md5": "196560790b8dcb085c569a7755648d7b",
+              "size": 797169
+            },
+            "textures/modular_electric_cables_boxes_nor_gl_1k.jpg": {
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_electric_cables/modular_electric_cables_boxes_nor_gl_1k.jpg",
+              "md5": "cf66abe69419fdaac4afc36c940502d4",
+              "size": 749676
+            },
+            "textures/modular_electric_cables_boxes_diff_1k.jpg": {
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_electric_cables/modular_electric_cables_boxes_diff_1k.jpg",
+              "md5": "b561a3ec8790af4033504609e70baa12",
+              "size": 646895
+            },
+            "textures/modular_electric_cables_boxes_arm_1k.jpg": {
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_electric_cables/modular_electric_cables_boxes_arm_1k.jpg",
+              "md5": "a0c541de1da2bd138152e45be9383e72",
+              "size": 856332
+            },
+            "modular_electric_cables.bin": {
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/modular_electric_cables/modular_electric_cables.bin",
+              "md5": "1444b0e21d201c344a99e86937bbe5fc",
+              "size": 1563316
+            }
+          }
+        }
+      },
+      "2k": {
+        "gltf": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/modular_electric_cables/modular_electric_cables_2k.gltf",
+          "md5": "f2142760a00c34109c50b8407cd9e656",
+          "size": 82607,
+          "include": {
+            "textures/modular_electric_cables_nor_gl_2k.jpg": {
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_electric_cables/modular_electric_cables_nor_gl_2k.jpg",
+              "md5": "6eeac85eb146c27ee0737a28925dbdae",
+              "size": 3532531
+            },
+            "textures/modular_electric_cables_diff_2k.jpg": {
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_electric_cables/modular_electric_cables_diff_2k.jpg",
+              "md5": "dd06b628c4680404173c0a11289e5adf",
+              "size": 1628766
+            },
+            "textures/modular_electric_cables_arm_2k.jpg": {
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_electric_cables/modular_electric_cables_arm_2k.jpg",
+              "md5": "7195e2938ab35a74fbce0c999b6e211f",
+              "size": 2679133
+            },
+            "textures/modular_electric_cables_boxes_nor_gl_2k.jpg": {
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_electric_cables/modular_electric_cables_boxes_nor_gl_2k.jpg",
+              "md5": "0dece50fce1d1764bb1cb4f8c2d59fd9",
+              "size": 2707023
+            },
+            "textures/modular_electric_cables_boxes_diff_2k.jpg": {
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_electric_cables/modular_electric_cables_boxes_diff_2k.jpg",
+              "md5": "5d5a194eebee6ab8dcd45b71328734d4",
+              "size": 2327515
+            },
+            "textures/modular_electric_cables_boxes_arm_2k.jpg": {
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_electric_cables/modular_electric_cables_boxes_arm_2k.jpg",
+              "md5": "02a8a4eb52d7e35aaa659e205b74573e",
+              "size": 3140374
+            },
+            "modular_electric_cables.bin": {
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/modular_electric_cables/modular_electric_cables.bin",
+              "md5": "1444b0e21d201c344a99e86937bbe5fc",
+              "size": 1563316
+            }
+          }
+        }
+      },
+      "4k": {
+        "gltf": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/modular_electric_cables/modular_electric_cables_4k.gltf",
+          "md5": "a5547be94512be55a34e69bd6a5d3ce4",
+          "size": 82607,
+          "include": {
+            "textures/modular_electric_cables_nor_gl_4k.jpg": {
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/modular_electric_cables/modular_electric_cables_nor_gl_4k.jpg",
+              "md5": "1e1cf0fbb4ba10f903c01015518d8f09",
+              "size": 14596457
+            },
+            "textures/modular_electric_cables_diff_4k.jpg": {
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/modular_electric_cables/modular_electric_cables_diff_4k.jpg",
+              "md5": "0195ba7a9ea1393b99e8f208c4fc2c28",
+              "size": 5120350
+            },
+            "textures/modular_electric_cables_arm_4k.jpg": {
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/modular_electric_cables/modular_electric_cables_arm_4k.jpg",
+              "md5": "e3e4a19c799bcfcb2d967720b39d4d40",
+              "size": 8649314
+            },
+            "textures/modular_electric_cables_boxes_nor_gl_4k.jpg": {
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/modular_electric_cables/modular_electric_cables_boxes_nor_gl_4k.jpg",
+              "md5": "a53ba827d44c76bc893ed58858561105",
+              "size": 9907406
+            },
+            "textures/modular_electric_cables_boxes_diff_4k.jpg": {
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/modular_electric_cables/modular_electric_cables_boxes_diff_4k.jpg",
+              "md5": "c9c614e0f73278c56e9967e5fed81e02",
+              "size": 8660530
+            },
+            "textures/modular_electric_cables_boxes_arm_4k.jpg": {
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/modular_electric_cables/modular_electric_cables_boxes_arm_4k.jpg",
+              "md5": "3dfb8847c492adb7773047f6f18d236c",
+              "size": 11861186
+            },
+            "modular_electric_cables.bin": {
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/modular_electric_cables/modular_electric_cables.bin",
+              "md5": "1444b0e21d201c344a99e86937bbe5fc",
+              "size": 1563316
+            }
+          }
+        }
+      }
+    },
+    "preview_inspected": true,
+    "downloaded": false,
+    "imported": false,
+    "used": false
+  },
+  {
+    "id": "modular_factory_facade",
+    "page": "https://polyhaven.com/a/modular_factory_facade",
+    "author": {
+      "James Ray Cock": "All"
+    },
+    "license": "CC0-1.0",
+    "license_url": "https://polyhaven.com/license",
+    "publication_utc": "2024-06-05T00:00:00+00:00",
+    "files_hash": "4716a794d840f5d4ebf75b1db1d8a8b7e8d57a61",
+    "triangles_provider": 175014,
+    "available_gltf": {
+      "8k": {
+        "gltf": {
+          "include": {
+            "textures/modular_factory_facade_doors_nor_gl_8k.jpg": {
+              "size": 28269542,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/8k/modular_factory_facade/modular_factory_facade_doors_nor_gl_8k.jpg",
+              "md5": "213bc73dc712477d4bb78fc082b80d9c"
+            },
+            "textures/modular_factory_facade_garage_nor_gl_8k.jpg": {
+              "size": 51486206,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/8k/modular_factory_facade/modular_factory_facade_garage_nor_gl_8k.jpg",
+              "md5": "f283824a1bc309af6bd6d9b484a4a288"
+            },
+            "textures/modular_factory_facade_brick_nor_gl_8k.jpg": {
+              "size": 27860353,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/8k/modular_factory_facade/modular_factory_facade_brick_nor_gl_8k.jpg",
+              "md5": "7c118d7278dc4f4e997bcdfc9726137e"
+            },
+            "textures/modular_factory_facade_trim_01_diff_8k.jpg": {
+              "size": 41542950,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/8k/modular_factory_facade/modular_factory_facade_trim_01_diff_8k.jpg",
+              "md5": "48b9f7aebd3c669bd5805bcd8e5b6c32"
+            },
+            "textures/modular_factory_facade_brick_diff_8k.jpg": {
+              "size": 50087045,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/8k/modular_factory_facade/modular_factory_facade_brick_diff_8k.jpg",
+              "md5": "b0f44f8952018543a80ec5ee772f0a11"
+            },
+            "textures/modular_factory_facade_windows_diff_8k.jpg": {
+              "size": 36688260,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/8k/modular_factory_facade/modular_factory_facade_windows_diff_8k.jpg",
+              "md5": "115f1ad616535d993340533dd0c1dcdd"
+            },
+            "textures/modular_factory_facade_garage_arm_8k.jpg": {
+              "size": 37654197,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/8k/modular_factory_facade/modular_factory_facade_garage_arm_8k.jpg",
+              "md5": "2b3b3a77a4506174590107bb4b08ee17"
+            },
+            "textures/modular_factory_facade_doors_diff_8k.jpg": {
+              "size": 28045402,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/8k/modular_factory_facade/modular_factory_facade_doors_diff_8k.jpg",
+              "md5": "0f765faadbb308c91368ebcc30dfcd74"
+            },
+            "textures/modular_factory_facade_doors_arm_8k.jpg": {
+              "size": 33713903,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/8k/modular_factory_facade/modular_factory_facade_doors_arm_8k.jpg",
+              "md5": "c11b338c5aa6cea68074556ba870acaa"
+            },
+            "textures/modular_factory_facade_brick_arm_8k.jpg": {
+              "size": 28085071,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/8k/modular_factory_facade/modular_factory_facade_brick_arm_8k.jpg",
+              "md5": "b8f2d772866d1c76fd09a43d791beed3"
+            },
+            "textures/modular_factory_facade_garage_diff_8k.jpg": {
+              "size": 30334030,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/8k/modular_factory_facade/modular_factory_facade_garage_diff_8k.jpg",
+              "md5": "965c067a504f9bfbb55ec18571d874bb"
+            },
+            "textures/modular_factory_facade_windows_arm_8k.jpg": {
+              "size": 56414184,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/8k/modular_factory_facade/modular_factory_facade_windows_arm_8k.jpg",
+              "md5": "61be8416c1f1e24db38aec870e51e6bf"
+            },
+            "textures/modular_factory_facade_windows_nor_gl_8k.jpg": {
+              "size": 52939496,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/8k/modular_factory_facade/modular_factory_facade_windows_nor_gl_8k.jpg",
+              "md5": "3f6b5752bfbfe58cd2041d9d26e9d8d5"
+            },
+            "textures/modular_factory_facade_trim_01_nor_gl_8k.jpg": {
+              "size": 73709878,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/8k/modular_factory_facade/modular_factory_facade_trim_01_nor_gl_8k.jpg",
+              "md5": "acd0814cc2f3605afccc7e104a054486"
+            },
+            "modular_factory_facade.bin": {
+              "size": 6269260,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/modular_factory_facade/modular_factory_facade.bin",
+              "md5": "225eee006759007851584344b0b22847"
+            },
+            "textures/modular_factory_facade_trim_01_arm_8k.jpg": {
+              "size": 55882275,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/8k/modular_factory_facade/modular_factory_facade_trim_01_arm_8k.jpg",
+              "md5": "48a18f399f3e06450aac55cc0e87db58"
+            }
+          },
+          "size": 372666,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/modular_factory_facade/modular_factory_facade_8k.gltf",
+          "md5": "cdbae004457e3c6082fe2df2cb31fcfb"
+        }
+      },
+      "4k": {
+        "gltf": {
+          "include": {
+            "textures/modular_factory_facade_windows_nor_gl_4k.jpg": {
+              "size": 11881088,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/modular_factory_facade/modular_factory_facade_windows_nor_gl_4k.jpg",
+              "md5": "c91219b6159338b826c9e90f4d48e155"
+            },
+            "textures/modular_factory_facade_brick_diff_4k.jpg": {
+              "size": 16319198,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/modular_factory_facade/modular_factory_facade_brick_diff_4k.jpg",
+              "md5": "b37f82a8ca107d2a66d04de9efa42f92"
+            },
+            "textures/modular_factory_facade_brick_arm_4k.jpg": {
+              "size": 8904127,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/modular_factory_facade/modular_factory_facade_brick_arm_4k.jpg",
+              "md5": "65b6a0b0ad4df1caf17d9c8539f31cfe"
+            },
+            "textures/modular_factory_facade_garage_nor_gl_4k.jpg": {
+              "size": 13189576,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/modular_factory_facade/modular_factory_facade_garage_nor_gl_4k.jpg",
+              "md5": "86acdf6ad4ee255c1897804d88929a21"
+            },
+            "textures/modular_factory_facade_trim_01_arm_4k.jpg": {
+              "size": 13460532,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/modular_factory_facade/modular_factory_facade_trim_01_arm_4k.jpg",
+              "md5": "4c2d3d763c10ff6534af6e7b290253e1"
+            },
+            "textures/modular_factory_facade_doors_arm_4k.jpg": {
+              "size": 9340387,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/modular_factory_facade/modular_factory_facade_doors_arm_4k.jpg",
+              "md5": "c4444efb3b4cd4ab84f30e693b5388c7"
+            },
+            "textures/modular_factory_facade_windows_arm_4k.jpg": {
+              "size": 13257674,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/modular_factory_facade/modular_factory_facade_windows_arm_4k.jpg",
+              "md5": "666c7c207270e4ad2b3351d7fd4a417c"
+            },
+            "textures/modular_factory_facade_trim_01_nor_gl_4k.jpg": {
+              "size": 16910042,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/modular_factory_facade/modular_factory_facade_trim_01_nor_gl_4k.jpg",
+              "md5": "a531d63b061ba947f8999b43cf020375"
+            },
+            "textures/modular_factory_facade_brick_nor_gl_4k.jpg": {
+              "size": 10182584,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/modular_factory_facade/modular_factory_facade_brick_nor_gl_4k.jpg",
+              "md5": "1974578199f57851ccc659314da25f9b"
+            },
+            "textures/modular_factory_facade_trim_01_diff_4k.jpg": {
+              "size": 10316441,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/modular_factory_facade/modular_factory_facade_trim_01_diff_4k.jpg",
+              "md5": "7366fcd35989e658401bbebe22e69d6d"
+            },
+            "textures/modular_factory_facade_garage_diff_4k.jpg": {
+              "size": 8042194,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/modular_factory_facade/modular_factory_facade_garage_diff_4k.jpg",
+              "md5": "b95c003696b90ac82db47603a6c6d648"
+            },
+            "textures/modular_factory_facade_doors_nor_gl_4k.jpg": {
+              "size": 7942407,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/modular_factory_facade/modular_factory_facade_doors_nor_gl_4k.jpg",
+              "md5": "8648001ff77f40706ce031f8a76b1831"
+            },
+            "textures/modular_factory_facade_doors_diff_4k.jpg": {
+              "size": 7434692,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/modular_factory_facade/modular_factory_facade_doors_diff_4k.jpg",
+              "md5": "399de29e3a2e5b6e17998fae48d4c286"
+            },
+            "textures/modular_factory_facade_garage_arm_4k.jpg": {
+              "size": 9612038,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/modular_factory_facade/modular_factory_facade_garage_arm_4k.jpg",
+              "md5": "84939050758cfdbd41d8fa4c3368cdb2"
+            },
+            "textures/modular_factory_facade_windows_diff_4k.jpg": {
+              "size": 8922099,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/modular_factory_facade/modular_factory_facade_windows_diff_4k.jpg",
+              "md5": "91c06a8b54e027e8b04fca725d07db43"
+            },
+            "modular_factory_facade.bin": {
+              "size": 6269260,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/modular_factory_facade/modular_factory_facade.bin",
+              "md5": "225eee006759007851584344b0b22847"
+            }
+          },
+          "size": 372666,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/modular_factory_facade/modular_factory_facade_4k.gltf",
+          "md5": "070ebef3234e847f56ad37a97309ef2e"
+        }
+      },
+      "2k": {
+        "gltf": {
+          "include": {
+            "textures/modular_factory_facade_trim_01_diff_2k.jpg": {
+              "size": 2537009,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_factory_facade/modular_factory_facade_trim_01_diff_2k.jpg",
+              "md5": "8cb3a127e8b4856602f7ee8765f72c0f"
+            },
+            "textures/modular_factory_facade_brick_nor_gl_2k.jpg": {
+              "size": 3471100,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_factory_facade/modular_factory_facade_brick_nor_gl_2k.jpg",
+              "md5": "8cfd8766355b8fb0f0d62ec43f4fd3cb"
+            },
+            "textures/modular_factory_facade_doors_nor_gl_2k.jpg": {
+              "size": 2099914,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_factory_facade/modular_factory_facade_doors_nor_gl_2k.jpg",
+              "md5": "2df739e72f6915fa9ca6cf9db09b9f18"
+            },
+            "textures/modular_factory_facade_garage_nor_gl_2k.jpg": {
+              "size": 3235785,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_factory_facade/modular_factory_facade_garage_nor_gl_2k.jpg",
+              "md5": "d3329280f8ba1d699ef6ece5a2c253ca"
+            },
+            "textures/modular_factory_facade_trim_01_arm_2k.jpg": {
+              "size": 3129201,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_factory_facade/modular_factory_facade_trim_01_arm_2k.jpg",
+              "md5": "3e1832783c806c04e4fdef255a7eee45"
+            },
+            "textures/modular_factory_facade_garage_diff_2k.jpg": {
+              "size": 2189076,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_factory_facade/modular_factory_facade_garage_diff_2k.jpg",
+              "md5": "90b0cb878fc30794dcd62525128b8811"
+            },
+            "textures/modular_factory_facade_trim_01_nor_gl_2k.jpg": {
+              "size": 3717593,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_factory_facade/modular_factory_facade_trim_01_nor_gl_2k.jpg",
+              "md5": "c52a2c5e4dcbe12372067b3cdf2fe36c"
+            },
+            "textures/modular_factory_facade_brick_arm_2k.jpg": {
+              "size": 2567917,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_factory_facade/modular_factory_facade_brick_arm_2k.jpg",
+              "md5": "4ac18c9b094ded66e0638f6563599574"
+            },
+            "textures/modular_factory_facade_windows_nor_gl_2k.jpg": {
+              "size": 2675074,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_factory_facade/modular_factory_facade_windows_nor_gl_2k.jpg",
+              "md5": "fa9a037f50c56cce1416ea27b99609ad"
+            },
+            "textures/modular_factory_facade_garage_arm_2k.jpg": {
+              "size": 2542492,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_factory_facade/modular_factory_facade_garage_arm_2k.jpg",
+              "md5": "72dbb1e5a6f2697b9eab3b4625cd70f2"
+            },
+            "textures/modular_factory_facade_windows_diff_2k.jpg": {
+              "size": 2316599,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_factory_facade/modular_factory_facade_windows_diff_2k.jpg",
+              "md5": "121d76deede671d436ef38a1dfd9a5db"
+            },
+            "textures/modular_factory_facade_doors_arm_2k.jpg": {
+              "size": 2628673,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_factory_facade/modular_factory_facade_doors_arm_2k.jpg",
+              "md5": "129e4e40a329c984c7129959243f1dcb"
+            },
+            "textures/modular_factory_facade_windows_arm_2k.jpg": {
+              "size": 3333067,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_factory_facade/modular_factory_facade_windows_arm_2k.jpg",
+              "md5": "f0b8598915f3fd4def4c7cce659a4239"
+            },
+            "textures/modular_factory_facade_doors_diff_2k.jpg": {
+              "size": 2081334,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_factory_facade/modular_factory_facade_doors_diff_2k.jpg",
+              "md5": "666740bd7e05a98135b00bc17d54571c"
+            },
+            "modular_factory_facade.bin": {
+              "size": 6269260,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/modular_factory_facade/modular_factory_facade.bin",
+              "md5": "225eee006759007851584344b0b22847"
+            },
+            "textures/modular_factory_facade_brick_diff_2k.jpg": {
+              "size": 4421090,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_factory_facade/modular_factory_facade_brick_diff_2k.jpg",
+              "md5": "1b64dc2c47a30a818f71350ddaafaf46"
+            }
+          },
+          "size": 372666,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/modular_factory_facade/modular_factory_facade_2k.gltf",
+          "md5": "a62391e18db2708ad5ada4536fe5db08"
+        }
+      },
+      "1k": {
+        "gltf": {
+          "include": {
+            "textures/modular_factory_facade_brick_diff_1k.jpg": {
+              "size": 1115986,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_factory_facade/modular_factory_facade_brick_diff_1k.jpg",
+              "md5": "4feceecc0de80a7a918da3d978a3ce43"
+            },
+            "textures/modular_factory_facade_doors_diff_1k.jpg": {
+              "size": 570733,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_factory_facade/modular_factory_facade_doors_diff_1k.jpg",
+              "md5": "5bce81bcd8fc898b944c4b093d52ba7c"
+            },
+            "textures/modular_factory_facade_trim_01_arm_1k.jpg": {
+              "size": 733418,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_factory_facade/modular_factory_facade_trim_01_arm_1k.jpg",
+              "md5": "0d491794ea39a9a7afeb03b559102e9a"
+            },
+            "textures/modular_factory_facade_doors_arm_1k.jpg": {
+              "size": 723782,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_factory_facade/modular_factory_facade_doors_arm_1k.jpg",
+              "md5": "d4b8f00519d2e7ddf58fa44153844c44"
+            },
+            "textures/modular_factory_facade_trim_01_diff_1k.jpg": {
+              "size": 617348,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_factory_facade/modular_factory_facade_trim_01_diff_1k.jpg",
+              "md5": "c7a15377b393f037443e3d7887a29774"
+            },
+            "textures/modular_factory_facade_windows_arm_1k.jpg": {
+              "size": 873236,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_factory_facade/modular_factory_facade_windows_arm_1k.jpg",
+              "md5": "a151ecff61bb35d2ad79ac9d185ddfae"
+            },
+            "textures/modular_factory_facade_garage_nor_gl_1k.jpg": {
+              "size": 752068,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_factory_facade/modular_factory_facade_garage_nor_gl_1k.jpg",
+              "md5": "8633fc5d96f268b36a16a7f081270a81"
+            },
+            "textures/modular_factory_facade_windows_nor_gl_1k.jpg": {
+              "size": 612643,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_factory_facade/modular_factory_facade_windows_nor_gl_1k.jpg",
+              "md5": "0840bdc3c5b917607cb7c08816e34618"
+            },
+            "textures/modular_factory_facade_trim_01_nor_gl_1k.jpg": {
+              "size": 827556,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_factory_facade/modular_factory_facade_trim_01_nor_gl_1k.jpg",
+              "md5": "afc86cc035a9547145dac6033560f62d"
+            },
+            "textures/modular_factory_facade_garage_diff_1k.jpg": {
+              "size": 588149,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_factory_facade/modular_factory_facade_garage_diff_1k.jpg",
+              "md5": "792087136344341d1f7e9d84ea7c7ed4"
+            },
+            "textures/modular_factory_facade_brick_arm_1k.jpg": {
+              "size": 726245,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_factory_facade/modular_factory_facade_brick_arm_1k.jpg",
+              "md5": "06461ea382b58db6fd761fc934583bcb"
+            },
+            "textures/modular_factory_facade_brick_nor_gl_1k.jpg": {
+              "size": 1052229,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_factory_facade/modular_factory_facade_brick_nor_gl_1k.jpg",
+              "md5": "83e7a81d1c675db96b7cdfb2d0ff7cfe"
+            },
+            "textures/modular_factory_facade_doors_nor_gl_1k.jpg": {
+              "size": 488916,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_factory_facade/modular_factory_facade_doors_nor_gl_1k.jpg",
+              "md5": "b111ecd5d50f7444569e3af33f351ad1"
+            },
+            "textures/modular_factory_facade_windows_diff_1k.jpg": {
+              "size": 619613,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_factory_facade/modular_factory_facade_windows_diff_1k.jpg",
+              "md5": "6017facba3275e6d0903fea05834f9df"
+            },
+            "modular_factory_facade.bin": {
+              "size": 6269260,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/modular_factory_facade/modular_factory_facade.bin",
+              "md5": "225eee006759007851584344b0b22847"
+            },
+            "textures/modular_factory_facade_garage_arm_1k.jpg": {
+              "size": 682331,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_factory_facade/modular_factory_facade_garage_arm_1k.jpg",
+              "md5": "4949c0a6096a8f9ba3017239f1a4249f"
+            }
+          },
+          "size": 372666,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/modular_factory_facade/modular_factory_facade_1k.gltf",
+          "md5": "0633b294fcc02eac73cfd7be32ab5dce"
+        }
+      }
+    },
+    "preview_inspected": true,
+    "downloaded": false,
+    "imported": false,
+    "used": false
+  },
+  {
+    "id": "modular_industrial_pipes_01",
+    "page": "https://polyhaven.com/a/modular_industrial_pipes_01",
+    "author": {
+      "Jorge Camacho": "All"
+    },
+    "license": "CC0-1.0",
+    "license_url": "https://polyhaven.com/license",
+    "publication_utc": "2021-06-15T14:33:45+00:00",
+    "files_hash": "43a80d0f0f527ea832f00a5d6512ec0ef70a5910",
+    "triangles_provider": 12340,
+    "available_gltf": {
+      "8k": {
+        "gltf": {
+          "include": {
+            "textures/modular_industrial_pipes_01_group01_nor_gl_8k.jpg": {
+              "size": 34468048,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/8k/modular_industrial_pipes_01/modular_industrial_pipes_01_group01_nor_gl_8k.jpg",
+              "md5": "5ea04ac3649e2f01adacd506e13f213e"
+            },
+            "modular_industrial_pipes_01.bin": {
+              "size": 515160,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/modular_industrial_pipes_01/modular_industrial_pipes_01.bin",
+              "md5": "a18d063dc719e19b9c20d2f8c0a8bec4"
+            },
+            "textures/modular_industrial_pipes_01_group01_diff_8k.jpg": {
+              "size": 23958877,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/8k/modular_industrial_pipes_01/modular_industrial_pipes_01_group01_diff_8k.jpg",
+              "md5": "c1eabc23448e6921aa1add6d14e6f0b1"
+            },
+            "textures/modular_industrial_pipes_01_group01_arm_8k.jpg": {
+              "size": 38880427,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/8k/modular_industrial_pipes_01/modular_industrial_pipes_01_group01_arm_8k.jpg",
+              "md5": "db7789416bc6b0e5d77135a92ef2267a"
+            },
+            "textures/modular_industrial_pipes_01_group02_diff_8k.jpg": {
+              "size": 24207591,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/8k/modular_industrial_pipes_01/modular_industrial_pipes_01_group02_diff_8k.jpg",
+              "md5": "5fef637b7fc62660ea1f350a68ff1f30"
+            },
+            "textures/modular_industrial_pipes_01_group02_arm_8k.jpg": {
+              "size": 39251565,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/8k/modular_industrial_pipes_01/modular_industrial_pipes_01_group02_arm_8k.jpg",
+              "md5": "6901565a097dcf658ff525cc2a1047c2"
+            },
+            "textures/modular_industrial_pipes_01_group02_nor_gl_8k.jpg": {
+              "size": 33233079,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/8k/modular_industrial_pipes_01/modular_industrial_pipes_01_group02_nor_gl_8k.jpg",
+              "md5": "13e84b9431724611c9a1024fc6c130dc"
+            }
+          },
+          "size": 15014,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/modular_industrial_pipes_01/modular_industrial_pipes_01_8k.gltf",
+          "md5": "1e7ad59f84761ce72209266d71550118"
+        }
+      },
+      "4k": {
+        "gltf": {
+          "include": {
+            "textures/modular_industrial_pipes_01_group02_arm_4k.jpg": {
+              "size": 12170693,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/modular_industrial_pipes_01/modular_industrial_pipes_01_group02_arm_4k.jpg",
+              "md5": "f45a2e0dc1ff33edb14e05e1268ef99f"
+            },
+            "textures/modular_industrial_pipes_01_group01_arm_4k.jpg": {
+              "size": 11989107,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/modular_industrial_pipes_01/modular_industrial_pipes_01_group01_arm_4k.jpg",
+              "md5": "7a30c9fd20612b6344bc97896294c6d2"
+            },
+            "textures/modular_industrial_pipes_01_group02_diff_4k.jpg": {
+              "size": 7356538,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/modular_industrial_pipes_01/modular_industrial_pipes_01_group02_diff_4k.jpg",
+              "md5": "22d6bc99df5f1a8b521c1b1395648bbd"
+            },
+            "textures/modular_industrial_pipes_01_group01_nor_gl_4k.jpg": {
+              "size": 11040544,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/modular_industrial_pipes_01/modular_industrial_pipes_01_group01_nor_gl_4k.jpg",
+              "md5": "b17aa0f6bed29827666e71f9b5f88c72"
+            },
+            "modular_industrial_pipes_01.bin": {
+              "size": 515160,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/modular_industrial_pipes_01/modular_industrial_pipes_01.bin",
+              "md5": "a18d063dc719e19b9c20d2f8c0a8bec4"
+            },
+            "textures/modular_industrial_pipes_01_group01_diff_4k.jpg": {
+              "size": 7116280,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/modular_industrial_pipes_01/modular_industrial_pipes_01_group01_diff_4k.jpg",
+              "md5": "fe98dbca8c76f9124d627ef8a40394d9"
+            },
+            "textures/modular_industrial_pipes_01_group02_nor_gl_4k.jpg": {
+              "size": 10774523,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/modular_industrial_pipes_01/modular_industrial_pipes_01_group02_nor_gl_4k.jpg",
+              "md5": "a3bdfa96f8b7f198f4720cd61d2ec5dd"
+            }
+          },
+          "size": 15014,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/modular_industrial_pipes_01/modular_industrial_pipes_01_4k.gltf",
+          "md5": "b5a512b7d4a6e639269798e237206d5d"
+        }
+      },
+      "2k": {
+        "gltf": {
+          "include": {
+            "textures/modular_industrial_pipes_01_group01_nor_gl_2k.jpg": {
+              "size": 2788490,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_industrial_pipes_01/modular_industrial_pipes_01_group01_nor_gl_2k.jpg",
+              "md5": "99560301689fdf0a73c11c556b6d1007"
+            },
+            "textures/modular_industrial_pipes_01_group01_arm_2k.jpg": {
+              "size": 3197008,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_industrial_pipes_01/modular_industrial_pipes_01_group01_arm_2k.jpg",
+              "md5": "d08cbdc8251a683bd13e4a8647c18b3d"
+            },
+            "modular_industrial_pipes_01.bin": {
+              "size": 515160,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/modular_industrial_pipes_01/modular_industrial_pipes_01.bin",
+              "md5": "a18d063dc719e19b9c20d2f8c0a8bec4"
+            },
+            "textures/modular_industrial_pipes_01_group02_nor_gl_2k.jpg": {
+              "size": 2840017,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_industrial_pipes_01/modular_industrial_pipes_01_group02_nor_gl_2k.jpg",
+              "md5": "abdd30e0897de12a41860d242f395ab2"
+            },
+            "textures/modular_industrial_pipes_01_group02_arm_2k.jpg": {
+              "size": 3302784,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_industrial_pipes_01/modular_industrial_pipes_01_group02_arm_2k.jpg",
+              "md5": "4f158e99ce400d82fd73f598cbf3581d"
+            },
+            "textures/modular_industrial_pipes_01_group02_diff_2k.jpg": {
+              "size": 2024502,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_industrial_pipes_01/modular_industrial_pipes_01_group02_diff_2k.jpg",
+              "md5": "eb892cae76bb2ddee13128c365f3b61e"
+            },
+            "textures/modular_industrial_pipes_01_group01_diff_2k.jpg": {
+              "size": 1934173,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_industrial_pipes_01/modular_industrial_pipes_01_group01_diff_2k.jpg",
+              "md5": "a0e9a3734c94e78233be0e594b193d37"
+            }
+          },
+          "size": 15014,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/modular_industrial_pipes_01/modular_industrial_pipes_01_2k.gltf",
+          "md5": "bbebab7237a94e81b515705590912085"
+        }
+      },
+      "1k": {
+        "gltf": {
+          "include": {
+            "textures/modular_industrial_pipes_01_group02_arm_1k.jpg": {
+              "size": 898932,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_industrial_pipes_01/modular_industrial_pipes_01_group02_arm_1k.jpg",
+              "md5": "088f90ba0d60c13ff0d6fc43cf734372"
+            },
+            "textures/modular_industrial_pipes_01_group01_diff_1k.jpg": {
+              "size": 553576,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_industrial_pipes_01/modular_industrial_pipes_01_group01_diff_1k.jpg",
+              "md5": "28678434837d64476cb8d75d0314166e"
+            },
+            "textures/modular_industrial_pipes_01_group02_nor_gl_1k.jpg": {
+              "size": 725187,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_industrial_pipes_01/modular_industrial_pipes_01_group02_nor_gl_1k.jpg",
+              "md5": "282735667b3cd6e2d0ef058f2c260740"
+            },
+            "modular_industrial_pipes_01.bin": {
+              "size": 515160,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/modular_industrial_pipes_01/modular_industrial_pipes_01.bin",
+              "md5": "a18d063dc719e19b9c20d2f8c0a8bec4"
+            },
+            "textures/modular_industrial_pipes_01_group01_nor_gl_1k.jpg": {
+              "size": 674568,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_industrial_pipes_01/modular_industrial_pipes_01_group01_nor_gl_1k.jpg",
+              "md5": "a5d4deb3ea6772c0af1275edeab7dc94"
+            },
+            "textures/modular_industrial_pipes_01_group01_arm_1k.jpg": {
+              "size": 860825,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_industrial_pipes_01/modular_industrial_pipes_01_group01_arm_1k.jpg",
+              "md5": "2ab8f10dc9ca832af70cd48183281f97"
+            },
+            "textures/modular_industrial_pipes_01_group02_diff_1k.jpg": {
+              "size": 580676,
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_industrial_pipes_01/modular_industrial_pipes_01_group02_diff_1k.jpg",
+              "md5": "d3d951f471cfcd15e89cedcd43d28606"
+            }
+          },
+          "size": 15014,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/modular_industrial_pipes_01/modular_industrial_pipes_01_1k.gltf",
+          "md5": "cb30fdf4d471374ba439bfd5a0c8105d"
+        }
+      }
+    },
+    "preview_inspected": true,
+    "downloaded": false,
+    "imported": false,
+    "used": false
+  },
+  {
+    "id": "overhead_crane",
+    "page": "https://polyhaven.com/a/overhead_crane",
+    "author": {
+      "Timothy3D": "All"
+    },
+    "license": "CC0-1.0",
+    "license_url": "https://polyhaven.com/license",
+    "publication_utc": "2026-07-03T00:00:00+00:00",
+    "files_hash": "2a3542eda64a36e958257ff4d679e743f0f67c2b",
+    "triangles_provider": 89964,
+    "available_gltf": {
+      "1k": {
+        "gltf": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/overhead_crane/overhead_crane_1k.gltf",
+          "md5": "b68b869d62ca8797d7060ed2b7b76ac1",
+          "size": 9310,
+          "include": {
+            "textures/overhead_crane_trim_nor_gl_1k.jpg": {
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/overhead_crane/overhead_crane_trim_nor_gl_1k.jpg",
+              "md5": "44c84be777832be29d195c07f6cc34a8",
+              "size": 799724
+            },
+            "textures/overhead_crane_trim_diff_1k.jpg": {
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/overhead_crane/overhead_crane_trim_diff_1k.jpg",
+              "md5": "05ffa3a2eca7ad918aaa8b18037897cd",
+              "size": 519408
+            },
+            "textures/overhead_crane_trim_arm_1k.jpg": {
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/overhead_crane/overhead_crane_trim_arm_1k.jpg",
+              "md5": "97c9cf3925801459bc72d6f55791cdb0",
+              "size": 759873
+            },
+            "textures/overhead_crane_nor_gl_1k.jpg": {
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/overhead_crane/overhead_crane_nor_gl_1k.jpg",
+              "md5": "445bcbbf9b4a6a2478a02616017858fd",
+              "size": 819830
+            },
+            "textures/overhead_crane_diff_1k.jpg": {
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/overhead_crane/overhead_crane_diff_1k.jpg",
+              "md5": "a065da8866bb9624921e3dc0aa3fae93",
+              "size": 630084
+            },
+            "textures/overhead_crane_arm_1k.jpg": {
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/overhead_crane/overhead_crane_arm_1k.jpg",
+              "md5": "de0505cdd2cb157b639738dbecc0e63a",
+              "size": 771365
+            },
+            "overhead_crane.bin": {
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/overhead_crane/overhead_crane.bin",
+              "md5": "5bb23b84cbd931824b458c87f587400b",
+              "size": 3022220
+            }
+          }
+        }
+      },
+      "2k": {
+        "gltf": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/overhead_crane/overhead_crane_2k.gltf",
+          "md5": "bb56d6c9d56bde407857e781a01876af",
+          "size": 9310,
+          "include": {
+            "textures/overhead_crane_trim_nor_gl_2k.jpg": {
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/overhead_crane/overhead_crane_trim_nor_gl_2k.jpg",
+              "md5": "141255bf82b693466bdf7710723b8587",
+              "size": 3264905
+            },
+            "textures/overhead_crane_trim_diff_2k.jpg": {
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/overhead_crane/overhead_crane_trim_diff_2k.jpg",
+              "md5": "879d5f98e248b37d735f6826cf03b570",
+              "size": 1884375
+            },
+            "textures/overhead_crane_trim_arm_2k.jpg": {
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/overhead_crane/overhead_crane_trim_arm_2k.jpg",
+              "md5": "328d01288b062b8af906df30a7ddf1dd",
+              "size": 2993980
+            },
+            "textures/overhead_crane_nor_gl_2k.jpg": {
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/overhead_crane/overhead_crane_nor_gl_2k.jpg",
+              "md5": "cfcc1b177480ecfaf8d2f60add4a1ac4",
+              "size": 3246311
+            },
+            "textures/overhead_crane_diff_2k.jpg": {
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/overhead_crane/overhead_crane_diff_2k.jpg",
+              "md5": "3aaf3bbf8072745a8c02ad569409b44a",
+              "size": 2244557
+            },
+            "textures/overhead_crane_arm_2k.jpg": {
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/overhead_crane/overhead_crane_arm_2k.jpg",
+              "md5": "167de1c8f5abe066cd0659382fb7a7d6",
+              "size": 2767592
+            },
+            "overhead_crane.bin": {
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/overhead_crane/overhead_crane.bin",
+              "md5": "5bb23b84cbd931824b458c87f587400b",
+              "size": 3022220
+            }
+          }
+        }
+      },
+      "4k": {
+        "gltf": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/overhead_crane/overhead_crane_4k.gltf",
+          "md5": "dac8ea48890347129fc2fed4d8fb1e4c",
+          "size": 9310,
+          "include": {
+            "textures/overhead_crane_trim_nor_gl_4k.jpg": {
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/overhead_crane/overhead_crane_trim_nor_gl_4k.jpg",
+              "md5": "b9ca509d4e7ff21336ff714688f4bc83",
+              "size": 11528419
+            },
+            "textures/overhead_crane_trim_diff_4k.jpg": {
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/overhead_crane/overhead_crane_trim_diff_4k.jpg",
+              "md5": "a8c4aef8c129128b40bfebaa1c0bcffa",
+              "size": 6037539
+            },
+            "textures/overhead_crane_trim_arm_4k.jpg": {
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/overhead_crane/overhead_crane_trim_arm_4k.jpg",
+              "md5": "b387df44a5f37f49ddddfa9bb0613361",
+              "size": 10537952
+            },
+            "textures/overhead_crane_nor_gl_4k.jpg": {
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/overhead_crane/overhead_crane_nor_gl_4k.jpg",
+              "md5": "20e04f2b3d22209ff6c2901999e596a4",
+              "size": 12477021
+            },
+            "textures/overhead_crane_diff_4k.jpg": {
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/overhead_crane/overhead_crane_diff_4k.jpg",
+              "md5": "cc7dbc8b2951cabc5d9edf66381f802c",
+              "size": 7841045
+            },
+            "textures/overhead_crane_arm_4k.jpg": {
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/overhead_crane/overhead_crane_arm_4k.jpg",
+              "md5": "9d086728f3116c1b01ae8475b836b9b2",
+              "size": 9834111
+            },
+            "overhead_crane.bin": {
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/overhead_crane/overhead_crane.bin",
+              "md5": "5bb23b84cbd931824b458c87f587400b",
+              "size": 3022220
+            }
+          }
+        }
+      },
+      "8k": {
+        "gltf": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/overhead_crane/overhead_crane_8k.gltf",
+          "md5": "d090aa49ceabb908a2c90d1f7b65642a",
+          "size": 9310,
+          "include": {
+            "textures/overhead_crane_trim_nor_gl_8k.jpg": {
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/8k/overhead_crane/overhead_crane_trim_nor_gl_8k.jpg",
+              "md5": "643a5b9ce8cdf60674c4635a9a2a4dbc",
+              "size": 33225493
+            },
+            "textures/overhead_crane_trim_diff_8k.jpg": {
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/8k/overhead_crane/overhead_crane_trim_diff_8k.jpg",
+              "md5": "3d24cdb4bd6e6b165e15341b81b52dc6",
+              "size": 16669219
+            },
+            "textures/overhead_crane_trim_arm_8k.jpg": {
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/8k/overhead_crane/overhead_crane_trim_arm_8k.jpg",
+              "md5": "ea8391e97d94131ecdcca9fd66ebc165",
+              "size": 29880382
+            },
+            "textures/overhead_crane_nor_gl_8k.jpg": {
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/8k/overhead_crane/overhead_crane_nor_gl_8k.jpg",
+              "md5": "dc67ebbae7894098178ce1a4a292d898",
+              "size": 44174798
+            },
+            "textures/overhead_crane_diff_8k.jpg": {
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/8k/overhead_crane/overhead_crane_diff_8k.jpg",
+              "md5": "d051c22b56e9dd5b8ccc8c560e5b33af",
+              "size": 25212760
+            },
+            "textures/overhead_crane_arm_8k.jpg": {
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/8k/overhead_crane/overhead_crane_arm_8k.jpg",
+              "md5": "103c8e35777df83a407049fbcf63f0bb",
+              "size": 32949639
+            },
+            "overhead_crane.bin": {
+              "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/overhead_crane/overhead_crane.bin",
+              "md5": "5bb23b84cbd931824b458c87f587400b",
+              "size": 3022220
+            }
+          }
+        }
+      }
+    },
+    "preview_inspected": true,
+    "downloaded": false,
+    "imported": false,
+    "used": false
+  }
+]

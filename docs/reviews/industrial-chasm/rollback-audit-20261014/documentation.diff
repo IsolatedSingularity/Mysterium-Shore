@@ -1,0 +1,220 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index 2409b57..61718b5 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -8,7 +8,11 @@ uses `docs/ASSET_STRATEGY.md`. Baseline records live under `docs/visual_baseline
+ 
+ - Work on **one primary roadmap objective at a time**. Do not bundle unrelated
+   lighthouse, flood, stairs, creature, renderer and audio work merely because a
+-  strong model is available. Complete the current phase gate before starting the next.
++  strong model is available. Complete the current scoped gate before expanding it.
++  Explicitly authorized breadth-first sampling may explore another subsystem while
++  refinement debt is deferred. It does not open roadmap phases or accept the samples.
++  Hydra is FOUNDATION FROZEN with refinement deferred; Chasm-V1 is an unaccepted
++  PROTOTYPE and Chasm-V2 is REJECTED. A rollback does not confer artistic approval.
+ - Inspect the known-good baseline and relevant files before editing. Preserve
+   user-owned changes and existing behavior outside the objective.
+ - Identify the affected zone(s) in `docs/world_layout.json` and the relevant
+@@ -29,10 +33,14 @@ uses `docs/ASSET_STRATEGY.md`. Baseline records live under `docs/visual_baseline
+   non-trivial work, check exact Godot 4.7 documentation first and use a credible
+   implementation/reference when useful. Prototype an approximation only when no
+   established technique fits the intended result.
+-- For recognizable ordinary assets or humanoids, search compatible CC0/licensed
+-  sources before constructing a crude procedural substitute. Verify license and
+-  provenance before admission. Bespoke impossible architecture/geology may remain
+-  procedural.
++- For recognizable ordinary assets or humanoids, use free, no-signup authored
++  assets first. Inspect actual previews, style and usable formats; verify license
++  and provenance before admission. If no suitable asset is found, report the gap;
++  do not fall back to crude procedural substitutes. Bespoke impossible architecture,
++  geology and necessary connections may remain procedural within the declared scope.
++- Before expanding an environment, produce one convincing in-engine sample using
++  the intended assets, materials and composition. Show actual gameplay views and
++  obtain scoped visual review; a blockout or passing test is not finished art.
+ - Words such as “massive”, “tiny” and “megalophobic” are design intent, not a
+   request for a uniform scale multiplier. Separate height, thickness, distance,
+   detail scale, articulated-part scale and apparent screen occupancy. Use fresh
+@@ -81,4 +89,10 @@ uses `docs/ASSET_STRATEGY.md`. Baseline records live under `docs/visual_baseline
+ - Preserve accepted packets and rollback commits. Do not overwrite captures or
+   infer acceptance from silence. Coordinate via an isolated branch/worktree when
+   another agent owns the runtime; never reset or switch its active worktree.
++- Version each subsystem separately. Record local HEAD, remote refs, subsystem
++  source, rejected/revert commits, installed EXE hash and embedded source separately.
++  Scope rollback to the rejected change; never impose an older canonical runtime
++  over newer preserved work. Verify the root BAT, receipt and bounded installed
++  probe before claiming installation preservation. On mismatch, retain evidence
++  and stop before repair unless repair is explicitly authorized.
+ - Every handoff states Browser or Codex, model/effort, and SAME CHAT or NEW CHAT.
+diff --git a/MASTER_CONTEXT.md b/MASTER_CONTEXT.md
+index 142fd45..c24b1ed 100644
+--- a/MASTER_CONTEXT.md
++++ b/MASTER_CONTEXT.md
+@@ -1,4 +1,22 @@
+-# Current objective: asset-first industrial chasm revision, 2026-10-14
++# Current objective: rollback preservation audit, 2026-10-14
++
++Audit completed without runtime edits or reinstall. Local HEAD `a865f1c` on
++`codex/aftermath-hydra-v6-duet`; live development remote `5ff7002`, canonical
++`0c1edd9`. Hydra V6-derived root runtime `edaf49e` is preserved: 264/267 prior
++receipt entries byte-identical, three inspected shared owners contain V1 additions.
++Installed Chasm-V1 source `bdd75a7` matches all 275 receipt entries and its EXE hash;
++root BAT `--verify-hydra` prints the matching embedded source, EXE_HYDRA_PASS, exit 0.
++See `docs/reviews/industrial-chasm/rollback-audit-20261014/audit.md` for exact identities,
++inverse rollback scope, evidence and limitations. Documentation changes are unstaged.
++
++Hydra is FOUNDATION FROZEN with deferred refinement; Chasm-V1 is an unaccepted
++PROTOTYPE; V2 is REJECTED. Authorized breadth-first sampling is allowed without
++inventing acceptance or opening R4. Future ordinary assets use free/no-signup authored
++sources, actual-preview research and one convincing in-engine sample before expansion;
++no crude procedural fallback. Track subsystem versions and exact rollback/install
++provenance separately. This audit stops before asset implementation or broader QA.
++
++# Previous objective: asset-first industrial chasm revision, 2026-10-14
+ 
+ User rejected V2's primitive, barely textured construction as a regression.
+ Runtime checkpoint `ca8bdd3` was reverted by `0dab9cd`; its evidence remains
+diff --git a/docs/ASSET_STRATEGY.md b/docs/ASSET_STRATEGY.md
+index ff9db07..8506c3c 100644
+--- a/docs/ASSET_STRATEGY.md
++++ b/docs/ASSET_STRATEGY.md
+@@ -1,12 +1,31 @@
+ # Asset strategy — preserve direction, choose authorship deliberately
+ 
+-Research date: 2026-10-01. This pass buys, downloads and admits **no assets**.
++Current policy reconciled 2026-10-14. Historical research below dates to 2026-10-01;
++that pass bought, downloaded and admitted **no assets**.
+ Candidate listings are leads, not verified archives, performance results or visual
+ acceptance. A polished asset might improve crown detail, UVs and surface treatment;
+ it cannot by itself fix staging, scale, attention mapping or an unstable workflow.
+ The current impossible observer is more specialized than an ordinary lighthouse.
+ 
+-## Choose the cheapest suitable path, not procedural by default
++## Authored assets first; prove one sample before expansion
++
++For ordinary architecture, equipment, props and humanoids, first search free,
++no-signup sources with compatible licenses. Inspect actual model/material previews,
++not only descriptions or search thumbnails. Record style fit, available formats,
++scale and import cost. Search results alone do not admit an asset. No suitable
++asset means an explicit sourcing gap, not permission for a crude procedural fallback.
++Continuous systems, bespoke impossible forms and necessary connections may remain
++procedural; this exception does not justify primitive substitutes for ordinary assets.
++
++Assemble one bounded, convincing in-engine sample with the intended geometry,
++materials and composition before expanding across a space. Review it in the actual
++renderer and gameplay views. A blockout is PROTOTYPE, a retained architecture with
++deferred refinement is FOUNDATION FROZEN, and PRODUCTION ACCEPTED requires explicit
++scoped acceptance and the owning technical gates. Returning to an earlier prototype
++does not approve it. Authorized breadth-first sampling can defer refinement and
++move to another named sample without promoting either subsystem to accepted art.
++
++## Choose a suitable source within that policy
+ 
+ | Source | Prefer when | Main admission risk |
+ | --- | --- | --- |
+@@ -21,7 +40,7 @@ instruction. Assess total cost: price plus conversion, crown separation/rigging,
+ material adaptation, performance/attribution work and future maintainability.
+ Two failed bounded silhouette iterations should trigger an asset/approach review,
+ not an automatic purchase or another escalating procedural search. Do not admit a
+-recognizable ordinary substitute from primitives before checking suitable assets.
++recognizable ordinary substitute from primitives merely because sourcing is difficult.
+ 
+ ## Concrete research leads
+ 
+diff --git a/docs/ROADMAP.md b/docs/ROADMAP.md
+index fac62ae..cb20ac6 100644
+--- a/docs/ROADMAP.md
++++ b/docs/ROADMAP.md
+@@ -8,13 +8,17 @@ and [approved successor direction](ART_DIRECTION_ADDENDUM_2026_10_12.md).
+ Neither this record nor R3 PASS automatically authorizes R4 or those
+ successors. R4–R10 and their existing gates remain unchanged.
+ 
+-Current separately authorized objective: [industrial chasm revision](INDUSTRIAL_CHASM_V2.md).
++Current pass: rollback preservation audit and workflow reconciliation, no visual work.
++Audit evidence: [rollback audit](reviews/industrial-chasm/rollback-audit-20261014/audit.md).
++The separate [industrial chasm revision](INDUSTRIAL_CHASM_V2.md) remains deferred.
+ CHASM V2 REJECTED BY USER: primitive construction is a visual regression.
+ Runtime reverted at `0dab9cd`; active source again matches the preserved V1
+ installation and passes the normal launcher identity check. No V2 push/install.
+ Disposition: REVISE current phase using licensed authored assets and materials.
+ Asset sourcing has begun; the main architectural kit remains unresolved.
+-Hydra remains FOUNDATION FROZEN. R4 remains NOT OPEN.
++Hydra remains FOUNDATION FROZEN at V6-derived root runtime `edaf49e`, with deferred
++refinement. Restored Chasm-V1 `bdd75a7` remains PROTOTYPE, not artistically approved.
++R4 remains NOT OPEN. No asset implementation is authorized by this audit.
+ 
+ Development states: PROTOTYPE explores a system; FOUNDATION FROZEN preserves its
+ architecture/core design with a refinement backlog; PRODUCTION ACCEPTED requires
+@@ -22,6 +26,12 @@ complete artistic, audio, interaction and technical acceptance. Deferred artisti
+ debt does not block separately authorized exploration. Dangerous mechanical or
+ downstream-breaking failures still block it.
+ 
++Authorized breadth-first sampling may defer a subsystem's artistic refinement while
++another named sample is explored. Use free/no-signup authored assets first, inspect
++actual previews, and review one convincing in-engine sample before expansion. Do not
++use crude procedural fallback when sourcing fails. Track subsystem versions and
++acceptance independently from repository HEAD and the installed whole-EXE identity.
++
+ ## Working rule
+ 
+ One implementation chat gets **one primary phase objective**. Do not combine a lighthouse redesign, flood rewrite, stair rewrite and audio pass merely because the model can discuss all of them. A phase may include adjacent work required to make that objective correct, testable and coherent, but unrelated polish waits.
+diff --git a/docs/VISUAL_WORKFLOW.md b/docs/VISUAL_WORKFLOW.md
+index 50162c2..f3b4d8a 100644
+--- a/docs/VISUAL_WORKFLOW.md
++++ b/docs/VISUAL_WORKFLOW.md
+@@ -4,6 +4,28 @@ Process addendum to `ROADMAP.md` and C0/C4/C5/C6; not a new roadmap or runtime
+ configuration. `roadmap_status.json` remains the sole phase-status authority.
+ Read the current source and phase report when architecture prose is stale.
+ 
++Current development policy (2026-10-14): authorized breadth-first sampling is
++compatible with one bounded objective per pass. Deferred Hydra refinement does not
++block a separately authorized sample. PROTOTYPE is exploration, FOUNDATION FROZEN
++preserves a subsystem with explicit refinement debt, and PRODUCTION ACCEPTED requires
++scoped user acceptance plus technical gates. Chasm-V2 is rejected; restored V1 is
++still an unaccepted prototype. Neither sampling nor rollback implies acceptance.
++
++Ordinary structures and equipment start with free, no-signup authored assets and
++actual-preview research under `ASSET_STRATEGY.md`. Do not substitute crude procedural
++models when sourcing fails. Produce one convincing sample in the actual renderer,
++using intended materials and gameplay composition, before expansion. Review that
++sample at the bounded visual gate; do not populate the whole environment first.
++
++Version and accept subsystems separately. Record local HEAD, remote refs, preserved
++subsystem source, candidate/revert commits, installed EXE SHA256 and embedded source.
++A newer whole-EXE hash can reflect another subsystem's additions. Compare protected
++owners/resources and inspect shared-file changes before judging a regression. Never
++restore an older canonical runtime over newer Hydra/chasm work. Installation claims
++require the root BAT's receipt check and appropriate bounded packaged probe; retain
++mismatch evidence and stop before unapproved repair. Historical recipes below are
++reference-only where their source anchors differ from the current subsystem.
++
+ ## Classify the work, then choose its gate
+ 
+ | Work | Examples | Acceptance |
+diff --git a/docs/roadmap_status.json b/docs/roadmap_status.json
+index 356f76e..4eed964 100644
+--- a/docs/roadmap_status.json
++++ b/docs/roadmap_status.json
+@@ -1,5 +1,23 @@
+ {
+   "schema_version": 1,
++  "current_workflow": {
++    "objective": "Rollback preservation audit and workflow reconciliation",
++    "state": "COMPLETE; STOP BEFORE ASSET IMPLEMENTATION OR BROADER QA",
++    "evidence": "docs/reviews/industrial-chasm/rollback-audit-20261014/audit.md",
++    "local_head": "a865f1caac1af1bfd30ef087e7b9f1ee9e8b2a03",
++    "remote_development": "5ff70028d58b885caa1935cd8581b558ed26bfa2",
++    "remote_canonical": "0c1edd9e0bd76395917418bc0344c327e86a06b2",
++    "hydra_runtime_source": "edaf49e53ec58cf5a746e3cf4e9c0573af537a84",
++    "installed_source": "bdd75a72df8954cec34034d2e9c0461a76130241",
++    "installed_exe_sha256": "648C7655BA4BAE22F254EFB2CD75D8928DDCC3AD32D30DDCACABA8122C98E464",
++    "rollback_commit": "0dab9cda69b08da009775bf1c06cd28a1797250a",
++    "installed_probe": "Root BAT --verify-hydra: EXE_HYDRA_PASS, exit 0",
++    "hydra": "FOUNDATION FROZEN; refinement deferred",
++    "chasm_v1": "PROTOTYPE; restored, not artistically approved",
++    "chasm_v2": "REJECTED; exact runtime revert preserved",
++    "sampling_policy": "Authorized breadth-first sampling with independent subsystem gates; no automatic phase opening or acceptance",
++    "asset_policy": "Free/no-signup authored assets first; inspect actual previews; no crude procedural fallback; review one convincing in-engine sample before expansion"
++  },
+   "source_runtime_baseline": "4f90f243607d10ecb6ddc440db85a9edf0fcb78d",
+   "roadmap_contract_commit": "09612ad30cae7e1b989ffefad6fad7f9e2a09abd",
+   "completed_phases": [

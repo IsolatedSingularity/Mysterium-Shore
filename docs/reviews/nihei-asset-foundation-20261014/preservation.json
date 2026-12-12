@@ -1,0 +1,25 @@
+{
+  "date_user_timezone": "2026-10-14 America/Vancouver",
+  "head": "a865f1caac1af1bfd30ef087e7b9f1ee9e8b2a03",
+  "branch": "codex/aftermath-hydra-v6-duet",
+  "remote_live": {
+    "agent/roadmap-baseline": "0c1edd9e0bd76395917418bc0344c327e86a06b2",
+    "codex/aftermath-hydra-v6-duet": "5ff70028d58b885caa1935cd8581b558ed26bfa2"
+  },
+  "starting_files": 55,
+  "starting_files_changed": [],
+  "prior_untracked_count": 38,
+  "prior_untracked_changed": [],
+  "receipt_entry_count": 275,
+  "receipt_changed": [],
+  "installed_source": "bdd75a72df8954cec34034d2e9c0461a76130241",
+  "installed_exe_sha256": "648c7655ba4bae22f254efb2cd75d8928ddcc3ad32d30ddcacaba8122c98e464",
+  "installed_hash_matches": true,
+  "launcher_exit": 0,
+  "hydra_probe_pass": true,
+  "runtime_implemented": false,
+  "assets_admitted": [],
+  "new_gameplay_captures": [],
+  "committed": false,
+  "pushed": false
+}

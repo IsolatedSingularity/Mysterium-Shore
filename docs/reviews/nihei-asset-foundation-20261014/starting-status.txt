@@ -1,0 +1,46 @@
+ M AGENTS.md
+ M MASTER_CONTEXT.md
+ M docs/ASSET_STRATEGY.md
+ M docs/ROADMAP.md
+ M docs/VISUAL_WORKFLOW.md
+ M docs/roadmap_status.json
+ M src/world/industrial_chasm.gd
+?? docs/ASTRA_LIGHTHOUSE_HANDOFF_2026_10_11.txt
+?? docs/LOCAL_RECOVERY_2026_10_11.md
+?? docs/reviews/industrial-chasm/rollback-audit-20261014/
+?? src/world/water_interface.gd.uid
+?? tests/integration/chasm_water_boundary_test.gd.uid
+?? tests/integration/chasm_water_gpu_test.gd.uid
+?? tests/integration/chasm_water_preview.gd.uid
+?? tests/integration/chasm_water_startup_test.gd.uid
+?? tests/integration/drowned_chamber_preview.gd.uid
+?? tests/integration/drowned_chamber_test.gd.uid
+?? tests/integration/drowned_relic_diagnostics.gd.uid
+?? tests/integration/flood_runtime_identity.gd.uid
+?? tests/integration/hydra_audio_balance.gd.uid
+?? tests/integration/hydra_duet_test.gd.uid
+?? tests/integration/hydra_motion.gd.uid
+?? tests/integration/hydra_safety.gd.uid
+?? tests/integration/hydra_views.gd.uid
+?? tests/integration/lighthouse_beam_test.gd.uid
+?? tests/integration/lighthouse_joint_probe.gd.uid
+?? tests/integration/lighthouse_motion_test.gd.uid
+?? tests/integration/lighthouse_presentation_test.gd.uid
+?? tests/integration/lighthouse_r1_render_test.gd.uid
+?? tests/integration/lighthouse_recovery_test.gd.uid
+?? tests/integration/lighthouse_rest_evidence.gd.uid
+?? tests/integration/lighthouse_scale_comparison.gd.uid
+?? tests/integration/lighthouse_taper_evidence.gd.uid
+?? tests/integration/lighthouse_temporal_test.gd.uid
+?? tests/integration/lighthouse_visual_loop.gd.uid
+?? tests/integration/mouse_focus_test.gd.uid
+?? tests/integration/r2_closure_performance.gd.uid
+?? tests/integration/r2_free_look_test.gd.uid
+?? tests/integration/road_profile.gd.uid
+?? tests/integration/water_motion_contact_probe.gd.uid
+?? tests/integration/water_motion_revision_preview.gd.uid
+?? tests/integration/water_response_preview.gd.uid
+?? tests/integration/water_response_test.gd.uid
+?? tests/unit/test_lighthouse_precision.gd.uid
+?? tests/unit/test_lighthouse_rest_awareness.gd.uid
+?? tests/unit/test_lighthouse_taper.gd.uid
