@@ -1,0 +1,193 @@
+{
+  "unchanged": true,
+  "protected_files": 627,
+  "owner_worktrees": 26,
+  "root_head": "b89caed071549b9dfa11ed9072eae7a78c07afd7",
+  "private_baseline_sha256": "8a5ac4f83e48d484f65ea2c7736884159c894d599d0fe371c25d248432c66cc1",
+  "private_after_sha256": "572f2da611cf6b5c9bd939780128c1199506cf967314c6fc90137008cfe45eb3",
+  "scope": "All recorded protected hashes, owner HEAD/status/tracked diff/untracked hashes, historical archives, rollback packages and Horror Audio unchanged",
+  "worktrees": [
+    {
+      "directory": "Shore",
+      "head": "b89caed071549b9dfa11ed9072eae7a78c07afd7",
+      "branch": "main",
+      "untracked_files": 58,
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "directory": "Shore",
+      "head": "d2ab015fcf9047a1c5485ebadac3a768d16b2737",
+      "branch": "codex/nihei-collector-gallery",
+      "untracked_files": 39,
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "directory": "Shore",
+      "head": "5125b26ec39f55f3fbaf802022939b7ada93cb25",
+      "branch": "HEAD",
+      "untracked_files": 34,
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "directory": "Shore",
+      "head": "5936698516fd7645ba7adae09bcf3ec50ddc1805",
+      "branch": "codex/r4-a-water-optics-20261015",
+      "untracked_files": 31,
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "directory": "Shore",
+      "head": "65691b4a954b587ec4d547c91e91b8a5bcb486c5",
+      "branch": "codex/r4a-direct-repair-20261015",
+      "untracked_files": 50,
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "directory": "hydra-v2-reference",
+      "head": "d6898538fc37648cf75aca3dd02112dfa26f6672",
+      "branch": "HEAD",
+      "untracked_files": 34,
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "directory": "hydra-v3-worktree",
+      "head": "d562765c7932e27d80d3b7bca1ab8b717f834d37",
+      "branch": "codex/aftermath-hydra-personas",
+      "untracked_files": 0,
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "directory": "hydra-v4-worktree",
+      "head": "375d9d73e3e78bd05724042e6b92e5d9982e8075",
+      "branch": "codex/aftermath-hydra-v4-performance",
+      "untracked_files": 0,
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "directory": "hydra-v5-worktree",
+      "head": "428e0271cda5deb7e9bee07ca019ddeaa0c0ac4b",
+      "branch": "codex/aftermath-hydra-v5-agency",
+      "untracked_files": 0,
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "directory": "hydra-v6-worktree",
+      "head": "8c0881d364a3265a0f0846dd9f02467e75dbb4d8",
+      "branch": "HEAD",
+      "untracked_files": 0,
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "directory": "hydra-worktree",
+      "head": "d6898538fc37648cf75aca3dd02112dfa26f6672",
+      "branch": "codex/aftermath-hydra-revision",
+      "untracked_files": 34,
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "directory": "staging",
+      "head": "ca96dcd6805121805b56722f8cac4c1b1ba694bf",
+      "branch": "HEAD",
+      "untracked_files": 50,
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "directory": "nihei-composition-study",
+      "head": "0f9abe18382e8dddfcb8797fe3d00d478895b8cd",
+      "branch": "codex/r3-nihei-composition-study",
+      "untracked_files": 37,
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "directory": "nihei-reveal-research",
+      "head": "e8557f45596292f4ce40ea42655f4cd8b3e6922e",
+      "branch": "codex/r3-nihei-reveal-research",
+      "untracked_files": 0,
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "directory": "nihei-valve-court",
+      "head": "50a6c9f73d36ea753e2ab5ff50fef64fb10e02a8",
+      "branch": "codex/r3-valve-court-prototype-20261015",
+      "untracked_files": 40,
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "directory": "r3-court-interface",
+      "head": "5633e1293b100fff538939fddf24ae18193e2113",
+      "branch": "codex/r3-court-interface-20261015",
+      "untracked_files": 0,
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "directory": "r3-old-b-integrated",
+      "head": "562833e3f1a9e642ff25fa6eb392f7555ae083e0",
+      "branch": "codex/r3-old-b-integrated-20261015",
+      "untracked_files": 43,
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "directory": "r3-old-b-publication",
+      "head": "7b4d85fc1e48e35333f3a416fd06142c4005259a",
+      "branch": "codex/r3-old-b-review-evidence-20261015",
+      "untracked_files": 0,
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "directory": "r4-b-atmosphere-20261016",
+      "head": "d8a64e08e856327b16ebe2755b2658b301f09852",
+      "branch": "codex/r4-b-atmosphere-20261016",
+      "untracked_files": 51,
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "directory": "r4-b-coastal-continuation-20261016",
+      "head": "7623534f93810fa975e49fb3cb3a37b0652646d9",
+      "branch": "codex/r4-b-coastal-continuation-20261016",
+      "untracked_files": 53,
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "directory": "r4-b-environmental-believability-20261017",
+      "head": "ca68cb4fb705af65d73b3762ce15fe2504cef220",
+      "branch": "codex/r4-b-environmental-believability-20261017",
+      "untracked_files": 61,
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "directory": "r4-b-grounded-weather-20261017",
+      "head": "f345b0577ee0f5c9289d3b60e58f8e8c93b49ad7",
+      "branch": "codex/r4-b-grounded-weather-20261017",
+      "untracked_files": 54,
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "directory": "r4-b-rain-response-20261017",
+      "head": "940e745df781c57dcda8ae7674837a230cf96981",
+      "branch": "codex/r4-b-rain-response-20261017",
+      "untracked_files": 58,
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "directory": "r5-a-uncanny-ascent-20261017",
+      "head": "854223d959c826f4731a9a991581a23b2ebe8bc8",
+      "branch": "codex/r5-a-uncanny-ascent-20261017",
+      "untracked_files": 67,
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "directory": "r5a-geometry-correction-20261017",
+      "head": "0ebd67e4636a9acef2ba0f7bde1b76a4b4bcdca5",
+      "branch": "codex/r5a-geometry-correction-20261017",
+      "untracked_files": 78,
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "directory": "source",
+      "head": "7623534f93810fa975e49fb3cb3a37b0652646d9",
+      "branch": "HEAD",
+      "untracked_files": 53,
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

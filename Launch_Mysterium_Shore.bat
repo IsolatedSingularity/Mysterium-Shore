@@ -1,7 +1,7 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-rem Latest connected switchbacks / stronger fog / enlarged buoy REVIEW, R5 incomplete. Exact EXE and source are checked below.
+rem Latest playable timber / fog / FOV REVIEW, R5 incomplete. Exact EXE and source are checked below.
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0tools\Verify-InstalledBuild.ps1"
 if errorlevel 1 (
   echo HOLD: installed preview, nomination, or nominated source failed verification.

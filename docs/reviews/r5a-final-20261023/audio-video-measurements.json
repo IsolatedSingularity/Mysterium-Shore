@@ -1,0 +1,56 @@
+{
+  "eye": {
+    "mix_sha256": "81e681c5da53743d89fb7552ad547027e62304db493107ba46ec86b86d4efd0a",
+    "sample_peak_dbfs": -8.620333163463465,
+    "rms_dbfs": -29.028465891731393,
+    "dc": -3.827861944834391e-05,
+    "rail_samples": 0,
+    "192khz_resampled_peak_dbfs": -8.60808623338623,
+    "method": "Decoded actual game stereo mix; resampled peak is an estimate, not certified ITU true peak; no subjective listening performed.",
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 480,
+        "height": 270,
+        "avg_frame_rate": "120/1",
+        "duration": "24.000000",
+        "nb_frames": "2880"
+      },
+      {
+        "codec_name": "aac",
+        "sample_rate": "48000",
+        "channels": 2,
+        "avg_frame_rate": "0/0",
+        "duration": "24.000000",
+        "nb_frames": "1126"
+      }
+    ]
+  },
+  "brain": {
+    "mix_sha256": "c60d9642d3aaa4fc0ea4b9431e1eca146f44492f5dfe64e4b86448c299d14120",
+    "sample_peak_dbfs": -9.830786572175947,
+    "rms_dbfs": -39.3612414657277,
+    "dc": -0.00011286448107825385,
+    "rail_samples": 0,
+    "192khz_resampled_peak_dbfs": -9.81751690663846,
+    "method": "Decoded actual game stereo mix; resampled peak is an estimate, not certified ITU true peak; no subjective listening performed.",
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 480,
+        "height": 270,
+        "avg_frame_rate": "120/1",
+        "duration": "24.000000",
+        "nb_frames": "2880"
+      },
+      {
+        "codec_name": "aac",
+        "sample_rate": "48000",
+        "channels": 2,
+        "avg_frame_rate": "0/0",
+        "duration": "24.000000",
+        "nb_frames": "1126"
+      }
+    ]
+  }
+}

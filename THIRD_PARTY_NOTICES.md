@@ -2,6 +2,38 @@
 
 Third-party assets use the licenses recorded below. The surface footsteps include CC-BY 3.0 recordings; retain their attribution when distributing the game.
 
+## R6-A outdoor audio sample (2026-10-25, unaccepted)
+
+- **Rain on concrete, sound 1289**, Joseph Sardin / BigSoundBank:
+  https://bigsoundbank.com/rain-on-concrete-s1289.html . CC0-1.0;
+  https://bigsoundbank.com/licenses.html . Publisher-original mono 48 kHz,
+  24-bit PCM/BWF retained in `art_source/r6a-outdoor-audio/1289-original.wav`.
+  Exact download URL, hash, source metadata and license are in adjacent
+  `provenance.json`. `assets/audio/weather/outdoor/road-detail.wav` uses source
+  seconds 48-80, resampled to mono 44.1 kHz/16-bit PCM with a 0.4 s loop overlap.
+  No EQ, compression, pitch shift or normalization. Concrete is a declared hard
+  road proxy; this is not sand or exterior car Foley. Earlier near-full-scale
+  source events are documented in the review. No subjective acceptance claimed.
+- **Rain on puddle, sound 1290**, Joseph Sardin / BigSoundBank:
+  https://bigsoundbank.com/rain-on-puddle-s1290.html . CC0-1.0.
+  Publisher-original mono 48 kHz/24-bit PCM/BWF: `1290-original.wav` in the
+  same source directory. Seconds 48-64 become `water-detail.wav`, a 15.6-second
+  mono 44.1 kHz/16-bit loop with a 0.4-second overlap. Puddle detail is a declared
+  near-water proxy, not a replacement ocean-wave recording.
+- **Wind in tall grass, sound 0908**, Joseph Sardin / BigSoundBank:
+  https://bigsoundbank.com/wind-in-tall-grass-s0908.html . CC0-1.0.
+  Publisher-original stereo 48 kHz/16-bit PCM/BWF: `0908-original.wav`.
+  Seconds 8-46 become `grass-wind.wav`, downmixed to mono for positioned native
+  playback, resampled to 44.1 kHz/16-bit, with a 0.4-second overlap (37.6 s).
+  Both additions use unity offline gain, no EQ, compression or pitch change.
+  Exact source bytes, hashes and processing are in `provenance.json`,
+  `tools/qa/r6a_audio_sources.py` and the review's `source-audit.json`.
+- Existing roof-metal MP3-derived recording is retained provisionally. Its prior
+  credit and source bytes remain unchanged. No 99Sounds library, interior-car,
+  wheelbarrow or mast recording is admitted by this sample. Existing timber and
+  forest recordings also remain provisional MP3-derived sources. Final owner
+  listening is pending; the initial roadside comparison was preferred with reservations.
+
 ## Models
 
 - **Ultimate Stylized Nature Pack** by Quaternius: https://quaternius.com/packs/ultimatestylizednature.html (CC0).
@@ -157,3 +189,36 @@ recording WAVs. Changes: excerpt, mono downmix, 70 Hz high-pass/12 kHz low-pass,
 0.5 s boundary crossfade, measured gain conditioning and Ogg Vorbis encoding.
 Exact processing and hashes: tools/qa/r4b_believability_assets.py and provenance.json.
 Runtime files: assets/audio/weather/materials/. Human headphone audition pending.
+
+## R5-A anatomical correction, 23 October 2026, ART UNACCEPTED
+
+- Eye: MakeHuman high-poly system eye and brown eye map, Data Collection AB,
+  Joel Palmius and Jonas Hauquier; CC0. Original source and license remain in
+  art_source/r5a-anatomy/makehuman. Changes: closed posterior, corneal contour,
+  capped optic remnant, local shading and bounded gaze/tension.
+- Brain: Kristen Browne and Heidi Schlehlein. 2023. 3D Reference Organ for
+  Brain, Female v1.3. https://doi.org/10.48539/HBM425.NDKM.969 .
+  NIH 3DPX-020959 version 2: https://3d.nih.gov/entries/3DPX-020959?version=2 .
+  CC BY 4.0: https://creativecommons.org/licenses/by/4.0/ . Retrieved 2026-10-23.
+  Modified exterior, scale, topology, vertex material and regional blend shapes.
+  No endorsement implied. Exact bytes, license evidence and incomplete topology
+  gate are recorded in assets/models/organs/PROVENANCE.md.
+- Historical comparison brain: Drummyfish, Brain and Skull (2026), CC0,
+  https://opengameart.org/content/brain-and-skull . Kept as a test fixture and
+  original editable source. No source texture dependency.
+
+## R5-A final user-directed derivatives and provisional sound, 23 October 2026
+
+MakeHuman eye (CC0) and Browne/Schlehlein Female Brain v1.3 (CC BY 4.0) now have
+additional bounded anatomy/topology, rest-coordinate and localized motion edits.
+Original authors, links and licenses above remain applicable; no endorsement.
+Current modification record: assets/models/organs/PROVENANCE.md.
+
+Recorded organ-foley sources: rubberduck, 25 CC0 mud sfx,
+https://opengameart.org/content/25-cc0-mud-sfx ; Independent.nu (submitted by
+qubodup), 8 wet squish, slurp impacts,
+https://opengameart.org/content/8-wet-squish-slurp-impacts . Both CC0-1.0,
+https://creativecommons.org/publicdomain/zero/1.0/ . Rate changes, filtering,
+mono downmix, envelopes and gain edits. Source bytes, rights evidence and exact
+processing: assets/audio/organs/PROVENANCE.md and processing.json. PROVISIONAL,
+not final R6 artistic audio.

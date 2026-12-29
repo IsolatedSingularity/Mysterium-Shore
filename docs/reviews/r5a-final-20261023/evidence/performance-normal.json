@@ -1,0 +1,258 @@
+{
+  "adapter": "AMD Radeon(TM) 860M Graphics",
+  "amber-first-encounter": {
+    "all_frames_60": true,
+    "frames": 1065,
+    "max_ms": 9.464,
+    "mean_ms": 2.81741596244132,
+    "outliers": [],
+    "over_16_67ms": 0,
+    "p95_60": true,
+    "p95_ms": 4.348,
+    "p95_stretch144": true,
+    "p99_ms": 8.402
+  },
+  "amber-hidden-control": {
+    "all_frames_60": true,
+    "frames": 1446,
+    "max_ms": 9.312,
+    "mean_ms": 2.76749446749654,
+    "outliers": [],
+    "over_16_67ms": 0,
+    "p95_60": true,
+    "p95_ms": 4.297,
+    "p95_stretch144": true,
+    "p99_ms": 8.319
+  },
+  "amber-warmed": {
+    "all_frames_60": true,
+    "frames": 1982,
+    "max_ms": 9.546,
+    "mean_ms": 2.52338193743693,
+    "outliers": [],
+    "over_16_67ms": 0,
+    "p95_60": true,
+    "p95_ms": 3.862,
+    "p95_stretch144": true,
+    "p99_ms": 8.057
+  },
+  "amber-warmed-repeat": {
+    "all_frames_60": true,
+    "frames": 1778,
+    "max_ms": 9.616,
+    "mean_ms": 2.81263329583802,
+    "outliers": [],
+    "over_16_67ms": 0,
+    "p95_60": true,
+    "p95_ms": 4.243,
+    "p95_stretch144": true,
+    "p99_ms": 8.712
+  },
+  "engine": {
+    "build": "official",
+    "hash": "a13da4feb8d8aefc283c3763d33a2f170a18d541",
+    "hex": 263937,
+    "major": 4,
+    "minor": 7,
+    "patch": 1,
+    "status": "stable",
+    "string": "4.7.1-stable (official)",
+    "timestamp": 0
+  },
+  "green-first-encounter": {
+    "all_frames_60": true,
+    "frames": 526,
+    "max_ms": 12.969,
+    "mean_ms": 5.7171577946768,
+    "outliers": [],
+    "over_16_67ms": 0,
+    "p95_60": true,
+    "p95_ms": 10.796,
+    "p95_stretch144": false,
+    "p99_ms": 11.68
+  },
+  "green-hidden-control": {
+    "all_frames_60": true,
+    "frames": 734,
+    "max_ms": 12.846,
+    "mean_ms": 5.44969754768392,
+    "outliers": [],
+    "over_16_67ms": 0,
+    "p95_60": true,
+    "p95_ms": 6.836,
+    "p95_stretch144": true,
+    "p99_ms": 11.094
+  },
+  "green-warmed": {
+    "all_frames_60": true,
+    "frames": 943,
+    "max_ms": 11.147,
+    "mean_ms": 5.30880593849416,
+    "outliers": [],
+    "over_16_67ms": 0,
+    "p95_60": true,
+    "p95_ms": 6.676,
+    "p95_stretch144": true,
+    "p99_ms": 7.346
+  },
+  "green-warmed-repeat": {
+    "all_frames_60": true,
+    "frames": 895,
+    "max_ms": 12.062,
+    "mean_ms": 5.58911955307262,
+    "outliers": [],
+    "over_16_67ms": 0,
+    "p95_60": true,
+    "p95_ms": 10.892,
+    "p95_stretch144": false,
+    "p99_ms": 11.463
+  },
+  "method": "480x270; uncapped; cache setting recorded separately; first encounter after standard game startup, NOT cache-disabled cold GPU; no screenshots/readback during timed windows; real movement and live blend shapes; p95 and strict all-frame 60 fps reported separately; p95 144 stretch is not a minimum guarantee",
+  "renderer": "gl_compatibility",
+  "shader_cache_enabled": true,
+  "walking-first-encounter": {
+    "all_frames_60": false,
+    "frames": 338,
+    "max_ms": 18.508,
+    "mean_ms": 11.8521804733728,
+    "outliers": [
+      {
+        "draw_calls": 477.0,
+        "elapsed_ms": 47.737,
+        "frame_ms": 18.339,
+        "physics_ms": 2.061,
+        "process_ms": 12.05
+      },
+      {
+        "draw_calls": 472.0,
+        "elapsed_ms": 550.082,
+        "frame_ms": 16.91,
+        "physics_ms": 2.085,
+        "process_ms": 17.236
+      },
+      {
+        "draw_calls": 472.0,
+        "elapsed_ms": 611.399,
+        "frame_ms": 16.924,
+        "physics_ms": 2.085,
+        "process_ms": 17.236
+      },
+      {
+        "draw_calls": 464.0,
+        "elapsed_ms": 745.568,
+        "frame_ms": 18.408,
+        "physics_ms": 2.085,
+        "process_ms": 17.236
+      },
+      {
+        "draw_calls": 457.0,
+        "elapsed_ms": 795.433,
+        "frame_ms": 16.706,
+        "physics_ms": 2.085,
+        "process_ms": 17.236
+      },
+      {
+        "draw_calls": 457.0,
+        "elapsed_ms": 833.171,
+        "frame_ms": 17.764,
+        "physics_ms": 2.085,
+        "process_ms": 17.236
+      },
+      {
+        "draw_calls": 457.0,
+        "elapsed_ms": 861.742,
+        "frame_ms": 17.972,
+        "physics_ms": 2.085,
+        "process_ms": 17.236
+      },
+      {
+        "draw_calls": 455.0,
+        "elapsed_ms": 962.325,
+        "frame_ms": 16.884,
+        "physics_ms": 2.085,
+        "process_ms": 17.236
+      },
+      {
+        "draw_calls": 457.0,
+        "elapsed_ms": 1034.683,
+        "frame_ms": 16.809,
+        "physics_ms": 2.085,
+        "process_ms": 17.236
+      },
+      {
+        "draw_calls": 457.0,
+        "elapsed_ms": 1086.852,
+        "frame_ms": 18.508,
+        "physics_ms": 1.685,
+        "process_ms": 17.923
+      },
+      {
+        "draw_calls": 457.0,
+        "elapsed_ms": 1116.733,
+        "frame_ms": 17.078,
+        "physics_ms": 1.685,
+        "process_ms": 17.923
+      },
+      {
+        "draw_calls": 457.0,
+        "elapsed_ms": 1134.604,
+        "frame_ms": 17.871,
+        "physics_ms": 1.685,
+        "process_ms": 17.923
+      },
+      {
+        "draw_calls": 451.0,
+        "elapsed_ms": 1252.681,
+        "frame_ms": 17.085,
+        "physics_ms": 1.685,
+        "process_ms": 17.923
+      },
+      {
+        "draw_calls": 449.0,
+        "elapsed_ms": 1335.484,
+        "frame_ms": 16.974,
+        "physics_ms": 1.685,
+        "process_ms": 17.923
+      },
+      {
+        "draw_calls": 445.0,
+        "elapsed_ms": 1450.822,
+        "frame_ms": 16.761,
+        "physics_ms": 1.685,
+        "process_ms": 17.923
+      },
+      {
+        "draw_calls": 441.0,
+        "elapsed_ms": 1549.721,
+        "frame_ms": 17.393,
+        "physics_ms": 1.685,
+        "process_ms": 17.923
+      }
+    ],
+    "over_16_67ms": 16,
+    "p95_60": true,
+    "p95_ms": 16.624,
+    "p95_stretch144": false,
+    "p99_ms": 17.972
+  },
+  "walking-warmed": {
+    "all_frames_60": false,
+    "frames": 358,
+    "max_ms": 18.321,
+    "mean_ms": 11.1871033519553,
+    "outliers": [
+      {
+        "draw_calls": 447.0,
+        "elapsed_ms": 1439.848,
+        "frame_ms": 18.321,
+        "physics_ms": 1.758,
+        "process_ms": 15.739
+      }
+    ],
+    "over_16_67ms": 1,
+    "p95_60": true,
+    "p95_ms": 13.527,
+    "p95_stretch144": false,
+    "p99_ms": 16.13
+  }
+}

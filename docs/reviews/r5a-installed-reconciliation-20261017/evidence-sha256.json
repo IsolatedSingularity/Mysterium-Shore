@@ -1,0 +1,172 @@
+[
+  {
+    "path": "MEASUREMENTS.md",
+    "bytes": 3516,
+    "sha256": "a9f8da8bee4899ee33cbb1d98acb0c8e245afbf101fb5099fcb3bdf9ad5c4573"
+  },
+  {
+    "path": "README.md",
+    "bytes": 12155,
+    "sha256": "38f1bd56af60ea8557be7abd73e2e2b912450e3a6ac22c7c91e4456dce99b571"
+  },
+  {
+    "path": "checks/historical-render-route.txt",
+    "bytes": 7472,
+    "sha256": "39c43f1804c2a99b7a6b1df8c8768f7cea3f4bf19eb091977e2c96ec5d165f5e"
+  },
+  {
+    "path": "checks/route.log.txt",
+    "bytes": 2545,
+    "sha256": "5a31b60b0846ec0b7431ac0a0c24115165ddede37484d1e4435a826933c0ffae"
+  },
+  {
+    "path": "checks/survey-render.log.txt",
+    "bytes": 9803,
+    "sha256": "10d084e6d82fd94816f145e4cd538c43408b0bd6bbc7f0c039395444951f1f05"
+  },
+  {
+    "path": "construction-survey.json",
+    "bytes": 560250,
+    "sha256": "7d3e86ba8b0b44cea63cd3a720fd8b6ff0d30e733177191cee274b74e6ed7c0b"
+  },
+  {
+    "path": "file-identities.json",
+    "bytes": 2073,
+    "sha256": "075523fc002777e53a427bd67f569d6331c47ab484ae762235644942e0fd0fba"
+  },
+  {
+    "path": "history/GEOMETRY_CORRECTION.md",
+    "bytes": 2955,
+    "sha256": "2903fe46b81c38ef25f753c41cce58ba2650a1f98a7b187c4405e10f8dc3831a"
+  },
+  {
+    "path": "history/ORIGINAL_PROTOTYPE_REPORT.md",
+    "bytes": 9936,
+    "sha256": "df4ddcf2bdbde2b42ab6fc1ed175c25acb19b1a7069968c894bedd8ad2bca01d"
+  },
+  {
+    "path": "history/ROOT_INSTALL.md",
+    "bytes": 2412,
+    "sha256": "79fdc91b21f4e328afe7380520a297aa5c0b71f9d116d4ce98dbb6b127e51bc0"
+  },
+  {
+    "path": "installed/installed-buoy.png",
+    "bytes": 118127,
+    "sha256": "fe7cabfeaa09d657a7e46596f3c2f2d692aa4a70153278a65f0e9cbf61244926"
+  },
+  {
+    "path": "installed/installed-buoy.txt",
+    "bytes": 6972,
+    "sha256": "f2f540922e64e2fc00b78a8739233a2f3f573c3c9bb4ac186bb4909270324d35"
+  },
+  {
+    "path": "installed/installed-coast-buoy.png",
+    "bytes": 106408,
+    "sha256": "ab548c3518b75edd97130779d63f6b636cd76c666d1e8de6077cec80ce3eb29b"
+  },
+  {
+    "path": "installed/installed-coast-buoy.txt",
+    "bytes": 6978,
+    "sha256": "90fe82ddf444d9fcf9a3937668d0200ba549ef05e7e68bae5e8bfad30f648118"
+  },
+  {
+    "path": "installed/installed-switchback-turn.png",
+    "bytes": 153673,
+    "sha256": "75b373606056ed3ca7a023e15b4e8c7195c535e5e2f395cc2de2c6fa83e715bf"
+  },
+  {
+    "path": "installed/installed-switchback-turn.txt",
+    "bytes": 6982,
+    "sha256": "07622669f0b7203c882c3c281322ed6f4a815213e7067b7379add0e121fe4c9a"
+  },
+  {
+    "path": "installed/installed-switchback.png",
+    "bytes": 185016,
+    "sha256": "87681f0084c9a1f950e77f1048e270d143dd89135959701e9c67c2707ffd79bf"
+  },
+  {
+    "path": "installed/installed-switchback.txt",
+    "bytes": 6981,
+    "sha256": "4ef5a64d6b3c25297477d6c4c36b95a4bbd42e86577b8fea5490f5c918b8bc00"
+  },
+  {
+    "path": "installed/installed-trees-watch.png",
+    "bytes": 145214,
+    "sha256": "b3ff868f642d791a60543b44e7df48184f31f132e0ea6566b2c70aec34411bfe"
+  },
+  {
+    "path": "installed/installed-trees-watch.txt",
+    "bytes": 6973,
+    "sha256": "a579d7db83fb14fa5aa45237b1d0ad48907a483562ad94feeadbe197c811bfb4"
+  },
+  {
+    "path": "preservation.json",
+    "bytes": 7894,
+    "sha256": "9b79f6e3026ec6f1b86f88dc5da8caae3ab776372d8bb505231b1046e2016e99"
+  },
+  {
+    "path": "receipts/Launch_Mysterium_Shore.bat",
+    "bytes": 776,
+    "sha256": "c42ca529e6944fdc46f2d4bc2b94b8b08cdb0f81b434ffee8e0b728cddfa8468"
+  },
+  {
+    "path": "receipts/Verify-InstalledBuild.ps1",
+    "bytes": 4166,
+    "sha256": "e51fc083e0bbcc0d6a8cfaa7194659b2fec6c05300c8374454db405dda2803b4"
+  },
+  {
+    "path": "receipts/active-preview.json",
+    "bytes": 209,
+    "sha256": "4aa78c0ea7835a9ead1f39bedb66c68d8a17ddd22aa2267e5198723d8d58dcec"
+  },
+  {
+    "path": "receipts/build-manifest.json",
+    "bytes": 41567,
+    "sha256": "8ccd581112205bd01685f6278fc6bbd0d00d75b8a01d4c3a666bd7823d2ccb8a"
+  },
+  {
+    "path": "receipts/build_identity.json",
+    "bytes": 413,
+    "sha256": "04e1812ba1ee371a25751526c1ea4ff2a500bf751413f8ec8fc2c35814244752"
+  },
+  {
+    "path": "receipts/main_runtime_inventory.json",
+    "bytes": 56772,
+    "sha256": "dfc9a88d96eeaf4aff783e92f7d57f236a0299dd7b0791c159cc225355bd7417"
+  },
+  {
+    "path": "runtime-equivalence.json",
+    "bytes": 600,
+    "sha256": "3786ae49f5b8133cd6a6a2e82cab8f373b64903cace4babace4fbe1cab8b27ac"
+  },
+  {
+    "path": "source-supplement/hill-witness.png",
+    "bytes": 118922,
+    "sha256": "7963aab762156d45d0704a7e7dc855beb601281bf45f1cb68603fbadfaabc8db"
+  },
+  {
+    "path": "source-supplement/trail-10.png",
+    "bytes": 80432,
+    "sha256": "cb1598ba171ac3050eb05615b413b2aa67e4a3455c59226b518563931c60dd75"
+  },
+  {
+    "path": "source-supplement/trail-20.png",
+    "bytes": 125722,
+    "sha256": "831146eefe3817e33154f317982826659da3ebe95fad26e91b9c6303b1be970d"
+  },
+  {
+    "path": "source-supplement/trail-4.png",
+    "bytes": 144754,
+    "sha256": "19a972369defc1e30bfab2a151a84b3460a0ecab690c4f515e0d011a00019177"
+  },
+  {
+    "path": "source-supplement/trail-5.png",
+    "bytes": 106892,
+    "sha256": "9dc67a02595b8b25d2d78bde4e3bdac96d928d24ad47d53cc8265c79b96fba0b"
+  },
+  {
+    "path": "source-supplement/trail-entry.png",
+    "bytes": 126074,
+    "sha256": "9c70eba7722a9ae78087c5b87fb1895e8fabe705962f50eae19e9640b0418b3a"
+  }
+]

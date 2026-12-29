@@ -1,0 +1,622 @@
+[
+  {
+    "file": "amber.mp4",
+    "bytes": 837483,
+    "sha256": "e57cb0ea0f2aecae4a2557f84aac5d9f3e68f25ec14dc2332b1372cd475f90e4"
+  },
+  {
+    "file": "baseline-neutral-amber-front-270p.png",
+    "bytes": 28696,
+    "sha256": "00705a1a94c588c692e9a19581c3effea3c00fa032125f88513a6d16bfceb3f2"
+  },
+  {
+    "file": "baseline-neutral-amber-oblique-270p.png",
+    "bytes": 22079,
+    "sha256": "92f041cfc06b99987fc27c23c04adc5c84a05fc1212eae7d410a48367fc65751"
+  },
+  {
+    "file": "baseline-neutral-amber-rear-270p.png",
+    "bytes": 9543,
+    "sha256": "22ac83b25ac7c3afc9b13d1d779265c87d726e6b38d6a5608ca15be0b5c84c67"
+  },
+  {
+    "file": "baseline-neutral-green-front-270p.png",
+    "bytes": 30510,
+    "sha256": "58adb0d7802426f959afb2ff588cd5693e1cbe407b35125cc7d550a11e8b8aff"
+  },
+  {
+    "file": "baseline-neutral-green-oblique-270p.png",
+    "bytes": 29954,
+    "sha256": "8ba530e9d98a84914ea1067836f96513900a91cc7611619de34d286fda0105e9"
+  },
+  {
+    "file": "baseline-neutral-green-rear-270p.png",
+    "bytes": 18855,
+    "sha256": "cc173f39f6d8254fd62e8804e695df5c6adeabed80663ff7a06ec24916577564"
+  },
+  {
+    "file": "brain-comparison.png",
+    "bytes": 135069,
+    "sha256": "c566448625c9de08647721bbd62bd0cf99219298add786f405e0eb3798cf6b69"
+  },
+  {
+    "file": "brain-neutral-comparison.png",
+    "bytes": 58276,
+    "sha256": "a97639c85a6dff73685c11bf62f6858e6b05baddf7379e789c36c307f77f535d"
+  },
+  {
+    "file": "brain-repair.json",
+    "bytes": 98,
+    "sha256": "c4d590fae70837f291bb4b59968ac3852085576391dd8c8503daee5e3f3e9003"
+  },
+  {
+    "file": "construction-survey.json",
+    "bytes": 2215,
+    "sha256": "fb23448da0c9d35bf008fb45b8229650b1009c1c02653886ca9578b0a65fc85b"
+  },
+  {
+    "file": "export-audit.json",
+    "bytes": 1710,
+    "sha256": "65a8829358bfcf39adc4d0c558450afb35fbc9a36a9669a715ba8152f857ec82"
+  },
+  {
+    "file": "eye-anatomy.png",
+    "bytes": 83827,
+    "sha256": "26096cfd97b0e6f75cf52c3e52eab1eb6cdc0d1e39aa4971dd53cb072d462337"
+  },
+  {
+    "file": "eye-comparison.png",
+    "bytes": 229346,
+    "sha256": "f9a5171c351e02454a05976b982cd23151c54802fdef874293f98984194deed0"
+  },
+  {
+    "file": "final-comparisons-brain-hra-censored-context-270p.png",
+    "bytes": 106439,
+    "sha256": "09dd9c6a09c6ae77000657a10f4cdc92d567a910b65d0cee52a45ca6b7a1dffe"
+  },
+  {
+    "file": "final-comparisons-brain-hra-censored-context-360p.png",
+    "bytes": 166901,
+    "sha256": "e13145d5c91ef64ab0b15bb360d2d7847f75ea0c6f7cfc5e426f8fac56e92f15"
+  },
+  {
+    "file": "final-comparisons-brain-hra-censored-pickup-270p.png",
+    "bytes": 99333,
+    "sha256": "692491f2ace14a9e00551a15dff6273061abe9d345aad485b4d1193fd04f792f"
+  },
+  {
+    "file": "final-comparisons-brain-hra-censored-pickup-360p.png",
+    "bytes": 154952,
+    "sha256": "d90ba0d1aae7457c03ee8d0c89bfa0eee2dcbec21129fb2c19963b140bf032d0"
+  },
+  {
+    "file": "final-comparisons-brain-hra-uncensored-context-270p.png",
+    "bytes": 105654,
+    "sha256": "f0945d454d2e973a381d71774f0ccb05c5e3ce3462b95336804ce573413290af"
+  },
+  {
+    "file": "final-comparisons-brain-hra-uncensored-context-360p.png",
+    "bytes": 167101,
+    "sha256": "142f120c60fa892a321f502b99d64fd5a20520fb7568fd69707d0a487a99d62c"
+  },
+  {
+    "file": "final-comparisons-brain-hra-uncensored-pickup-270p.png",
+    "bytes": 100762,
+    "sha256": "49262f2bcaf64126437d787e06429c373a17f9f56d1ebc397bd4ff7ad10d42e3"
+  },
+  {
+    "file": "final-comparisons-brain-hra-uncensored-pickup-360p.png",
+    "bytes": 157509,
+    "sha256": "8bf0c5d0b9436988d830b200019b6ff632e54f1da5c2ce1d08b9f8ef1c5c6c9d"
+  },
+  {
+    "file": "final-comparisons-brain-old-censored-context-270p.png",
+    "bytes": 105905,
+    "sha256": "ba152e78a362b6af7505eeb7466415f95f2e22ebf4346645bc650cbbd1827c30"
+  },
+  {
+    "file": "final-comparisons-brain-old-censored-context-360p.png",
+    "bytes": 165341,
+    "sha256": "749d8337a16e84cd45f749ce6f66c92a9ea44d2556f9f7d963e107176a85247a"
+  },
+  {
+    "file": "final-comparisons-brain-old-censored-pickup-270p.png",
+    "bytes": 102377,
+    "sha256": "8941ace42925d87f5ae3e726508ccdf14c2ff86874ed377713feba7be421071a"
+  },
+  {
+    "file": "final-comparisons-brain-old-censored-pickup-360p.png",
+    "bytes": 158560,
+    "sha256": "03f8df3db62955650d66ed45c7239b8f2e79afdf972f6541627cf190add4c733"
+  },
+  {
+    "file": "final-comparisons-brain-old-uncensored-context-270p.png",
+    "bytes": 105807,
+    "sha256": "32c916c4918d085dd6de8778343ef68adb91f800e965af3020357fa5100f9803"
+  },
+  {
+    "file": "final-comparisons-brain-old-uncensored-context-360p.png",
+    "bytes": 165160,
+    "sha256": "a12cc4a0bfe547001870998af77dd388d64f1618216d82fbfe31fb187847135c"
+  },
+  {
+    "file": "final-comparisons-brain-old-uncensored-pickup-270p.png",
+    "bytes": 101801,
+    "sha256": "2713600d433d87e30e7f4a64efffbc774ba212c9f722c8de41435a5a60c2a06a"
+  },
+  {
+    "file": "final-comparisons-brain-old-uncensored-pickup-360p.png",
+    "bytes": 156997,
+    "sha256": "95abe0efa2765f8765c32b3d3429ad8beff357f39359bfe367ec242dd33cfb81"
+  },
+  {
+    "file": "final-comparisons-eye-context-quantized-270p.png",
+    "bytes": 92291,
+    "sha256": "c157bec03081fcdd24505be0d414d20c81eb03558f60ff449ee9b609f1e0427d"
+  },
+  {
+    "file": "final-comparisons-eye-context-quantized-360p.png",
+    "bytes": 147659,
+    "sha256": "d2056067a80ee6b820af50cce747b7a0a078b86844efb6d8caa861dce419a367"
+  },
+  {
+    "file": "final-comparisons-eye-context-rejected-shader-270p.png",
+    "bytes": 92907,
+    "sha256": "f10e7d2624f1235582249dd02beda0f20633bd4607c46735e0b7e719ef019115"
+  },
+  {
+    "file": "final-comparisons-eye-context-rejected-shader-360p.png",
+    "bytes": 147201,
+    "sha256": "8f5fb1e8d616f81224e73925b817fc965a63e399ca8b5fec8f575f527dcdddbf"
+  },
+  {
+    "file": "final-comparisons-eye-context-tissue-270p.png",
+    "bytes": 92763,
+    "sha256": "07bae79708efb4a9778a548adecbd833a4e299739d7cfbbd360aa9aa781821e6"
+  },
+  {
+    "file": "final-comparisons-eye-context-tissue-360p.png",
+    "bytes": 147760,
+    "sha256": "56383d97fe156e04e96c7d8af2e613a18818c4cd2623a65c42cd5c58abe031e8"
+  },
+  {
+    "file": "final-comparisons-eye-context-uncensored-270p.png",
+    "bytes": 92250,
+    "sha256": "2e91922acf5f7d7176b3d6969b08de1af3848fc2ac4c2049451a674eb18b80c0"
+  },
+  {
+    "file": "final-comparisons-eye-context-uncensored-360p.png",
+    "bytes": 147469,
+    "sha256": "7a616796756a2009d9d918efb01593d8ccf44e56f47d3de9c2c97b8c56480278"
+  },
+  {
+    "file": "final-comparisons-eye-pickup-quantized-270p.png",
+    "bytes": 112159,
+    "sha256": "8480313df00497d00511bc0668e977c5638c152d656eb082ae097610bb5dbac5"
+  },
+  {
+    "file": "final-comparisons-eye-pickup-quantized-360p.png",
+    "bytes": 181291,
+    "sha256": "8ca82e6bdad5cdf940d92cd4bfc01b48632a38218cd02fe1f0787430b79063cb"
+  },
+  {
+    "file": "final-comparisons-eye-pickup-rejected-shader-270p.png",
+    "bytes": 109011,
+    "sha256": "97ecb64dc69e6ae1c0b655e284a956ddbb70e2d778ed43b488a922c07971bc9a"
+  },
+  {
+    "file": "final-comparisons-eye-pickup-rejected-shader-360p.png",
+    "bytes": 175429,
+    "sha256": "e73de28291f1765c5cd95f86f0a57119524afe6046e5963031db38c4dbd888e6"
+  },
+  {
+    "file": "final-comparisons-eye-pickup-tissue-270p.png",
+    "bytes": 113091,
+    "sha256": "1b9e47145f1148b06c1a2e5ccb93754b4061c27919c3a77552063bcf81cbf803"
+  },
+  {
+    "file": "final-comparisons-eye-pickup-tissue-360p.png",
+    "bytes": 182284,
+    "sha256": "c5aeca4577265f512a0ffb61dfad1879048a53d81b56defb3090c473b90dcec0"
+  },
+  {
+    "file": "final-comparisons-eye-pickup-uncensored-270p.png",
+    "bytes": 111390,
+    "sha256": "43cefb4b6a52eb6f12e232a400a757d0211e3d4f352edffd8b2a935059e292bb"
+  },
+  {
+    "file": "final-comparisons-eye-pickup-uncensored-360p.png",
+    "bytes": 179181,
+    "sha256": "519168c21d36e8f1101e5abb4635b3fad8c70b056a456ba44047459b6283ad10"
+  },
+  {
+    "file": "final-comparisons-manifest.json",
+    "bytes": 10890,
+    "sha256": "b5b3c0119675f45862e22fc90ec5e2bf2cd8207a36faea6b5a641d6d0543381a"
+  },
+  {
+    "file": "final-neutral-brain-front-270p.png",
+    "bytes": 38037,
+    "sha256": "cd1c98ac6200da524effda81447d2d93bbef6637701ed787094052821f130a2c"
+  },
+  {
+    "file": "final-neutral-brain-front-360p.png",
+    "bytes": 60695,
+    "sha256": "c0b0957a38c96d009576e99b4aca2e27bde08914b86eff2c27792d8b72a8581d"
+  },
+  {
+    "file": "final-neutral-brain-oblique-270p.png",
+    "bytes": 32252,
+    "sha256": "4789b583a2389733a445271363c52ac940123480ab9741dfb1c601a1e0805db0"
+  },
+  {
+    "file": "final-neutral-brain-oblique-360p.png",
+    "bytes": 51443,
+    "sha256": "a1c005781bb2efe2aa26a93c9cca564cd6c3b17c8c276b4a99f2528f694a4524"
+  },
+  {
+    "file": "final-neutral-brain-rear-270p.png",
+    "bytes": 29451,
+    "sha256": "11b395fdc38f4fb60aa03d376a956d5f636c2a73f571a3c41bd6094a7550607d"
+  },
+  {
+    "file": "final-neutral-brain-rear-360p.png",
+    "bytes": 46525,
+    "sha256": "41bef4eebd25830676b95fc9ba98bbc62378dd82170ffa2a6ca311e21deac63d"
+  },
+  {
+    "file": "final-neutral-brain-side-270p.png",
+    "bytes": 41341,
+    "sha256": "a96934fc533119a4be6c2b7ff9c5db3b82eab2aab341070e0bf8676990fceb95"
+  },
+  {
+    "file": "final-neutral-brain-side-360p.png",
+    "bytes": 66029,
+    "sha256": "123e106a48d432d01d289e5d25f1b14ee189cc6c13838942d618bb075d5655c7"
+  },
+  {
+    "file": "final-neutral-eye-front-270p.png",
+    "bytes": 28311,
+    "sha256": "76fa96f593b8b28f2ed6ae78b637a982a28adc7c002d167843b7d142d3fd90cb"
+  },
+  {
+    "file": "final-neutral-eye-front-360p.png",
+    "bytes": 46030,
+    "sha256": "b9c12470ae6c0c8edffc9365f26bb8b52c98bf4e2e81441585a6a5fa8d552d69"
+  },
+  {
+    "file": "final-neutral-eye-oblique-270p.png",
+    "bytes": 22451,
+    "sha256": "c152da1f84ae4eac41c21f3d441d532368c1610c5fb9f34467967c49713c1ea3"
+  },
+  {
+    "file": "final-neutral-eye-oblique-360p.png",
+    "bytes": 36064,
+    "sha256": "e76a0de12b5854a64616eb45b51bb6585ed8e87f982bd084a196884b264b3b1d"
+  },
+  {
+    "file": "final-neutral-eye-rear-270p.png",
+    "bytes": 16389,
+    "sha256": "72f113ead8c19cbf766259800aa11d4313636f9f754a1044f5ac53f3d132ce01"
+  },
+  {
+    "file": "final-neutral-eye-rear-360p.png",
+    "bytes": 24336,
+    "sha256": "44581816873fa2b990397a030c1f3d3b94ec1a8563c10fff1c91c5d673cdddd7"
+  },
+  {
+    "file": "final-neutral-eye-side-270p.png",
+    "bytes": 21780,
+    "sha256": "7f07e2c4ce22a78fe8aaa30da11fe52b708d4b53bf5afec9e1edd2d78f76d29f"
+  },
+  {
+    "file": "final-neutral-eye-side-360p.png",
+    "bytes": 33195,
+    "sha256": "fd73fa981818c70bd8afcb9c095da1958547c519e40e3daf5e1c09a0154e56d4"
+  },
+  {
+    "file": "green.mp4",
+    "bytes": 506048,
+    "sha256": "3b71f7ed1db079d688b2134cb2bb269ecc87050c4b1c0e733fb7bbe887347bb4"
+  },
+  {
+    "file": "historical-rejected-eye.png",
+    "bytes": 126375,
+    "sha256": "ea90da20a9e5138268863c2db50eb6c123146bb5235dc670d58aa8aad23aea49"
+  },
+  {
+    "file": "motion-events.json",
+    "bytes": 9948,
+    "sha256": "4092e4f0efccc59261cb7ec074b235c3749d1aa6c3cb7fef1ed4683723cda52b"
+  },
+  {
+    "file": "motion-frames.json",
+    "bytes": 67471,
+    "sha256": "4bd167ed3fae5e421e1b09a090f0395945a4117a978f681a188f33b9bf3544fe"
+  },
+  {
+    "file": "neutral-complete-brain-baseline-front-270p.png",
+    "bytes": 29515,
+    "sha256": "3dfa47d1c1b856ab09a0f5bcee94107e32f8b6b219bbeef8ab1a2372157632a7"
+  },
+  {
+    "file": "neutral-complete-brain-baseline-front-360p.png",
+    "bytes": 45855,
+    "sha256": "1ba9c8fab20152cbd330e1ac91b1d66207d0915da2c0cb5bf510dc13ffd2f70d"
+  },
+  {
+    "file": "neutral-complete-brain-baseline-oblique-270p.png",
+    "bytes": 29499,
+    "sha256": "1e8a5590b6137d66eb6a73026b5e3eafc78908fbf9a0bce979999d41936730c8"
+  },
+  {
+    "file": "neutral-complete-brain-baseline-oblique-360p.png",
+    "bytes": 45907,
+    "sha256": "d273e0b4c66b588fad93f2742194902cb67f3ee2b213b6e7f0dd16e9e4d50738"
+  },
+  {
+    "file": "neutral-complete-brain-baseline-rear-270p.png",
+    "bytes": 19920,
+    "sha256": "ae24422b588312d4e34f0e35a808f76afa2442de9f391d5282bd8320be58516e"
+  },
+  {
+    "file": "neutral-complete-brain-baseline-rear-360p.png",
+    "bytes": 30954,
+    "sha256": "c068f807a078b0302ff1228e669d933d425d032fbc072923ade493ac8082407c"
+  },
+  {
+    "file": "neutral-complete-brain-baseline-side-270p.png",
+    "bytes": 30904,
+    "sha256": "067b7dc693c244f515ed542f74fec57df65e9fb332bf5b9cd146b2126e4aface"
+  },
+  {
+    "file": "neutral-complete-brain-baseline-side-360p.png",
+    "bytes": 47969,
+    "sha256": "08627bb59676d876370ffcc87c0c6d49cb7be753af986d782c08a500e8e4b0b6"
+  },
+  {
+    "file": "neutral-complete-brain-front-270p.png",
+    "bytes": 38037,
+    "sha256": "cd1c98ac6200da524effda81447d2d93bbef6637701ed787094052821f130a2c"
+  },
+  {
+    "file": "neutral-complete-brain-front-360p.png",
+    "bytes": 60695,
+    "sha256": "c0b0957a38c96d009576e99b4aca2e27bde08914b86eff2c27792d8b72a8581d"
+  },
+  {
+    "file": "neutral-complete-brain-oblique-270p.png",
+    "bytes": 32252,
+    "sha256": "4789b583a2389733a445271363c52ac940123480ab9741dfb1c601a1e0805db0"
+  },
+  {
+    "file": "neutral-complete-brain-oblique-360p.png",
+    "bytes": 51443,
+    "sha256": "a1c005781bb2efe2aa26a93c9cca564cd6c3b17c8c276b4a99f2528f694a4524"
+  },
+  {
+    "file": "neutral-complete-brain-rear-270p.png",
+    "bytes": 29451,
+    "sha256": "11b395fdc38f4fb60aa03d376a956d5f636c2a73f571a3c41bd6094a7550607d"
+  },
+  {
+    "file": "neutral-complete-brain-rear-360p.png",
+    "bytes": 46525,
+    "sha256": "41bef4eebd25830676b95fc9ba98bbc62378dd82170ffa2a6ca311e21deac63d"
+  },
+  {
+    "file": "neutral-complete-brain-side-270p.png",
+    "bytes": 41341,
+    "sha256": "a96934fc533119a4be6c2b7ff9c5db3b82eab2aab341070e0bf8676990fceb95"
+  },
+  {
+    "file": "neutral-complete-brain-side-360p.png",
+    "bytes": 66029,
+    "sha256": "123e106a48d432d01d289e5d25f1b14ee189cc6c13838942d618bb075d5655c7"
+  },
+  {
+    "file": "neutral-complete-eye-front-270p.png",
+    "bytes": 28311,
+    "sha256": "76fa96f593b8b28f2ed6ae78b637a982a28adc7c002d167843b7d142d3fd90cb"
+  },
+  {
+    "file": "neutral-complete-eye-front-360p.png",
+    "bytes": 46030,
+    "sha256": "b9c12470ae6c0c8edffc9365f26bb8b52c98bf4e2e81441585a6a5fa8d552d69"
+  },
+  {
+    "file": "neutral-complete-eye-oblique-270p.png",
+    "bytes": 22451,
+    "sha256": "c152da1f84ae4eac41c21f3d441d532368c1610c5fb9f34467967c49713c1ea3"
+  },
+  {
+    "file": "neutral-complete-eye-oblique-360p.png",
+    "bytes": 36064,
+    "sha256": "e76a0de12b5854a64616eb45b51bb6585ed8e87f982bd084a196884b264b3b1d"
+  },
+  {
+    "file": "neutral-complete-eye-rear-270p.png",
+    "bytes": 16389,
+    "sha256": "72f113ead8c19cbf766259800aa11d4313636f9f754a1044f5ac53f3d132ce01"
+  },
+  {
+    "file": "neutral-complete-eye-rear-360p.png",
+    "bytes": 24336,
+    "sha256": "44581816873fa2b990397a030c1f3d3b94ec1a8563c10fff1c91c5d673cdddd7"
+  },
+  {
+    "file": "neutral-complete-eye-side-270p.png",
+    "bytes": 21780,
+    "sha256": "7f07e2c4ce22a78fe8aaa30da11fe52b708d4b53bf5afec9e1edd2d78f76d29f"
+  },
+  {
+    "file": "neutral-complete-eye-side-360p.png",
+    "bytes": 33195,
+    "sha256": "fd73fa981818c70bd8afcb9c095da1958547c519e40e3daf5e1c09a0154e56d4"
+  },
+  {
+    "file": "performance.json",
+    "bytes": 1988,
+    "sha256": "34badf2d3f7ad5df2e3242862939163a4a426d2f12a3582b24bbdd9b5994b5f4"
+  },
+  {
+    "file": "stair-comparison.png",
+    "bytes": 207591,
+    "sha256": "c33bc9b0a38c81da1a3f4e4546f93812df66b01927a8983e5a2d49068d2be8a2"
+  },
+  {
+    "file": "stairs-entry-original-270p.png",
+    "bytes": 141671,
+    "sha256": "991173dd1e3bffd0db87dd1a3f4b3991514c2fcb0c886b8a4e3a0d1a2c4ab3d0"
+  },
+  {
+    "file": "stairs-entry-original-360p.png",
+    "bytes": 225102,
+    "sha256": "c40d20d40a290a12d0b8e8c1365f154545d3da3d45bac33a0ddb3f5779814f84"
+  },
+  {
+    "file": "stairs-entry-revised-270p.png",
+    "bytes": 140629,
+    "sha256": "67a5432b39f420ca393ee917b5245690e664cbf86e75c4cb0a1872590abe0506"
+  },
+  {
+    "file": "stairs-entry-revised-360p.png",
+    "bytes": 223583,
+    "sha256": "8a5dcfa0c5615f8d8efe51b9a5e0941e2dfb2532f6ffcd13c2bfea7fc275b548"
+  },
+  {
+    "file": "stairs-manifest.json",
+    "bytes": 10330,
+    "sha256": "ef7bd4c7e78b816ef704c0d0228132d79ecd0cedb0bb975c1ab5527710e04e06"
+  },
+  {
+    "file": "stairs-return-original-270p.png",
+    "bytes": 154941,
+    "sha256": "44e5884edc52b6506c266235f1f951f57e3a91744e53f42a9c06514ead41474f"
+  },
+  {
+    "file": "stairs-return-original-360p.png",
+    "bytes": 257806,
+    "sha256": "ca72f196ee0736ae8ccbe499ca5841623aa8687cd2dcc8924fc1527a57263a54"
+  },
+  {
+    "file": "stairs-return-revised-270p.png",
+    "bytes": 153954,
+    "sha256": "30947ae07f965b5b96038ba24ca9ee1ae21f7c29d14cfb5b2dfe1ba8a891ba07"
+  },
+  {
+    "file": "stairs-return-revised-360p.png",
+    "bytes": 255463,
+    "sha256": "e3a82c6f67e863b4c12e0c9b26244b42b55b713ac8b266293a70f2fc73e41516"
+  },
+  {
+    "file": "stairs-side-original-270p.png",
+    "bytes": 177381,
+    "sha256": "60e94413cedcd73fbb8271f8d9eb1dbafb9d8746fe9c1ca855bfb0757fe6b9ab"
+  },
+  {
+    "file": "stairs-side-original-360p.png",
+    "bytes": 287369,
+    "sha256": "441cbb5f6eb44ee9de87a67185fb4010df42c7bdff71e24b03104da82f56987e"
+  },
+  {
+    "file": "stairs-side-revised-270p.png",
+    "bytes": 178971,
+    "sha256": "663d18b48133c526afde965e053841fcee4bed653c054826913f660977e69a9f"
+  },
+  {
+    "file": "stairs-side-revised-360p.png",
+    "bytes": 289156,
+    "sha256": "dbf920833750f9bfc41588488b0547e36de5203c08058a7fb7b93c4ec78b395c"
+  },
+  {
+    "file": "stairs-support-profile-original-270p.png",
+    "bytes": 178958,
+    "sha256": "3fc25ebd2def398ee5862982eb076ef7d50f591d782916cbcec8b0a645e7997a"
+  },
+  {
+    "file": "stairs-support-profile-original-360p.png",
+    "bytes": 287963,
+    "sha256": "85e7c0470d0d79bfee422875e9d302d29f76fa905d4d30177dafbb2473ba89b5"
+  },
+  {
+    "file": "stairs-support-profile-revised-270p.png",
+    "bytes": 173116,
+    "sha256": "7365a5c929308b03eb7ccdbbf06a3e1f2c24d958e1d843014e81e0401806b3fe"
+  },
+  {
+    "file": "stairs-support-profile-revised-360p.png",
+    "bytes": 277791,
+    "sha256": "89c9937b185532259ca6c5eab943136eae2c81f91007e5e5bd2640a22ab60df4"
+  },
+  {
+    "file": "stairs-switchback-original-270p.png",
+    "bytes": 173781,
+    "sha256": "9e9ba843d56e31dc1fb7347b4c8948fad154b47a60ce12170b4863bccf61d3fd"
+  },
+  {
+    "file": "stairs-switchback-original-360p.png",
+    "bytes": 283619,
+    "sha256": "67301190d094997ec219f5b8d6695cf9ce953a5d69260776257e4a5467253103"
+  },
+  {
+    "file": "stairs-switchback-revised-270p.png",
+    "bytes": 164181,
+    "sha256": "3d180303be6ccea49090668295e8836854eaee4173235ac1c5583442784f892f"
+  },
+  {
+    "file": "stairs-switchback-revised-360p.png",
+    "bytes": 270955,
+    "sha256": "e5a4d147117c354d8394e86bef9a4e3d7aa6a818a55fdb80b7fdd081c61e47d1"
+  },
+  {
+    "file": "stairs-upper-original-270p.png",
+    "bytes": 124151,
+    "sha256": "b28a25b3fff3e8447d51a91fcfdd9962eea493422dad82931bab5180ae11d20d"
+  },
+  {
+    "file": "stairs-upper-original-360p.png",
+    "bytes": 195272,
+    "sha256": "4fe6e5c63f2fbaf8c54dff108f1833d1fd7e5508363a1f9d6cd3ab95634592fe"
+  },
+  {
+    "file": "stairs-upper-revised-270p.png",
+    "bytes": 124870,
+    "sha256": "d12123299b721f6b07e47e352234c4e0279cb20cef40d8b91a8798e8fdf3b084"
+  },
+  {
+    "file": "stairs-upper-revised-360p.png",
+    "bytes": 198054,
+    "sha256": "30de73f16b4f054d81632d1b6cca2823637dd99e413d27240f9b1a715cd5f701"
+  },
+  {
+    "file": "stairs-witness-original-270p.png",
+    "bytes": 156011,
+    "sha256": "9a1df93af7aa5ce3625c1c348adaa4b8d65f55b0e86b6cdbc18bc85b53041305"
+  },
+  {
+    "file": "stairs-witness-original-360p.png",
+    "bytes": 253187,
+    "sha256": "e3a79ecfcfbe97e827a73fcbfbf3d227f80467c6cce8d7b5cfe2a4b2eec920a7"
+  },
+  {
+    "file": "stairs-witness-revised-270p.png",
+    "bytes": 156011,
+    "sha256": "9a1df93af7aa5ce3625c1c348adaa4b8d65f55b0e86b6cdbc18bc85b53041305"
+  },
+  {
+    "file": "stairs-witness-revised-360p.png",
+    "bytes": 253187,
+    "sha256": "e3a79ecfcfbe97e827a73fcbfbf3d227f80467c6cce8d7b5cfe2a4b2eec920a7"
+  },
+  {
+    "file": "walk-frames.json",
+    "bytes": 113312,
+    "sha256": "6bdbe34e9d37b163420eba2f9dc779215a8bceec7e781364cacea2599435ae0a"
+  },
+  {
+    "file": "walk.mp4",
+    "bytes": 13384632,
+    "sha256": "3ef0b3579f56145d7a3de23bcd020c4e7af68a18b620fb923d5f0efdae117070"
+  }
+]

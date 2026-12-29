@@ -1,0 +1,8 @@
+{
+  "source_commit": "0ebd67e4636a9acef2ba0f7bde1b76a4b4bcdca5",
+  "runtime_commit": "0ebd67e4636a9acef2ba0f7bde1b76a4b4bcdca5",
+  "base_commit": "c0a3615498de6865df4a17668c8f220c779f2a06",
+  "runtime": "r5a-connected-switchbacks-coastal-correction-20261017",
+  "status": "REVIEW / ART UNACCEPTED / R5 INCOMPLETE",
+  "runtime_inventory_sha256": "1381ea03b142ad83175b2c9605b1be606d4fc5df3824a850f97121dc154d6b26"
+}

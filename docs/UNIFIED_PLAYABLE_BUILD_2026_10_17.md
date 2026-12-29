@@ -1,19 +1,3 @@
-# Current root-launch installation: actual switchbacks and coastal correction
-
-17 October 2026 second follow-up. The original root `Launch_Mysterium_Shore.bat` now launches the actual previewed lower switchback geometry connected to a complete road-to-lookout ascent. The prior update retained the old centerline with new materials; that mismatch is corrected here. Upper reversals use wide turning platforms with separate flight portals. Fog is 25% denser than the previous install, buoy dimensions are about 2.31 times larger, boat/buoy separation is 114.07 m rather than 74.97 m, and the buoy has a faint amber glow. FOV remains 71 degrees.
-
-Producing source: `0ebd67e4636a9acef2ba0f7bde1b76a4b4bcdca5`. EXE SHA256: `747d315272d7d75715bf24bdcf08dba610527a24e983c33bb65363a8f30fa8ce`. Unchanged identity verifier checks the nominated source, configuration, receipt, binary and 340 root runtime files.
-
-Verification: complete actual-scene spawn-to-lookout-and-back, including witness observation/withdrawal, passed headless and in the real renderer. Assertions verify the production switchback, buoy scale/separation, FOV and fog range. The exported executable's built-in captures passed for the lower flight, turn and buoy; images were inspected. The original root BAT then captured the installed switchback, exited 0 and logged the matching producing identity. This directly verifies launcher-to-geometry correspondence. Evidence: `artifacts/root-r5a-geometry-install-20261017/`; route logs and images: `artifacts/r5a-geometry-correction-20261017/` and its `artifacts/qa/geometry-correction/` directory.
-
-The initial external-script attempt was ignored by the release executable; it is not capture evidence. Four new fixed cameras use the existing packaged capture interface. They only set viewpoints, never insert, replace or hide staircase geometry. Initial terrain/landing traversal failures are retained in candidate logs; neither movement tolerances nor player physics were relaxed. Updated final checks pass. Initial package shader-cache warmup took about 13.5 seconds; existing startup/cache debt remains, and no broad performance clearance is claimed.
-
-Rollback: `artifacts/root-r5a-geometry-install-20261017/rollback/` and `rollback-sha256.json` preserve the prior EXE, receipt, nomination, BAT, inventory and replaced files. `promotion.json` lists changed and newly introduced files. All 58 pre-existing untracked owner files remain unchanged. Previous source worktrees and earlier rollback packets remain intact. No push or upload.
-
-Disposition: playable REVIEW / REVISE R5. The staircase is now the actual new construction, but trestle/support appearance, some foliage occlusion and subjective fog/glow composition remain for user review. Figures/organs and remaining R5 work are not implemented. See [correction scope](reviews/r5-a-uncanny-ascent-20261017/GEOMETRY_CORRECTION.md). Future playable updates must pass the same root BAT installation and identity/capture gate before handoff.
-
-## Previous installation record (historical)
-
 # Current root-launch installation: timber, fog and FOV
 
 17 October 2026 follow-up: the original root `Launch_Mysterium_Shore.bat` now launches the latest playable review. Timber boards, member-aligned grain and continuous flight rails are integrated on the existing full hill route; LOOKOUT signage is removed. Existing R4 weather remains, with air fog density +6%; gameplay FOV is 71 degrees rather than 69.

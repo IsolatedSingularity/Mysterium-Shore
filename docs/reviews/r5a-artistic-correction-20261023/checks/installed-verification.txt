@@ -1,0 +1,3 @@
+Root runtime equivalent to 0ebd67e4636a9acef2ba0f7bde1b76a4b4bcdca5; installed producing identity verified.
+REVIEW / ART UNACCEPTED / R5 INCOMPLETE: 0ebd67e4636a9acef2ba0f7bde1b76a4b4bcdca5 SHA256=747d315272d7d75715bf24bdcf08dba610527a24e983c33bb65363a8f30fa8ce
+Nominated source: C:\Users\hunkb\OneDrive\Documents\Embryo\Shore\artifacts\r5a-geometry-correction-20261017

@@ -1,0 +1,322 @@
+[
+  {
+    "camera": "[X: (0.752577, 0.0, -0.658505), Y: (-0.121758, 0.982757, -0.139151), Z: (0.64715, 0.1849, 0.7396), O: (-69.64546, -1.430956, 57.70551)]",
+    "film": 0.35,
+    "fov": 71,
+    "shader_time_frozen": true,
+    "size": "(480, 270)",
+    "view": "eye-context-uncensored",
+    "weather_clock": 110.0,
+    "wetness": 0.65
+  },
+  {
+    "camera": "[X: (0.707106, 0.0, -0.707108), Y: (-0.057501, 0.996688, -0.057501), Z: (0.704766, 0.081319, 0.704764), O: (-71.84546, -2.280956, 55.00551)]",
+    "film": 0.35,
+    "fov": 71,
+    "shader_time_frozen": true,
+    "size": "(480, 270)",
+    "view": "eye-pickup-uncensored",
+    "weather_clock": 110.0,
+    "wetness": 0.65
+  },
+  {
+    "camera": "[X: (0.752577, 0.0, -0.658505), Y: (-0.121758, 0.982757, -0.139151), Z: (0.64715, 0.1849, 0.7396), O: (-69.64546, -1.430956, 57.70551)]",
+    "film": 0.35,
+    "fov": 71,
+    "shader_time_frozen": true,
+    "size": "(480, 270)",
+    "view": "eye-context-tissue",
+    "weather_clock": 110.0,
+    "wetness": 0.65
+  },
+  {
+    "camera": "[X: (0.707106, 0.0, -0.707108), Y: (-0.057501, 0.996688, -0.057501), Z: (0.704766, 0.081319, 0.704764), O: (-71.84546, -2.280956, 55.00551)]",
+    "film": 0.35,
+    "fov": 71,
+    "shader_time_frozen": true,
+    "size": "(480, 270)",
+    "view": "eye-pickup-tissue",
+    "weather_clock": 110.0,
+    "wetness": 0.65
+  },
+  {
+    "camera": "[X: (0.752577, 0.0, -0.658505), Y: (-0.121758, 0.982757, -0.139151), Z: (0.64715, 0.1849, 0.7396), O: (-69.64546, -1.430956, 57.70551)]",
+    "film": 0.35,
+    "fov": 71,
+    "shader_time_frozen": true,
+    "size": "(480, 270)",
+    "view": "eye-context-quantized",
+    "weather_clock": 110.0,
+    "wetness": 0.65
+  },
+  {
+    "camera": "[X: (0.707106, 0.0, -0.707108), Y: (-0.057501, 0.996688, -0.057501), Z: (0.704766, 0.081319, 0.704764), O: (-71.84546, -2.280956, 55.00551)]",
+    "film": 0.35,
+    "fov": 71,
+    "shader_time_frozen": true,
+    "size": "(480, 270)",
+    "view": "eye-pickup-quantized",
+    "weather_clock": 110.0,
+    "wetness": 0.65
+  },
+  {
+    "camera": "[X: (0.752577, 0.0, -0.658505), Y: (-0.121758, 0.982757, -0.139151), Z: (0.64715, 0.1849, 0.7396), O: (-69.64546, -1.430956, 57.70551)]",
+    "film": 0.35,
+    "fov": 71,
+    "shader_time_frozen": true,
+    "size": "(480, 270)",
+    "view": "eye-context-rejected-shader",
+    "weather_clock": 110.0,
+    "wetness": 0.65
+  },
+  {
+    "camera": "[X: (0.707106, 0.0, -0.707108), Y: (-0.057501, 0.996688, -0.057501), Z: (0.704766, 0.081319, 0.704764), O: (-71.84546, -2.280956, 55.00551)]",
+    "film": 0.35,
+    "fov": 71,
+    "shader_time_frozen": true,
+    "size": "(480, 270)",
+    "view": "eye-pickup-rejected-shader",
+    "weather_clock": 110.0,
+    "wetness": 0.65
+  },
+  {
+    "camera": "[X: (0.371391, 0.0, -0.928477), Y: (-0.185818, 0.979769, -0.074327), Z: (0.909693, 0.200132, 0.363877), O: (-21.0, -2.020531, 30.0)]",
+    "film": 0.35,
+    "fov": 71,
+    "shader_time_frozen": true,
+    "size": "(480, 270)",
+    "view": "brain-old-uncensored-context",
+    "weather_clock": 110.0,
+    "wetness": 0.65
+  },
+  {
+    "camera": "[X: (0.485643, 0.0, -0.874157), Y: (0.063511, 0.997357, 0.035284), Z: (0.871847, -0.072654, 0.48436), O: (-24.2, -3.270531, 29.0)]",
+    "film": 0.35,
+    "fov": 71,
+    "shader_time_frozen": true,
+    "size": "(480, 270)",
+    "view": "brain-old-uncensored-pickup",
+    "weather_clock": 110.0,
+    "wetness": 0.65
+  },
+  {
+    "camera": "[X: (0.371391, 0.0, -0.928477), Y: (-0.185818, 0.979769, -0.074327), Z: (0.909693, 0.200132, 0.363877), O: (-21.0, -2.020531, 30.0)]",
+    "film": 0.35,
+    "fov": 71,
+    "shader_time_frozen": true,
+    "size": "(480, 270)",
+    "view": "brain-old-censored-context",
+    "weather_clock": 110.0,
+    "wetness": 0.65
+  },
+  {
+    "camera": "[X: (0.485643, 0.0, -0.874157), Y: (0.063511, 0.997357, 0.035284), Z: (0.871847, -0.072654, 0.48436), O: (-24.2, -3.270531, 29.0)]",
+    "film": 0.35,
+    "fov": 71,
+    "shader_time_frozen": true,
+    "size": "(480, 270)",
+    "view": "brain-old-censored-pickup",
+    "weather_clock": 110.0,
+    "wetness": 0.65
+  },
+  {
+    "camera": "[X: (0.371391, 0.0, -0.928477), Y: (-0.185818, 0.979769, -0.074327), Z: (0.909693, 0.200132, 0.363877), O: (-21.0, -2.020531, 30.0)]",
+    "film": 0.35,
+    "fov": 71,
+    "shader_time_frozen": true,
+    "size": "(480, 270)",
+    "view": "brain-hra-uncensored-context",
+    "weather_clock": 110.0,
+    "wetness": 0.65
+  },
+  {
+    "camera": "[X: (0.485643, 0.0, -0.874157), Y: (0.063511, 0.997357, 0.035284), Z: (0.871847, -0.072654, 0.48436), O: (-24.2, -3.270531, 29.0)]",
+    "film": 0.35,
+    "fov": 71,
+    "shader_time_frozen": true,
+    "size": "(480, 270)",
+    "view": "brain-hra-uncensored-pickup",
+    "weather_clock": 110.0,
+    "wetness": 0.65
+  },
+  {
+    "camera": "[X: (0.371391, 0.0, -0.928477), Y: (-0.185818, 0.979769, -0.074327), Z: (0.909693, 0.200132, 0.363877), O: (-21.0, -2.020531, 30.0)]",
+    "film": 0.35,
+    "fov": 71,
+    "shader_time_frozen": true,
+    "size": "(480, 270)",
+    "view": "brain-hra-censored-context",
+    "weather_clock": 110.0,
+    "wetness": 0.65
+  },
+  {
+    "camera": "[X: (0.485643, 0.0, -0.874157), Y: (0.063511, 0.997357, 0.035284), Z: (0.871847, -0.072654, 0.48436), O: (-24.2, -3.270531, 29.0)]",
+    "film": 0.35,
+    "fov": 71,
+    "shader_time_frozen": true,
+    "size": "(480, 270)",
+    "view": "brain-hra-censored-pickup",
+    "weather_clock": 110.0,
+    "wetness": 0.65
+  },
+  {
+    "camera": "[X: (0.752577, 0.0, -0.658505), Y: (-0.121758, 0.982757, -0.139151), Z: (0.64715, 0.1849, 0.7396), O: (-69.64546, -1.430956, 57.70551)]",
+    "film": 0.35,
+    "fov": 71,
+    "shader_time_frozen": true,
+    "size": "(640, 360)",
+    "view": "eye-context-uncensored",
+    "weather_clock": 110.0,
+    "wetness": 0.65
+  },
+  {
+    "camera": "[X: (0.707106, 0.0, -0.707108), Y: (-0.057501, 0.996688, -0.057501), Z: (0.704766, 0.081319, 0.704764), O: (-71.84546, -2.280956, 55.00551)]",
+    "film": 0.35,
+    "fov": 71,
+    "shader_time_frozen": true,
+    "size": "(640, 360)",
+    "view": "eye-pickup-uncensored",
+    "weather_clock": 110.0,
+    "wetness": 0.65
+  },
+  {
+    "camera": "[X: (0.752577, 0.0, -0.658505), Y: (-0.121758, 0.982757, -0.139151), Z: (0.64715, 0.1849, 0.7396), O: (-69.64546, -1.430956, 57.70551)]",
+    "film": 0.35,
+    "fov": 71,
+    "shader_time_frozen": true,
+    "size": "(640, 360)",
+    "view": "eye-context-tissue",
+    "weather_clock": 110.0,
+    "wetness": 0.65
+  },
+  {
+    "camera": "[X: (0.707106, 0.0, -0.707108), Y: (-0.057501, 0.996688, -0.057501), Z: (0.704766, 0.081319, 0.704764), O: (-71.84546, -2.280956, 55.00551)]",
+    "film": 0.35,
+    "fov": 71,
+    "shader_time_frozen": true,
+    "size": "(640, 360)",
+    "view": "eye-pickup-tissue",
+    "weather_clock": 110.0,
+    "wetness": 0.65
+  },
+  {
+    "camera": "[X: (0.752577, 0.0, -0.658505), Y: (-0.121758, 0.982757, -0.139151), Z: (0.64715, 0.1849, 0.7396), O: (-69.64546, -1.430956, 57.70551)]",
+    "film": 0.35,
+    "fov": 71,
+    "shader_time_frozen": true,
+    "size": "(640, 360)",
+    "view": "eye-context-quantized",
+    "weather_clock": 110.0,
+    "wetness": 0.65
+  },
+  {
+    "camera": "[X: (0.707106, 0.0, -0.707108), Y: (-0.057501, 0.996688, -0.057501), Z: (0.704766, 0.081319, 0.704764), O: (-71.84546, -2.280956, 55.00551)]",
+    "film": 0.35,
+    "fov": 71,
+    "shader_time_frozen": true,
+    "size": "(640, 360)",
+    "view": "eye-pickup-quantized",
+    "weather_clock": 110.0,
+    "wetness": 0.65
+  },
+  {
+    "camera": "[X: (0.752577, 0.0, -0.658505), Y: (-0.121758, 0.982757, -0.139151), Z: (0.64715, 0.1849, 0.7396), O: (-69.64546, -1.430956, 57.70551)]",
+    "film": 0.35,
+    "fov": 71,
+    "shader_time_frozen": true,
+    "size": "(640, 360)",
+    "view": "eye-context-rejected-shader",
+    "weather_clock": 110.0,
+    "wetness": 0.65
+  },
+  {
+    "camera": "[X: (0.707106, 0.0, -0.707108), Y: (-0.057501, 0.996688, -0.057501), Z: (0.704766, 0.081319, 0.704764), O: (-71.84546, -2.280956, 55.00551)]",
+    "film": 0.35,
+    "fov": 71,
+    "shader_time_frozen": true,
+    "size": "(640, 360)",
+    "view": "eye-pickup-rejected-shader",
+    "weather_clock": 110.0,
+    "wetness": 0.65
+  },
+  {
+    "camera": "[X: (0.371391, 0.0, -0.928477), Y: (-0.185818, 0.979769, -0.074327), Z: (0.909693, 0.200132, 0.363877), O: (-21.0, -2.020531, 30.0)]",
+    "film": 0.35,
+    "fov": 71,
+    "shader_time_frozen": true,
+    "size": "(640, 360)",
+    "view": "brain-old-uncensored-context",
+    "weather_clock": 110.0,
+    "wetness": 0.65
+  },
+  {
+    "camera": "[X: (0.485643, 0.0, -0.874157), Y: (0.063511, 0.997357, 0.035284), Z: (0.871847, -0.072654, 0.48436), O: (-24.2, -3.270531, 29.0)]",
+    "film": 0.35,
+    "fov": 71,
+    "shader_time_frozen": true,
+    "size": "(640, 360)",
+    "view": "brain-old-uncensored-pickup",
+    "weather_clock": 110.0,
+    "wetness": 0.65
+  },
+  {
+    "camera": "[X: (0.371391, 0.0, -0.928477), Y: (-0.185818, 0.979769, -0.074327), Z: (0.909693, 0.200132, 0.363877), O: (-21.0, -2.020531, 30.0)]",
+    "film": 0.35,
+    "fov": 71,
+    "shader_time_frozen": true,
+    "size": "(640, 360)",
+    "view": "brain-old-censored-context",
+    "weather_clock": 110.0,
+    "wetness": 0.65
+  },
+  {
+    "camera": "[X: (0.485643, 0.0, -0.874157), Y: (0.063511, 0.997357, 0.035284), Z: (0.871847, -0.072654, 0.48436), O: (-24.2, -3.270531, 29.0)]",
+    "film": 0.35,
+    "fov": 71,
+    "shader_time_frozen": true,
+    "size": "(640, 360)",
+    "view": "brain-old-censored-pickup",
+    "weather_clock": 110.0,
+    "wetness": 0.65
+  },
+  {
+    "camera": "[X: (0.371391, 0.0, -0.928477), Y: (-0.185818, 0.979769, -0.074327), Z: (0.909693, 0.200132, 0.363877), O: (-21.0, -2.020531, 30.0)]",
+    "film": 0.35,
+    "fov": 71,
+    "shader_time_frozen": true,
+    "size": "(640, 360)",
+    "view": "brain-hra-uncensored-context",
+    "weather_clock": 110.0,
+    "wetness": 0.65
+  },
+  {
+    "camera": "[X: (0.485643, 0.0, -0.874157), Y: (0.063511, 0.997357, 0.035284), Z: (0.871847, -0.072654, 0.48436), O: (-24.2, -3.270531, 29.0)]",
+    "film": 0.35,
+    "fov": 71,
+    "shader_time_frozen": true,
+    "size": "(640, 360)",
+    "view": "brain-hra-uncensored-pickup",
+    "weather_clock": 110.0,
+    "wetness": 0.65
+  },
+  {
+    "camera": "[X: (0.371391, 0.0, -0.928477), Y: (-0.185818, 0.979769, -0.074327), Z: (0.909693, 0.200132, 0.363877), O: (-21.0, -2.020531, 30.0)]",
+    "film": 0.35,
+    "fov": 71,
+    "shader_time_frozen": true,
+    "size": "(640, 360)",
+    "view": "brain-hra-censored-context",
+    "weather_clock": 110.0,
+    "wetness": 0.65
+  },
+  {
+    "camera": "[X: (0.485643, 0.0, -0.874157), Y: (0.063511, 0.997357, 0.035284), Z: (0.871847, -0.072654, 0.48436), O: (-24.2, -3.270531, 29.0)]",
+    "film": 0.35,
+    "fov": 71,
+    "shader_time_frozen": true,
+    "size": "(640, 360)",
+    "view": "brain-hra-censored-pickup",
+    "weather_clock": 110.0,
+    "wetness": 0.65
+  }
+]

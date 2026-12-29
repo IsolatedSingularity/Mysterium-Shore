@@ -1,0 +1,22 @@
+[
+  {
+    "path": "brain.glb",
+    "bytes": 12586976,
+    "sha256": "566e2b678f0a48de13bc2a0a0b3eeac1805ff32a7033dc052c4c29ddcda937df"
+  },
+  {
+    "path": "eye-albedo.png",
+    "bytes": 610817,
+    "sha256": "4659691c7295ad6206c78b003e5fd0e5f91dcd53032fa914a229bb48cabe424b"
+  },
+  {
+    "path": "eye.glb",
+    "bytes": 1124744,
+    "sha256": "eb52e290f9fd1a894502b337401c955af6e89448a4e00967809e006a7c1ab3e9"
+  },
+  {
+    "path": "eye_brown_eye.png",
+    "bytes": 610817,
+    "sha256": "4659691c7295ad6206c78b003e5fd0e5f91dcd53032fa914a229bb48cabe424b"
+  }
+]

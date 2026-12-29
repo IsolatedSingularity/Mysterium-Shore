@@ -1,0 +1,100 @@
+{
+  "initial_known_qa_cache_bytes": 7884518674,
+  "known_qa_cache_roots": [
+    {
+      "path": "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\qa",
+      "bytes": 3824275354
+    },
+    {
+      "path": "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\.godot",
+      "bytes": 51304629
+    },
+    {
+      "path": "C:\\Users\\hunkb\\.codex\\worktrees\\nihei-collector-gallery\\Shore\\artifacts",
+      "bytes": 1893154978
+    },
+    {
+      "path": "C:\\Users\\hunkb\\.codex\\worktrees\\nihei-collector-gallery\\Shore\\.godot",
+      "bytes": 184718068
+    },
+    {
+      "path": "C:\\Users\\hunkb\\.codex\\worktrees\\r4-a-baseline-evidence\\Shore\\artifacts",
+      "bytes": 23723184
+    },
+    {
+      "path": "C:\\Users\\hunkb\\.codex\\worktrees\\r4-a-baseline-evidence\\Shore\\.godot",
+      "bytes": 47726752
+    },
+    {
+      "path": "C:\\Users\\hunkb\\.codex\\worktrees\\r4-a-water-optics\\Shore\\artifacts",
+      "bytes": 30292590
+    },
+    {
+      "path": "C:\\Users\\hunkb\\.codex\\worktrees\\r4-a-water-optics\\Shore\\.godot",
+      "bytes": 47733594
+    },
+    {
+      "path": "C:\\Users\\hunkb\\.codex\\worktrees\\r4a-direct-repair\\Shore\\artifacts",
+      "bytes": 0
+    },
+    {
+      "path": "C:\\Users\\hunkb\\.codex\\worktrees\\r4a-direct-repair\\Shore\\.godot",
+      "bytes": 91174118
+    },
+    {
+      "path": "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\r5-a-uncanny-ascent-20261017\\artifacts",
+      "bytes": 506102751
+    },
+    {
+      "path": "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\r5-a-uncanny-ascent-20261017\\.godot",
+      "bytes": 108926657
+    },
+    {
+      "path": "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\r5a-artistic-correction-20261023\\artifacts",
+      "bytes": 914811331
+    },
+    {
+      "path": "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\r5a-artistic-correction-20261023\\.godot",
+      "bytes": 138826821
+    },
+    {
+      "path": "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\r5a-completion-review-20261023\\artifacts",
+      "bytes": 181632969
+    },
+    {
+      "path": "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\r5a-completion-review-20261023\\.godot",
+      "bytes": 113733145
+    },
+    {
+      "path": "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\r5a-geometry-correction-20261017\\artifacts",
+      "bytes": 224409574
+    },
+    {
+      "path": "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\r5a-geometry-correction-20261017\\.godot",
+      "bytes": 112721021
+    }
+  ],
+  "current_known_qa_cache_bytes": 8495267536,
+  "additional_admitted_sources_runtime_review": [
+    {
+      "path": "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\r5a-artistic-correction-20261023\\art_source\\r6a-outdoor-audio",
+      "bytes": 39211118
+    },
+    {
+      "path": "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\r5a-artistic-correction-20261023\\assets\\audio\\weather\\outdoor",
+      "bytes": 7481052
+    },
+    {
+      "path": "C:\\Users\\hunkb\\OneDrive\\Documents\\Embryo\\Shore\\artifacts\\r5a-artistic-correction-20261023\\docs\\reviews\\r6a-outdoor-audio",
+      "bytes": 127085669
+    }
+  ],
+  "conservative_current_known_total_bytes": 8669045375,
+  "new_task_bytes_including_cache_growth": 784526701,
+  "git_storage_reserve_bytes": 175874991,
+  "new_allowance_charge_upper_estimate_bytes": 960401692,
+  "approved_allowance_bytes": 1073741824,
+  "drive_free_before_bytes": 392552947712,
+  "drive_free_after_bytes": 390949498880,
+  "limits": "Known QA/cache roots are a lower bound, not all historical artifacts or all disposable data. Source/review bytes counted conservatively, including a second uncompressed copy for Git. Existing worktrees and files preserved. No deletion."
+}

@@ -2,7 +2,7 @@
 
 This roadmap keeps Mysterium Shore small enough to finish and deep enough to reward repeated exploration. It is a sequencing contract, not a feature wishlist. `roadmap_status.json` records the active phase and is the machine-readable gate between chats.
 
-Current installation authority, 2026-10-17 geometry correction: the existing root `Launch_Mysterium_Shore.bat` launches verified runtime `0ebd67e4636a9acef2ba0f7bde1b76a4b4bcdca5`, replacing the old ascent with the actual previewed switchback and connected upper platforms. Fog is 25% denser than the previous install; the buoy is larger, farther from the boat and faintly glowing. FOV remains 71. Root-BAT geometry capture and full route checks passed. See `docs/UNIFIED_PLAYABLE_BUILD_2026_10_17.md` for evidence and rollback. REVIEW only, not R4/R5 closure.
+Current installation verified 2026-10-23: the existing root `Launch_Mysterium_Shore.bat` still launches `0ebd67e4636a9acef2ba0f7bde1b76a4b4bcdca5`, with the October 17 corrected switchback, connected platforms, 25% denser fog, larger relocated buoy and FOV 71. The isolated October 23 R5-A continuation is on HOLD and is not installed. See `docs/reviews/r5a-completion-20261023/REVIEW.md`. No artistic acceptance, phase closure or publication is implied.
 
 R4-B remains an unaccepted development candidate. Normal-cache focused checks passed; historical first-use/cache-disabled stalls, pool/drainage and wet-metal readability, R4-A optics, boat visibility and stair/wall flicker remain disclosed debt. Hydra is FOUNDATION FROZEN, with the eight distant towers preserved. Nihei architecture remains rejected. Architecture/elevator work waits until AFTER R6 and a new design review; preserve playable stairs and dependencies.
 

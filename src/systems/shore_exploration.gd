@@ -3,7 +3,6 @@ extends Node
 ## Session-local signals. The composition root supplies peers.
 var _player: ShorePlayer
 var _ocean: ShoreOcean
-var _pickup: AudioStreamPlayer
 var _prompt: Label
 var _flash: ColorRect
 var _notice_seconds := 0.0
@@ -18,12 +17,6 @@ func configure(player: ShorePlayer,ocean: ShoreOcean) -> void:
 	name = "ShoreExploration"
 	_player=player
 	_ocean=ocean
-	_pickup=AudioStreamPlayer.new()
-	_pickup.name="SignalPickupChime"
-	_pickup.stream=ShoreResourceCatalog.get_resource("res://assets/audio/maritime/anchor_pickup.wav") as AudioStream
-	_pickup.bus="Hollow"
-	_pickup.volume_db=-12
-	add_child(_pickup)
 	_build_hud()
 
 func _build_hud() -> void:
@@ -81,11 +74,8 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("interact") and not _target.is_empty():
 		if _ocean.collect_signal(_target):
 			_collected.append(_target)
-			_pickup.stream=ShoreResourceCatalog.get_resource("res://assets/audio/maritime/anchor_pickup.wav" if _target=="green" else "res://assets/audio/maritime/lens_pickup.wav") as AudioStream
-			_pickup.pitch_scale=1.0
 			if _target=="red":
 				_ocean.get_parent().get_node("Abyss/DescentRoute/RedTidalBasin").awaken()
-			else: _pickup.play()
 			_prompt.text="The seal gives way" if _target=="red" else String(_ocean.signals[_target].label)+" acquired"
 			_prompt.modulate=_ocean.signals[_target].color
 			_notice_seconds=2.2
