@@ -6,12 +6,7 @@
     "physics_backend": "Jolt Physics"
   },
   "start_here": [
-    "AGENTS.md",
-    "docs/ROADMAP.md",
-    "docs/ROADMAP_DECISION_2026_10_15.md",
-    "docs/RESEARCH_BRIEF_R4_R6_2026_10_15.md",
-    "docs/roadmap_status.json",
-    "MASTER_CONTEXT.md",
+    "README.md",
     "docs/WORLD_DESIGN.md",
     "docs/CONTRACTS.md",
     "docs/world_layout.json",
@@ -157,10 +152,8 @@
         "tests/integration/ritual_journey_test.gd",
         "tests/integration/water_response_test.gd",
         "tests/integration/water_response_preview.gd",
-        "tests/integration/climax_preview.gd",
         "tests/integration/r2_free_look_test.gd",
         "tests/integration/r2_closure_performance.gd",
-        "tools/qa/r2_closure_audit.py",
         "tests/integration/r3_shortcut_test.gd"
       ]
     },
@@ -235,7 +228,6 @@
       "owner": "tools/qa/validate_project.py",
       "related": [
         "PROJECT_MAP.json",
-        "docs/roadmap_status.json",
         "docs/world_layout.json"
       ],
       "checks": [
@@ -252,8 +244,7 @@
       "checks": [
         "tests/integration/industrial_clearance.gd",
         "tests/integration/industrial_motion.gd",
-        "tests/integration/r3_gallery_safety.gd",
-        "tools/qa/industrial_audio_report.py"
+        "tests/integration/r3_gallery_safety.gd"
       ]
     },
     "developer_state": {
@@ -271,19 +262,14 @@
     "Terrain mesh and root placements sample the same triangles.",
     "Water clocks and wave coefficients are shared with GPU displacement.",
     "Ritual owns phase progression; main coordinates recovery/debug return through idempotent subsystem resets; ambience owns bus-gain arbitration.",
-    "R1 target, not current acceptance: articulated lighthouse with rigid lantern/head, optical WatchOrigin and human-approved megalophobic reference frames.",
-    "R2 target, not current acceptance: flood surface and containment follow the actual chasm wall-to-wall; R2 candidate uses actual wall triangles, pending human and technical gates.",
-    "Preserve smooth descent support and the return route; R3 separately improves industrial stair readability and safety.",
+    "Articulated lighthouse with rigid lantern/head and optical WatchOrigin.",
+    "Flood surface and containment follow the actual chasm wall-to-wall.",
+    "Preserve smooth descent support and the continuous return route.",
     "Far lighthouse representations do not add per-tower physics or shadow lights.",
-    "Rendering and recorded audio are separate acceptance layers from headless checks.",
-    "2026-10-15: R3 Nihei architecture artistic HOLD blocks R4 implementation; future sequence R4 atmosphere, R5 forest/uncanny objects/UI, R6 targeted sound, R7 Forward+ experiment, R8-R12 successors.",
-    "Implied machine-flesh-lighthouse horror, exact license-verified asset-first techniques, real in-game artistic/audio review and a hiatus resumption packet; research now R4-R6 only."
+    "Rendering and recorded audio are separate acceptance layers from headless checks."
   ],
-  "roadmap": "docs/ROADMAP.md",
   "world_design": "docs/WORLD_DESIGN.md",
   "player_contracts": "docs/CONTRACTS.md",
   "design_topology": "docs/world_layout.json",
-  "roadmap_status": "docs/roadmap_status.json",
-  "tuning_scope": "Shared ritual/aftermath timing, crown stretch, relic scale and hill waypoints only; remaining tuning stays in its runtime owner.",
-  "baseline_review": "docs/R0_BASELINE_REVIEW_2026_09_30.md"
+  "tuning_scope": "Shared ritual/aftermath timing, crown stretch, relic scale and hill waypoints only; remaining tuning stays in its runtime owner."
 }

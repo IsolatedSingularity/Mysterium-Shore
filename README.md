@@ -1,140 +1,324 @@
 # Mysterium Shore
 
-Current installation authority, 2026-10-16: local `main` integrates the exact R4-B coastal continuation `7623534f93810fa975e49fb3cb3a37b0652646d9` (last runtime change `1212aad48cac11417dc82889bdd8d6df8e5f63bf`). The existing root BAT launches its verified exported executable. See `docs/UNIFIED_PLAYABLE_BUILD_2026_10_16.md` for identity, focused checks and independent A/Hydra rollback. This supersedes earlier statements that R4-B is excluded from the local installed game; it does not grant artistic acceptance or close R4.
+<!-- Do not remove this comment. -->
+<!-- The beam finished turning before you heard the foghorn. -->
 
-R4-B remains an unaccepted development candidate. Normal-cache focused checks passed; historical first-use/cache-disabled stalls, pool/drainage and wet-metal readability, R4-A optics, boat visibility and stair/wall flicker remain disclosed debt. Hydra is FOUNDATION FROZEN, with the eight distant towers preserved. Nihei architecture remains rejected. Architecture/elevator work waits until AFTER R6 and a new design review; preserve playable stairs and dependencies.
+##### A quiet coastal horror walking experience. Follow a rain-darkened highway toward an opened shaft, wade out into cold moonlit surf, descend beneath the sea to a crimson chamber, and watch what turns toward you out past the breakers.
 
-Sequence remains R4 atmosphere, R5 ascent/organs/UI, R6 targeted audio, R7 renderer experiment. No new visual/audio/gameplay implementation or phase PASS is authorized by this installation. Remote publication is separate; this reconciliation does not push.
+![Wet coastal highway curving into midnight storm fog beneath a colossal lighthouse silhouette](docs/media/hero_shore_night.webp)
 
+---
 
-Launch `Launch_Mysterium_Shore.bat`. It verifies the promoted R4-B executable, exact producing source, receipt, nomination and root runtime inventory before starting. The original A/Hydra executable remains independently runnable in the rollback package.
+## Overview
 
-## Historical feature overview
+*Mysterium Shore* is a quiet coastal horror experience built in Godot. There are no objectives, no maps, and no voices telling you where to walk. You arrive on a closed stretch of wet asphalt as the last pale light drains from the sky and a cold rain settles in for the night.
 
-The following feature overview predates the current runtime; current contracts and the receipt take precedence.
+Everything belongs to the same uninterrupted shoreline. To your right, dark gravel drops into moonlit waves and a small motor launch rolls out past the breakers. Inland, weathered timber stairs cut steeply up through the pines into drifting ridge fog. Ahead, the highway ends abruptly at a deep shaft opened straight into the rock beneath the ocean. Far out in the mist, something impossibly tall stands in the water, and it does not remain still once you come close.
 
-*Mysterium Shore* is a first-person coastal horror environment built in Godot 4.7. Crisp low-resolution rendering, a cold blue palette and restrained amber warning lights tie together the coastal route, weather, excavated abyss and impossible offshore lighthouse.
+*Not everything the tide leaves behind belongs to the sea.*
 
-A short coastal walk opens in pale rain and darkens into a moonlit storm over nine seconds. A submerged signal draws the player onto the shore; the road leads to an excavated shaft with a 112-metre maintenance-gallery descent and a continuous route back up. Rain, surf and intermittent distorted civil-defence warnings carry the soundscape. Dense conifer stands remain still apart from wind, while an impossible lighthouse bows its beacon chamber toward the observer.
+<br>
 
-Start with the [Roadmap](docs/ROADMAP.md) for phase sequencing, [World Design](docs/WORLD_DESIGN.md) for spatial/art direction, [Player Contracts](docs/CONTRACTS.md) for acceptance, [Master Context](MASTER_CONTEXT.md) for targeted reading, [PROJECT_MAP.json](PROJECT_MAP.json) for code/test ownership, and [AGENTS.md](AGENTS.md) for the working agreement.
+> *The road ends where the rock was opened.*
+
+---
+
+## The Coast
+
+Walk the dark asphalt as far as it goes, wade straight out into the swell and look back toward the cliffs, or climb the wet timber until the treetops fall below your feet.
+
+### Coastal Road
+
+A rockfall seals the highway behind you. Ahead, wet asphalt curves past dark conifers, sagging powerlines, and stranded vehicles whose hazard lamps blink faintly into the mist. Walk too close to one and a hollow alarm briefly cuts across the rain before falling quiet again behind you.
+
+![Stranded roadside sedan flashing amber hazard lamps in driving midnight rain](docs/media/road_storm_night.webp)
+
+### Out in the Water
+
+Step through the break in the guardrail and the pavement gives way to dark wet gravel and cold surf. Moonlight skims across the chop while pale lights pulse quietly beneath the surface. Keep walking until the bottom drops away and the ocean lifts you into the swell, rain dimpling the dark water right at eye level while the moon hangs pale above the fog bank and the whole pine-covered coastline slips back into silver mist behind you.
+
+<p align="center">
+  <img src="docs/media/water_moonlit_swell.webp" alt="Floating in the dark ocean swell looking across silver moonlight and rain toward the full moon and shrouded lighthouse edge" width="49%"/>
+  <img src="docs/media/water_facing_island.webp" alt="Looking back from the dark waves toward the wet gravel shore, coastal lamps, and mist-layered pine cliffs" width="49%"/>
+</p>
+
+Farther out past the breakers, an old motor launch pitches slowly on the dark waves. A single warm lantern burns beside a silent hooded figure in the stern, while something strange rests wet and heavy in the bow beneath the towering fogged wall of the lighthouse.
+
+![Motor launch rolling on rain-dimpled dark waves beneath the shrouded monolith](docs/media/motor_launch_night.webp)
+
+![Moonlit coastal surf, wet gravel shore, and an uncanny find near the waterline](docs/media/shore_moonlit_surf.png)
+
+*Stay out past the breakers long enough, and the shore starts looking farther away than when you waded in.*
+
+### Storm Ridge & Timber Stairs
+
+Midway along the road, rain-darkened timber stairs climb steeply up into the pines. Wet planks and handrails double back above the asphalt until the upper wooden deck hangs out over the black spruce canopy. From the ridge, thick fog banks roll off the hillside and sweep across the moonlit water, swallowing the sea before opening again onto the sheer pale flank waiting offshore.
+
+![High wooden lookout deck above black pines watching rolling storm fog banks sweep across the moonlit sea](docs/media/storm_fog_banks.webp)
+
+![Cliffside timber stairs under a pale vertical lighthouse beam slicing down through night mist](docs/media/timber_beacon_night.png)
+
+<br>
+
+<p align="center"><sub>. . .</sub></p>
+
+<br>
+
+<p align="center"><sub>You kept walking north</sub></p>
+
+<p align="center"><sub>even after the streetlights stopped.</sub></p>
+
+<br>
+
+<p align="center"><sub>The guardrail did not curve back toward the sea.</sub></p>
+
+<p align="center"><sub>It turned inward, around a hole in the earth.</sub></p>
+
+<br>
+
+<p align="center"><sub>. . .</sub></p>
+
+<br>
+
+---
+
+## The Chasm & The Red Sea
+
+At the far end of the road, the asphalt breaks off at the lip of a vertical shaft sunk deep beneath the surrounding ocean. Rusted steel stairs, heavy pipes, and hanging cables spiral downward along wet rock until the coastal storm can no longer reach you.
+
+![Descending the rusted spiral stairs past wet rock and industrial conduits toward the crimson abyss](docs/media/chasm_descent_night.webp)
+
+From the rim, the maintenance flights vanish into damp crimson mist. From near the bottom, looking straight back up turns the whole descent into dark concentric rings stacked around a tiny glowing opening far overhead.
+
+<p align="center">
+  <img src="docs/media/chasm_rim_night.png" alt="Peering over the rusted rim staircase down into the pipe-lined abyss" width="49%"/>
+  <img src="docs/media/chasm_looking_up_night.png" alt="Looking straight up from deep inside the shaft through dark stair rings toward the red-lit mouth" width="49%"/>
+</p>
+
+### The Drowned Chamber
+
+Where the stairs finally end, the rock opens over a quiet subterranean sea glowing dark crimson from wall to wall. A sunken stone causeway lies just beneath the heavy swells. Rising from the center of the basin stands a tall, weathered iron fork bound fast to the chamber floor.
+
+![Dark crimson swells heaving around the bound iron structure in the subterranean chamber](docs/media/red_sea_tide.webp)
+
+![Observation railing overlooking the crimson subterranean sea and central iron silhouette](docs/media/red_sea_chamber_night.png)
+
+*Releasing what holds it does not leave the coast as you found it.*
+
+<br>
+
+<p align="center"><sub>. . .</sub></p>
+
+<br>
+
+<p align="center"><sub>At first it looked like a wall of fog</sub></p>
+
+<p align="center"><sub>standing too straight over the water.</sub></p>
+
+<br>
+
+<p align="center"><sub>Then the stripes came through the cloud.</sub></p>
+
+<p align="center"><sub>Then the top of it began to bend.</sub></p>
+
+<br>
+
+<p align="center"><sub>. . .</sub></p>
+
+<br>
+
+---
+
+## The Lighthouse
+
+Far out at sea stands an impossible red-and-white tower that dwarfs the entire horizon. Along the southern road its base looks almost like a flat curtain of cloud until you tilt your head back and trace the bands disappearing into the storm.
+
+Walk closer to the chasm and it wakes. Without a sound of stone grinding, the colossal masonry spine begins to bow over the pines. Its pale cream lantern deepens into burning crimson, and the beam turns straight down onto where you stand.
+
+![The red-and-white monolith bending over dark coastal pines as its lantern ignites into crimson](docs/media/lighthouse_bow_night.webp)
+
+<p align="center">
+  <img src="docs/media/lighthouse_spire_night.png" alt="Looking straight up the impossibly tall striped tower vanishing into night storm clouds" width="49%"/>
+  <img src="docs/media/lighthouse_canopy_red.png" alt="Colossal crimson lantern hovering directly above the dark silhouetted timber switchbacks and pines" width="49%"/>
+</p>
+
+<br>
+
+<p align="center"><sub>. . .</sub></p>
+
+<br>
+
+<p align="center"><sub>When the water finally settles back,</sub></p>
+
+<p align="center"><sub>the stripes over the sea are no longer red.</sub></p>
+
+<br>
+
+<p align="center"><sub>Something pushes out from the masonry below the crown.</sub></p>
+
+<p align="center"><sub>Not another tower across the water,</sub></p>
+
+<p align="center"><sub>but a second neck from the same spine.</sub></p>
+
+<br>
+
+<p align="center"><sub>. . .</sub></p>
+
+<br>
+
+---
+
+## The Conjoined Twins
+
+In the aftermath, the monolith over the water turns stark cobalt blue and white, and splits along its lower masonry. A second tower forces its way out of the same trunk, straining outward yet unable to separate, while distant blue-and-white towers emerge quietly through the sea fog all around the horizon.
+
+![Cobalt-blue monolith splitting open as a second conjoined tower forces its way out of the main spine](docs/media/hydra_emergence.webp)
+
+Once emerged, the two heads do not move as one. They breathe out of sync, pull and brace against their shared trunk, turn to regard each other or sweep down across the dark road, and flicker independently between cold blue beams, sudden blackouts, and harsh bursts of static.
+
+![The two conjoined blue-and-white lighthouse heads swaying in opposition and sweeping independent beams over the misty road](docs/media/hydra_twins_duet.webp)
+
+<p align="center">
+  <img src="docs/media/hydra_twins_pines.png" alt="Crossing blue beams from the conjoined twin heads above dark pines, full moon, and distant horizon towers" width="49%"/>
+  <img src="docs/media/hydra_horizon_night.png" alt="Ocean-level aftermath view of the massive blue-and-white monolith, curving twin neck, distant boat, and horizon towers in fog" width="49%"/>
+</p>
+
+---
+
+## Sound
+
+GitHub READMEs do not support inline audio, though much of *Mysterium Shore* lives in what reaches you through the fog before you see it. Field recordings of rain, wind gusts, breaking surf, and wet pines carry the coastline, softening into dry, hollow stillness as you step beneath overhangs and wind down into the shaft. Footsteps shift naturally across wet asphalt, gravel, grass, timber, metal grating, and shallow water.
+
+A degraded old civil-defence broadcast drifts faintly out of the storm. Quiet ambient passages fade in and recede as you swim out into the dark swell, draw the lighthouse's gaze, descend the galleries, or step beside the crimson tide below, giving way to deep low-end swells during the flood and fractured static voices once the conjoined twins wake overhead.
+
+---
+
+## Notes on the Math
+
+### Shared Ocean Swell
+
+The water surface, swimming buoyancy, rain splashes, and the offshore launch all sample the same six deep-water wave components with gravity dispersion $\omega_i = \sqrt{g\,\|\mathbf{k}_i\|}$ and a shoaling coastal break:
+
+$$
+y(\mathbf{x}, t) = y_0 + G(\mathbf{x}, w)\sum_{i=1}^{6} a_i \bigl(\sin \phi_i + 0.16 \sin 2\phi_i\bigr) + s_{\text{surf}}(\mathbf{x}, t), \qquad \phi_i = \mathbf{k}_i \cdot \mathbf{x} - t\sqrt{g\,\|\mathbf{k}_i\|} + \varphi_i
+$$
+
+```gdscript
+for wave in WAVES:
+	var speed := sqrt(9.81 * Vector2(wave.x, wave.y).length())
+	var phase: float = at.x * wave.x + at.z * wave.y - clock * speed + wave.w
+	value += (sin(phase) + 0.16 * sin(phase * 2.0)) * wave.z * gain
+```
+
+### Distance Compression & Coupled Twin Motion
+
+To preserve immense offshore scale without losing depth precision, both the primary tower and its conjoined branch are solved at full nominal scale with coupled damped spring inertia across their shared junction, then compressed once around the camera eye $\mathbf{e}$:
+
+$$
+\mathbf{p}_{\text{render}} = \mathbf{e} + \sigma\,(\mathbf{p}_{\text{world}} - \mathbf{e}), \qquad \ddot{\theta}_j = \omega^2(\theta_j^{\ast} - \theta_j) - 1.35\,\omega\,\dot{\theta}_j
+$$
+
+```gdscript
+rig_to_world = Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * apparent_scale), landmark_position + _approach_offset)
+var world_to_render := Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * render_scale), render_eye * (1.0 - render_scale))
+rig_to_render = world_to_render * rig_to_world
+```
+
+### Fog Extinction & Ordered Dithering
+
+Drifting coastal and ridge fog is integrated along quadratically spaced ray steps so nearby wisps remain crisp, then passed through a stationary $4 \times 4$ Bayer dither matrix before reaching the display:
+
+$$
+c_{\text{out}}(x, y) = \frac{1}{S}\left\lfloor S \cdot c(x, y) + \frac{1}{2} + A(d)\left(\frac{B_{x \bmod 4,\, y \bmod 4} + 0.5}{16} - \frac{1}{2}\right) \right\rfloor
+$$
+
+```glsl
+ivec2 cell = ivec2(mod(FRAGCOORD.xy, 4.0));
+float threshold = (bayer[cell.y * 4 + cell.x] + 0.5) / 16.0 - 0.5;
+float steps = 47.0 / 1.2;
+color = floor(color * steps + 0.5 + threshold * mix(0.96, deep_dither_amplitude, chasm_depth)) / steps;
+```
+
+---
 
 ## Controls
 
-| Input | Action |
-| :--- | :--- |
-| `W` / `A` / `S` / `D` | Move |
-| Mouse | Look |
-| `Shift` | Sprint |
-| `Space` | Jump on land; hold in water to rise, release to sink |
-| `E` | Take the nearby signal you are looking toward |
-| `R` | Development shortcut: return to spawn, retaining collected signals |
-| `T` | Advance the opening / sky pulse |
-| `F11` | Toggle fullscreen |
-| `F8` | Toggle 480×270 / 640×360 internal detail |
-| `Escape` | Release the cursor |
-| Mouse click | Recapture the cursor |
-
-## Design and runtime
-
-- Godot 4.7.1, GL Compatibility renderer, 480×270 internal rendering with nearest integer scaling: 4× at 1080p. F8 selects 640×360, scaling 3× at 1080p. Both use 2× MSAA and foliage alpha coverage. Displays that do not fit a whole scale may be letterboxed.
-- Tonal quantization with 20% wider steps and restrained stationary ordered dithering, without larger pixels or vertex wobble, layered stone edges, wet beach gravel and a bounded sky pulse. Local lamps and warning lights provide navigation through the darker fog.
-- One coastal route with a switchback timber stair trail to the hill lookout. Solid treads, posts and landings have smooth continuous collision. Tree roots sample the actual triangulated ground. A visible rockfall closes the road behind spawn; a matching rock face contains the inland backdrop.
-- Scanned rock, continuous world-space mapping, substantial concrete collars and wall-anchored stair brackets replace the old patchwork lining. The excavated shaft widens below its unchanged mouth, with rusted reinforcement, hanging cables, sparse drifting mineral dust and sixteen stair flights/landings descending 112 metres. A red sea fills the chamber below the endpoint, above a continuous bedrock floor, with shallow channels, a raised stone causeway and a ramp back to the observation pier. Welded collision support and guards protect the route. Terrain joins share the existing coastline vertices; the ocean continues offshore but is excluded from the shaft.
-- The lighthouse stands roughly 263 km offshore, twice its preceding distance. Its nominal 286 km model and body width remain; the rigid crown is 50% taller. A broken submerged reef joins its foundation to the sea. Its lower 16% remains straight and its upper body curves to a 150-degree bow, carrying a taller rigid lantern. The light acquires the observer in red before the body turns; a shadowed local spotlight illuminates nearby surfaces. Camera-relative distance compression preserves its angular size while reducing depth artifacts. The finale lowers the crown over the shaft and opens a red optical aperture. These are artistic world units; the sea mesh stays local.
-- One elongated figure waits at the end of the signed lookout trail and disappears after being observed and then left outside the gaze. Seeded conifer clusters use varied crown sizes and ground-slope exclusions. Spatial MultiMesh batches let the renderer cull trees outside each shadow/frustum region. A brief tremor and dimming mark the lighthouse noticing you. The camera pressure narrows the field of view from 69 to 55 degrees.
-- Immediate rain with 18-second gust variation drives world-space drops and 96 shared nearby strike/splash slots. Each nearby streak lands at its paired collision-tested splash position and time. Moving three-dimensional fog banks, eased by 25% without changing their structure or the dithering, integrate extinction through air and surfaces, retain nearby footing and thin above the coast; the old material haze and standard environment fog are disabled. Deep galleries suppress rain and lens droplets.
-- Six shared wave components drive the sea, diving and the Morrow motor launch's height/pitch/roll. Narrow broken shore wash, sparse crest flecks, local light and a silver moon reflection replace broad foam patches. The launch is farther offshore at (-74,54), lit by a small lamp, with a trembling hooded passenger and directional breathing. A distant wreck marks the horizon. Collect the green anchor and amber lens with E; release the roughly 25.6 m ritual fork through its reachable binding on the basin causeway. It remains in the world. After a brief hush, a 42-second climax raises the sea 24 m, carries the player upward, escalates alarms and bounded camera shake, then returns to spawn with the lighthouse red and twelve distant lighthouses emerging through fog. R cancels the sequence. Signals last for the session; there is no drowning timer.
-- Field recordings of rain, wind and surf form the coastal ambience. A public-domain civil-defence recording begins seven seconds in and returns once after the ritual; acquisition and descent use separately authored event cues with shared cooldowns. Saturation, uneven pitch, a 1.85 kHz low-pass filter and reverb turn it into a harsher distant warning. One car sounds an eight-second alarm on approach and rearms only after leaving. Four unchanged Horror Audio selections supply the contextual score: Listening Membrane (36 seconds) in the ocean, Counterweight Vault (36 seconds) for lighthouse attention, Dead Letter Circuit (48 seconds) on the stairs and Lacuna Relay (38 seconds) near/in the red sea. Stable proximity triggers use 1.6-second crossfades and preserve playback positions on return. Counterweight enters at six seconds. Completed pieces leave an 18-second quiet gap; rain, wind and surf retain an audible presence beneath the performances. Lighthouse attention retains the moving storm clouds; the sky darkens on approach and deep galleries take their light from the red sea. Recorded footsteps vary by surface, and anchor/lens pickups have separate metallic/glassy resonances. A 42-second original SuperCollider performance adds sustained sub-bass and long decays to the ritual. Underwater bubbles and filtering follow camera depth. QA records the post-limiter mix.
-- Cached resources, spatial vegetation batches, shared infrastructure geometry and three low-poly CC0 vehicles remain. Indicators have visible blinking lenses at both ends. Tests and captures drain the audio thread before shutdown.
-- The BAT launches fullscreen; F11 toggles windowed mode. The performance hook measures wall-clock frame intervals after 240 warmup frames over 1,440 samples. It reports whether the 95th percentile meets 144 fps and fails above the 60 fps minimum. Measurements describe the tested hardware and view, not a guarantee on every machine.
-
-## Repository layout
-
 ```text
-PROJECT_MAP.json        Code owners, related files and checks
-docs/                   Roadmap, world design, contracts, topology, architecture and dated QA
-assets/                 Runtime-only audio, fonts, models, sky, and textures
-scenes/                 Small authored entry scenes
-shaders/
-  effects/              Fog, rain, and lighthouse volumes
-  environment/          Terrain, foliage, water, and shore materials
-  post/                 Full-screen presentation treatment
-src/
-  audio/                Ambience and bus director
-  core/                 Composition root and resource catalog
-  player/               First-person controller
-  systems/              Weather and chasm-progression directors
-  world/                Focused terrain, ocean, prop, abyss, and lighthouse builders
-tests/
-  unit/                 Deterministic progression and cache checks
-  integration/          Full scene/physics/runtime smoke test
-tools/
-  assets/               Offline asset generators
-  qa/                   Static project validator
-  release/              Official Godot export path and quarantined legacy packager
-artifacts/               Ignored QA frames and release outputs
-legacy/                  Ignored historical prototype and replaced generated assets
+WASD / Mouse      Walk and look around
+Shift             Sprint
+Space             Jump on land; hold in water to rise, release to sink
+E                 Interact
+T                 Hold to speed through the opening sky shift
+F8 / F11          Toggle retro detail / fullscreen
+Esc / Click       Release or recapture the cursor
+R / P / L         Return to spawn / jump to chasm rim / toggle aftermath
 ```
 
-Godot ignores offline tools, generated artifacts, and legacy material during runtime imports; the export preset also excludes tests. Generated editor/cache data, QA output, and releases are excluded from Git.
+---
 
-## Run and test
+## Quick Start
 
-For the normal play path, double-click `Launch_Mysterium_Shore.bat`. It verifies Godot 4.7.1 stable, uses the bundled GUI build and does not use the console wrapper. You can also open `project.godot` in Godot 4.7.1 or use a matching command-line build:
-
-```powershell
-godot.exe --path .
-
-python tools\qa\validate_project.py
-godot.exe --headless --log-file .godot\test_progression.log --path . -s tests\unit\test_progression.gd
-godot.exe --headless --log-file .godot\test_resource_catalog.log --path . -s tests\unit\test_resource_catalog.gd
-godot.exe --headless --log-file .godot\test_horror_direction.log --path . -s tests\unit\test_horror_direction.gd
-godot.exe --headless --log-file .godot\test_atmosphere.log --path . -s tests\unit\test_atmosphere.gd
-godot.exe --headless --log-file .godot\test_smoke.log --path . -s tests\integration\smoke_test.gd
-godot.exe --headless --audio-driver Dummy --log-file .godot\test_time_sequence.log --path . -s tests\integration\time_sequence_test.gd
-godot.exe --headless --audio-driver Dummy --log-file .godot\test_collision_sequence.log --path . -s tests\integration\collision_sequence_test.gd
-```
-
-`Mysterium Shore.lnk` launches the BAT with the transparent lighthouse icon.
-After moving the checkout, regenerate it with `tools/release/create_launcher_shortcut.ps1`.
-The PNG and multi-size ICO are in `assets/icons/`; this pass does not build an EXE.
-The current encounter, sound and rendering evidence is in
-[Coherence QA](docs/COHERENCE_QA_2026_09_29.md).
-
-Graphical QA hooks are routed after `--`:
+Requires **Godot 4.7.1**.
 
 ```powershell
-godot.exe --path . --fullscreen --resolution 1920x1080 -- --performance-test
-godot.exe --path . -- --capture=artifacts/qa/route.png
-godot.exe --path . -- --capture=artifacts/qa/abyss.png --capture-abyss-lip
-godot.exe --path . -- --capture=artifacts/qa/boat.png --capture-boat --capture-night
+# 1. Run directly from source
+godot --path .
 
-godot.exe --path . -- --capture=artifacts/qa/sump.png --capture-sump --capture-night
-
-godot.exe --path . -- --capture=artifacts/qa/lighthouse.png --capture-lighthouse
-godot.exe --path . -- --capture=artifacts/qa/lighthouse-watch.png --capture-lighthouse-watch
-godot.exe --path . -- --capture=artifacts/qa/rain-low.png --capture-rain-low
-godot.exe --path . -- --capture=artifacts/qa/rain-gust.png --capture-rain-gust
-godot.exe --path . -- --capture=artifacts/qa/day.png --capture-day
-godot.exe --path . -- --capture=artifacts/qa/night.png --capture-night
-godot.exe --path . -- --capture=artifacts/qa/weather-calm.png --capture-weather-calm
-godot.exe --path . -- --capture=artifacts/qa/weather-squall.png --capture-weather-squall
-godot.exe --path . -- --capture=artifacts/qa/trees-watch.png --capture-trees-watch
-```
-
-`swim_exploration_test.gd` exercises the complete two-signal swim and return using real controller input. `scene_coherence_test.gd` checks paired rain, boat flotation, car lights and sheltered galleries, with thirteen graphical views. The acceptance test checks shoulder/lip support, a controller fall/reset, deep open shaft, continuous ocean, beam attachment and scanning. `descent_walk_test.gd` walks down and back up using the actual player controller. `refinement_visual_test.gd` captures lights, forest and galleries and checks alarm entry/stop/rearming. The audio test writes a reviewable mix to `artifacts/qa/coastal-mix.wav`.
-
-Vehicle capture modes are `--capture-car-sedan`, `--capture-car-wagon`, and `--capture-car-burned`. Abyss progression modes are `--capture-abyss-far`, `--capture-abyss-mid`, and `--capture-abyss-lip`.
-
-## Windows release
-
-Install the matching Godot 4.7.1 export templates, then run:
-
-```powershell
+# 2. Optional: export a standalone Windows executable
 .\tools\release\build_release.ps1 -GodotExecutable "C:\path\to\Godot_v4.7.1-stable_win64_console.exe"
+
+# 3. Launch a locally exported build
+.\Launch_Mysterium_Shore.bat
 ```
 
-The official exporter writes one embedded-PCK executable to `artifacts/releases/windows/MysteriumShore.exe`. The former executable-grafting script is retained only as `tools/release/package_executable_legacy.py` for provenance and must not be used for releases.
+> **Note:** Prebuilt `MysteriumShore.exe` binaries exceed GitHub's 100 MiB file limit and are excluded from the repository. Everything runs offline from source in Godot or builds locally in one command.
 
-Third-party asset provenance is recorded in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+---
+
+## Credits
+
+Built with [Godot Engine](https://godotengine.org/). Design notes live in [docs/WORLD_DESIGN.md](docs/WORLD_DESIGN.md) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Third-party models, textures, skies, and field recordings are attributed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+---
+
+*Author: Jeffrey Morais*
+
+---
+
+<br>
+<br>
+<br>
+
+<p align="center">
+  <img src="docs/media/closing_aftermath.webp" alt="Dark waves rolling beneath the towering blue-and-white monolith, pale moon, and distant horizon lights in fog" width="760"/>
+</p>
+
+<br>
+
+<p align="center"><sub><i>?</i></sub></p>
+
+<br>
+
+<p align="center"><sub>The water settled back to where it was.</sub></p>
+
+<p align="center"><sub>The road looks the same in the rain.</sub></p>
+
+<br>
+
+<p align="center"><sub>. . .</sub></p>
+
+<br>
+
+<p align="center"><sub>There was only one head up there</sub></p>
+
+<p align="center"><sub>when you parked the car.</sub></p>
+
+<br>
+
+<p align="center"><sub><i>Mysterium Shore</i></sub></p>
+
+<br>
+<br>
+
+<!-- You stood at the rim for six seconds. -->
+<!-- Count the blue lights on the horizon before the fog closes again. -->

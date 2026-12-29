@@ -35,8 +35,6 @@ REQUIRED_FILES = (
     "assets/models/vehicles/psx/sedan/Car2.obj",
     "assets/models/vehicles/psx/wagon/Car.obj",
     "assets/models/vehicles/psx/burned/Car6.obj",
-    "docs/ROADMAP.md",
-    "docs/roadmap_status.json",
     "docs/WORLD_DESIGN.md",
     "docs/CONTRACTS.md",
     "docs/world_layout.json",
@@ -232,10 +230,11 @@ def project_map_references(value: object) -> list[str]:
     require(engine.get("renderer") == "gl_compatibility", "Project map must retain Compatibility baseline")
     require(engine.get("physics_backend") == "Jolt Physics", "Project map must retain verified Jolt baseline")
     paths = _strings(data.get("start_here"), "Project map start_here", nonempty=True)
-    for key in ("tuning", "roadmap", "roadmap_status", "world_design", "player_contracts", "design_topology"):
+    for key in ("tuning", "world_design", "player_contracts", "design_topology"):
         paths.append(_text(data.get(key), f"Project map {key}"))
-    if "baseline_review" in data:
-        paths.append(data["baseline_review"])
+    for key in ("roadmap", "roadmap_status", "baseline_review"):
+        if key in data:
+            paths.append(_text(data.get(key), f"Project map {key}"))
     categories = _object(data.get("categories"), "Project map categories")
     require(bool(categories), "Project map needs categories")
     for name, description in categories.items():
@@ -381,6 +380,8 @@ def validate_project_map() -> None:
 
 
 def validate_roadmap_status() -> None:
+    if not (ROOT / "docs/roadmap_status.json").is_file():
+        return
     _validate_files(roadmap_status_references(read_json("docs/roadmap_status.json")), "Roadmap status")
 
 

@@ -194,7 +194,7 @@ The fourth-pass evidence was written to `artifacts/qa/r1-fourth/`:
 Use the actual Compatibility renderer, without headless, for those captures.
 `r1_fourth_evidence.py assemble` uses QA-only Pillow/numpy to build contact sheets,
 GIFs and temporal measurements; `seal` records source/evidence hashes and Git HEAD.
-These packages are available in the Codex bundled Python. The pure-stdlib `prepare`
+These packages require Pillow and NumPy when running optional visual-assembly scripts. The pure-stdlib `prepare`
 and `seal` modes do not need them. All outputs remain human-review evidence.
 The rig unit additionally checks full upper-spine/neck frame continuity, live body
 and crown response through finale, and pose invariance under E11-E14/compression.

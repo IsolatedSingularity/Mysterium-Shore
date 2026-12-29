@@ -58,11 +58,13 @@ class MetadataTests(unittest.TestCase):
     def test_checked_in_metadata_schema(self):
         # Actual checked-in JSON; existence/contents of its referenced assets are
         # checked only by the full validate_project.py command in a real checkout.
-        for path, check in (
+        checks = [
             ("PROJECT_MAP.json", qa.project_map_references),
-            ("docs/roadmap_status.json", qa.roadmap_status_references),
             ("docs/world_layout.json", qa.world_layout_references),
-        ):
+        ]
+        if (qa.ROOT / "docs/roadmap_status.json").is_file():
+            checks.append(("docs/roadmap_status.json", qa.roadmap_status_references))
+        for path, check in checks:
             with self.subTest(path=path):
                 check(qa.read_json(path))
 
