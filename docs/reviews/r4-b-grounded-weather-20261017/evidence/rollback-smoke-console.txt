@@ -1,9 +1,0 @@
-C:\Users\hunkb\OneDrive\Documents\Embryo\Shore\artifacts\r4-b-grounded-weather-20261017\artifacts\grounded-20261017\rol
-lback\Verify-Rollback.ps1 : Rollback hash mismatch: assets/audio/abyss/abyss_wind.wav.import
-At C:\Users\hunkb\OneDrive\Documents\Embryo\Shore\artifacts\r4-b-grounded-weather-20261017\artifacts\grounded-20261017\
-rollback\Verify-Rollback.ps1:16 char:11
-+ } catch { Write-Error $_; exit 1 }
-+           ~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: (:) [Write-Error], WriteErrorException
-    + FullyQualifiedErrorId : Microsoft.PowerShell.Commands.WriteErrorException,Verify-Rollback.ps1
- 

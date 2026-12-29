@@ -1,8 +1,0 @@
-Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
-
-R2_SLICE { "rise": 0.0, "mean_slice_error_m": 0.00003880534777, "wave_solve_error_m": 0.00004262520325, "min_seal_m": 0.00811546833647, "max_seal_m": 0.13307558721138, "min_double_triangle_area": 0.04153892025352 }
-R2_SLICE { "rise": 6.0, "mean_slice_error_m": 0.00002175468614, "wave_solve_error_m": 0.00002824834527, "min_seal_m": 0.00955989558031, "max_seal_m": 0.13649905538686, "min_double_triangle_area": 0.04153892025352 }
-R2_SLICE { "rise": 12.0, "mean_slice_error_m": 0.00002181665924, "wave_solve_error_m": 0.00002504403991, "min_seal_m": 0.00568860830117, "max_seal_m": 0.13200992714157, "min_double_triangle_area": 0.04153892025352 }
-R2_SLICE { "rise": 18.0, "mean_slice_error_m": 0.00002433534046, "wave_solve_error_m": 0.00002416990807, "min_seal_m": 0.01628148977021, "max_seal_m": 0.13520413055424, "min_double_triangle_area": 0.04153892025352 }
-R2_SLICE { "rise": 24.0, "mean_slice_error_m": 0.00002400672007, "wave_solve_error_m": 0.00003604204363, "min_seal_m": 0.02046044361634, "max_seal_m": 0.14158115104918, "min_double_triangle_area": 0.04153892025352 }
-R2_BOUNDARY_PASS

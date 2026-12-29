@@ -7,11 +7,39 @@
 __pycache__/
 *.py[cod]
 
-# Generated evidence and distributable builds do not belong beside source.
+# Generated evidence, caches, and distributable builds do not belong beside source.
 artifacts/
 build/
 dist/
+*.exe
+*.pck
+*.dll
 
-# Historical prototypes are retained locally but excluded from the active game.
+# Local authoring dumps, historical prototypes, and heavy review media.
 legacy/
+art_source/
+scenes/prototypes/
+docs/reviews/**/*.mp4
+docs/reviews/**/*.avi
+docs/reviews/**/*.mkv
+docs/reviews/**/*.gif
+docs/reviews/**/*.webp
+docs/reviews/**/*.png
+docs/reviews/**/*.jpg
+docs/reviews/**/*.wav
+docs/reviews/**/*.flac
+docs/reviews/**/*.ogg
+docs/reviews/**/*.zip
+docs/reviews/**/*.gz
+docs/reviews/**/*.log
+vendor/
+*license-page*.html
+
+# Local machine shortcuts, build stamps, and secrets.
 build_identity.json
+*.lnk
+*.url
+.env
+.env.*
+*.keystore
+*.secret*

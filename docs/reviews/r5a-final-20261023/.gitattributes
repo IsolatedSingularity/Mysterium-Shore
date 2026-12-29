@@ -1,5 +1,0 @@
-# Stable published text; original raw logs remain under local artifacts.
-evidence/** text eol=lf
-*.png -text
-*.gz -text
-media/** -text

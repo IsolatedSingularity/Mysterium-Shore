@@ -81,16 +81,12 @@ func update_weather(wind_strength: float, wind_direction: Vector2) -> void:
 		material.set_shader_parameter("wind_strength", wind_strength)
 		material.set_shader_parameter("wind_direction", wind_direction)
 
-
 func update_chasm_influence(influence: float) -> void:
 	for material in _prop_materials:
 		material.set_shader_parameter("abyss_influence", clampf(influence, 0.0, 1.0))
 
-
-func update_abyss_watch(influence: float, watcher_position: Vector3) -> void:
-	# Trees keep their proportions; the moving landmark carries the impossible motion.
+func update_abyss_watch(_influence: float, _watcher_position: Vector3) -> void:
 	pass
-
 
 func _road_center(z: float) -> float:
 	return float(_road_curve.call(z))

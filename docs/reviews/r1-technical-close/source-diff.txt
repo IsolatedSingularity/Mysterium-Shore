@@ -1,7 +1,0 @@
-diff --git a/shaders/post/postprocess.gdshader b/shaders/post/postprocess.gdshader
-index ef610a7..a67ca6b 100644
---- a/shaders/post/postprocess.gdshader
-+++ b/shaders/post/postprocess.gdshader
-@@ -42 +42 @@ void fragment() {
--	color=floor(color*steps+0.5+threshold*0.42)/steps;
-+	color=floor(color*steps+0.5+threshold*0.80)/steps;

@@ -1,6 +1,0 @@
-Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
-OpenGL API 3.3.0 Core Profile Context 25.20.32.03.251128 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon(TM) 860M Graphics
-
-R4B_ACCUMULATION_SITES []
-R3_OLD_B_INTEGRATED_REVIEW UNACCEPTED HOLD: maintenance access incomplete
-R4B_STARTUP {"cover_size":"(480.0, 270.0)","duration_ms":311,"effects":[{"amount":1400,"kind":"particles","name":"GustDrivenRain"},{"amount":72,"kind":"particles","name":"ChasmMineralDust"},{"kind":"multimesh","name":"RainSurfaceImpacts","visible_instances":2},{"kind":"multimesh","name":"NearRainStrikes","visible_instances":2}],"reason":"cancelled","success":false,"views":[]}

@@ -6,6 +6,7 @@ var _stone: ShaderMaterial
 var _iron: StandardMaterial3D
 var _treads: StandardMaterial3D
 var _wall_faces: PackedVector3Array
+var _wall_buckets: Dictionary = {}
 var support_stations: Array[Dictionary] = []
 var expected_support_stations := 0
 
@@ -47,6 +48,14 @@ func build(abyss: ShoreAbyss) -> void:
 	_build_lining(abyss)
 	_wall_faces = (abyss.get_node("ExcavatedFacing") as MeshInstance3D).mesh.get_faces()
 	_wall_faces.append_array((get_node("ConcreteCollars") as MeshInstance3D).mesh.get_faces())
+	_wall_buckets.clear()
+	for k in range(0, _wall_faces.size(), 3):
+		var a := _wall_faces[k]; var b := _wall_faces[k+1]; var c := _wall_faces[k+2]
+		var lo := int(floor(minf(a.y, minf(b.y, c.y)) / 5.0))
+		var hi := int(floor(maxf(a.y, maxf(b.y, c.y)) / 5.0))
+		for bucket in range(lo, hi + 1):
+			if not _wall_buckets.has(bucket): _wall_buckets[bucket] = []
+			(_wall_buckets[bucket] as Array).append(k)
 	route_points.append(Vector3(float(abyss._road_curve.call(140.0)),0.025,140.0))
 	for i in 641:
 		route_points.append(abyss.route_point(float(i)/640.0))
@@ -139,6 +148,7 @@ func build(abyss: ShoreAbyss) -> void:
 	metal.generate_normals()
 	ShoreGeometry.add_static_mesh(self,"RailsGratingsAndCables",metal.commit(),_iron,false)
 	_wall_faces.clear()
+	_wall_buckets.clear()
 	var basin := preload("res://src/world/chasm_basin.gd").new()
 	add_child(basin)
 	basin.build(abyss,end,tangent,side)
@@ -219,7 +229,8 @@ func _wall_attachment(origin: Vector3,outward: Vector3) -> Dictionary:
 	var result := {}
 	# Intersect the actual visible triangles, including concrete collars and
 	# authored recesses. Sampling the smooth shaft formula leaves floating plates.
-	for k in range(0,_wall_faces.size(),3):
+	var bucket := int(floor(origin.y / 5.0))
+	for k in _wall_buckets.get(bucket, []):
 		var a := _wall_faces[k]; var b := _wall_faces[k+1]; var c := _wall_faces[k+2]
 		if origin.y<minf(a.y,minf(b.y,c.y)) or origin.y>maxf(a.y,maxf(b.y,c.y)): continue
 		var hit = Geometry3D.ray_intersects_triangle(origin,outward,a,b,c)

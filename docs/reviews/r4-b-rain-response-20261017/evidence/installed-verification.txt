@@ -1,3 +1,0 @@
-Root runtime equivalent to 7038f240b2276bb8623611228fb7170efd586430; installed producing identity verified.
-PLAYABLE REVIEW / ART UNACCEPTED / R4 OPEN: 7038f240b2276bb8623611228fb7170efd586430 SHA256=fa4c0941c382d3f502d47af3a8d1a91363e98c3800166a2e36be6655b7584cd1
-Nominated source: C:\Users\hunkb\OneDrive\Documents\Embryo\Shore\artifacts\r4-b-rain-response-20261017

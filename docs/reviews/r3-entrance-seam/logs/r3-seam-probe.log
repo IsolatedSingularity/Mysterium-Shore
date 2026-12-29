@@ -1,8 +1,0 @@
-Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
-
-CONTACT /root/MysteriumShore/ShoreWorld/Abyss/FracturedHeadlandVolume/FracturedHeadlandVolumeCollision at=(-3.065628, 0.024933, 142.097) normal=(0.056888, 0.259942, 0.963947)
-ROUTE [(-5.000735, 0.025, 140.0), (-4.988424, 0.025, 142.0), (-4.858393, -0.002148, 142.5647), (-4.486636, -0.079687, 143.0628), (-3.900653, -0.201758, 143.5001), (-3.127945, -0.3625, 143.8823), (-2.196014, -0.556055, 144.2155), (-1.132361, -0.776563, 144.5053), (0.035514, -1.018164, 144.7577), (1.280108, -1.275, 144.9785)]
-SCRIPT ERROR: Invalid call to function '_quit_cleanly' in base 'Node3D (main.gd)'. Expected 1 argument(s).
-   at: run (res://tests/integration/r3_seam_probe.gd:27)
-   GDScript backtrace (most recent call first):
-       [0] run (res://tests/integration/r3_seam_probe.gd:27)

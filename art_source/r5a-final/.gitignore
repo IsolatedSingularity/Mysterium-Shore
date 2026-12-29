@@ -1,5 +1,0 @@
-# Local intermediate exports and Blender backups; current exports live under assets/models/organs.
-*.blend1
-*.glb
-# Exact raw license captures are published as lossless gzip archives.
-audio/*-license.html

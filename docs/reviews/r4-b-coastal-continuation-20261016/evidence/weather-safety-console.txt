@@ -1,6 +1,0 @@
-Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
-
-R4B_ACCUMULATION_SITES [(-12.30245, -1.08, 122.0)] spill=-1.06971739370152 triangles=303
-R3_OLD_B_INTEGRATED_REVIEW UNACCEPTED HOLD: maintenance access incomplete
-R4B_STARTUP {"duration_ms":0,"effects":[],"reason":"headless: no render warmup","success":true,"views":[]}
-R4B_SAFETY_PASS checks=1213

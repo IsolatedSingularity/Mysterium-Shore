@@ -190,6 +190,17 @@ recording WAVs. Changes: excerpt, mono downmix, 70 Hz high-pass/12 kHz low-pass,
 Exact processing and hashes: tools/qa/r4b_believability_assets.py and provenance.json.
 Runtime files: assets/audio/weather/materials/. Human headphone audition pending.
 
+## R5-A anatomical models and provisional organ audio
+
+- **3D Reference Organ for Brain, Female v1.3 (2023)** by **Kristen Browne and Heidi Schlehlein**: https://doi.org/10.48539/HBM425.NDKM.969 , NIH 3D entry **3DPX-020959 (version 2)**: https://3d.nih.gov/entries/3DPX-020959?version=2 (**CC BY 4.0**, https://creativecommons.org/licenses/by/4.0/ ). Derivative game exterior in `assets/models/organs/brain.glb` (unified exterior mesh, decimated, vertex cavity shading, localized pressure/twitch morph targets; no endorsement implied).
+- **MakeHuman / MPFB2 Eye** front mesh and iris texture (CC0 1.0), extended into closed posterior sclera and optic sheath in `assets/models/organs/eye.glb` and `assets/models/organs/eye-albedo.png`.
+- **25 CC0 mud sfx** by **rubberduck**: https://opengameart.org/content/25-cc0-mud-sfx (CC0 1.0).
+- **8 wet squish, slurp impacts** by **Independent.nu** (submitted by **qubodup**): https://opengameart.org/content/8-wet-squish-slurp-impacts (CC0 1.0). Derived mono organ voice clips live in `assets/audio/organs/`.
+
+## R6-A outdoor rain and foliage audio
+
+- Outdoor rain/foliage recordings by **Joseph Sardin** (BigSoundBank, CC0 1.0): *Rain on concrete* (`s1289`), *Rain on puddle* (`s1290`), and tall-grass wind recordings, converted to seamless PCM loops under `assets/audio/weather/outdoor/` (`road-detail.wav`, `water-detail.wav`, `grass-wind.wav`).
+
 ## R5-A anatomical correction, 23 October 2026, ART UNACCEPTED
 
 - Eye: MakeHuman high-poly system eye and brown eye map, Data Collection AB,

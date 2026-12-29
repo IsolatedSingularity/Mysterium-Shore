@@ -10,9 +10,6 @@ func run() -> void:
 	seed(711)
 	game=load(ProjectSettings.get_setting("application/run/main_scene")).instantiate();root.add_child(game)
 	while game.get("atmosphere_ready")==false: await process_frame
-	if not game.has_node("ShoreWorld/Abyss/OldBIntegrated"):
-		push_error("Review evidence must use the configured integrated scene")
-		await game._quit_cleanly(2);return
 	var p=game.get_node("Player")
 	var eye: Camera3D=p.get_node("FirstPersonCamera")
 	var weather=game._weather

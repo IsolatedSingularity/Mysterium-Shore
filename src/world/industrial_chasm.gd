@@ -6,6 +6,7 @@ const TIERS := [18.0,43.0,70.0,99.0]
 const PIPE_RADII := [1.7,0.72,0.38]
 var _abyss: ShoreAbyss
 var _faces: PackedVector3Array
+var _face_buckets: Dictionary = {}
 var _surfaces: Array[SurfaceTool]=[]
 var _materials: Array[Material]=[]
 var mounts: Array[Dictionary]=[]
@@ -17,6 +18,13 @@ var _root: Node3D
 func build(abyss: ShoreAbyss) -> void:
 	name="IndustrialInstallation"; _abyss=abyss
 	_faces=(abyss.get_node("ExcavatedFacing") as MeshInstance3D).mesh.get_faces()
+	_face_buckets.clear()
+	for i in range(0,_faces.size(),3):
+		var lo := int(floor((minf(_faces[i].y,minf(_faces[i+1].y,_faces[i+2].y))-0.01)/5.0))
+		var hi := int(floor((maxf(_faces[i].y,maxf(_faces[i+1].y,_faces[i+2].y))+0.01)/5.0))
+		for b in range(lo,hi+1):
+			if not _face_buckets.has(b): _face_buckets[b]=[]
+			(_face_buckets[b] as Array).append(i)
 	_unit_box.size=Vector3.ONE
 	_unit_pipe.top_radius=1; _unit_pipe.bottom_radius=1; _unit_pipe.height=1
 	_unit_pipe.radial_segments=12; _unit_pipe.rings=1
@@ -45,6 +53,7 @@ func build(abyss: ShoreAbyss) -> void:
 	for a in [0.48,1.22,3.62]: _machine(a)
 	_finish()
 	_faces.clear()
+	_face_buckets.clear()
 
 func _begin(label: String) -> void:
 	_root=Node3D.new(); _root.name=label; add_child(_root)
@@ -59,6 +68,7 @@ func _finish() -> void:
 		var node := MeshInstance3D.new(); node.name="Concrete" if i==0 else "Services%d"%i
 		node.mesh=mesh; node.material_override=_materials[i]
 		node.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		node.visibility_range_end=195.0
 		_root.add_child(node)
 
 func _radial(a: float) -> Vector3: return Vector3(sin(a),0,-cos(a))
@@ -68,12 +78,16 @@ func _wall(a: float,d: float) -> Vector3:
 	var start := ShoreAbyss.CENTER+Vector3.DOWN*d
 	var end := start+_radial(a)*130.0
 	var best := end
-	for i in range(0,_faces.size(),3):
+	var best_dist := start.distance_squared_to(best)
+	var bucket := int(floor(-d/5.0))
+	for i in _face_buckets.get(bucket,[]):
 		var lo := minf(_faces[i].y,minf(_faces[i+1].y,_faces[i+2].y))
 		var hi := maxf(_faces[i].y,maxf(_faces[i+1].y,_faces[i+2].y))
 		if -d<lo-0.01 or -d>hi+0.01: continue
 		var hit: Variant=Geometry3D.segment_intersects_triangle(start,end,_faces[i],_faces[i+1],_faces[i+2])
-		if hit!=null and start.distance_squared_to(hit)<start.distance_squared_to(best): best=hit
+		if hit!=null:
+			var dist := start.distance_squared_to(hit)
+			if dist<best_dist: best=hit; best_dist=dist
 	return best
 
 func _at(a: float,d: float,inset: float) -> Vector3:
@@ -105,10 +119,11 @@ func _mount(a: float,d: float,p: Vector3) -> void:
 	# Relocate a whole bracket below the route, preserving its mounting logic.
 	# Never clip random triangles out of a finished support to obtain clearance.
 	var original_d := d
-	while not _clear_crossing(_wall(a,d),p,0.6) or not _clear_crossing(_wall(a,d)+Vector3.DOWN*1.8,p,0.4):
+	var wall := _wall(a,d)
+	while not _clear_crossing(wall,p,0.6) or not _clear_crossing(wall+Vector3.DOWN*1.8,p,0.4):
 		d+=4.0; p+=Vector3.DOWN*4.0
 		if d-original_d>20: push_error("Industrial bracket cannot clear gallery"); return
-	var wall := _wall(a,d)
+		wall=_wall(a,d)
 	_box(wall,Vector3(1.4,1.8,0.5),2,a)
 	_beam(wall,p,0.38,0.48,2)
 	_beam(wall+Vector3.DOWN*1.8,p,0.18,0.22,2)

@@ -1,5 +1,0 @@
-*.md text eol=lf
-.gitattributes text eol=lf
-SHA256SUMS.json text eol=lf
-evidence/** -text -diff
-media/** -text -diff

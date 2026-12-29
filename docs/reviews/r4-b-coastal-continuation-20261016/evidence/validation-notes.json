@@ -1,6 +1,0 @@
-{
-  "final_import": "Normal-access Godot headless editor import completed; retained console contains no ERROR/WARNING. Shell wrapper exit 1 is rg no-match, not a Godot failure.",
-  "retained_parse_failure": "rain_accumulation.gd z inferred from Variant loop item; explicit float repaired, check-only and subsequent actual renderer runs succeeded.",
-  "initial_sandbox_crash": "Godot could not create user://C: then signal 11; normal-access retry used absolute log destination. Console output is in chat; successful retry/import log retained.",
-  "local_only": "Godot-generated import newline differences and generated UIDs are excluded from authored commits; no pre-existing worktree files cleaned."
-}

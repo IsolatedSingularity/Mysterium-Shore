@@ -86,6 +86,8 @@ func build(abyss: ShoreAbyss,end: Vector3,tangent: Vector3,side: Vector3) -> voi
 		bounce.omni_range=58.0
 		add_child(bounce)
 		_lights.append(bounce)
+	for child in find_children("*", "GeometryInstance3D", true, false):
+		(child as GeometryInstance3D).visibility_range_end = 195.0
 
 func awaken() -> void:
 	if response_count>0: return

@@ -1,4 +1,0 @@
-Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
-OpenGL API 3.3.0 Core Profile Context 25.20.32.03.251128 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon(TM) 860M Graphics
-
-RELIC_DIAGNOSTIC_PASS bounds={ "min": [2.23848700523376, -126.090621948242, 189.85676574707], "max": [11.395959854126, -94.3072967529297, 201.448532104492], "size": [9.15747284889221, 31.7833251953125, 11.5917663574219] } above_water_landing_pixels=(34.50914, 43.94917)

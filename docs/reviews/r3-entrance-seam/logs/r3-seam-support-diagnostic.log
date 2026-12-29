@@ -1,7 +1,0 @@
-Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
-
-SUPPORT_NEIGHBOR (0.001, 0.0, 0.0) { "position": (-2.098408, 0.025, 141.0), "normal": (0.0, 1.0, 0.0), "face_index": -1, "collider_id": 48486155825, "collider": RoadCollisionBed:<StaticBody3D#48486155825>, "shape": 102, "rid": RID(274877906949) }
-SUPPORT_NEIGHBOR (-0.001, 0.0, 0.0) { "position": (-2.100407, 0.025, 141.0), "normal": (0.0, 1.0, 0.0), "face_index": -1, "collider_id": 48486155825, "collider": RoadCollisionBed:<StaticBody3D#48486155825>, "shape": 104, "rid": RID(274877906949) }
-SUPPORT_NEIGHBOR (0.0, 0.0, 0.001) { "position": (-2.099407, 0.025, 141.001), "normal": (0.0, 1.0, 0.0), "face_index": -1, "collider_id": 48486155825, "collider": RoadCollisionBed:<StaticBody3D#48486155825>, "shape": 102, "rid": RID(274877906949) }
-SUPPORT_NEIGHBOR (0.0, 0.0, -0.001) { "position": (-2.099407, 0.025, 140.999), "normal": (0.0, 1.0, 0.0), "face_index": -1, "collider_id": 48486155825, "collider": RoadCollisionBed:<StaticBody3D#48486155825>, "shape": 104, "rid": RID(274877906949) }
-SEAM_SUPPORT_FAIL rays=5185 failures=1

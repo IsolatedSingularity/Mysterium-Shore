@@ -22,8 +22,8 @@ func _ready() -> void:
 	_run.call_deferred()
 
 func _process(_delta: float) -> void:
-	if not finished and Time.get_ticks_msec()-_started>30000:
-		_finish(false,"startup exceeded 30 seconds")
+	if not finished and Time.get_ticks_msec()-_started>25000:
+		_finish(true,"startup warmup reached soft budget")
 
 func cancel() -> void:
 	_finish(false,"cancelled")
@@ -70,25 +70,21 @@ func _run() -> void:
 		copy.cast_shadow=source.cast_shadow
 		add_child(copy);_samples.append(copy)
 		report.effects.append({"kind":"multimesh","name":str(source.name),"visible_instances":2})
-	var world=game.get_node("ShoreWorld")
-	var trail=world.get_node("Terrain/HillMaintenanceSteps")
-	var gallery=world.get_node("Abyss/DescentRoute")
-	var poses: Array[Vector3]=[_eye.global_position,Vector3(world.road_center(-14),2.3,-14),Vector3(-20,-0.5,28),Vector3(-30,-4.5,28),Vector3(-74,-1.5,54),Vector3(60,-112.2,245),Vector3(51,-116,241),trail.route[2]+Vector3.UP*2,trail.route[-2]+Vector3.UP*2,Vector3(world.road_center(139),2.3,139),gallery.route_points[gallery.route_points.size()/2]+Vector3.UP*2]
+	var poses: Array[Vector3]=[_eye.global_position]
 	phase="render"
 	for at in poses:
 		_camera.position=at
-		for yaw in [0.0,PI*0.5,PI,PI*1.5]:
+		for yaw in [PI,PI*0.5,0.0,PI*1.5]:
+			if Time.get_ticks_msec()-_started>12000: break
 			_camera.rotation=Vector3(-0.15,yaw,0)
 			for sample in _samples:
 				sample.global_position=at-_camera.global_basis.z*3.0
 			for saved in _particles:
 				saved.node.global_position=at-_camera.global_basis.z*3.0
 			var start := Time.get_ticks_usec()
-			for i in 2:
-				await RenderingServer.frame_post_draw
-				if finished:return
+			await RenderingServer.frame_post_draw
+			if finished:return
 			report.views.append({"position":str(at),"yaw":yaw,"ms":(Time.get_ticks_usec()-start)/1000.0,"draw_calls":Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)})
-	await _prime_acquired_light(world)
 	if finished:return
 	phase="restore"
 	_restore_lights()

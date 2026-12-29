@@ -1,6 +1,0 @@
-Installed candidate: bdd75a72df8954cec34034d2e9c0461a76130241 SHA256=648C7655BA4BAE22F254EFB2CD75D8928DDCC3AD32D30DDCACABA8122C98E464
-Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
-OpenGL API 3.3.0 Core Profile Context 25.20.32.03.251128 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon(TM) 860M Graphics
-
-BUILD_IDENTITY {"runtime":"industrial-chasm-prototype","source_commit":"bdd75a72df8954cec34034d2e9c0461a76130241","engine":"4.7.1.stable.official.a13da4feb","branch":"codex/aftermath-hydra-v6-duet"}
-

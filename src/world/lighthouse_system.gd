@@ -469,19 +469,7 @@ func head_render_origins() -> Array[Vector3]:
 	return [_watch_origin.global_position,hydra.optical.global_position]
 
 func attention_metrics() -> Dictionary:
-	var optical := _head_pose*Vector3(0,deck_height+0.04*lantern_axial_scale,0)
-	var gross := -_head_pose.basis.z
-	var actual := (_watcher_position-_watch_origin.global_position).normalized()
-	var beam := -_beacon_pivot.global_basis.orthonormalized().z
-	var target := canonical_attention_target()
-	var rest_bearing := _watcher_position-ISLAND_POSITION
-	return {"live_player":str(_watcher_position),"canonical_target":str(target),
-		"body_bearing":str(Vector3(_spine_poses[-1].basis.y.x,0,_spine_poses[-1].basis.y.z).normalized()),
-		"bend_plane_bearing":str(Vector3(rest_bearing.x,0,rest_bearing.z).normalized().rotated(Vector3.UP,BOW_AZIMUTH)),
-		"signed_tip_degrees":rad_to_deg(_spine_angles[-1]),"gross_forward":str(gross),
-		"gross_residual_degrees":rad_to_deg(gross.angle_to((target-optical).normalized())),
-		"actual_player_ray":str(actual),"gimbal_correction_degrees":rad_to_deg(gross.angle_to(beam)),
-		"exact_player_residual_degrees":rad_to_deg(gross.angle_to(actual)),"beam_dot":beam.dot(actual)}
+	return preload("res://src/world/lighthouse_helpers.gd").attention_metrics(self)
 
 func _curve_point(t: float) -> Vector3:
 	# Retain the existing nominal-coordinate sampling interface for camera/audio
@@ -504,31 +492,7 @@ func get_watch_angle_degrees() -> float:
 	return rad_to_deg(atan2(_head_pose.basis.y.cross(Vector3.UP).length(),_head_pose.basis.y.dot(Vector3.UP)))
 
 func _build_beacon() -> void:
-	_beacon_pivot = _joint(_watch_origin, "LighthouseBeaconPivot")
-	var beam := MeshInstance3D.new()
-	beam.name = "LighthouseBeam"
-	# Back faces of this bound dispatch one ray integral per covered pixel.
-	# The box itself is never shaded as a luminous surface.
-	var mesh := BoxMesh.new()
-	mesh.size=Vector3(BEAM_RADIUS*2,BEAM_RADIUS*2,BEAM_LENGTH)
-	beam.mesh=mesh
-	beam.position.z=-BEAM_LENGTH*0.5
-	var mat:=ShaderMaterial.new()
-	mat.shader=ShoreResourceCatalog.get_resource(BEAM_SHADER_PATH) as Shader
-	mat.set_shader_parameter("beam_length",BEAM_LENGTH)
-	mat.set_shader_parameter("beam_radius",BEAM_RADIUS)
-	mat.set_shader_parameter("beam_source_radius",BEAM_SOURCE_RADIUS)
-	beam.material_override = mat
-	beam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	_beacon_pivot.add_child(beam)
-	_contact_light = SpotLight3D.new()
-	_contact_light.name = "BeaconSurfaceLight"
-	_contact_light.spot_range = 160.0
-	_contact_light.spot_angle = 38.0
-	_contact_light.spot_attenuation = 0.55
-	_contact_light.shadow_enabled = true
-	_contact_light.light_energy = 0.0
-	add_child(_contact_light)
+	preload("res://src/world/lighthouse_helpers.gd").build_beacon(self)
 
 func _process(delta: float) -> void:
 	_timer += delta
@@ -553,28 +517,4 @@ func _process(delta: float) -> void:
 	_contact_light.light_energy=aftermath_motion.light_level*0.8 if aftermath_motion.active else acquisition*(1.25+pressure*3.5)
 
 func _build_reef() -> void:
-	# Coastal geology is not part of the magnified articulated structure.
-	_reef_root=_joint(self,"LighthouseReef")
-	var st := SurfaceTool.new(); st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for ring in 3:
-		for i in 64:
-			var a := _reef_point(ring,i*TAU/64.0)
-			var b := _reef_point(ring,(i+1)*TAU/64.0)
-			var c := _reef_point(ring+1,i*TAU/64.0)
-			var d := _reef_point(ring+1,(i+1)*TAU/64.0)
-			ShoreGeometry.add_triangle(st,a,c,b); ShoreGeometry.add_triangle(st,b,c,d)
-	st.generate_normals()
-	var mat := _material(Color("273532"),0.0)
-	mat.set_shader_parameter("reef",true)
-	var reef := ShoreGeometry.add_static_mesh(_reef_root,"WaveBrokenReef",st.commit(),mat,false)
-	reef.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-
-func _reef_point(ring: int,angle: float) -> Vector3:
-	var radii := [41000.0,61000.0,87000.0,125000.0]
-	var heights := [1900.0,2900.0,180.0,-850.0]
-	var rough := sin(angle*7.0)*0.08+sin(angle*13.0+0.7)*0.045
-	# Three drowned fissures repeat the fork and the basin's branching channels.
-	var fissure := pow(1.0-absf(sin(angle*1.5+0.3)),12.0)
-	var r: float=radii[ring]*(1.0+rough-fissure*0.10*float(ring)/3.0)
-	var cut: float=[0.0,500.0,900.0,0.0][ring]
-	return Vector3(cos(angle)*r,heights[ring]*(0.75+0.25*sin(angle*9.0))-fissure*cut,sin(angle)*r)
+	preload("res://src/world/lighthouse_helpers.gd").build_reef(self)

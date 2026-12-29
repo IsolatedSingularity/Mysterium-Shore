@@ -1,7 +1,0 @@
-Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
-ERROR: Can't create shader cache folder, no shader caching will happen: user://
-   at: RasterizerGLES3 (drivers/gles3/rasterizer_gles3.cpp:345)
-OpenGL API 3.3.0 Core Profile Context 25.20.32.03.251128 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon(TM) 860M Graphics
-
-ROAD_PROFILE_INDICATORS {"note":"Monitor snapshots may lag a frame; zero GPU timing means unavailable, not zero GPU work. Wall-clock PERF result remains authoritative.","physics_ms":{"average":1.70817291666665,"max":2.459,"p95":2.459,"samples":1440},"process_ms":{"average":12.5487951388888,"max":23.941,"p95":14.245,"samples":1440},"viewport_render_cpu_ms":{"average":2.79562777909968,"max":6.26900005340576,"p95":3.71600008010864,"samples":1440},"viewport_render_gpu_ms":{"average":8.41155693497923,"max":11.326000213623,"p95":9.33399963378906,"samples":1440}}
-PERF_PASS frames=1440 avg_ms=8.88 p95_ms=11.48 max_ms=15.39 target_144=false draw_calls=978 rendered_objects=745 cached_resources=65 internal=(480.0, 270.0) window=(1920, 1200)
